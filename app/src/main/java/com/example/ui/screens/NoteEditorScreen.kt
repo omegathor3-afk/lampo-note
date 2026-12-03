@@ -127,6 +127,7 @@ import com.example.data.model.BookChapter
 import com.example.data.model.NoteEntity
 import com.example.data.model.WritingMetadata
 import com.example.data.model.WritingType
+import com.example.data.model.WritingTypeGuides
 import com.example.data.repository.NoteRepository
 import com.example.security.SecurityManager
 import com.example.ui.AppLanguage
@@ -1534,6 +1535,90 @@ fun NoteEditorScreen(
                                             contentDescription = if (currentLang == AppLanguage.ARABIC) "الفصل التالي" else "Next chapter",
                                             tint = if (currentChapterIndex < chapters.lastIndex) currentBookTheme.accentColor else currentBookTheme.textColor.copy(alpha = 0.2f)
                                         )
+                                    }
+                                }
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(18.dp))
+
+                        // 3.6 Format toolkit: helpers that belong to this writing type
+                        run {
+                            val guide = WritingTypeGuides.of(writingType)
+                            val isAr = currentLang == AppLanguage.ARABIC
+                            val commitContent: (String, Int) -> Unit = { newContent, cursor ->
+                                contentTextFieldValue = TextFieldValue(
+                                    text = newContent,
+                                    selection = TextRange(cursor.coerceIn(0, newContent.length))
+                                )
+                                if (hasChapters && activeChapter != null) {
+                                    val updatedList = chapters.mapIndexed { idx, ch ->
+                                        if (idx == currentChapterIndex) ch.copy(content = newContent) else ch
+                                    }
+                                    chapters = updatedList
+                                    val aggregated = updatedList.joinToString("\n\n") { "## ${it.title}\n${it.content}" }
+                                    noteContent = aggregated
+                                    saveNote(contentToSave = aggregated, chaptersToSave = updatedList)
+                                } else {
+                                    noteContent = newContent
+                                    saveNote(contentToSave = newContent)
+                                }
+                            }
+                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Text(
+                                    text = if (isAr) guide.tipAr else guide.tipEn,
+                                    color = currentBookTheme.textColor.copy(alpha = 0.55f),
+                                    fontSize = 11.sp
+                                )
+                                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    item {
+                                        Box(
+                                            modifier = Modifier
+                                                .clip(RoundedCornerShape(50))
+                                                .background(currentBookTheme.accentColor.copy(alpha = 0.22f))
+                                                .clickable {
+                                                    val snippet = if (isAr) guide.templateAr else guide.templateEn
+                                                    if (snippet.isNotEmpty()) {
+                                                        val tfv = contentTextFieldValue
+                                                        val base = if (tfv.text.isBlank()) "" else tfv.text
+                                                        commitContent(base + snippet, (base + snippet).length)
+                                                    }
+                                                }
+                                                .padding(horizontal = 12.dp, vertical = 6.dp)
+                                        ) {
+                                            Text(
+                                                text = if (isAr) "قالب" else "Template",
+                                                color = currentBookTheme.accentColor,
+                                                fontSize = 11.5.sp,
+                                                fontWeight = FontWeight.SemiBold
+                                            )
+                                        }
+                                    }
+                                    items(guide.inserts.size) { index ->
+                                        val ins = guide.inserts[index]
+                                        Box(
+                                            modifier = Modifier
+                                                .clip(RoundedCornerShape(50))
+                                                .background(currentBookTheme.textColor.copy(alpha = 0.08f))
+                                                .clickable {
+                                                    val tfv = contentTextFieldValue
+                                                    val start = tfv.selection.start.coerceIn(0, tfv.text.length)
+                                                    val end = tfv.selection.end.coerceIn(0, tfv.text.length)
+                                                    val from = minOf(start, end)
+                                                    val to = maxOf(start, end)
+                                                    val newText = tfv.text.substring(0, from) + ins.snippet + tfv.text.substring(to)
+                                                    val cursor = (from + ins.snippet.length - ins.cursorBack)
+                                                        .coerceIn(0, newText.length)
+                                                    commitContent(newText, cursor)
+                                                }
+                                                .padding(horizontal = 12.dp, vertical = 6.dp)
+                                        ) {
+                                            Text(
+                                                text = if (isAr) ins.labelAr else ins.labelEn,
+                                                color = currentBookTheme.textColor.copy(alpha = 0.85f),
+                                                fontSize = 11.5.sp
+                                            )
+                                        }
                                     }
                                 }
                             }
