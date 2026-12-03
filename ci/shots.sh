@@ -2,6 +2,7 @@
 set +e
 PKG=com.aistudio.spaceocean.rvmpxq
 OUT=/tmp/shots; mkdir -p $OUT
+exec 3>&1
 exec > $OUT/script.log 2>&1
 echo "STEP start"
 sudo apt-get install -y libpulse0 libnss3 libxkbfile1 libgl1 >/dev/null 2>&1
@@ -110,7 +111,18 @@ ffmpeg -v error -y -i $OUT/story-video.mp4 -vf "select=eq(n\,280)" -frames:v 1 $
 ls -l $OUT/story-frame-*.png >> $OUT/tour.log 2>&1
 echo "STEP done"
 
+echo "=== TOUR LOG ===" >&3
+cat $OUT/tour.log >&3 2>&1
+echo "=== FFPROBE ===" >&3
+cat $OUT/ffprobe.txt >&3 2>&1
+echo "=== ARTIFACTS ===" >&3
+ls -l $OUT >&3 2>&1
 cd $GITHUB_WORKSPACE
 git config user.name "ci"; git config user.email "ci@example.com"
 git checkout --orphan shots-out; git rm -rf . >/dev/null 2>&1
-cp $OUT/* . ; git add -A; git commit -qm shots; git push -f origin shots-out
+cp $OUT/* . ; git add -A; git commit -qm shots
+git push -f origin shots-out > $OUT/push.log 2>&1
+echo "PUSH EXIT $?" >&3
+cat $OUT/push.log >&3
+echo "=== SCRIPT LOG ===" >&3
+cat $OUT/script.log >&3
