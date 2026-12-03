@@ -192,6 +192,16 @@ abstract class AppDatabase : RoomDatabase() {
                     tagsJson = """["Inspiration","Ideas"]"""
                 )
             )
+
+            dao.insertNote(
+                NoteEntity(
+                    title = "Scene Demo",
+                    content = "رجل يمشي ٣ خطوات ثم يقفز مرتين",
+                    listId = ideasListId,
+                    mood = "Inspired",
+                    tagsJson = """["Video"]"""
+                )
+            )
         }
     }
 }
