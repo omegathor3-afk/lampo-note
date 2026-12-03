@@ -71,7 +71,7 @@ object SceneParser {
         "اربع" to 4, "اربعه" to 4, "four" to 4, "خمس" to 5, "خمسه" to 5, "five" to 5,
         "ست" to 6, "سته" to 6, "six" to 6, "سبع" to 7, "سبعه" to 7, "seven" to 7,
         "ثماني" to 8, "ثمانيه" to 8, "eight" to 8, "تسع" to 9, "تسعه" to 9, "nine" to 9,
-        "عشر" to 10, "عشره" to 10, "ten" to 10
+        "مرتين" to 2, "خطوتين" to 2, "مره" to 1, "خطوه" to 1, "عشر" to 10, "عشره" to 10, "ten" to 10
     )
 
     private fun normalize(s: String): String {
@@ -194,7 +194,7 @@ object SceneAnimator {
     fun drawFrame(canvas: Canvas, script: SceneScript, progress: Float, w: Float, h: Float) {
         val (clip, t) = clipAt(script, progress)
         val ground = h * 0.78f
-        val L = min(w * 0.42f, h * 0.30f) * (if (clip.character == SceneCharacter.BOY || clip.character == SceneCharacter.GIRL) 0.78f else 1f)
+        val L = min(w * 0.36f, h * 0.24f) * (if (clip.character == SceneCharacter.BOY || clip.character == SceneCharacter.GIRL) 0.78f else 1f)
         val pose = Pose()
         var hipX = w * 0.5f
         var air = 0f
@@ -245,7 +245,7 @@ object SceneAnimator {
                 if (active) {
                     when {
                         u < 0.25f -> { val c = smooth(u / 0.25f); pose.thighL = 0.7f * c; pose.thighR = 0.7f * c; pose.kneeL = 1.3f * c; pose.kneeR = 1.3f * c; pose.armL = -0.5f * c; pose.armR = -0.5f * c; pose.lean = 0.2f * c }
-                        u < 0.75f -> { val a = (u - 0.25f) / 0.5f; air = sin(a * PI.toFloat()) * L * 1.1f; pose.thighL = 0.35f; pose.thighR = -0.2f; pose.kneeL = 0.9f; pose.kneeR = 0.6f; pose.armL = 2.6f; pose.armR = 2.6f }
+                        u < 0.75f -> { val a = (u - 0.25f) / 0.5f; air = sin(a * PI.toFloat()) * L * 0.65f; pose.thighL = 0.35f; pose.thighR = -0.2f; pose.kneeL = 0.9f; pose.kneeR = 0.6f; pose.armL = 2.6f; pose.armR = 2.6f }
                         else -> { val c = 1f - smooth((u - 0.75f) / 0.25f); pose.thighL = 0.7f * c; pose.thighR = 0.7f * c; pose.kneeL = 1.3f * c; pose.kneeR = 1.3f * c; pose.armL = -0.3f * c; pose.armR = -0.3f * c }
                     }
                 }
@@ -335,7 +335,7 @@ object SceneAnimator {
                 color = Color.WHITE; textSize = min(w, h) * 0.13f; isFakeBoldText = true
                 textAlign = Paint.Align.CENTER; setShadowLayer(8f, 0f, 3f, Color.argb(160, 0, 0, 0))
             }
-            canvas.drawText(arabicDigits(counter), w * 0.5f, h * 0.18f, bp)
+            canvas.drawText(arabicDigits(counter), w * 0.1f, h * 0.2f, bp)
         }
     }
 
