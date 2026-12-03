@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -429,12 +430,18 @@ fun BookPageSurface(
                 // If selected, display a neat floating action capsule right above/below it
                 if (isSelected && isEditable) {
                     val capsuleYOffset = if (yPos > 120f) (yPos - 84f) else (yPos + 54f)
-                    val capsuleXOffset = (xPos - 120f).coerceIn(12f, pageWidthPx - 260f)
+                    var capsuleWidthPx by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(0) }
+                    val capsuleXOffset = if (capsuleWidthPx > 0) {
+                        (xPos - capsuleWidthPx / 2f).coerceIn(8f, (pageWidthPx - capsuleWidthPx - 8f).coerceAtLeast(8f))
+                    } else {
+                        (xPos - 120f).coerceIn(12f, pageWidthPx - 260f)
+                    }
 
                     Surface(
                         modifier = Modifier
                             .offset { IntOffset(capsuleXOffset.roundToInt(), capsuleYOffset.roundToInt()) }
                             .shadow(8.dp, RoundedCornerShape(20.dp))
+                            .onSizeChanged { capsuleWidthPx = it.width }
                             .testTag("sticker_action_capsule"),
                         shape = RoundedCornerShape(20.dp),
                         color = Color(0xFF1E2124),
