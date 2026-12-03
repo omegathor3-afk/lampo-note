@@ -574,7 +574,7 @@ fun WriterToolsSheet(
 
                                                 Column(modifier = Modifier.weight(1f)) {
                                                     Text(
-                                                        text = themeItem.name,
+                                                        text = com.example.book.ArabicLabels.themeName(themeItem.name, currentLang == AppLanguage.ARABIC),
                                                         color = appTheme.textPrimaryColor,
                                                         fontSize = 12.5.sp,
                                                         fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.Medium,
@@ -582,7 +582,7 @@ fun WriterToolsSheet(
                                                         overflow = TextOverflow.Ellipsis
                                                     )
                                                     Text(
-                                                        text = themeItem.description,
+                                                        text = com.example.book.ArabicLabels.themeDesc(themeItem.name, currentLang == AppLanguage.ARABIC),
                                                         color = appTheme.textMutedColor,
                                                         fontSize = 10.sp,
                                                         maxLines = 1,
@@ -1131,7 +1131,7 @@ fun WriterToolsSheet(
                                     )
                                 ) {
                                     Text(
-                                        text = cat,
+                                        text = com.example.book.ArabicLabels.category(cat, currentLang == AppLanguage.ARABIC),
                                         color = if (isSelected) appTheme.primaryColor else appTheme.textMutedColor,
                                         fontSize = 11.5.sp,
                                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
