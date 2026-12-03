@@ -77,21 +77,7 @@ tapText "Scene Demo" 6 || tapText "Stories List" 5
 shot ar-01-note
 tapText "أدوات" 5
 shot ar-02-tools
-$ADB shell uiautomator dump /sdcard/a2.xml >/dev/null 2>&1; $ADB pull /sdcard/a2.xml $OUT/ui-a2.xml >/dev/null 2>&1
-for k in 1 2 3 4 5; do
-  tapText "الملصقات" 1 && break
-  $ADB shell input swipe 400 1086 900 1086 300
-  sleep 1
-done
-sleep 3
-shot ar-03-stickers
-$ADB shell uiautomator dump /sdcard/a3.xml >/dev/null 2>&1; $ADB pull /sdcard/a3.xml $OUT/ui-a3.xml >/dev/null 2>&1
-for k in 1 2 3 4 5 6; do
-  tapText "فيديو القصة" 2 && break
-  $ADB shell input swipe 900 1086 400 1086 300
-  sleep 1
-done
-sleep 2
+tapText "فيديو القصة" 3
 shot ar-04-videotab
 $ADB shell uiautomator dump /sdcard/a4.xml >/dev/null 2>&1; $ADB pull /sdcard/a4.xml $OUT/ui-a4.xml >/dev/null 2>&1
 tapText "توليد وعرض" 5 || tapText "توليد" 5
@@ -107,6 +93,21 @@ sleep 1
 shot ar-06-scene-c
 sleep 1
 shot ar-06-scene-d
+$ADB shell input keyevent 4
+sleep 2
+$ADB shell input keyevent 4
+sleep 2
+shot ar-07-after-back
+tapText "أدوات" 5
+for k in 1 2 3 4 5; do
+  tapText "الملصقات" 1 && break
+  $ADB shell input swipe 400 1086 900 1086 300
+  sleep 1
+done
+sleep 3
+tapText "Cute" 3
+shot ar-08-stickers-cute
+$ADB shell uiautomator dump /sdcard/a8.xml >/dev/null 2>&1; $ADB pull /sdcard/a8.xml $OUT/ui-a8.xml >/dev/null 2>&1
 $ADB logcat -d -b crash > $OUT/crash.log 2>&1
 echo "STEP done"
 
