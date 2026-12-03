@@ -42,6 +42,13 @@ enum class BookPageThemeId(val key: String, val displayName: String, val categor
             if (key.equals("vintage_linen", ignoreCase = true)) return VINTAGE_LINEN
             return entries.find { it.key.equals(key, ignoreCase = true) } ?: CLASSIC
         }
+
+        /** Themes that stay free in every build; all others sit behind the PAPER_THEMES premium gate. */
+        val FREE_THEME_KEYS: Set<String> = setOf(
+            "classic", "modern", "minimal", "dark_book", "notebook", "diary", "old_book", "yellowed"
+        )
+
+        fun isPremiumTheme(id: BookPageThemeId): Boolean = id.key.lowercase() !in FREE_THEME_KEYS
     }
 }
 

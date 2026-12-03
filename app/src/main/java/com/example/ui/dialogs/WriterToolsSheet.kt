@@ -235,6 +235,8 @@ fun WriterToolsSheet(
     var chapterToRename by remember { mutableStateOf<BookChapter?>(null) }
     var renameInput by remember { mutableStateOf("") }
     var showVideoGeneratorSheet by remember { mutableStateOf(false) }
+    var gatedTheme by remember { mutableStateOf<BookPageThemeId?>(null) }
+    var premiumThemesRefresh by remember { mutableStateOf(0) }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -529,6 +531,9 @@ fun WriterToolsSheet(
                         )
 
                         val allThemes = BookPageThemeRegistry.allThemes
+                        val paperThemesUnlocked = remember(premiumThemesRefresh) {
+                            com.example.monetization.PremiumGate.isUnlocked(context, com.example.monetization.PremiumFeature.PAPER_THEMES)
+                        }
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             allThemes.chunked(2).forEach { rowThemes ->
                                 Row(
@@ -540,7 +545,13 @@ fun WriterToolsSheet(
                                         Card(
                                             modifier = Modifier
                                                 .weight(1f)
-                                                .clickable { onSelectTheme(themeItem.id) }
+                                                .clickable {
+                                                    if (BookPageThemeId.isPremiumTheme(themeItem.id) && !paperThemesUnlocked) {
+                                                        gatedTheme = themeItem.id
+                                                    } else {
+                                                        onSelectTheme(themeItem.id)
+                                                    }
+                                                }
                                                 .testTag("theme_card_${themeItem.id.key}"),
                                             shape = RoundedCornerShape(10.dp),
                                             colors = CardDefaults.cardColors(containerColor = appTheme.cardColor),
@@ -596,6 +607,13 @@ fun WriterToolsSheet(
                                                         contentDescription = "Selected",
                                                         tint = appTheme.primaryColor,
                                                         modifier = Modifier.size(16.dp)
+                                                    )
+                                                } else if (BookPageThemeId.isPremiumTheme(themeItem.id) && !paperThemesUnlocked) {
+                                                    Icon(
+                                                        imageVector = Icons.Default.Lock,
+                                                        contentDescription = "Premium theme",
+                                                        tint = appTheme.textMutedColor,
+                                                        modifier = Modifier.size(14.dp)
                                                     )
                                                 }
                                             }
@@ -2108,6 +2126,19 @@ fun WriterToolsSheet(
                 }
             }
         }
+    }
+
+    // Premium theme gate
+    gatedTheme?.let { pendingTheme ->
+        com.example.monetization.PremiumUnlockDialog(
+            feature = com.example.monetization.PremiumFeature.PAPER_THEMES,
+            onDismiss = { gatedTheme = null },
+            onUnlocked = {
+                gatedTheme = null
+                premiumThemesRefresh++
+                onSelectTheme(pendingTheme)
+            }
+        )
     }
 
     // Video Generator Sheet
