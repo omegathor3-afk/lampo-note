@@ -68,46 +68,46 @@ PY
 }
 shot() { $ADB exec-out screencap -p > $OUT/$1.png; echo "SHOT $1" >> $OUT/tour.log; }
 
-# Open a note editor
-$ADB shell input tap 360 470; sleep 4
-$ADB shell input tap 970 1658; sleep 4
-shot 30-writing-menu
-$ADB shell input tap 540 1200; sleep 5
-shot 31-editor
-$ADB shell input text "The%squiet%socean%sat%snight"; sleep 3
-$ADB shell input keyevent KEYCODE_BACK; sleep 2
+# Open an existing note in the editor
+tapText "Cosmic Vision" 6 || tapText "Stories List" 5
+shot 30-note-opened
+$ADB shell uiautomator dump /sdcard/ui30.xml >/dev/null 2>&1; $ADB pull /sdcard/ui30.xml $OUT/ui-30.xml >/dev/null 2>&1
 echo "STEP editor ready"
 
 # Writer tools -> video generator
-tapText "Tools" 4 || tapText "أدوات" 4
-shot 32-tools-sheet
-tapText "Video" 5 || tapText "فيديو" 5
-shot 33-video-sheet
+tapText "Tools" 5 || tapText "أدوات" 5
+shot 31-tools-sheet
+$ADB shell uiautomator dump /sdcard/ui31.xml >/dev/null 2>&1; $ADB pull /sdcard/ui31.xml $OUT/ui-31.xml >/dev/null 2>&1
+tapText "story video" 6 || tapText "فيديو" 6
+shot 32-video-sheet
+$ADB shell uiautomator dump /sdcard/ui32.xml >/dev/null 2>&1; $ADB pull /sdcard/ui32.xml $OUT/ui-32.xml >/dev/null 2>&1
 echo "STEP video sheet"
 
 # Export
 $ADB shell rm -rf /sdcard/Android/data/$PKG/files/Movies
-tapText "Export & Share" 3 || tapText "تصدير ومشاركة" 3
+tapText "export" 3 || tapText "تصدير" 3
 echo "STEP export tapped"
 MOVIES=/sdcard/Android/data/$PKG/files/Movies
-FOUND=""
-for i in $(seq 1 48); do
+for i in $(seq 1 60); do
   f=$($ADB shell ls $MOVIES 2>/dev/null | tr -d '\r' | grep -m1 '\.mp4$')
-  if [ -n "$f" ]; then FOUND=$f; echo "FOUND $f after $((i*5))s" >> $OUT/tour.log; break; fi
+  if [ -n "$f" ]; then echo "FOUND $f after $((i*5))s" >> $OUT/tour.log; break; fi
   sleep 5
 done
 sleep 3
-shot 34-after-export
+shot 33-after-export
 $ADB pull $MOVIES /tmp/movies >/dev/null 2>&1
 cp /tmp/movies/*.mp4 $OUT/story-video.mp4 2>/dev/null
 ls -l $OUT/story-video.mp4 >> $OUT/tour.log 2>&1
-$ADB logcat -d | grep -iE "lampo|MediaCodec|muxer|codec" | tail -60 > $OUT/codec-log.txt
-which ffprobe > /dev/null 2>&1 || sudo apt-get install -y ffmpeg >/dev/null 2>&1
+$ADB logcat -d | grep -iE "lampo|MediaCodec|muxer|codec" | tail -80 > $OUT/codec-log.txt
+sudo apt-get update -qq >/dev/null 2>&1
+sudo apt-get install -y ffmpeg >/dev/null 2>&1
+python3 /tmp/mp4check.py $OUT/story-video.mp4 > $OUT/mp4check.txt 2>&1
+cat $OUT/mp4check.txt >> $OUT/tour.log
 ffprobe -v error -show_entries format=duration,size,format_name -show_entries stream=codec_name,codec_type,width,height,sample_rate -of default=noprint_wrappers=1 $OUT/story-video.mp4 > $OUT/ffprobe.txt 2>&1
 cat $OUT/ffprobe.txt >> $OUT/tour.log
 ffmpeg -v error -y -i $OUT/story-video.mp4 -vf "select=eq(n\,8)" -frames:v 1 $OUT/story-frame-early.png >> $OUT/tour.log 2>&1
-ffmpeg -v error -y -i $OUT/story-video.mp4 -vf "select=eq(n\,140)" -frames:v 1 $OUT/story-frame-mid.png >> $OUT/tour.log 2>&1
-ffmpeg -v error -y -i $OUT/story-video.mp4 -vf "select=eq(n\,280)" -frames:v 1 $OUT/story-frame-late.png >> $OUT/tour.log 2>&1
+ffmpeg -v error -y -i $OUT/story-video.mp4 -vf "select=eq(n\,150)" -frames:v 1 $OUT/story-frame-mid.png >> $OUT/tour.log 2>&1
+ffmpeg -v error -y -i $OUT/story-video.mp4 -vf "select=eq(n\,300)" -frames:v 1 $OUT/story-frame-late.png >> $OUT/tour.log 2>&1
 ls -l $OUT/story-frame-*.png >> $OUT/tour.log 2>&1
 echo "STEP done"
 
