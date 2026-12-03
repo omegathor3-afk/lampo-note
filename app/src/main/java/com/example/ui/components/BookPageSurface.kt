@@ -358,6 +358,17 @@ fun BookPageSurface(
                         },
                     contentAlignment = Alignment.Center
                 ) {
+                    if (def.imagePath != null) {
+                        // Sticker the user made from a photo or a drawing.
+                        StickerArt(
+                            def = def,
+                            sizeDp = (44 * sticker.scale).dp,
+                            modifier = Modifier
+                                .rotate(sticker.rotation)
+                                .alpha(sticker.opacity)
+                                .testTag("sticker_${sticker.id}")
+                        )
+                    } else {
                     // Real physical sticker look:
                     // 1. Drop shadow (if enabled)
                     if (sticker.hasShadow) {
@@ -399,6 +410,7 @@ fun BookPageSurface(
                             .alpha(sticker.opacity)
                             .testTag("sticker_${sticker.id}")
                     )
+                    }
 
                     // Selection box & quick edit affordance
                     if (isSelected && isEditable) {

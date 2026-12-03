@@ -106,6 +106,8 @@ import com.example.book.BookPageThemeId
 import com.example.book.BookPageThemeRegistry
 import com.example.book.BookSticker
 import com.example.book.PageCustomAppearance
+import com.example.book.CustomStickerStore
+import com.example.ui.components.StickerArt
 import com.example.book.StickerLibrary
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
@@ -228,7 +230,8 @@ fun WriterToolsSheet(
     }
 
     var currentSection by remember { mutableStateOf(if (hasChapters) ToolsSection.CHAPTERS else ToolsSection.THEME) }
-    var selectedStickerCategory by remember { mutableStateOf(StickerLibrary.categories.first()) }
+    var selectedStickerCategory by remember { mutableStateOf(StickerLibrary.categoriesWithCustom().first()) }
+    var showCreateSticker by remember { mutableStateOf(false) }
     var chapterToRename by remember { mutableStateOf<BookChapter?>(null) }
     var renameInput by remember { mutableStateOf("") }
     var showVideoGeneratorSheet by remember { mutableStateOf(false) }
@@ -1116,7 +1119,7 @@ fun WriterToolsSheet(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
-                            items(StickerLibrary.categories) { cat ->
+                            items(StickerLibrary.categoriesWithCustom()) { cat ->
                                 val isSelected = selectedStickerCategory == cat
                                 Surface(
                                     onClick = { selectedStickerCategory = cat },
@@ -1147,6 +1150,22 @@ fun WriterToolsSheet(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
+                            if (selectedStickerCategory == CustomStickerStore.CATEGORY) {
+                                Surface(
+                                    onClick = { showCreateSticker = true },
+                                    shape = RoundedCornerShape(10.dp),
+                                    color = appTheme.accentColor.copy(alpha = 0.18f),
+                                    border = BorderStroke(1.dp, appTheme.accentColor),
+                                    modifier = Modifier.size(54.dp).testTag("btn_create_sticker")
+                                ) {
+                                    Box(
+                                        modifier = Modifier.fillMaxSize(),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Text("+", fontSize = 22.sp, color = appTheme.accentColor)
+                                    }
+                                }
+                            }
                             categoryStickers.forEach { stickerDef ->
                                 Surface(
                                     onClick = {
@@ -1171,7 +1190,7 @@ fun WriterToolsSheet(
                                         modifier = Modifier.fillMaxSize(),
                                         contentAlignment = Alignment.Center
                                     ) {
-                                        Text(text = stickerDef.glyph, fontSize = 26.sp)
+                                        StickerArt(stickerDef, 38.dp)
                                     }
                                 }
                             }
@@ -2100,6 +2119,27 @@ fun WriterToolsSheet(
             chapters = chapters,
             audioEngine = audioEngine,
             onDismiss = { showVideoGeneratorSheet = false }
+        )
+    }
+
+    if (showCreateSticker) {
+        CreateStickerDialog(
+            onDismiss = { showCreateSticker = false },
+            onCreate = { def ->
+                onAddSticker(
+                    BookSticker(
+                        id = UUID.randomUUID().toString(),
+                        stickerId = def.id,
+                        category = def.category,
+                        xPercent = (0.25f + (Math.random() * 0.5f)).toFloat(),
+                        yPercent = (0.25f + (Math.random() * 0.5f)).toFloat(),
+                        scale = 1.0f,
+                        rotation = 0f
+                    )
+                )
+                selectedStickerCategory = CustomStickerStore.CATEGORY
+                showCreateSticker = false
+            }
         )
     }
 

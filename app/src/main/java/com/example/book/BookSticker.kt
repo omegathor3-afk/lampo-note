@@ -115,7 +115,10 @@ data class StickerDefinition(
     val name: String,
     val category: String,
     val glyph: String,
-    val description: String = ""
+    val description: String = "",
+    /** Set for stickers the user made from a photo or a drawing. */
+    val imagePath: String? = null,
+    val isCustom: Boolean = false
 )
 
 object StickerLibrary {
@@ -325,10 +328,17 @@ object StickerLibrary {
     )
 
     fun getByCategory(category: String): List<StickerDefinition> {
+        if (category.equals(CustomStickerStore.CATEGORY, ignoreCase = true)) {
+            return CustomStickerStore.current()
+        }
         return allStickers.filter { it.category.equals(category, ignoreCase = true) }
     }
 
+    /** Categories shown in the picker: the user's own stickers first. */
+    fun categoriesWithCustom(): List<String> = listOf(CustomStickerStore.CATEGORY) + categories
+
     fun findDefinition(id: String): StickerDefinition {
+        CustomStickerStore.current().find { it.id == id }?.let { return it }
         return allStickers.find { it.id == id } ?: allStickers.first()
     }
 }
