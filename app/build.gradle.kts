@@ -168,3 +168,26 @@ if (rootProject.file("ci/ENABLE_SHOTS").exists()) {
     tasks.named("assembleDebug") { finalizedBy(emulatorShots) }
   }
 }
+
+// Flavours (play, foss) write to apk/<flavour>/debug. The CI pipeline expects the
+// Play APK in apk/debug, so copy it there after assembleDebug.
+val collectPlayApk = tasks.register<Copy>("collectPlayApk") {
+  from(layout.buildDirectory.dir("outputs/apk/play/debug")) { include("*.apk") }
+  into(layout.buildDirectory.dir("outputs/apk/debug"))
+}
+afterEvaluate {
+  tasks.named("assembleDebug") { finalizedBy(collectPlayApk) }
+  tasks.matching { it.name == "emulatorShots" }.configureEach { mustRunAfter(collectPlayApk) }
+}
+
+// Optional: publish the FOSS APK to the foss-out branch (used for IzzyOnDroid).
+if (rootProject.file("ci/PUBLISH_FOSS").exists()) {
+  val publishFoss = tasks.register<Exec>("publishFoss") {
+    workingDir = rootProject.projectDir
+    commandLine("bash", "ci/publish_foss.sh")
+    isIgnoreExitValue = true
+  }
+  afterEvaluate {
+    tasks.named("assembleDebug") { finalizedBy(publishFoss) }
+  }
+}
