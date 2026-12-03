@@ -102,11 +102,13 @@ shot 44-create-dialog
 $ADB logcat -d -b crash > $OUT/crash.log 2>&1
 $ADB logcat -d | grep -E "spaceocean|has died|Force finishing|am_kill|am_crash|ANR in|FATAL EXCEPTION" | tail -40 > $OUT/crash2.log
 $ADB shell uiautomator dump /sdcard/u44.xml >/dev/null 2>&1; $ADB pull /sdcard/u44.xml $OUT/ui-44.xml >/dev/null 2>&1
-tapText "Lampo" 2
+$ADB shell input tap 474 1392
+sleep 1
 shot 45-sticker-text-filled
 tapText "Add sticker" 3
 shot 46-after-add
-tapText "Close tools" 3
+$ADB shell input tap 984 1593
+sleep 3
 sleep 2
 shot 47-placed-on-page
 echo "STEP done"
