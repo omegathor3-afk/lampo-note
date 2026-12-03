@@ -79,12 +79,12 @@ echo "STEP editor ready"
 # Stickers tour
 tapText "Tools" 5 || tapText "أدوات" 5
 sleep 2
-$ADB shell input swipe 1000 1086 150 1086 350
-sleep 1
-$ADB shell input swipe 1000 1086 150 1086 350
-sleep 1
+for k in 1 2 3 4; do
+  $ADB shell input swipe 900 1086 500 1086 300
+  sleep 1
+  tapText "Stickers" 1 && break
+done
 shot 40-tabs-scrolled
-tapText "Stickers" 4 || tapText "الملصقات" 4
 sleep 2
 shot 41-sticker-picker
 $ADB shell uiautomator dump /sdcard/u41.xml >/dev/null 2>&1; $ADB pull /sdcard/u41.xml $OUT/ui-41.xml >/dev/null 2>&1
