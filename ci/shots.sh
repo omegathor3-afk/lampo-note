@@ -1,0 +1,26 @@
+#!/bin/bash
+set +e
+PKG=com.aistudio.spaceocean.rvmpxq
+OUT=/tmp/shots; mkdir -p $OUT
+echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+export ANDROID_SDK_ROOT=$ANDROID_HOME
+SDKM=$ANDROID_HOME/cmdline-tools/latest/bin
+yes | $SDKM/sdkmanager --licenses >/dev/null 2>&1
+$SDKM/sdkmanager "emulator" "platform-tools" "system-images;android-34;google_apis;x86_64" 2>&1 | tail -3
+echo no | $SDKM/avdmanager create avd -n t -k "system-images;android-34;google_apis;x86_64" -d pixel_6 --force
+nohup $ANDROID_HOME/emulator/emulator -avd t -no-window -no-audio -gpu swiftshader_indirect -no-snapshot -no-boot-anim > $OUT/emu.log 2>&1 &
+ADB=$ANDROID_HOME/platform-tools/adb
+$ADB wait-for-device
+for i in $(seq 1 90); do [ "$($ADB shell getprop sys.boot_completed | tr -d '\r')" = "1" ] && break; sleep 4; done
+sleep 5
+$ADB install -r app/build/outputs/apk/debug/*.apk
+$ADB shell monkey -p $PKG -c android.intent.category.LAUNCHER 1
+sleep 20
+$ADB exec-out screencap -p > $OUT/01-launch.png
+$ADB shell uiautomator dump /sdcard/ui.xml; $ADB pull /sdcard/ui.xml $OUT/ui01.xml
+$ADB logcat -d -t 300 > $OUT/logcat.txt
+cd $GITHUB_WORKSPACE
+git config user.name "ci"; git config user.email "ci@example.com"
+git checkout --orphan shots-out; git rm -rf . >/dev/null 2>&1
+cp $OUT/* . ; git add -A; git commit -qm shots; git push -f origin shots-out
