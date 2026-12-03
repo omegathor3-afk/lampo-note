@@ -143,6 +143,7 @@ import com.example.ui.dialogs.CreateListDialog
 import com.example.ui.dialogs.SecurityVaultDialog
 import com.example.ui.dialogs.WritingTypeSelectorSheet
 import com.example.data.model.WritingType
+import com.example.data.model.localizedNoteTitle
 import com.example.ui.theme.BioluminescentCyan
 import com.example.ui.theme.CosmicCardBorder
 import com.example.ui.theme.CosmicCardSurface
@@ -1046,7 +1047,7 @@ fun HomeScreen(
                                              } else if (currentLang == AppLanguage.ARABIC && note.title == "Cosmic Vision & Ideas") {
                                                  "رؤية وأفكار كونية"
                                              } else {
-                                                 note.title
+                                                 localizedNoteTitle(note.title, WritingType.fromId(note.writingType), currentLang)
                                              },
                                              color = appTheme.textPrimaryColor,
                                              fontSize = 17.sp,

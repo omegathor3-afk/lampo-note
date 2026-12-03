@@ -203,3 +203,22 @@ enum class WritingType(
         }
     }
 }
+
+/** Title shown for a note the user has not named yet, in the reader's language. */
+fun WritingType.localizedUntitledTitle(lang: AppLanguage): String =
+    if (lang == AppLanguage.ARABIC) "${getLocalizedDisplayName(lang)} بدون عنوان"
+    else "Untitled $displayName"
+
+/**
+ * Notes created before the app was localized keep an English auto title such as
+ * "Untitled Letter". Show the localized version instead so the title and the
+ * list the note lives in agree.
+ */
+fun localizedNoteTitle(rawTitle: String, type: WritingType, lang: AppLanguage): String {
+    val trimmed = rawTitle.trim()
+    if (trimmed.isEmpty()) return type.localizedUntitledTitle(lang)
+    if (lang == AppLanguage.ARABIC && trimmed.startsWith("Untitled ", ignoreCase = true)) {
+        return type.localizedUntitledTitle(lang)
+    }
+    return rawTitle
+}
