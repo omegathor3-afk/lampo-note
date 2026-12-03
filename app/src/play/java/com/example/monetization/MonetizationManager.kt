@@ -201,7 +201,7 @@ object MonetizationManager {
             val adRequest = AdRequest.Builder().build()
             RewardedAd.load(
                 appContext,
-                AdMobConstants.REWARDED_AD_UNIT_ID,
+                AdMobConstants.rewardedUnitId,
                 adRequest,
                 object : RewardedAdLoadCallback() {
                     override fun onAdLoaded(ad: RewardedAd) {

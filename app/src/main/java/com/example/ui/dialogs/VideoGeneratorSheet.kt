@@ -160,6 +160,7 @@ fun VideoGeneratorSheet(
     }
 
     var isExporting by remember { mutableStateOf(false) }
+    var showExportGate by remember { mutableStateOf(false) }
     var exportProgress by remember { mutableFloatStateOf(0f) }
     var lastExportPath by remember { mutableStateOf<String?>(null) }
 
@@ -497,9 +498,21 @@ fun VideoGeneratorSheet(
                 )
             }
 
+            if (showExportGate) {
+                com.example.monetization.PremiumUnlockDialog(
+                    feature = com.example.monetization.PremiumFeature.VIDEO_EXPORT,
+                    onDismiss = { showExportGate = false },
+                    onUnlocked = { showExportGate = false }
+                )
+            }
+
             Button(
                 onClick = {
                     if (isExporting) return@Button
+                    if (!com.example.monetization.PremiumGate.isUnlocked(context, com.example.monetization.PremiumFeature.VIDEO_EXPORT)) {
+                        showExportGate = true
+                        return@Button
+                    }
                     isExporting = true
                     exportProgress = 0f
                     lastExportPath = null
