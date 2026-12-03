@@ -473,7 +473,7 @@ fun ReaderScreen(
                                                 )
                                                 Spacer(modifier = Modifier.width(4.dp))
                                                 Text(
-                                                    text = "¶ ${index + 1}/${paragraphs.size}",
+                                                    text = "\u200E¶ ${index + 1}/${paragraphs.size}\u200E",
                                                     color = pageTheme.accentColor,
                                                     fontSize = 10.sp,
                                                     fontWeight = FontWeight.Bold
@@ -528,7 +528,7 @@ fun ReaderScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Text(
-                                    text = if (currentChapterTitle.isNotBlank()) currentChapterTitle else "¶ ${activeSegmentIndex + 1}/${totalSegments.coerceAtLeast(1)}",
+                                    text = if (currentChapterTitle.isNotBlank()) currentChapterTitle else "\u200E¶ ${activeSegmentIndex + 1}/${totalSegments.coerceAtLeast(1)}\u200E",
                                     color = currentTheme.textMutedColor,
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Medium,

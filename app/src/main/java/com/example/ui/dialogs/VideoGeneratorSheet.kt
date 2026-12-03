@@ -297,7 +297,7 @@ fun VideoGeneratorSheet(
                             val currentSec = (progress * durationSeconds).toInt().coerceIn(0, totalSec)
                             Text(
                                 text = String.format(
-                                    Locale.US, "%02d:%02d / %02d:%02d",
+                                    Locale.US, "\u200E%02d:%02d / %02d:%02d\u200E",
                                     currentSec / 60, currentSec % 60, totalSec / 60, totalSec % 60
                                 ),
                                 color = Color.White.copy(alpha = 0.75f),

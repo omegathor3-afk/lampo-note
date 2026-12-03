@@ -416,7 +416,7 @@ object AppStringsAr : AppStringsDefinition {
     override fun cdLocked() = "مدخل مقفل"
     override fun cdOptions() = "خيارات"
 
-    override fun pulseGoalLabel(n: Int, g: Int) = "اليوم: ${n} / ${g} كلمة"
+    override fun pulseGoalLabel(n: Int, g: Int) = "اليوم: \u200E${n} / ${g}\u200E كلمة"
 
     override fun readMinutes(m: Int) = "${m} د قراءة"
 

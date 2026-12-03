@@ -733,7 +733,7 @@ fun NoteEditorScreen(
                                     Text(
                                         text = if (hasChapters && activeChapter != null) {
                                             val chLabel = if (currentLang == AppLanguage.ARABIC) "فصل" else "Ch."
-                                            "$chLabel ${activeChapter.number}/${chapters.size}"
+                                            "$chLabel \u200E${activeChapter.number}/${chapters.size}\u200E"
                                         } else {
                                             writingType.getLocalizedDisplayName(currentLang)
                                         },
