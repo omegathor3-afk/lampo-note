@@ -196,7 +196,7 @@ abstract class AppDatabase : RoomDatabase() {
             dao.insertNote(
                 NoteEntity(
                     title = "Scene Demo",
-                    content = "رجل يمشي ٣ خطوات ثم يقفز مرتين",
+                    content = if (java.util.Locale.getDefault().language == "ar") "رجل يمشي ٣ خطوات ثم يقفز مرتين" else "The robot waves, then dances 3 times",
                     listId = ideasListId,
                     mood = "Inspired",
                     tagsJson = """["Video"]"""
