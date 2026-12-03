@@ -65,6 +65,30 @@ PY
   $ADB shell input tap $coords
   sleep ${2:-4}
 }
+tapExact() {
+  dump
+  local coords
+  coords=$(python3 - "$1" <<'PY'
+import sys, re, xml.etree.ElementTree as ET
+needle = sys.argv[1].lower()
+try:
+    root = ET.parse('/tmp/ui.xml').getroot()
+except Exception:
+    print(''); raise SystemExit
+for node in root.iter('node'):
+    for attr in ('text', 'content-desc'):
+        if (node.get(attr) or '').strip().lower() == needle:
+            b = [int(x) for x in re.findall(r'\d+', node.get('bounds', '[0,0][0,0]'))]
+            print((b[0] + b[2]) // 2, (b[1] + b[3]) // 2)
+            raise SystemExit
+print('')
+PY
+)
+  if [ -z "$coords" ]; then echo "MISS= $1" >> $OUT/tour.log; return 1; fi
+  echo "TAP= $1 -> $coords" >> $OUT/tour.log
+  $ADB shell input tap $coords
+  sleep ${2:-4}
+}
 shot() { $ADB exec-out screencap -p > $OUT/$1.png; echo "SHOT $1" >> $OUT/tour.log; cp /tmp/ui.xml $OUT/ui-$1.xml 2>/dev/null; }
 snap() { dump; shot $1; }
 back() { $ADB shell input keyevent 4; sleep 2; }
@@ -72,30 +96,39 @@ back() { $ADB shell input keyevent 4; sleep 2; }
 snap en-00-home
 $ADB shell input swipe 540 1700 540 800 400; sleep 2; snap en-01-home-scrolled
 $ADB shell input swipe 540 900 540 1700 400; sleep 2
-tapText "Create new writing" 4; snap en-02-writing-menu
-tapText "Story" 5 || tapText "Note" 5
-snap en-03-editor
-# focus the first edit field and type
-dump
-XY=$(python3 - <<'PY'
-import re, xml.etree.ElementTree as ET
-r = ET.parse('/tmp/ui.xml').getroot()
-for n in r.iter('node'):
-    if 'EditText' in (n.get('class') or ''):
-        b = [int(x) for x in re.findall(r'\d+', n.get('bounds'))]
-        print((b[0]+b[2])//2, (b[1]+b[3])//2); break
-PY
-)
-echo "EDIT $XY" >> $OUT/tour.log
-[ -n "$XY" ] && $ADB shell input tap $XY && sleep 2
-$ADB shell input text "The%srobot%sdances%sunder%sthe%sstars."
-sleep 2; snap en-04-typed
-tapText "Tools" 5; snap en-05-tools
-for t in "Themes" "Paper" "Focus" "Video" "Stickers" "Atmosphere" "Details"; do
-  tapText "$t" 3 && snap "en-06-tab-$t"
+# Scene Demo note
+tapExact "Scene Demo" 6; snap en-10-note
+tapExact "Tools" 5; snap en-11-tools
+for t in "Themes" "Paper & Font" "Focus Sprint" "Video Story" "Stickers" "Writing" "Atmosphere" "Details"; do
+  tapExact "$t" 3 && snap "en-12-tab-$(echo $t | tr -d ' &')"
 done
-back; back
-snap en-07-after-back
+tapExact "Video Story" 3
+tapExact "Generate" 5; snap en-13-generator
+tapExact "Scene Animation" 4
+sleep 1; snap en-14-scene-a
+sleep 1; snap en-14-scene-b
+sleep 1; snap en-14-scene-c
+back; back; sleep 2
+snap en-15-after
+# Cosmic Vision note: paper look and reader
+tapExact "Cosmic Vision & Ideas" 6; snap en-20-cosmic-note
+tapExact "Tools" 5
+tapExact "Themes" 3; tapExact "Old Book" 3; snap en-21-oldbook
+back; sleep 1; snap en-22-oldbook-page
+back; sleep 2
+# home buttons
+tapExact "Pomodoro Focus Timer" 5; snap en-30-focus
+back; sleep 2
+tapExact "Themes & Animations" 5; snap en-31-themes
+back; sleep 2
+tapExact "Offline Translator" 5; snap en-32-translator
+back; sleep 2
+tapExact "Sync & Data Backup" 5; snap en-33-backup
+back; sleep 2
+tapExact "Music Playlists" 5; snap en-34-playlists
+tapExact "Notes & Lists" 4
+tapExact "Settings" 5; snap en-35-settings
+back; sleep 2
 $ADB logcat -d -b crash > $OUT/crash.log 2>&1
 echo "STEP done"
 cd $GITHUB_WORKSPACE
