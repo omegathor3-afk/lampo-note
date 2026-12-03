@@ -23,10 +23,18 @@ $ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS
 $ADB shell monkey -p $PKG -c android.intent.category.LAUNCHER 1
 sleep 22
 
-shot() { $ADB exec-out screencap -p > $OUT/$1.png; echo "SHOT $1" >> $OUT/tour.log; }
+shot() { $ADB exec-out screencap -p > $OUT/$1.png; echo "SHOT $1" >> $OUT/tour.log; dump; cp /tmp/ui.xml $OUT/ui-$1.xml 2>/dev/null; }
 tap() { $ADB shell input tap $1 $2; sleep ${3:-4}; }
 back() { $ADB shell input keyevent KEYCODE_BACK; sleep 3; }
-dump() { $ADB shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; $ADB pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1; }
+dump() {
+  rm -f /tmp/ui.xml
+  for i in 1 2 3; do
+    $ADB shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+    $ADB pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1
+    [ -s /tmp/ui.xml ] && break
+    sleep 2
+  done
+}
 
 # Tap the first node whose text or content description contains the given string.
 tapText() {
@@ -58,7 +66,6 @@ PY
 
 # 1. Home
 shot 01-home
-$ADB shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; $ADB pull /sdcard/ui.xml $OUT/ui01.xml >/dev/null 2>&1
 $ADB shell input swipe 540 1700 540 800 400; sleep 2; shot 02-home-scrolled
 $ADB shell input swipe 540 900 540 1700 400; sleep 2
 
