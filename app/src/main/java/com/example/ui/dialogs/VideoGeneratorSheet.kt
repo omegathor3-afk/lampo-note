@@ -115,9 +115,14 @@ fun VideoGeneratorSheet(
     var progress by remember { mutableFloatStateOf(0f) }
 
     // Video length is fixed once per note so the timer, the preview and the export agree.
-    val durationSeconds = remember(noteContent) {
-        val words = noteContent.split(Regex("\\s+")).count { it.isNotBlank() }
-        (words * 0.5f).coerceIn(8f, 30f)
+    val durationSeconds = remember(noteContent, selectedStyle) {
+        val scene = if (selectedStyle == StoryVideoStyle.SCENE) com.example.media.SceneParser.parse(noteContent) else null
+        if (selectedStyle == StoryVideoStyle.SCENE) {
+            ((scene?.durationMs ?: 4000) / 1000f).coerceIn(3f, 60f)
+        } else {
+            val words = noteContent.split(Regex("\\s+")).count { it.isNotBlank() }
+            (words * 0.5f).coerceIn(8f, 30f)
+        }
     }
 
     val spec = remember(noteTitle, noteContent, writingType, selectedRatio, selectedStyle, isArabic, durationSeconds, withMusic) {
@@ -394,9 +399,10 @@ fun VideoGeneratorSheet(
                         StoryVideoStyle.TYPEWRITER -> if (isArabic) "آلة كاتبة" else "Typewriter"
                         StoryVideoStyle.CINEMATIC_SCROLL -> if (isArabic) "تمرير سينمائي" else "Cinematic Scroll"
                         StoryVideoStyle.COSMIC_GLOW -> if (isArabic) "توهج كوني" else "Cosmic Glow"
+                        StoryVideoStyle.SCENE -> if (isArabic) "مشهد متحرك" else "Scene Animation"
                     }
                     Surface(
-                        onClick = { selectedStyle = style },
+                        onClick = { selectedStyle = style; progress = 0f; isPlaying = true },
                         shape = RoundedCornerShape(10.dp),
                         color = if (selected) appTheme.accentColor.copy(alpha = 0.22f) else appTheme.cardColor,
                         border = BorderStroke(1.dp, if (selected) appTheme.accentColor else appTheme.cardBorderColor),
