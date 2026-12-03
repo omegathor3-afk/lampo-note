@@ -1,0 +1,9 @@
+com.example.app-play-0 /home/runner/work/lampo-note/lampo-note/app/build/generated/res/pngs/play/debug
+com.example.app-updated_navigation_xml-1 /home/runner/work/lampo-note/lampo-note/app/build/generated/updated_navigation_xml/playDebug
+com.example.app-packagePlayDebugResources-2 /home/runner/work/lampo-note/lampo-note/app/build/intermediates/incremental/playDebug/packagePlayDebugResources/merged.dir
+com.example.app-packagePlayDebugResources-3 /home/runner/work/lampo-note/lampo-note/app/build/intermediates/incremental/playDebug/packagePlayDebugResources/stripped.dir
+com.example.app-playDebug-4 /home/runner/work/lampo-note/lampo-note/app/build/intermediates/merged_res/playDebug/mergePlayDebugResources
+com.example.app-debug-5 /home/runner/work/lampo-note/lampo-note/app/src/debug/res
+com.example.app-main-6 /home/runner/work/lampo-note/lampo-note/app/src/main/res
+com.example.app-play-7 /home/runner/work/lampo-note/lampo-note/app/src/play/res
+com.example.app-playDebug-8 /home/runner/work/lampo-note/lampo-note/app/src/playDebug/res

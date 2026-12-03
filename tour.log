@@ -1,0 +1,36 @@
+BUILD play
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity (has extras) }
+TAP= Scene Demo -> 263 1660
+TAP= Tools -> 826 349
+TAP= Video Story -> 912 1087
+TAP Generate -> 571 2190
+SHOT p-01-generator
+TAP Export & Share Story Video -> 574 2195
+SHOT p-02-gate-dialog
+TAP= No thanks -> 494 1446
+SHOT p-03-declined
+TAP Export & Share Story Video -> 574 2195
+TAP= Watch an ad -> 764 1406
+SHOT p-04-ad-a
+SHOT p-05-ad-b
+SHOT p-06-ad-c
+MISS= Close ad
+TAP= Close -> 1019 190
+SHOT p-07-after-ad
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <long name="until_video_export" value="1796423194922" />
+</map>
+TAP Export & Share Story Video -> 574 2195
+SHOT p-08-export
+BUILD foss
+Performing Streamed Install
+Success
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity (has extras) }
+MISS= Scene Demo
+MISS= Tools
+MISS= Video Story
+MISS Generate
+SHOT f-01-generator
+MISS Export & Share Story Video
+SHOT f-02-gate-dialog
