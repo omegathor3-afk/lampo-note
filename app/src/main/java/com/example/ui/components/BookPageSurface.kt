@@ -8,6 +8,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -322,18 +323,27 @@ fun BookPageSurface(
                     modifier = Modifier
                         .offset { IntOffset(xPos.roundToInt() - 36, yPos.roundToInt() - 36) }
                         .size(72.dp)
-                        .pointerInput(sticker.id, isEditable) {
+                        .pointerInput(sticker.id, isEditable, pageWidthPx, pageHeightPx) {
                             if (!isEditable) return@pointerInput
-                            detectDragGestures(
-                                onDragStart = { onSelectSticker(sticker.id) }
-                            ) { change, dragAmount ->
-                                change.consume()
-                                val newX = (xPos + dragAmount.x) / pageWidthPx
-                                val newY = (yPos + dragAmount.y) / pageHeightPx
+                            // Keep the live position and size in this gesture scope so a
+                            // drag follows the finger instead of snapping back to the
+                            // position from the last recomposition.
+                            var liveX = sticker.xPercent * pageWidthPx
+                            var liveY = sticker.yPercent * pageHeightPx
+                            var liveScale = sticker.scale
+                            var liveRotation = sticker.rotation
+                            detectTransformGestures { _, pan, zoom, rotationDelta ->
+                                onSelectSticker(sticker.id)
+                                liveX = (liveX + pan.x).coerceIn(0f, pageWidthPx)
+                                liveY = (liveY + pan.y).coerceIn(0f, pageHeightPx)
+                                liveScale = (liveScale * zoom).coerceIn(0.4f, 3.2f)
+                                liveRotation = (liveRotation + rotationDelta) % 360f
                                 onUpdateSticker(
                                     sticker.copy(
-                                        xPercent = newX.coerceIn(0.05f, 0.95f),
-                                        yPercent = newY.coerceIn(0.05f, 0.95f)
+                                        xPercent = (liveX / pageWidthPx).coerceIn(0.02f, 0.98f),
+                                        yPercent = (liveY / pageHeightPx).coerceIn(0.02f, 0.98f),
+                                        scale = liveScale,
+                                        rotation = liveRotation
                                     )
                                 )
                             }
