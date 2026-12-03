@@ -36,7 +36,7 @@ echo "STEP launch done"
 dump() {
   rm -f /tmp/ui.xml
   for i in 1 2 3; do
-    $ADB shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+    timeout 25 $ADB shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
     $ADB pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1
     [ -s /tmp/ui.xml ] && break
     sleep 2
