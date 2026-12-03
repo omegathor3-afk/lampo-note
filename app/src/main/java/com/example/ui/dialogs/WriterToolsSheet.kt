@@ -237,6 +237,8 @@ fun WriterToolsSheet(
     var showVideoGeneratorSheet by remember { mutableStateOf(false) }
     var gatedTheme by remember { mutableStateOf<BookPageThemeId?>(null) }
     var premiumThemesRefresh by remember { mutableStateOf(0) }
+    var gatedStickerCategory by remember { mutableStateOf<String?>(null) }
+    var premiumStickersRefresh by remember { mutableStateOf(0) }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -1133,14 +1135,24 @@ fun WriterToolsSheet(
                         Spacer(modifier = Modifier.height(10.dp))
 
                         // Category Row
+                        val stickerPacksUnlocked = remember(premiumStickersRefresh) {
+                            com.example.monetization.PremiumGate.isUnlocked(context, com.example.monetization.PremiumFeature.STICKER_PACKS)
+                        }
                         LazyRow(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             items(StickerLibrary.categoriesWithCustom()) { cat ->
                                 val isSelected = selectedStickerCategory == cat
+                                val isPremiumCat = StickerLibrary.isPremiumCategory(cat)
                                 Surface(
-                                    onClick = { selectedStickerCategory = cat },
+                                    onClick = {
+                                        if (isPremiumCat && !stickerPacksUnlocked) {
+                                            gatedStickerCategory = cat
+                                        } else {
+                                            selectedStickerCategory = cat
+                                        }
+                                    },
                                     shape = RoundedCornerShape(12.dp),
                                     color = if (isSelected) appTheme.primaryColor.copy(alpha = 0.25f) else appTheme.cardColor,
                                     border = BorderStroke(
@@ -1148,13 +1160,26 @@ fun WriterToolsSheet(
                                         if (isSelected) appTheme.primaryColor else appTheme.cardBorderColor
                                     )
                                 ) {
-                                    Text(
-                                        text = com.example.book.ArabicLabels.category(cat, currentLang == AppLanguage.ARABIC),
-                                        color = if (isSelected) appTheme.primaryColor else appTheme.textMutedColor,
-                                        fontSize = 11.5.sp,
-                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
                                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-                                    )
+                                    ) {
+                                        Text(
+                                            text = com.example.book.ArabicLabels.category(cat, currentLang == AppLanguage.ARABIC),
+                                            color = if (isSelected) appTheme.primaryColor else appTheme.textMutedColor,
+                                            fontSize = 11.5.sp,
+                                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
+                                        )
+                                        if (isPremiumCat && !stickerPacksUnlocked) {
+                                            Spacer(modifier = Modifier.width(4.dp))
+                                            Icon(
+                                                imageVector = Icons.Default.Lock,
+                                                contentDescription = "Premium pack",
+                                                tint = appTheme.textMutedColor,
+                                                modifier = Modifier.size(10.dp)
+                                            )
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -2126,6 +2151,19 @@ fun WriterToolsSheet(
                 }
             }
         }
+    }
+
+    // Premium sticker pack gate
+    gatedStickerCategory?.let { pendingCategory ->
+        com.example.monetization.PremiumUnlockDialog(
+            feature = com.example.monetization.PremiumFeature.STICKER_PACKS,
+            onDismiss = { gatedStickerCategory = null },
+            onUnlocked = {
+                gatedStickerCategory = null
+                premiumStickersRefresh++
+                selectedStickerCategory = pendingCategory
+            }
+        )
     }
 
     // Premium theme gate

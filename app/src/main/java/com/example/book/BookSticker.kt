@@ -337,6 +337,12 @@ object StickerLibrary {
     /** Categories shown in the picker: the user's own stickers first. */
     fun categoriesWithCustom(): List<String> = listOf(CustomStickerStore.CATEGORY) + categories
 
+    /** Categories that stay free in every build; all others sit behind the STICKER_PACKS premium gate. */
+    val FREE_CATEGORIES: Set<String> = setOf("Cute", "Study", "Minimal", "Nature", "Symbols", "Arabic")
+
+    fun isPremiumCategory(category: String): Boolean =
+        category != CustomStickerStore.CATEGORY && category !in FREE_CATEGORIES
+
     fun findDefinition(id: String): StickerDefinition {
         CustomStickerStore.current().find { it.id == id }?.let { return it }
         return allStickers.find { it.id == id } ?: allStickers.first()
