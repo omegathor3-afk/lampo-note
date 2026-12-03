@@ -35,6 +35,7 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.LibraryMusic
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
@@ -305,6 +306,12 @@ private fun CuratedPlaylistDef.subtitleFor(lang: AppLanguage): String =
     subtitles[lang] ?: subtitles[AppLanguage.ENGLISH] ?: ""
 
 /** Curated, liked and user playlists in the order the music tab shows them. */
+/** Curated playlists that stay free in every build; other curated playlists sit behind the PLAYLISTS premium gate. */
+private val FREE_CURATED_PLAYLIST_IDS = setOf("curated_deep_focus", "curated_rainy_study")
+
+val MusicPlaylistUi.isPremiumGated: Boolean
+    get() = !isUser && id != "playlist_liked" && id !in FREE_CURATED_PLAYLIST_IDS
+
 fun buildMusicPlaylists(
     lang: AppLanguage,
     favorites: Set<String>,
@@ -378,6 +385,12 @@ fun MusicPlaylistsSection(
 ) {
     val lang = LocalAppLanguage.current
     val appTheme = LocalAppTheme.current
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var gatedPlaylist by remember { mutableStateOf<MusicPlaylistUi?>(null) }
+    var playlistsRefresh by remember { mutableStateOf(0) }
+    val playlistsUnlocked = remember(playlistsRefresh) {
+        com.example.monetization.PremiumGate.isUnlocked(context, com.example.monetization.PremiumFeature.PLAYLISTS)
+    }
     val favorites by audioEngine.favorites.collectAsState()
     val playlists = remember(lang, favorites, userPlaylists) {
         buildMusicPlaylists(lang, favorites, userPlaylists)
@@ -414,17 +427,39 @@ fun MusicPlaylistsSection(
             contentPadding = PaddingValues(end = 8.dp)
         ) {
             items(playlists, key = { it.id }) { playlist ->
-                MusicPlaylistCard(playlist = playlist, onClick = { onOpenPlaylist(playlist) })
+                MusicPlaylistCard(
+                    playlist = playlist,
+                    locked = playlist.isPremiumGated && !playlistsUnlocked,
+                    onClick = {
+                        if (playlist.isPremiumGated && !playlistsUnlocked) {
+                            gatedPlaylist = playlist
+                        } else {
+                            onOpenPlaylist(playlist)
+                        }
+                    }
+                )
             }
             item {
                 NewPlaylistCard(onClick = onCreatePlaylist)
             }
         }
     }
+
+    gatedPlaylist?.let { pending ->
+        com.example.monetization.PremiumUnlockDialog(
+            feature = com.example.monetization.PremiumFeature.PLAYLISTS,
+            onDismiss = { gatedPlaylist = null },
+            onUnlocked = {
+                gatedPlaylist = null
+                playlistsRefresh++
+                onOpenPlaylist(pending)
+            }
+        )
+    }
 }
 
 @Composable
-private fun MusicPlaylistCard(playlist: MusicPlaylistUi, onClick: () -> Unit) {
+private fun MusicPlaylistCard(playlist: MusicPlaylistUi, locked: Boolean = false, onClick: () -> Unit) {
     val appTheme = LocalAppTheme.current
     Column(
         modifier = Modifier
@@ -458,14 +493,25 @@ private fun MusicPlaylistCard(playlist: MusicPlaylistUi, onClick: () -> Unit) {
             )
         }
         Spacer(modifier = Modifier.height(8.dp))
-        Text(
-            text = playlist.title,
-            color = appTheme.textPrimaryColor,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = playlist.title,
+                color = appTheme.textPrimaryColor,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f)
+            )
+            if (locked) {
+                Icon(
+                    imageVector = Icons.Default.Lock,
+                    contentDescription = "Premium playlist",
+                    tint = appTheme.textMutedColor,
+                    modifier = Modifier.size(12.dp)
+                )
+            }
+        }
         Text(
             text = playlist.subtitle,
             color = appTheme.textMutedColor,
