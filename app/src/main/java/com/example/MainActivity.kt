@@ -42,6 +42,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        current = this
         enableEdgeToEdge()
 
         LocaleManager.init(applicationContext)
@@ -148,6 +149,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
+        if (current === this) current = null
         if (::audioEngine.isInitialized) {
             audioEngine.release()
         }
@@ -157,6 +159,8 @@ class MainActivity : ComponentActivity() {
     }
 
     companion object {
+        /** The live activity, for pickers opened from windows whose context cannot reach it. */
+        @Volatile var current: ComponentActivity? = null
         private const val REQUEST_CODE_NOTIFICATIONS = 1001
     }
 }

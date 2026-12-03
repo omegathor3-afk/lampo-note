@@ -76,7 +76,7 @@ fun CreateStickerDialog(
     onDismiss: () -> Unit,
     onCreate: (StickerDefinition) -> Unit
 ) {
-    val host = LocalContext.current.findComponentActivity()
+    val host = LocalContext.current.findComponentActivity() ?: com.example.MainActivity.current
     if (host != null) {
         androidx.compose.runtime.CompositionLocalProvider(
             androidx.activity.compose.LocalActivityResultRegistryOwner provides host
