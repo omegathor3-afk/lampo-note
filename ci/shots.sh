@@ -97,9 +97,10 @@ sleep 1
 shot 43-mine
 $ADB shell uiautomator dump /sdcard/u43.xml >/dev/null 2>&1; $ADB pull /sdcard/u43.xml $OUT/ui-43.xml >/dev/null 2>&1
 $ADB shell input tap 123 2220
-sleep 2
+sleep 1
 shot 44-create-dialog
-$ADB logcat -d | grep -E "FATAL|AndroidRuntime|Exception" -A14 | tail -60 > $OUT/crash.log
+$ADB logcat -d -b crash > $OUT/crash.log 2>&1
+$ADB logcat -d | grep -E "spaceocean|has died|Force finishing|am_kill|am_crash|ANR in|FATAL EXCEPTION" | tail -40 > $OUT/crash2.log
 $ADB shell uiautomator dump /sdcard/u44.xml >/dev/null 2>&1; $ADB pull /sdcard/u44.xml $OUT/ui-44.xml >/dev/null 2>&1
 echo "STEP done"
 
