@@ -106,8 +106,8 @@ object StoryVideoRenderer {
             val sy = ((seed ushr 8) % 1000L) / 1000f * h
             val twinkle = 0.25f + 0.55f * kotlin.math.abs(sin((p * 4f + i * 0.7f)))
             stars.alpha = (twinkle * 190).toInt().coerceIn(0, 255)
-            stars.radius = w * (0.0016f + (i % 3) * 0.0009f)
-            canvas.drawCircle(sx, sy, stars.radius, stars)
+            val starRadius = w * (0.0016f + (i % 3) * 0.0009f)
+            canvas.drawCircle(sx, sy, starRadius, stars)
         }
 
         val titlePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
