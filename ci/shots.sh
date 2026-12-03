@@ -99,6 +99,7 @@ $ADB shell uiautomator dump /sdcard/u43.xml >/dev/null 2>&1; $ADB pull /sdcard/u
 $ADB shell input tap 123 2220
 sleep 2
 shot 44-create-dialog
+$ADB logcat -d | grep -E "FATAL|AndroidRuntime|Exception" -A14 | tail -60 > $OUT/crash.log
 $ADB shell uiautomator dump /sdcard/u44.xml >/dev/null 2>&1; $ADB pull /sdcard/u44.xml $OUT/ui-44.xml >/dev/null 2>&1
 echo "STEP done"
 
