@@ -192,6 +192,7 @@ object StoryVideoRenderer {
             else -> {
                 val local = ((p - 0.16f) / (0.93f - 0.16f)).coerceIn(0f, 1f)
                 when (spec.style) {
+                    StoryVideoStyle.SCENE -> {}
                     StoryVideoStyle.TYPEWRITER -> {
                         val text = spec.displayContent
                         val total = text.length.coerceAtLeast(1)
