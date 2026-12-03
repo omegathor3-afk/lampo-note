@@ -85,9 +85,14 @@ shot 32-video-sheet
 $ADB shell uiautomator dump /sdcard/ui32.xml >/dev/null 2>&1; $ADB pull /sdcard/ui32.xml $OUT/ui-32.xml >/dev/null 2>&1
 echo "STEP video sheet"
 
+# Open the real generator sheet
+tapText "Generate" 4 || tapText "توليد" 4
+sleep 4
+shot 32b-generator-sheet
+$ADB shell uiautomator dump /sdcard/ui32b.xml >/dev/null 2>&1; $ADB pull /sdcard/ui32b.xml $OUT/ui-32b.xml >/dev/null 2>&1
 # Export
 $ADB shell rm -rf /sdcard/Android/data/$PKG/files/Movies
-tapText "export" 3 || tapText "تصدير" 3
+tapText "Export & Share" 4 || tapText "تصدير" 3
 echo "STEP export tapped"
 MOVIES=/sdcard/Android/data/$PKG/files/Movies
 for i in $(seq 1 60); do
