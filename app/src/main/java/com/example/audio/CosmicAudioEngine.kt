@@ -628,10 +628,10 @@ class CosmicAudioEngine {
     private val _currentTrack = MutableStateFlow(AmbientTrack.INTERSTELLAR_DRIFT)
     val currentTrack: StateFlow<AmbientTrack> = _currentTrack.asStateFlow()
 
-    private val _volume = MutableStateFlow(0.85f)
+    private val _volume = MutableStateFlow(0.6f)
     val volume: StateFlow<Float> = _volume.asStateFlow()
 
-    private val _boostEnabled = MutableStateFlow(true)
+    private val _boostEnabled = MutableStateFlow(false)
     val boostEnabled: StateFlow<Boolean> = _boostEnabled.asStateFlow()
 
     /** Tracks the current playlist plays through, in order. */
@@ -689,12 +689,9 @@ class CosmicAudioEngine {
             return SINE_TABLE[index]
         }
 
+        /** Smooth tanh limiter: never wraps or hard-clips, peak stays at about -1.4 dB. */
         private fun softLimit(x: Float): Float {
-            return when {
-                x > 1.25f -> 1.0f
-                x < -1.25f -> -1.0f
-                else -> (x - (x * x * x) / 3f) * 0.95f
-            }
+            return kotlin.math.tanh(x.toDouble()).toFloat() * 0.85f
         }
     }
 
@@ -704,7 +701,7 @@ class CosmicAudioEngine {
         if (storedFavorites.isNotEmpty()) {
             _favorites.value = storedFavorites
         }
-        _volume.value = MusicLibraryStore.volume(0.85f).coerceIn(0f, 1f)
+        _volume.value = MusicLibraryStore.volume(0.6f).coerceIn(0f, 0.75f)
         _shuffle.value = MusicLibraryStore.shuffle(false)
         _repeatMode.value = runCatching {
             RepeatMode.valueOf(MusicLibraryStore.repeatMode(RepeatMode.ALL.name))
@@ -973,7 +970,7 @@ class CosmicAudioEngine {
                     val texture = trackDef.textureMix
                     val baseVol = _volume.value
                     val boost = _boostEnabled.value
-                    val masterGain = baseVol * (if (boost) 1.75f else 1.2f)
+                    val masterGain = baseVol * (if (boost) 1.3f else 0.9f)
 
                     for (i in 0 until frames) {
                         var left = 0f

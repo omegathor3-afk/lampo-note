@@ -356,7 +356,7 @@ fun AmbientMusicPlayerBar(
                             if (volume > 0.05f) {
                                 audioEngine.setVolume(0f)
                             } else {
-                                audioEngine.setVolume(0.85f)
+                                audioEngine.setVolume(0.6f)
                             }
                         },
                         modifier = Modifier
