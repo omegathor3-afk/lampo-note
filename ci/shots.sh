@@ -93,30 +93,44 @@ shot() { $ADB exec-out screencap -p > $OUT/$1.png; echo "SHOT $1" >> $OUT/tour.l
 snap() { dump; shot $1; }
 back() { $ADB shell input keyevent 4; sleep 2; }
 
+relaunch() { $ADB shell am force-stop $PKG; sleep 2; $ADB shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 9; }
 snap en-00-home
-$ADB shell input swipe 540 1700 540 800 400; sleep 2; snap en-01-home-scrolled
-$ADB shell input swipe 540 900 540 1700 400; sleep 2
-# Scene Demo note
-tapExact "Scene Demo" 6; snap en-10-note
-tapExact "Tools" 5; snap en-11-tools
-for t in "Themes" "Paper & Font" "Focus Sprint" "Video Story" "Stickers" "Writing" "Atmosphere" "Details"; do
-  tapExact "$t" 3 && snap "en-12-tab-$(echo $t | tr -d ' &')"
-done
-tapExact "Video Story" 3
-tapExact "Generate" 5; snap en-13-generator
-tapExact "Scene Animation" 4
-sleep 1; snap en-14-scene-a
-sleep 1; snap en-14-scene-b
-sleep 1; snap en-14-scene-c
-back; back; sleep 2
-snap en-15-after
-# Cosmic Vision note: paper look and reader
-tapExact "Cosmic Vision & Ideas" 6; snap en-20-cosmic-note
+# --- Video: scene animator
+tapExact "Scene Demo" 6
 tapExact "Tools" 5
-tapExact "Themes" 3; tapExact "Old Book" 3; snap en-21-oldbook
-back; sleep 1; snap en-22-oldbook-page
-back; sleep 2
-# home buttons
+tapExact "Video Story" 3
+tapText "Generate" 6; snap en-13-generator
+tapExact "Scene Animation" 3
+snap en-14-scene-a
+sleep 2; snap en-14-scene-b
+sleep 2; snap en-14-scene-c
+# --- Stickers on the page
+relaunch
+tapExact "Scene Demo" 6
+tapExact "Tools" 5
+tapExact "Stickers" 3
+tapExact "Cute" 3; snap en-16-stickers-cute
+dump
+XY=$(python3 - <<'PY'
+import re, xml.etree.ElementTree as ET
+r = ET.parse('/tmp/ui.xml').getroot()
+c=[]
+for n in r.iter('node'):
+    b=[int(x) for x in re.findall(r'\d+', n.get('bounds','[0,0][0,0]'))]
+    if n.get('clickable')=='true' and b[1]>1500 and (b[2]-b[0])<260 and (b[3]-b[1])<260 and b[0]>200:
+        c.append(((b[0]+b[2])//2,(b[1]+b[3])//2))
+print(*(c[0] if c else ''))
+PY
+)
+echo "STICKER $XY" >> $OUT/tour.log
+[ -n "$XY" ] && $ADB shell input tap $XY && sleep 3
+snap en-17-sticker-placed
+tapExact "Close" 2; sleep 2; snap en-18-page-with-sticker
+# --- Reader
+back; sleep 1
+tapExact "Read" 6; snap en-19-reader
+# --- Home buttons
+relaunch
 tapExact "Pomodoro Focus Timer" 5; snap en-30-focus
 back; sleep 2
 tapExact "Themes & Animations" 5; snap en-31-themes
@@ -126,9 +140,11 @@ back; sleep 2
 tapExact "Sync & Data Backup" 5; snap en-33-backup
 back; sleep 2
 tapExact "Music Playlists" 5; snap en-34-playlists
-tapExact "Notes & Lists" 4
+$ADB shell input swipe 540 1700 540 900 400; sleep 2; snap en-34b-playlists
+relaunch
 tapExact "Settings" 5; snap en-35-settings
-back; sleep 2
+relaunch
+tapExact "Create new writing" 4; snap en-36-writing-types
 $ADB logcat -d -b crash > $OUT/crash.log 2>&1
 echo "STEP done"
 cd $GITHUB_WORKSPACE
