@@ -44,22 +44,27 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --stacktrace
+        run: ./gradlew assemblePlayDebug assembleFossDebug --stacktrace
 
       - name: Upload Debug APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: app-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: app/build/outputs/apk/*/debug/*.apk
           if-no-files-found: error
 
       - name: Prepare release APK
-        run: cp app/build/outputs/apk/debug/*.apk lampo-note.apk
+        run: |
+          cp app/build/outputs/apk/play/debug/*.apk lampo-note.apk
+          cp app/build/outputs/apk/foss/debug/*.apk lampo-note-foss.apk
 
       - name: Publish to GitHub Release (latest-apk)
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest-apk
           name: latest-apk
-          files: lampo-note.apk
+          files: |
+            lampo-note.apk
+            lampo-note-foss.apk
           fail_on_unmatched_files: true

@@ -18,7 +18,7 @@ ADB=$ANDROID_HOME/platform-tools/adb
 timeout 120 $ADB wait-for-device
 for i in $(seq 1 60); do [ "$($ADB shell getprop sys.boot_completed | tr -d '\r')" = "1" ] && break; sleep 4; done
 sleep 5
-$ADB install -r app/build/outputs/apk/debug/*.apk
+$ADB install -r app/build/outputs/apk/play/debug/*.apk
 $ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS
 $ADB shell monkey -p $PKG -c android.intent.category.LAUNCHER 1
 sleep 22
