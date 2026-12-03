@@ -1,0 +1,36 @@
+SHOT en-00-home
+TAP= Scene Demo -> 263 1660
+TAP= Tools -> 826 349
+TAP= Video Story -> 912 1087
+TAP Generate -> 571 2190
+SHOT en-13-generator
+TAP= Scene Animation -> 913 1859
+SHOT en-14-scene-a
+SHOT en-14-scene-b
+SHOT en-14-scene-c
+TAP= Scene Demo -> 263 1660
+TAP= Tools -> 826 349
+MISS= Stickers
+MISS= Cute
+SHOT en-16-stickers-cute
+STICKER 
+SHOT en-17-sticker-placed
+MISS= Close
+SHOT en-18-page-with-sticker
+TAP= Read -> 147 349
+SHOT en-19-reader
+TAP= Pomodoro Focus Timer -> 130 345
+SHOT en-30-focus
+TAP= Themes & Animations -> 336 345
+SHOT en-31-themes
+TAP= Offline Translator -> 541 345
+SHOT en-32-translator
+TAP= Sync & Data Backup -> 746 345
+SHOT en-33-backup
+TAP= Music Playlists -> 815 474
+SHOT en-34-playlists
+SHOT en-34b-playlists
+TAP= Settings -> 993 212
+SHOT en-35-settings
+TAP= Create new writing -> 965 1832
+SHOT en-36-writing-types
