@@ -19,6 +19,7 @@ timeout 120 $ADB wait-for-device
 for i in $(seq 1 60); do [ "$($ADB shell getprop sys.boot_completed | tr -d '\r')" = "1" ] && break; sleep 4; done
 sleep 5
 $ADB install -r app/build/outputs/apk/debug/*.apk
+$ADB shell pm clear $PKG >/dev/null 2>&1
 $ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS
 $ADB shell monkey -p $PKG -c android.intent.category.LAUNCHER 1
 sleep 22
@@ -69,58 +70,52 @@ shot 01-home
 $ADB shell input swipe 540 1700 540 800 400; sleep 2; shot 02-home-scrolled
 $ADB shell input swipe 540 900 540 1700 400; sleep 2
 
-# 2. Music tab: playlists shelf
-tapText "Music Playlists" 5; shot 03-music-playlists
-$ADB shell input swipe 540 1600 540 900 400; sleep 2; shot 04-music-scrolled
-$ADB shell input swipe 540 900 540 1600 400; sleep 2
+# 2. Music tab and a playlist
+tap 748 470 5; shot 03-music-playlists
+tap 541 625 4; shot 05-playlist-detail
+tap 226 486 5
 
-# 3. Playlist detail
-tapText "Deep Focus" 4; shot 05-playlist-detail
-tapText "Play all" 6
-shot 06-music-playing
-
-# 4. Now playing sheet (tap the player bar track row)
+# 3. Now playing, with a short recording of the music screen
+$ADB shell screenrecord --time-limit 22 --bit-rate 4000000 /sdcard/music.mp4 &
+sleep 1
 tap 300 2050 5; shot 07-now-playing
-tapText "Shuffle" 2
-tapText "Repeat mode" 2
-tapText "15 min" 2
-shot 08-now-playing-modes
-tapText "Open music library" 4; shot 09-library
-tapText "Lo-Fi" 3; shot 10-library-category
+tap 170 1700 2; tap 912 1700 2; tap 408 2062 2; shot 08-now-playing-modes
+sleep 12
+$ADB pull /sdcard/music.mp4 $OUT/music.mp4 >/dev/null 2>&1
+tap 540 2225 5; shot 09-library
+$ADB shell input swipe 540 1600 540 900 400; sleep 2; shot 10-library-scrolled
 back; back
 
-# 5. Notes tab and writing
-tapText "Notes & Lists" 4
-tapText "Create new writing" 4; shot 11-writing-menu
-tapText "Note" 4
-shot 12-editor
-$ADB shell input text "Lampo%stest%snote%sabout%smusic"
-sleep 2; shot 13-editor-typed
+# 4. Notes and the editor
+tap 360 470 4
+tap 970 1658 4; shot 11-writing-menu
+tap 540 1200 4; shot 12-editor
+$ADB shell input text "Lampo%smusic%stest%snote"; sleep 2; shot 13-editor-typed
+tap 110 350 4; shot 14-reader
+back; sleep 1; back; sleep 2
+
+# 5. Settings, themes and language
+tap 998 212 4; shot 15-settings
+tapText "Themes" 4; shot 16-themes
+$ADB shell screenrecord --time-limit 14 --bit-rate 4000000 /sdcard/theme.mp4 &
+sleep 1
+tap 300 900 3; tap 700 900 3; tap 300 1300 3
+sleep 8
+$ADB pull /sdcard/theme.mp4 $OUT/theme.mp4 >/dev/null 2>&1
+shot 16b-themes-second
 back; sleep 2
-shot 14-home-with-note
+tapText "Language" 4; shot 17-language
+tapText "Arabic" 5; shot 18-language-switched
+back; sleep 2
+tap 748 470 4; shot 19-music-arabic
+tap 360 470 3
+tap 998 212 4; shot 20-settings-arabic
+back; sleep 2
 
-# 6. Read aloud / reader entry from the note
-tapText "Lampo test note" 4
-shot 15-note-opened
-tapText "Read Aloud" 5; shot 16-reader
-back; back
-
-# 7. Settings, themes, language
-tapText "Settings" 4; shot 17-settings
-tapText "Themes & Animations" 4; shot 18-themes
-back
-tapText "Language" 4; shot 19-language
-tapText "العربية" 6; shot 20-home-arabic
-tapText "قوائم الموسيقى" 5; shot 21-music-arabic
-back
-
-# 8. Premium / access hub
-tapText "LAMPO Premium & Access" 5; shot 22-premium
-back
-
-# 9. Focus timer
-tapText "Notes & Lists" 4
-tapText "Toggle Timer" 4; shot 23-focus-timer
+# 6. Premium hub
+tapText "Premium" 5; shot 21-premium
+back; sleep 2
+tapText "Timer" 4; shot 22-focus-timer
 back
 
 timeout 30 $ADB logcat -d -t 400 > $OUT/logcat.txt
