@@ -27,6 +27,8 @@ printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><long 
 mkdir -p /data/data 2>/dev/null
 $ADB shell mkdir -p /data/data/$PKG/shared_prefs
 $ADB push /tmp/prefs.xml /data/data/$PKG/shared_prefs/lampo_monetization_prefs.xml
+printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><string name=\"preferred_language\">ar</string></map>" > /tmp/loc.xml
+$ADB push /tmp/loc.xml /data/data/$PKG/shared_prefs/space_ocean_locale_prefs.xml
 $ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
 $ADB shell pm grant $PKG android.permission.READ_MEDIA_IMAGES >/dev/null 2>&1
 $ADB shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
@@ -70,47 +72,42 @@ PY
 }
 shot() { $ADB exec-out screencap -p > $OUT/$1.png; echo "SHOT $1" >> $OUT/tour.log; }
 
-# Open an existing note in the editor
+shot ar-00-home
 tapText "Scene Demo" 6 || tapText "Stories List" 5
-shot 30-note-opened
-$ADB shell uiautomator dump /sdcard/ui30.xml >/dev/null 2>&1; $ADB pull /sdcard/ui30.xml $OUT/ui-30.xml >/dev/null 2>&1
-echo "STEP editor ready"
-
-# Stickers tour
-tapText "Tools" 5 || tapText "أدوات" 5
-sleep 2
-for k in 1 2 3 4; do
-  $ADB shell input swipe 900 1086 500 1086 300
+shot ar-01-note
+tapText "أدوات" 5
+shot ar-02-tools
+$ADB shell uiautomator dump /sdcard/a2.xml >/dev/null 2>&1; $ADB pull /sdcard/a2.xml $OUT/ui-a2.xml >/dev/null 2>&1
+for k in 1 2 3 4 5; do
+  tapText "الملصقات" 1 && break
+  $ADB shell input swipe 400 1086 900 1086 300
   sleep 1
-  tapText "Stickers" 1 && break
 done
-shot 40-tabs-scrolled
-sleep 2
-shot 41-sticker-picker
-$ADB shell uiautomator dump /sdcard/u41.xml >/dev/null 2>&1; $ADB pull /sdcard/u41.xml $OUT/ui-41.xml >/dev/null 2>&1
-$ADB shell input swipe 900 1500 900 900 300
-sleep 1
-shot 42-sticker-picker-scrolled
-$ADB shell uiautomator dump /sdcard/u42.xml >/dev/null 2>&1; $ADB pull /sdcard/u42.xml $OUT/ui-42.xml >/dev/null 2>&1
-tapText "Mine" 3 || tapText "My" 3 || tapText "ملصقاتي" 3
-sleep 1
-shot 43-mine
-$ADB shell uiautomator dump /sdcard/u43.xml >/dev/null 2>&1; $ADB pull /sdcard/u43.xml $OUT/ui-43.xml >/dev/null 2>&1
-$ADB shell input tap 123 2220
-sleep 1
-shot 44-create-dialog
-$ADB logcat -d -b crash > $OUT/crash.log 2>&1
-$ADB logcat -d | grep -E "spaceocean|has died|Force finishing|am_kill|am_crash|ANR in|FATAL EXCEPTION" | tail -40 > $OUT/crash2.log
-$ADB shell uiautomator dump /sdcard/u44.xml >/dev/null 2>&1; $ADB pull /sdcard/u44.xml $OUT/ui-44.xml >/dev/null 2>&1
-$ADB shell input tap 474 1392
-sleep 1
-shot 45-sticker-text-filled
-tapText "Add sticker" 3
-shot 46-after-add
-$ADB shell input tap 984 1593
 sleep 3
+shot ar-03-stickers
+$ADB shell uiautomator dump /sdcard/a3.xml >/dev/null 2>&1; $ADB pull /sdcard/a3.xml $OUT/ui-a3.xml >/dev/null 2>&1
+for k in 1 2 3 4 5 6; do
+  tapText "فيديو القصة" 2 && break
+  $ADB shell input swipe 900 1086 400 1086 300
+  sleep 1
+done
 sleep 2
-shot 47-placed-on-page
+shot ar-04-videotab
+$ADB shell uiautomator dump /sdcard/a4.xml >/dev/null 2>&1; $ADB pull /sdcard/a4.xml $OUT/ui-a4.xml >/dev/null 2>&1
+tapText "توليد وعرض" 5 || tapText "توليد" 5
+sleep 4
+shot ar-05-generator
+$ADB shell uiautomator dump /sdcard/a5.xml >/dev/null 2>&1; $ADB pull /sdcard/a5.xml $OUT/ui-a5.xml >/dev/null 2>&1
+tapText "مشهد متحرك" 4
+sleep 2
+shot ar-06-scene-a
+sleep 1
+shot ar-06-scene-b
+sleep 1
+shot ar-06-scene-c
+sleep 1
+shot ar-06-scene-d
+$ADB logcat -d -b crash > $OUT/crash.log 2>&1
 echo "STEP done"
 
 echo "=== TOUR LOG ===" >&3
