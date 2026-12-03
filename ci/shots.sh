@@ -79,9 +79,9 @@ echo "STEP editor ready"
 # Stickers tour
 tapText "Tools" 5 || tapText "أدوات" 5
 sleep 2
-$ADB shell input swipe 900 1335 100 1335 300
+$ADB shell input swipe 1000 1086 150 1086 350
 sleep 1
-$ADB shell input swipe 900 1335 100 1335 300
+$ADB shell input swipe 1000 1086 150 1086 350
 sleep 1
 shot 40-tabs-scrolled
 tapText "Stickers" 4 || tapText "الملصقات" 4
