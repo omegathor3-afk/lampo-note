@@ -1,0 +1,69 @@
+[11s] pass: [existing] cold start to home 
+[29s] pass: [existing] open note Scene Demo 
+[42s] pass: [existing] open Writer Tools sheet 
+[53s] pass: [existing] Writer Tools tab "Themes" 
+[61s] pass: [existing] Writer Tools tab "Paper" 
+[68s] pass: [existing] Writer Tools tab "Focus Sprint" 
+[77s] pass: [existing] Writer Tools tab "Video Story" 
+[86s] pass: [existing] Writer Tools tab "Stickers" 
+[95s] pass: [existing] Writer Tools tab "Writing" 
+[102s] pass: [existing] Writer Tools tab "AI Muse" 
+[110s] pass: [existing] Writer Tools tab "Atmosphere" 
+[119s] pass: [existing] Writer Tools tab "Details" 
+[129s] pass: [existing] Writer Tools tab "Export" 
+[187s] NOT-FOUND: [existing] apply theme "Classic" 
+[229s] NOT-FOUND: [existing] apply theme "Old Book" 
+[276s] NOT-FOUND: [existing] apply theme "Yellowed" 
+[320s] NOT-FOUND: [existing] apply theme "Vintage Linen" 
+[365s] NOT-FOUND: [existing] apply theme "Feminine" 
+[411s] NOT-FOUND: [existing] apply theme "Romantic" 
+[453s] NOT-FOUND: [existing] apply theme "Dark Book" 
+[499s] NOT-FOUND: [existing] apply theme "Modern" 
+[548s] NOT-FOUND: [existing] apply theme "Digital" 
+[598s] NOT-FOUND: [existing] apply theme "Ruled" 
+[645s] NOT-FOUND: [existing] apply theme "Diary" 
+[696s] NOT-FOUND: [existing] apply theme "Fantasy" 
+[741s] NOT-FOUND: [existing] apply theme "Royal" 
+[783s] NOT-FOUND: [existing] apply theme "Minimal" 
+[823s] NOT-FOUND: [existing] apply theme "Parchment" 
+[861s] NOT-FOUND: [existing] apply theme "Manuscript" 
+[902s] NOT-FOUND: [existing] apply theme "Cartoon" 
+[947s] NOT-FOUND: [existing] apply theme "DarkWood" 
+[993s] NOT-FOUND: [existing] apply theme "Fighting" 
+[1032s] NOT-FOUND: [existing] apply theme "Cinematic" 
+[1073s] NOT-FOUND: [existing] apply theme "Girl Magic" 
+[1108s] NOT-FOUND: [existing] apply theme "Comic" 
+[1223s] NOT-FOUND: [existing] sticker category "Mine" 
+[1325s] NOT-FOUND: [existing] sticker category "Cute" 
+[1423s] NOT-FOUND: [existing] sticker category "Feminine" 
+[1519s] NOT-FOUND: [existing] sticker category "Vintage" 
+[1617s] NOT-FOUND: [existing] sticker category "Fantasy" 
+[1714s] NOT-FOUND: [existing] sticker category "Nature" 
+[1816s] NOT-FOUND: [existing] sticker category "Study" 
+[1916s] NOT-FOUND: [existing] sticker category "Minimal" 
+[2016s] NOT-FOUND: [existing] sticker category "Space" 
+[2111s] NOT-FOUND: [existing] sticker category "Ocean" 
+[2210s] NOT-FOUND: [existing] sticker category "Music" 
+[2309s] NOT-FOUND: [existing] sticker category "Food" 
+[2409s] NOT-FOUND: [existing] sticker category "Travel" 
+[2509s] NOT-FOUND: [existing] sticker category "Celebration" 
+[2602s] NOT-FOUND: [existing] sticker category "Weather" 
+[2701s] NOT-FOUND: [existing] sticker category "Symbols" 
+[2799s] NOT-FOUND: [existing] sticker category "Arabic" 
+[2811s] pass: [existing] drag on page after insert 
+[2837s] pass: [existing] reopen note for scene walk 
+[2894s] pass: [existing] scene animator "man walks three steps" 
+[2928s] pass: [existing] export MP4 (walk scene) 
+[2928s] pass: [existing] MP4 file produced (walk) 
+[2939s] pass: [existing] story video style Typewriter preview 
+[2954s] pass: [existing] story video style Cinematic preview 
+[2967s] pass: [existing] story video style Cosmic preview 
+[2990s] NOT-FOUND: [existing] reopen note for scene run no "Scene Demo" on screen
+[3009s] NOT-FOUND: [existing] reopen note for scene jump no "Scene Demo" on screen
+[3028s] NOT-FOUND: [existing] reopen note for scene wave no "Scene Demo" on screen
+[3051s] NOT-FOUND: [existing] reopen note for scene clap no "Scene Demo" on screen
+[3071s] NOT-FOUND: [existing] reopen note for scene dance no "Scene Demo" on screen
+[3089s] NOT-FOUND: [existing] reopen note for scene sit no "Scene Demo" on screen
+[3108s] NOT-FOUND: [existing] reopen note for scene open door no "Scene Demo" on screen
+[3128s] NOT-FOUND: [existing] open note for language change no "Scene Demo" on screen
+[3138s] crawl existing: 0 actions

@@ -1,0 +1,48 @@
+mode=existing total=68 pass=21 crash=0 notfound_or_fail=47
+NOT-FOUND: [existing] apply theme "Classic" 
+NOT-FOUND: [existing] apply theme "Old Book" 
+NOT-FOUND: [existing] apply theme "Yellowed" 
+NOT-FOUND: [existing] apply theme "Vintage Linen" 
+NOT-FOUND: [existing] apply theme "Feminine" 
+NOT-FOUND: [existing] apply theme "Romantic" 
+NOT-FOUND: [existing] apply theme "Dark Book" 
+NOT-FOUND: [existing] apply theme "Modern" 
+NOT-FOUND: [existing] apply theme "Digital" 
+NOT-FOUND: [existing] apply theme "Ruled" 
+NOT-FOUND: [existing] apply theme "Diary" 
+NOT-FOUND: [existing] apply theme "Fantasy" 
+NOT-FOUND: [existing] apply theme "Royal" 
+NOT-FOUND: [existing] apply theme "Minimal" 
+NOT-FOUND: [existing] apply theme "Parchment" 
+NOT-FOUND: [existing] apply theme "Manuscript" 
+NOT-FOUND: [existing] apply theme "Cartoon" 
+NOT-FOUND: [existing] apply theme "DarkWood" 
+NOT-FOUND: [existing] apply theme "Fighting" 
+NOT-FOUND: [existing] apply theme "Cinematic" 
+NOT-FOUND: [existing] apply theme "Girl Magic" 
+NOT-FOUND: [existing] apply theme "Comic" 
+NOT-FOUND: [existing] sticker category "Mine" 
+NOT-FOUND: [existing] sticker category "Cute" 
+NOT-FOUND: [existing] sticker category "Feminine" 
+NOT-FOUND: [existing] sticker category "Vintage" 
+NOT-FOUND: [existing] sticker category "Fantasy" 
+NOT-FOUND: [existing] sticker category "Nature" 
+NOT-FOUND: [existing] sticker category "Study" 
+NOT-FOUND: [existing] sticker category "Minimal" 
+NOT-FOUND: [existing] sticker category "Space" 
+NOT-FOUND: [existing] sticker category "Ocean" 
+NOT-FOUND: [existing] sticker category "Music" 
+NOT-FOUND: [existing] sticker category "Food" 
+NOT-FOUND: [existing] sticker category "Travel" 
+NOT-FOUND: [existing] sticker category "Celebration" 
+NOT-FOUND: [existing] sticker category "Weather" 
+NOT-FOUND: [existing] sticker category "Symbols" 
+NOT-FOUND: [existing] sticker category "Arabic" 
+NOT-FOUND: [existing] reopen note for scene run no "Scene Demo" on screen
+NOT-FOUND: [existing] reopen note for scene jump no "Scene Demo" on screen
+NOT-FOUND: [existing] reopen note for scene wave no "Scene Demo" on screen
+NOT-FOUND: [existing] reopen note for scene clap no "Scene Demo" on screen
+NOT-FOUND: [existing] reopen note for scene dance no "Scene Demo" on screen
+NOT-FOUND: [existing] reopen note for scene sit no "Scene Demo" on screen
+NOT-FOUND: [existing] reopen note for scene open door no "Scene Demo" on screen
+NOT-FOUND: [existing] open note for language change no "Scene Demo" on screen
