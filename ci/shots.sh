@@ -96,6 +96,10 @@ tapText "Mine" 3 || tapText "My" 3 || tapText "ملصقاتي" 3
 sleep 1
 shot 43-mine
 $ADB shell uiautomator dump /sdcard/u43.xml >/dev/null 2>&1; $ADB pull /sdcard/u43.xml $OUT/ui-43.xml >/dev/null 2>&1
+$ADB shell input tap 123 2220
+sleep 2
+shot 44-create-dialog
+$ADB shell uiautomator dump /sdcard/u44.xml >/dev/null 2>&1; $ADB pull /sdcard/u44.xml $OUT/ui-44.xml >/dev/null 2>&1
 echo "STEP done"
 
 echo "=== TOUR LOG ===" >&3
