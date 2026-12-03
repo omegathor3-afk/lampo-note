@@ -27,8 +27,10 @@ printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><long 
 mkdir -p /data/data 2>/dev/null
 $ADB shell mkdir -p /data/data/$PKG/shared_prefs
 $ADB push /tmp/prefs.xml /data/data/$PKG/shared_prefs/lampo_monetization_prefs.xml
+$ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+$ADB shell pm grant $PKG android.permission.READ_MEDIA_IMAGES >/dev/null 2>&1
 $ADB shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
-sleep 20
+sleep 18
 echo "STEP launch done"
 
 dump() {
