@@ -2,7 +2,7 @@
 
 **A distinctive notebook: your pages, your paper, your stickers, offline and Arabic first. And it turns a sentence into a video.**
 
-[Download the APK (with light ads)](https://github.com/omegathor3-afk/lampo-note/releases/download/latest-apk/lampo-note.apk) · [Clean build, no ads, on itch.io](https://omegalampo.itch.io/lampo-note) · Android 7+ · Free
+[Download the APK (with light ads)](https://github.com/omegathor3-afk/lampo-note/releases/download/latest-apk/lampo-note.apk) · [Also on itch.io](https://omegalampo.itch.io/lampo-note) · Android 7+ · Free
 
 ## What you can do
 
@@ -22,7 +22,7 @@
 2. Open it and allow "Install unknown apps" for your browser if Android asks.
 3. Open Lampo Note.
 
-Also on itch.io, where you can pick the clean build (no ads, no billing, no Google services) or the ad-supported build: https://omegalampo.itch.io/lampo-note
+Also on itch.io: https://omegalampo.itch.io/lampo-note
 
 ## نبذة بالعربي
 
