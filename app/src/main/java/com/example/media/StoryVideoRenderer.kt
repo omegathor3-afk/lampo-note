@@ -62,6 +62,8 @@ object StoryVideoRenderer {
     private const val MIME_AUDIO = "audio/mp4a-latm"
     private const val FPS = 24
     private const val AUDIO_RATE = 44100
+    @Volatile private var videoOutFormat: MediaFormat? = null
+    @Volatile private var audioOutFormat: MediaFormat? = null
 
     // ---------- Drawing ----------
 
@@ -329,6 +331,8 @@ object StoryVideoRenderer {
         outFile: File,
         onProgress: (Float) -> Unit
     ): File {
+        videoOutFormat = null
+        audioOutFormat = null
         val video = encodeVideo(spec) { onProgress(it * 0.72f) }
         val audio = if (spec.withMusic) encodeAudio(spec.durationMs) { onProgress(0.72f + it * 0.20f) } else emptyList()
         onProgress(0.93f)
@@ -396,9 +400,11 @@ object StoryVideoRenderer {
                     }
                 }
                 val outIndex = codec.dequeueOutputBuffer(info, 10_000)
-                if (outIndex >= 0) {
+                if (outIndex == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
+                    videoOutFormat = codec.outputFormat
+                } else if (outIndex >= 0) {
                     val outBuffer = codec.getOutputBuffer(outIndex)
-                    if (outBuffer != null && info.size > 0) {
+                    if (outBuffer != null && info.size > 0 && (info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG) == 0) {
                         outBuffer.position(info.offset)
                         outBuffer.limit(info.offset + info.size)
                         val data = ByteArray(info.size)
@@ -474,9 +480,11 @@ object StoryVideoRenderer {
                     }
                 }
                 val outIndex = codec.dequeueOutputBuffer(info, 10_000)
-                if (outIndex >= 0) {
+                if (outIndex == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
+                    audioOutFormat = codec.outputFormat
+                } else if (outIndex >= 0) {
                     val outBuffer = codec.getOutputBuffer(outIndex)
-                    if (outBuffer != null && info.size > 0) {
+                    if (outBuffer != null && info.size > 0 && (info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG) == 0) {
                         outBuffer.position(info.offset)
                         outBuffer.limit(info.offset + info.size)
                         val data = ByteArray(info.size)
@@ -505,11 +513,11 @@ object StoryVideoRenderer {
         outFile.parentFile?.mkdirs()
         if (outFile.exists()) outFile.delete()
         val muxer = MediaMuxer(outFile.absolutePath, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
-        val videoFormat = MediaFormat.createVideoFormat(MIME_VIDEO, spec.ratio.width, spec.ratio.height)
+        val videoFormat = videoOutFormat ?: MediaFormat.createVideoFormat(MIME_VIDEO, spec.ratio.width, spec.ratio.height)
         val videoTrack = muxer.addTrack(videoFormat)
         val audioTrack = if (audio.isNotEmpty()) {
             muxer.addTrack(
-                MediaFormat.createAudioFormat(MIME_AUDIO, AUDIO_RATE, 1).apply {
+                audioOutFormat ?: MediaFormat.createAudioFormat(MIME_AUDIO, AUDIO_RATE, 1).apply {
                     setInteger(MediaFormat.KEY_AAC_PROFILE, MediaCodecInfo.CodecProfileLevel.AACObjectLC)
                 }
             )
