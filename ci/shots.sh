@@ -2,13 +2,16 @@
 set +e
 PKG=com.aistudio.spaceocean.rvmpxq
 OUT=/tmp/shots; mkdir -p $OUT
+exec > $OUT/script.log 2>&1
+sudo apt-get install -y libpulse0 libnss3 libxkbfile1 libgl1 >/dev/null 2>&1
 echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
 sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
 export ANDROID_SDK_ROOT=$ANDROID_HOME
 SDKM=$ANDROID_HOME/cmdline-tools/latest/bin
 yes | $SDKM/sdkmanager --licenses >/dev/null 2>&1
 timeout 600 $SDKM/sdkmanager "emulator" "platform-tools" "system-images;android-34;google_apis;x86_64" 2>&1 | tail -3
-echo no | $SDKM/avdmanager create avd -n t -k "system-images;android-34;google_apis;x86_64" -d pixel_6 --force
+$SDKM/sdkmanager --list_installed | head -20
+echo no | $SDKM/avdmanager create avd -n t -k "system-images;android-34;google_apis;x86_64" -d pixel_6 --force; $SDKM/avdmanager list avd
 ls -l /dev/kvm > $OUT/kvm.txt 2>&1; $ANDROID_HOME/emulator/emulator -version > $OUT/emuver.txt 2>&1
 nohup $ANDROID_HOME/emulator/emulator -avd t -no-window -no-audio -gpu swiftshader_indirect -no-snapshot -no-boot-anim > $OUT/emu.log 2>&1 &
 ADB=$ANDROID_HOME/platform-tools/adb
