@@ -127,7 +127,16 @@ object StickerLibrary {
         "Fantasy",
         "Nature",
         "Study",
-        "Minimal"
+        "Minimal",
+        "Space",
+        "Ocean",
+        "Music",
+        "Food",
+        "Travel",
+        "Celebration",
+        "Weather",
+        "Symbols",
+        "Arabic"
     )
 
     val allStickers: List<StickerDefinition> = listOf(
@@ -208,7 +217,111 @@ object StickerLibrary {
         StickerDefinition("min_bullet", "Ornamental Dot", "Minimal", "•"),
         StickerDefinition("min_flourish", "Page Divider", "Minimal", "⸻"),
         StickerDefinition("min_sun_burst", "Sun Ray", "Minimal", "☼"),
-        StickerDefinition("min_branch", "Laurel Branch", "Minimal", "⸙")
+        StickerDefinition("min_branch", "Laurel Branch", "Minimal", "⸙"),
+
+        // === SPACE ===
+        StickerDefinition("spc_rocket", "Rocket", "Space", "🚀"),
+        StickerDefinition("spc_satellite", "Satellite", "Space", "🛰️"),
+        StickerDefinition("spc_planet", "Ringed Planet", "Space", "🪐"),
+        StickerDefinition("spc_telescope", "Telescope", "Space", "🔭"),
+        StickerDefinition("spc_comet", "Comet", "Space", "☄️"),
+        StickerDefinition("spc_ufo", "Flying Saucer", "Space", "🛸"),
+        StickerDefinition("spc_galaxy", "Spiral Galaxy", "Space", "🌠"),
+        StickerDefinition("spc_moon_face", "Moon Face", "Space", "🌜"),
+        StickerDefinition("spc_sun", "Bright Sun", "Space", "☀️"),
+        StickerDefinition("spc_earth", "Blue Earth", "Space", "🌍"),
+
+        // === OCEAN ===
+        StickerDefinition("oce_wave", "Rolling Wave", "Ocean", "🌊"),
+        StickerDefinition("oce_shell", "Spiral Shell", "Ocean", "🐚"),
+        StickerDefinition("oce_fish", "Little Fish", "Ocean", "🐠"),
+        StickerDefinition("oce_whale", "Whale", "Ocean", "🐋"),
+        StickerDefinition("oce_dolphin", "Dolphin", "Ocean", "🐬"),
+        StickerDefinition("oce_octopus", "Octopus", "Ocean", "🐙"),
+        StickerDefinition("oce_coral", "Coral", "Ocean", "🪸"),
+        StickerDefinition("oce_anchor", "Anchor", "Ocean", "⚓"),
+        StickerDefinition("oce_sailboat", "Sailboat", "Ocean", "⛵"),
+        StickerDefinition("oce_bubbles", "Bubbles", "Ocean", "🫧"),
+
+        // === MUSIC ===
+        StickerDefinition("mus_note", "Music Note", "Music", "🎵"),
+        StickerDefinition("mus_notes", "Double Note", "Music", "🎶"),
+        StickerDefinition("mus_guitar", "Guitar", "Music", "🎸"),
+        StickerDefinition("mus_piano", "Piano", "Music", "🎹"),
+        StickerDefinition("mus_violin", "Violin", "Music", "🎻"),
+        StickerDefinition("mus_mic", "Microphone", "Music", "🎤"),
+        StickerDefinition("mus_headphones", "Headphones", "Music", "🎧"),
+        StickerDefinition("mus_drum", "Drum", "Music", "🥁"),
+        StickerDefinition("mus_sax", "Saxophone", "Music", "🎷"),
+        StickerDefinition("mus_vinyl", "Vinyl Record", "Music", "💿"),
+
+        // === FOOD ===
+        StickerDefinition("food_coffee", "Coffee Cup", "Food", "☕"),
+        StickerDefinition("food_tea", "Tea Cup", "Food", "🍵"),
+        StickerDefinition("food_croissant", "Croissant", "Food", "🥐"),
+        StickerDefinition("food_cake", "Slice of Cake", "Food", "🍰"),
+        StickerDefinition("food_donut", "Donut", "Food", "🍩"),
+        StickerDefinition("food_pizza", "Pizza", "Food", "🍕"),
+        StickerDefinition("food_ice_cream", "Ice Cream", "Food", "🍦"),
+        StickerDefinition("food_honey", "Honey Pot", "Food", "🍯"),
+        StickerDefinition("food_grapes", "Grapes", "Food", "🍇"),
+        StickerDefinition("food_avocado", "Avocado", "Food", "🥑"),
+
+        // === TRAVEL ===
+        StickerDefinition("trv_plane", "Paper Plane", "Travel", "✈️"),
+        StickerDefinition("trv_map", "Map", "Travel", "🗺️"),
+        StickerDefinition("trv_suitcase", "Suitcase", "Travel", "🧳"),
+        StickerDefinition("trv_camera", "Camera", "Travel", "📷"),
+        StickerDefinition("trv_globe", "Globe", "Travel", "🌐"),
+        StickerDefinition("trv_tent", "Tent", "Travel", "⛺"),
+        StickerDefinition("trv_mountain", "Mountain", "Travel", "🏔️"),
+        StickerDefinition("trv_palm", "Palm Tree", "Travel", "🌴"),
+        StickerDefinition("trv_passport", "Passport", "Travel", "🛂"),
+        StickerDefinition("trv_compass", "Compass", "Travel", "🧭"),
+
+        // === CELEBRATION ===
+        StickerDefinition("cel_party", "Party Popper", "Celebration", "🎉"),
+        StickerDefinition("cel_balloon", "Balloon", "Celebration", "🎈"),
+        StickerDefinition("cel_gift", "Gift Box", "Celebration", "🎁"),
+        StickerDefinition("cel_cake", "Birthday Cake", "Celebration", "🎂"),
+        StickerDefinition("cel_confetti", "Confetti Ball", "Celebration", "🎊"),
+        StickerDefinition("cel_trophy", "Trophy", "Celebration", "🏆"),
+        StickerDefinition("cel_medal", "Medal", "Celebration", "🏅"),
+        StickerDefinition("cel_sparkler", "Sparkler", "Celebration", "🎇"),
+
+        // === WEATHER ===
+        StickerDefinition("wea_rain", "Rain Cloud", "Weather", "🌧️"),
+        StickerDefinition("wea_snow", "Snowflake", "Weather", "❄️"),
+        StickerDefinition("wea_rainbow", "Rainbow", "Weather", "🌈"),
+        StickerDefinition("wea_lightning", "Lightning", "Weather", "⚡"),
+        StickerDefinition("wea_fog", "Fog", "Weather", "🌫️"),
+        StickerDefinition("wea_wind", "Wind", "Weather", "🌬️"),
+        StickerDefinition("wea_umbrella", "Umbrella", "Weather", "☂️"),
+        StickerDefinition("wea_sunrise", "Sunrise", "Weather", "🌅"),
+
+        // === SYMBOLS ===
+        StickerDefinition("sym_heart", "Heart", "Symbols", "❤️"),
+        StickerDefinition("sym_sparkles", "Sparkles", "Symbols", "✨"),
+        StickerDefinition("sym_infinity", "Infinity", "Symbols", "♾️"),
+        StickerDefinition("sym_check", "Check", "Symbols", "✅"),
+        StickerDefinition("sym_star_outline", "Star Outline", "Symbols", "☆"),
+        StickerDefinition("sym_flower_dot", "Flower Dot", "Symbols", "❀"),
+        StickerDefinition("sym_arrow", "Arrow", "Symbols", "➳"),
+        StickerDefinition("sym_quote", "Quote Mark", "Symbols", "❝"),
+        StickerDefinition("sym_diamond_small", "Small Diamond", "Symbols", "❖"),
+        StickerDefinition("sym_peace", "Peace", "Symbols", "☮️"),
+
+        // === ARABIC ===
+        StickerDefinition("ar_bism", "Bismillah Mark", "Arabic", "﷽"),
+        StickerDefinition("ar_moon", "Ramadan Crescent", "Arabic", "🌙"),
+        StickerDefinition("ar_lantern", "Fanous Lantern", "Arabic", "🏮"),
+        StickerDefinition("ar_coffee", "Arabic Coffee", "Arabic", "☕"),
+        StickerDefinition("ar_henna", "Henna Flower", "Arabic", "🌺"),
+        StickerDefinition("ar_oud", "Oud", "Arabic", "🎻"),
+        StickerDefinition("ar_camel", "Camel", "Arabic", "🐪"),
+        StickerDefinition("ar_palm_date", "Dates", "Arabic", "🌴"),
+        StickerDefinition("ar_star", "Eight Point Star", "Arabic", "✴️"),
+        StickerDefinition("ar_pen", "Calligraphy Pen", "Arabic", "🖊️")
     )
 
     fun getByCategory(category: String): List<StickerDefinition> {
