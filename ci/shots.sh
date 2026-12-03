@@ -20,6 +20,13 @@ for i in $(seq 1 60); do [ "$($ADB shell getprop sys.boot_completed | tr -d '\r'
 sleep 5
 $ADB install -r app/build/outputs/apk/debug/*.apk
 $ADB shell pm clear $PKG >/dev/null 2>&1
+$ADB root >/dev/null 2>&1; sleep 3
+$ADB shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+sleep 12
+$ADB shell am force-stop $PKG
+printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><long name=\"key_ads_disabled_until\" value=\"4102444800000\" /></map>" > /tmp/prefs.xml
+$ADB push /tmp/prefs.xml /data/data/$PKG/shared_prefs/lampo_monetization_prefs.xml
+$ADB shell am force-stop $PKG
 $ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS
 $ADB shell monkey -p $PKG -c android.intent.category.LAUNCHER 1
 sleep 22
@@ -78,11 +85,11 @@ tap 226 486 5
 # 3. Now playing, with a short recording of the music screen
 $ADB shell screenrecord --time-limit 22 --bit-rate 4000000 /sdcard/music.mp4 &
 sleep 1
-tap 300 2050 5; shot 07-now-playing
+tap 300 2050 8; shot 07-now-playing
 tap 170 1700 2; tap 912 1700 2; tap 408 2062 2; shot 08-now-playing-modes
 sleep 12
 $ADB pull /sdcard/music.mp4 $OUT/music.mp4 >/dev/null 2>&1
-tap 540 2225 5; shot 09-library
+tapText "Open music library" 8; shot 09-library
 $ADB shell input swipe 540 1600 540 900 400; sleep 2; shot 10-library-scrolled
 back; back
 
