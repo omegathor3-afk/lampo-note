@@ -1,0 +1,34 @@
+TOUR music-bar-repro
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity (has extras) }
+SHOT m-00-home
+CHECK home-mini-bar: PRESENT
+TAP Play -> 951 2064
+SHOT m-01-after-play-tap
+CHECK bar-playing: PRESENT
+TAP Playing now -> 454 2095
+SHOT m-02-sheet-just-opened
+CHECK sheet-on-open: ABSENT
+SHOT m-03-sheet-after-5s
+CHECK sheet-after-5s: ABSENT
+SHOT m-03b-sheet-after-10s
+CHECK sheet-after-10s: ABSENT
+MISS Playing now
+CHECK sheet-retry-1: ABSENT
+MISS Playing now
+CHECK sheet-retry-1: ABSENT
+MISS Playing now
+CHECK sheet-retry-1: ABSENT
+SHOT m-04-after-retries
+MISS Pause
+SHOT m-05-sheet-pause
+CHECK sheet-pause-state: ABSENT
+MISS Pause
+SHOT m-06-bar-paused
+CHECK bar-paused: ABSENT
+MISS Play
+SHOT m-07-bar-playing
+MISS Next Track
+SHOT m-08-after-next
+MISS Volume
+SHOT m-09-volume-inline
+CHECK volume-slider: ABSENT
