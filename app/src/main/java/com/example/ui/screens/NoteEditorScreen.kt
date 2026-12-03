@@ -1804,6 +1804,8 @@ fun NoteEditorScreen(
     // 1. Comprehensive Writer Tools Sheet (Theme, Paper, Stickers, Chapters, AI, Atmosphere, Details, Export)
     if (showToolsSheet) {
         WriterToolsSheet(
+            noteTitle = noteTitle,
+            noteContent = noteContent,
             currentThemeId = pageThemeId,
             onSelectTheme = { chosenThemeId ->
                 pageThemeId = chosenThemeId.key
