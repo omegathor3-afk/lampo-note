@@ -1,0 +1,90 @@
+[
+    {
+        "merged": "com.example.app-playDebug-68:/drawable_whale_pencil_icon_1790087828614.jpg.flat",
+        "source": "com.example.app-main-70:/drawable/whale_pencil_icon_1790087828614.jpg"
+    },
+    {
+        "merged": "com.example.app-playDebug-68:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.example.app-main-70:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.example.app-playDebug-68:/mipmap-xxxhdpi_ic_launcher.webp.flat",
+        "source": "com.example.app-main-70:/mipmap-xxxhdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.example.app-playDebug-68:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.example.app-main-70:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.example.app-playDebug-68:/mipmap-mdpi_ic_launcher_round.webp.flat",
+        "source": "com.example.app-main-70:/mipmap-mdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.example.app-playDebug-68:/drawable_lampo_note_icon_1790010354346.jpg.flat",
+        "source": "com.example.app-main-70:/drawable/lampo_note_icon_1790010354346.jpg"
+    },
+    {
+        "merged": "com.example.app-playDebug-68:/mipmap-hdpi_ic_launcher_round.webp.flat",
+        "source": "com.example.app-main-70:/mipmap-hdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.example.app-playDebug-68:/xml_data_extraction_rules.xml.flat",
+        "source": "com.example.app-main-70:/xml/data_extraction_rules.xml"
+    },
+    {
+        "merged": "com.example.app-playDebug-68:/drawable_whale_pencil_vector_1790010849991.jpg.flat",
+        "source": "com.example.app-main-70:/drawable/whale_pencil_vector_1790010849991.jpg"
+    },
+    {
+        "merged": "com.example.app-playDebug-68:/mipmap-xxhdpi_ic_launcher_round.webp.flat",
+        "source": "com.example.app-main-70:/mipmap-xxhdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.example.app-playDebug-68:/xml_gma_ad_services_config.xml.flat",
+        "source": "com.example.app-main-70:/xml/gma_ad_services_config.xml"
+    },
+    {
+        "merged": "com.example.app-playDebug-68:/xml_file_paths.xml.flat",
+        "source": "com.example.app-main-70:/xml/file_paths.xml"
+    },
+    {
+        "merged": "com.example.app-playDebug-68:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.example.app-main-70:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.example.app-playDebug-68:/mipmap-xhdpi_ic_launcher_round.webp.flat",
+        "source": "com.example.app-main-70:/mipmap-xhdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.example.app-playDebug-68:/mipmap-xxxhdpi_ic_launcher_round.webp.flat",
+        "source": "com.example.app-main-70:/mipmap-xxxhdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.example.app-playDebug-68:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.example.app-main-70:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.example.app-playDebug-68:/mipmap-mdpi_ic_launcher.webp.flat",
+        "source": "com.example.app-main-70:/mipmap-mdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.example.app-playDebug-68:/drawable_app_icon_art.jpg.flat",
+        "source": "com.example.app-main-70:/drawable/app_icon_art.jpg"
+    },
+    {
+        "merged": "com.example.app-playDebug-68:/xml_backup_rules.xml.flat",
+        "source": "com.example.app-main-70:/xml/backup_rules.xml"
+    },
+    {
+        "merged": "com.example.app-playDebug-68:/mipmap-hdpi_ic_launcher.webp.flat",
+        "source": "com.example.app-main-70:/mipmap-hdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.example.app-playDebug-68:/mipmap-xhdpi_ic_launcher.webp.flat",
+        "source": "com.example.app-main-70:/mipmap-xhdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.example.app-playDebug-68:/mipmap-xxhdpi_ic_launcher.webp.flat",
+        "source": "com.example.app-main-70:/mipmap-xxhdpi/ic_launcher.webp"
+    }
+]

@@ -1,0 +1,9 @@
+com.example.app-foss-0 /home/runner/work/lampo-note/lampo-note/app/build/generated/res/pngs/foss/debug
+com.example.app-updated_navigation_xml-1 /home/runner/work/lampo-note/lampo-note/app/build/generated/updated_navigation_xml/fossDebug
+com.example.app-packageFossDebugResources-2 /home/runner/work/lampo-note/lampo-note/app/build/intermediates/incremental/fossDebug/packageFossDebugResources/merged.dir
+com.example.app-packageFossDebugResources-3 /home/runner/work/lampo-note/lampo-note/app/build/intermediates/incremental/fossDebug/packageFossDebugResources/stripped.dir
+com.example.app-fossDebug-4 /home/runner/work/lampo-note/lampo-note/app/build/intermediates/merged_res/fossDebug/mergeFossDebugResources
+com.example.app-debug-5 /home/runner/work/lampo-note/lampo-note/app/src/debug/res
+com.example.app-foss-6 /home/runner/work/lampo-note/lampo-note/app/src/foss/res
+com.example.app-fossDebug-7 /home/runner/work/lampo-note/lampo-note/app/src/fossDebug/res
+com.example.app-main-8 /home/runner/work/lampo-note/lampo-note/app/src/main/res

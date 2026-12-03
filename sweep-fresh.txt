@@ -1,0 +1,48 @@
+mode=fresh total=68 pass=21 crash=0 notfound_or_fail=47
+NOT-FOUND: [fresh] apply theme "Classic" 
+NOT-FOUND: [fresh] apply theme "Old Book" 
+NOT-FOUND: [fresh] apply theme "Yellowed" 
+NOT-FOUND: [fresh] apply theme "Vintage Linen" 
+NOT-FOUND: [fresh] apply theme "Feminine" 
+NOT-FOUND: [fresh] apply theme "Romantic" 
+NOT-FOUND: [fresh] apply theme "Dark Book" 
+NOT-FOUND: [fresh] apply theme "Modern" 
+NOT-FOUND: [fresh] apply theme "Digital" 
+NOT-FOUND: [fresh] apply theme "Ruled" 
+NOT-FOUND: [fresh] apply theme "Diary" 
+NOT-FOUND: [fresh] apply theme "Fantasy" 
+NOT-FOUND: [fresh] apply theme "Royal" 
+NOT-FOUND: [fresh] apply theme "Minimal" 
+NOT-FOUND: [fresh] apply theme "Parchment" 
+NOT-FOUND: [fresh] apply theme "Manuscript" 
+NOT-FOUND: [fresh] apply theme "Cartoon" 
+NOT-FOUND: [fresh] apply theme "DarkWood" 
+NOT-FOUND: [fresh] apply theme "Fighting" 
+NOT-FOUND: [fresh] apply theme "Cinematic" 
+NOT-FOUND: [fresh] apply theme "Girl Magic" 
+NOT-FOUND: [fresh] apply theme "Comic" 
+NOT-FOUND: [fresh] sticker category "Mine" 
+NOT-FOUND: [fresh] sticker category "Cute" 
+NOT-FOUND: [fresh] sticker category "Feminine" 
+NOT-FOUND: [fresh] sticker category "Vintage" 
+NOT-FOUND: [fresh] sticker category "Fantasy" 
+NOT-FOUND: [fresh] sticker category "Nature" 
+NOT-FOUND: [fresh] sticker category "Study" 
+NOT-FOUND: [fresh] sticker category "Minimal" 
+NOT-FOUND: [fresh] sticker category "Space" 
+NOT-FOUND: [fresh] sticker category "Ocean" 
+NOT-FOUND: [fresh] sticker category "Music" 
+NOT-FOUND: [fresh] sticker category "Food" 
+NOT-FOUND: [fresh] sticker category "Travel" 
+NOT-FOUND: [fresh] sticker category "Celebration" 
+NOT-FOUND: [fresh] sticker category "Weather" 
+NOT-FOUND: [fresh] sticker category "Symbols" 
+NOT-FOUND: [fresh] sticker category "Arabic" 
+NOT-FOUND: [fresh] reopen note for scene run no "Scene Demo" on screen
+NOT-FOUND: [fresh] reopen note for scene jump no "Scene Demo" on screen
+NOT-FOUND: [fresh] reopen note for scene wave no "Scene Demo" on screen
+NOT-FOUND: [fresh] reopen note for scene clap no "Scene Demo" on screen
+NOT-FOUND: [fresh] reopen note for scene dance no "Scene Demo" on screen
+NOT-FOUND: [fresh] reopen note for scene sit no "Scene Demo" on screen
+NOT-FOUND: [fresh] reopen note for scene open door no "Scene Demo" on screen
+NOT-FOUND: [fresh] open note for language change no "Scene Demo" on screen
