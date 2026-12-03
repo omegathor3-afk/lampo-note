@@ -80,7 +80,7 @@ echo "STEP editor ready"
 tapText "Tools" 5 || tapText "أدوات" 5
 shot 31-tools-sheet
 $ADB shell uiautomator dump /sdcard/ui31.xml >/dev/null 2>&1; $ADB pull /sdcard/ui31.xml $OUT/ui-31.xml >/dev/null 2>&1
-tapText "story video" 6 || tapText "فيديو" 6
+tapText "video" 6 || tapText "فيديو" 6
 shot 32-video-sheet
 $ADB shell uiautomator dump /sdcard/ui32.xml >/dev/null 2>&1; $ADB pull /sdcard/ui32.xml $OUT/ui-32.xml >/dev/null 2>&1
 echo "STEP video sheet"
