@@ -72,18 +72,17 @@ PY
 shot() { $ADB exec-out screencap -p > $OUT/$1.png; echo "SHOT $1" >> $OUT/tour.log; }
 
 export OUT ANDROID_HOME
-S=$GITHUB_WORKSPACE/ci/sweep.py
-[ -f $S ] || S=$(ls /home/runner/work/*/*/ci/sweep.py | head -1)
-python3 $S fresh 260 >> $OUT/sweep-py.log 2>&1
+SW=/home/runner/work/lampo-note/lampo-note/ci/sweep.py; echo "SW=$SW $(ls -la $SW) PWD=$PWD" >> $OUT/tour.log
+python3 $SW fresh 260 >> $OUT/sweep-py.log 2>&1
 echo "STEP sweep fresh done"
 $ADB shell "ls /data/data/$PKG/databases" >> $OUT/tour.log 2>&1
 $ADB shell "which sqlite3" >> $OUT/tour.log 2>&1
-python3 $S existing 260 >> $OUT/sweep-py.log 2>&1
+python3 $SW existing 260 >> $OUT/sweep-py.log 2>&1
 echo "STEP sweep existing done"
 $ADB shell am force-stop $PKG
 $ADB push /tmp/loc.xml /data/data/$PKG/shared_prefs/space_ocean_locale_prefs.xml
 $ADB shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 10
-python3 $S arabic 200 >> $OUT/sweep-py.log 2>&1
+python3 $SW arabic 200 >> $OUT/sweep-py.log 2>&1
 echo "STEP sweep arabic done"
 echo "=== TOUR LOG ===" >&3
 cat $OUT/tour.log >&3 2>&1
