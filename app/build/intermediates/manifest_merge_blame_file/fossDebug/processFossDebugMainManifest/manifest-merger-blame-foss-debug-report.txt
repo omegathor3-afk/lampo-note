@@ -1,0 +1,264 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.aistudio.spaceocean.rvmpxq"
+4    android:versionCode="1"
+5    android:versionName="1.0-foss" >
+6
+7    <uses-sdk
+7-->INJECTED
+8        android:minSdkVersion="24"
+8-->INJECTED
+9        android:targetSdkVersion="36" />
+9-->INJECTED
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:5:5-67
+11-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:5:22-64
+12    <uses-permission android:name="android.permission.VIBRATE" />
+12-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:6:5-66
+12-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:6:22-63
+13    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+13-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:7:5-72
+13-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:7:22-69
+14    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+14-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:8:5-77
+14-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:8:22-74
+15    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+15-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:9:5-77
+15-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:9:22-74
+16    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+16-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:10:5-92
+16-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:10:22-89
+17
+18    <uses-feature
+18-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:12:5-90
+19        android:name="android.hardware.fingerprint"
+19-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:12:19-62
+20        android:required="false" />
+20-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:12:63-87
+21    <uses-feature
+21-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:13:5-89
+22        android:name="android.hardware.biometrics"
+22-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:13:19-61
+23        android:required="false" />
+23-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:13:62-86
+24    <uses-feature
+24-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:14:5-90
+25        android:name="android.hardware.touchscreen"
+25-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:14:19-62
+26        android:required="false" />
+26-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:14:63-87
+27
+28    <permission
+28-->[androidx.core:core:1.18.0] /home/runner/.gradle/caches/9.3.1/transforms/5789b5cbd2237d0bad7875d4654c2458/transformed/core-1.18.0/AndroidManifest.xml:22:5-24:47
+29        android:name="com.aistudio.spaceocean.rvmpxq.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+29-->[androidx.core:core:1.18.0] /home/runner/.gradle/caches/9.3.1/transforms/5789b5cbd2237d0bad7875d4654c2458/transformed/core-1.18.0/AndroidManifest.xml:23:9-81
+30        android:protectionLevel="signature" />
+30-->[androidx.core:core:1.18.0] /home/runner/.gradle/caches/9.3.1/transforms/5789b5cbd2237d0bad7875d4654c2458/transformed/core-1.18.0/AndroidManifest.xml:24:9-44
+31
+32    <uses-permission android:name="com.aistudio.spaceocean.rvmpxq.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+32-->[androidx.core:core:1.18.0] /home/runner/.gradle/caches/9.3.1/transforms/5789b5cbd2237d0bad7875d4654c2458/transformed/core-1.18.0/AndroidManifest.xml:26:5-97
+32-->[androidx.core:core:1.18.0] /home/runner/.gradle/caches/9.3.1/transforms/5789b5cbd2237d0bad7875d4654c2458/transformed/core-1.18.0/AndroidManifest.xml:26:22-94
+33
+34    <application
+34-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:16:5-73:19
+35        android:allowBackup="true"
+35-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:17:9-35
+36        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+36-->[androidx.core:core:1.18.0] /home/runner/.gradle/caches/9.3.1/transforms/5789b5cbd2237d0bad7875d4654c2458/transformed/core-1.18.0/AndroidManifest.xml:28:18-86
+37        android:dataExtractionRules="@xml/data_extraction_rules"
+37-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:18:9-65
+38        android:debuggable="true"
+39        android:extractNativeLibs="false"
+39-->INJECTED
+40        android:fullBackupContent="@xml/backup_rules"
+40-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:19:9-54
+41        android:icon="@mipmap/ic_launcher"
+41-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:20:9-43
+42        android:label="@string/app_name"
+42-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:21:9-41
+43        android:roundIcon="@mipmap/ic_launcher_round"
+43-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:22:9-54
+44        android:supportsRtl="true"
+44-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:23:9-35
+45        android:theme="@style/Theme.MyApplication" >
+45-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:24:9-51
+46
+47        <!-- Disable Firebase Analytics & Ad Measurement to eliminate missing google_app_id errors -->
+48        <meta-data
+48-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:26:9-28:36
+49            android:name="firebase_analytics_collection_deactivated"
+49-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:27:13-69
+50            android:value="true" />
+50-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:28:13-33
+51        <meta-data
+51-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:29:9-31:37
+52            android:name="google_analytics_adid_collection_enabled"
+52-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:30:13-68
+53            android:value="false" />
+53-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:31:13-34
+54        <meta-data
+54-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:32:9-34:37
+55            android:name="google_analytics_default_allow_ad_personalization_signals"
+55-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:33:13-85
+56            android:value="false" />
+56-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:34:13-34
+57        <meta-data
+57-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:35:9-37:37
+58            android:name="google_analytics_automatic_screen_reporting_enabled"
+58-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:36:13-79
+59            android:value="false" />
+59-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:37:13-34
+60
+61        <activity
+61-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:39:9-49:20
+62            android:name="com.example.MainActivity"
+62-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:40:13-41
+63            android:exported="true"
+63-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:41:13-36
+64            android:theme="@style/Theme.MyApplication"
+64-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:43:13-55
+65            android:windowSoftInputMode="adjustResize" >
+65-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:42:13-55
+66            <intent-filter>
+66-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:44:13-48:29
+67                <action android:name="android.intent.action.MAIN" />
+67-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:45:17-69
+67-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:45:25-66
+68
+69                <category android:name="android.intent.category.LAUNCHER" />
+69-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:47:17-77
+69-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:47:27-74
+70            </intent-filter>
+71        </activity>
+72
+73        <service
+73-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:51:9-54:40
+74            android:name="com.example.audio.CosmicPlaybackService"
+74-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:52:13-56
+75            android:exported="false"
+75-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:54:13-37
+76            android:foregroundServiceType="mediaPlayback" />
+76-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:53:13-58
+77
+78        <receiver
+78-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:56:9-58:40
+79            android:name="com.example.audio.MusicNotificationReceiver"
+79-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:57:13-60
+80            android:exported="false" />
+80-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:58:13-37
+81        <receiver
+81-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:60:9-62:40
+82            android:name="com.example.audio.ReaderNotificationReceiver"
+82-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:61:13-61
+83            android:exported="false" />
+83-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:62:13-37
+84
+85        <provider
+85-->INJECTED
+86            android:name="androidx.core.content.FileProvider"
+86-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:65:13-62
+87            android:authorities="com.aistudio.spaceocean.rvmpxq.provider"
+87-->INJECTED
+88            android:exported="false"
+88-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:67:13-37
+89            android:grantUriPermissions="true" >
+89-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:68:13-47
+90            <meta-data
+90-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:69:13-71:54
+91                android:name="android.support.FILE_PROVIDER_PATHS"
+91-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:70:17-67
+92                android:resource="@xml/file_paths" />
+92-->/home/runner/work/lampo-note/lampo-note/app/src/main/AndroidManifest.xml:71:17-51
+93        </provider>
+94
+95        <activity
+95-->[androidx.compose.ui:ui-tooling-android:1.7.0] /home/runner/.gradle/caches/9.3.1/transforms/aed0179e3913d63b690f9e5f1ebfe8d5/transformed/ui-tooling-release/AndroidManifest.xml:23:9-25:39
+96            android:name="androidx.compose.ui.tooling.PreviewActivity"
+96-->[androidx.compose.ui:ui-tooling-android:1.7.0] /home/runner/.gradle/caches/9.3.1/transforms/aed0179e3913d63b690f9e5f1ebfe8d5/transformed/ui-tooling-release/AndroidManifest.xml:24:13-71
+97            android:exported="true" />
+97-->[androidx.compose.ui:ui-tooling-android:1.7.0] /home/runner/.gradle/caches/9.3.1/transforms/aed0179e3913d63b690f9e5f1ebfe8d5/transformed/ui-tooling-release/AndroidManifest.xml:25:13-36
+98        <activity
+98-->[androidx.compose.ui:ui-test-manifest:1.7.0] /home/runner/.gradle/caches/9.3.1/transforms/0f35587fed365ff97f70a055b5d49e83/transformed/ui-test-manifest-1.7.0/AndroidManifest.xml:23:9-25:39
+99            android:name="androidx.activity.ComponentActivity"
+99-->[androidx.compose.ui:ui-test-manifest:1.7.0] /home/runner/.gradle/caches/9.3.1/transforms/0f35587fed365ff97f70a055b5d49e83/transformed/ui-test-manifest-1.7.0/AndroidManifest.xml:24:13-63
+100            android:exported="true" />
+100-->[androidx.compose.ui:ui-test-manifest:1.7.0] /home/runner/.gradle/caches/9.3.1/transforms/0f35587fed365ff97f70a055b5d49e83/transformed/ui-test-manifest-1.7.0/AndroidManifest.xml:25:13-36
+101
+102        <provider
+102-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/9.3.1/transforms/7c161445aab88ab199f1b707b99022f8/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+103            android:name="androidx.startup.InitializationProvider"
+103-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/9.3.1/transforms/7c161445aab88ab199f1b707b99022f8/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
+104            android:authorities="com.aistudio.spaceocean.rvmpxq.androidx-startup"
+104-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/9.3.1/transforms/7c161445aab88ab199f1b707b99022f8/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
+105            android:exported="false" >
+105-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/9.3.1/transforms/7c161445aab88ab199f1b707b99022f8/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
+106            <meta-data
+106-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/9.3.1/transforms/7c161445aab88ab199f1b707b99022f8/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+107                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+107-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/9.3.1/transforms/7c161445aab88ab199f1b707b99022f8/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
+108                android:value="androidx.startup" />
+108-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/9.3.1/transforms/7c161445aab88ab199f1b707b99022f8/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+109            <meta-data
+109-->[androidx.lifecycle:lifecycle-process:2.8.7] /home/runner/.gradle/caches/9.3.1/transforms/f447ac614dc750fecd9a78977c779959/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:29:13-31:52
+110                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+110-->[androidx.lifecycle:lifecycle-process:2.8.7] /home/runner/.gradle/caches/9.3.1/transforms/f447ac614dc750fecd9a78977c779959/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:30:17-78
+111                android:value="androidx.startup" />
+111-->[androidx.lifecycle:lifecycle-process:2.8.7] /home/runner/.gradle/caches/9.3.1/transforms/f447ac614dc750fecd9a78977c779959/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:31:17-49
+112            <meta-data
+112-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/9.3.1/transforms/8a592e25aace150d560b226315018f5f/transformed/profileinstaller-1.4.0/AndroidManifest.xml:29:13-31:52
+113                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+113-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/9.3.1/transforms/8a592e25aace150d560b226315018f5f/transformed/profileinstaller-1.4.0/AndroidManifest.xml:30:17-85
+114                android:value="androidx.startup" />
+114-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/9.3.1/transforms/8a592e25aace150d560b226315018f5f/transformed/profileinstaller-1.4.0/AndroidManifest.xml:31:17-49
+115        </provider>
+116
+117        <service
+117-->[androidx.room:room-runtime-android:2.7.0] /home/runner/.gradle/caches/9.3.1/transforms/ee3531fdbcb8207815f756daa828330a/transformed/room-runtime-release/AndroidManifest.xml:24:9-28:63
+118            android:name="androidx.room.MultiInstanceInvalidationService"
+118-->[androidx.room:room-runtime-android:2.7.0] /home/runner/.gradle/caches/9.3.1/transforms/ee3531fdbcb8207815f756daa828330a/transformed/room-runtime-release/AndroidManifest.xml:25:13-74
+119            android:directBootAware="true"
+119-->[androidx.room:room-runtime-android:2.7.0] /home/runner/.gradle/caches/9.3.1/transforms/ee3531fdbcb8207815f756daa828330a/transformed/room-runtime-release/AndroidManifest.xml:26:13-43
+120            android:exported="false" />
+120-->[androidx.room:room-runtime-android:2.7.0] /home/runner/.gradle/caches/9.3.1/transforms/ee3531fdbcb8207815f756daa828330a/transformed/room-runtime-release/AndroidManifest.xml:27:13-37
+121
+122        <receiver
+122-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/9.3.1/transforms/8a592e25aace150d560b226315018f5f/transformed/profileinstaller-1.4.0/AndroidManifest.xml:34:9-52:20
+123            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+123-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/9.3.1/transforms/8a592e25aace150d560b226315018f5f/transformed/profileinstaller-1.4.0/AndroidManifest.xml:35:13-76
+124            android:directBootAware="false"
+124-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/9.3.1/transforms/8a592e25aace150d560b226315018f5f/transformed/profileinstaller-1.4.0/AndroidManifest.xml:36:13-44
+125            android:enabled="true"
+125-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/9.3.1/transforms/8a592e25aace150d560b226315018f5f/transformed/profileinstaller-1.4.0/AndroidManifest.xml:37:13-35
+126            android:exported="true"
+126-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/9.3.1/transforms/8a592e25aace150d560b226315018f5f/transformed/profileinstaller-1.4.0/AndroidManifest.xml:38:13-36
+127            android:permission="android.permission.DUMP" >
+127-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/9.3.1/transforms/8a592e25aace150d560b226315018f5f/transformed/profileinstaller-1.4.0/AndroidManifest.xml:39:13-57
+128            <intent-filter>
+128-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/9.3.1/transforms/8a592e25aace150d560b226315018f5f/transformed/profileinstaller-1.4.0/AndroidManifest.xml:40:13-42:29
+129                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+129-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/9.3.1/transforms/8a592e25aace150d560b226315018f5f/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:17-91
+129-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/9.3.1/transforms/8a592e25aace150d560b226315018f5f/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:25-88
+130            </intent-filter>
+131            <intent-filter>
+131-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/9.3.1/transforms/8a592e25aace150d560b226315018f5f/transformed/profileinstaller-1.4.0/AndroidManifest.xml:43:13-45:29
+132                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+132-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/9.3.1/transforms/8a592e25aace150d560b226315018f5f/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:17-85
+132-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/9.3.1/transforms/8a592e25aace150d560b226315018f5f/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:25-82
+133            </intent-filter>
+134            <intent-filter>
+134-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/9.3.1/transforms/8a592e25aace150d560b226315018f5f/transformed/profileinstaller-1.4.0/AndroidManifest.xml:46:13-48:29
+135                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+135-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/9.3.1/transforms/8a592e25aace150d560b226315018f5f/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:17-88
+135-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/9.3.1/transforms/8a592e25aace150d560b226315018f5f/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:25-85
+136            </intent-filter>
+137            <intent-filter>
+137-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/9.3.1/transforms/8a592e25aace150d560b226315018f5f/transformed/profileinstaller-1.4.0/AndroidManifest.xml:49:13-51:29
+138                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+138-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/9.3.1/transforms/8a592e25aace150d560b226315018f5f/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:17-95
+138-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/runner/.gradle/caches/9.3.1/transforms/8a592e25aace150d560b226315018f5f/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:25-92
+139            </intent-filter>
+140        </receiver>
+141    </application>
+142
+143</manifest>

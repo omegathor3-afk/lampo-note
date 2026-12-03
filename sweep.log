@@ -1,0 +1,64 @@
+[13s] pass: [arabic] cold start to home 
+[38s] pass: [arabic] open note Scene Demo 
+[51s] pass: [arabic] open Writer Tools sheet 
+[152s] NOT-FOUND: [arabic] Writer Tools tab "Themes" 
+[247s] NOT-FOUND: [arabic] Writer Tools tab "Paper" 
+[348s] NOT-FOUND: [arabic] Writer Tools tab "Focus Sprint" 
+[441s] NOT-FOUND: [arabic] Writer Tools tab "Video Story" 
+[541s] NOT-FOUND: [arabic] Writer Tools tab "Stickers" 
+[638s] NOT-FOUND: [arabic] Writer Tools tab "Writing" 
+[724s] NOT-FOUND: [arabic] Writer Tools tab "AI Muse" 
+[821s] NOT-FOUND: [arabic] Writer Tools tab "Atmosphere" 
+[914s] NOT-FOUND: [arabic] Writer Tools tab "Details" 
+[1001s] NOT-FOUND: [arabic] Writer Tools tab "Export" 
+[1079s] NOT-FOUND: [arabic] apply theme "Classic" 
+[1140s] NOT-FOUND: [arabic] apply theme "Old Book" 
+[1194s] NOT-FOUND: [arabic] apply theme "Yellowed" 
+[1256s] NOT-FOUND: [arabic] apply theme "Vintage Linen" 
+[1325s] NOT-FOUND: [arabic] apply theme "Feminine" 
+[1384s] NOT-FOUND: [arabic] apply theme "Romantic" 
+[1434s] NOT-FOUND: [arabic] apply theme "Dark Book" 
+[1492s] NOT-FOUND: [arabic] apply theme "Modern" 
+[1553s] NOT-FOUND: [arabic] apply theme "Digital" 
+[1608s] NOT-FOUND: [arabic] apply theme "Ruled" 
+[1668s] NOT-FOUND: [arabic] apply theme "Diary" 
+[1726s] NOT-FOUND: [arabic] apply theme "Fantasy" 
+[1782s] NOT-FOUND: [arabic] apply theme "Royal" 
+[1842s] NOT-FOUND: [arabic] apply theme "Minimal" 
+[1901s] NOT-FOUND: [arabic] apply theme "Parchment" 
+[1960s] NOT-FOUND: [arabic] apply theme "Manuscript" 
+[2013s] NOT-FOUND: [arabic] apply theme "Cartoon" 
+[2072s] NOT-FOUND: [arabic] apply theme "DarkWood" 
+[2130s] NOT-FOUND: [arabic] apply theme "Fighting" 
+[2185s] NOT-FOUND: [arabic] apply theme "Cinematic" 
+[2246s] NOT-FOUND: [arabic] apply theme "Girl Magic" 
+[2302s] NOT-FOUND: [arabic] apply theme "Comic" 
+[2477s] NOT-FOUND: [arabic] sticker category "Mine" 
+[2634s] NOT-FOUND: [arabic] sticker category "Cute" 
+[2788s] NOT-FOUND: [arabic] sticker category "Feminine" 
+[2950s] NOT-FOUND: [arabic] sticker category "Vintage" 
+[3113s] NOT-FOUND: [arabic] sticker category "Fantasy" 
+[3282s] NOT-FOUND: [arabic] sticker category "Nature" 
+[3437s] NOT-FOUND: [arabic] sticker category "Study" 
+[3603s] NOT-FOUND: [arabic] sticker category "Minimal" 
+[3769s] NOT-FOUND: [arabic] sticker category "Space" 
+[3929s] NOT-FOUND: [arabic] sticker category "Ocean" 
+[4088s] NOT-FOUND: [arabic] sticker category "Music" 
+[4259s] NOT-FOUND: [arabic] sticker category "Food" 
+[4424s] NOT-FOUND: [arabic] sticker category "Travel" 
+[4591s] NOT-FOUND: [arabic] sticker category "Celebration" 
+[4759s] NOT-FOUND: [arabic] sticker category "Weather" 
+[4922s] NOT-FOUND: [arabic] sticker category "Symbols" 
+[5082s] NOT-FOUND: [arabic] sticker category "Arabic" 
+[5096s] pass: [arabic] drag on page after insert 
+[5127s] pass: [arabic] reopen note for scene walk 
+[5220s] NOT-FOUND: [arabic] scene animator "man walks three steps" style button
+[5270s] NOT-FOUND: [arabic] reopen note for scene run no "Scene Demo" on screen
+[5290s] NOT-FOUND: [arabic] reopen note for scene jump no "Scene Demo" on screen
+[5312s] NOT-FOUND: [arabic] reopen note for scene wave no "Scene Demo" on screen
+[5331s] NOT-FOUND: [arabic] reopen note for scene clap no "Scene Demo" on screen
+[5352s] NOT-FOUND: [arabic] reopen note for scene dance no "Scene Demo" on screen
+[5372s] NOT-FOUND: [arabic] reopen note for scene sit no "Scene Demo" on screen
+[5384s] NOT-FOUND: [arabic] reopen note for scene open door no "Scene Demo" on screen
+[5407s] NOT-FOUND: [arabic] open note for language change no "Scene Demo" on screen
+[5416s] crawl arabic: 0 actions
