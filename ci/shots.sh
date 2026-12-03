@@ -92,7 +92,7 @@ shot 32b-generator-sheet
 $ADB shell uiautomator dump /sdcard/ui32b.xml >/dev/null 2>&1; $ADB pull /sdcard/ui32b.xml $OUT/ui-32b.xml >/dev/null 2>&1
 # Export
 $ADB shell rm -rf /sdcard/Android/data/$PKG/files/Movies
-tapText "Export & Share" 4 || tapText "تصدير" 3
+tapText "Export" 4 || $ADB shell input tap 540 2190
 echo "STEP export tapped"
 MOVIES=/sdcard/Android/data/$PKG/files/Movies
 for i in $(seq 1 60); do
