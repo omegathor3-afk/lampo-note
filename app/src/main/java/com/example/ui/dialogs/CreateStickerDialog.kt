@@ -60,8 +60,36 @@ private val quickGlyphs = listOf(
     "أحبك", "الحمد لله", "يا رب", "Lampo", "☕", "🎧"
 )
 
+private tailrec fun android.content.Context.findComponentActivity(): androidx.activity.ComponentActivity? = when (this) {
+    is androidx.activity.ComponentActivity -> this
+    is android.content.ContextWrapper -> baseContext.findComponentActivity()
+    else -> null
+}
+
+/**
+ * Inside a bottom sheet window the activity result registry is not in the composition,
+ * so the photo picker used to crash the app the moment this dialog opened. Provide it
+ * from the hosting activity before the dialog asks for a launcher.
+ */
 @Composable
 fun CreateStickerDialog(
+    onDismiss: () -> Unit,
+    onCreate: (StickerDefinition) -> Unit
+) {
+    val host = LocalContext.current.findComponentActivity()
+    if (host != null) {
+        androidx.compose.runtime.CompositionLocalProvider(
+            androidx.activity.compose.LocalActivityResultRegistryOwner provides host
+        ) {
+            CreateStickerDialogContent(onDismiss, onCreate)
+        }
+    } else {
+        CreateStickerDialogContent(onDismiss, onCreate)
+    }
+}
+
+@Composable
+private fun CreateStickerDialogContent(
     onDismiss: () -> Unit,
     onCreate: (StickerDefinition) -> Unit
 ) {
