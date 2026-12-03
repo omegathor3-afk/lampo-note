@@ -101,7 +101,7 @@ ls -l $OUT/story-video.mp4 >> $OUT/tour.log 2>&1
 $ADB logcat -d | grep -iE "lampo|MediaCodec|muxer|codec" | tail -80 > $OUT/codec-log.txt
 sudo apt-get update -qq >/dev/null 2>&1
 sudo apt-get install -y ffmpeg >/dev/null 2>&1
-python3 /tmp/mp4check.py $OUT/story-video.mp4 > $OUT/mp4check.txt 2>&1
+python3 ci/mp4check.py $OUT/story-video.mp4 > $OUT/mp4check.txt 2>&1
 cat $OUT/mp4check.txt >> $OUT/tour.log
 ffprobe -v error -show_entries format=duration,size,format_name -show_entries stream=codec_name,codec_type,width,height,sample_rate -of default=noprint_wrappers=1 $OUT/story-video.mp4 > $OUT/ffprobe.txt 2>&1
 cat $OUT/ffprobe.txt >> $OUT/tour.log
