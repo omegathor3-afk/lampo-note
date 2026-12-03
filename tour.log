@@ -1,0 +1,6 @@
+com.google.android.datatransport.events
+com.google.android.datatransport.events-journal
+space_ocean_notes.db
+space_ocean_notes.db-shm
+space_ocean_notes.db-wal
+/system/bin/sqlite3
