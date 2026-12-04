@@ -15,8 +15,8 @@ object MonetizationConfig {
     const val ADS_REMOVE_DURATION_HOURS: Long = 24L
 
     // Google AdMob Ad Unit IDs (sourced from AdMobConstants)
-    val BANNER_AD_UNIT_ID: String = AdMobConstants.BANNER_AD_UNIT_ID
-    val REWARDED_AD_UNIT_ID: String = AdMobConstants.REWARDED_AD_UNIT_ID
+    const val BANNER_AD_UNIT_ID: String = AdMobConstants.BANNER_AD_UNIT_ID
+    const val REWARDED_AD_UNIT_ID: String = AdMobConstants.REWARDED_AD_UNIT_ID
 
     val bannerAdUnitId: String
         get() = BANNER_AD_UNIT_ID

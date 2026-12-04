@@ -13,7 +13,7 @@ import com.google.android.gms.ads.AdSize
 fun LampoBannerAd(
     modifier: Modifier = Modifier,
     adSize: AdSize? = null,
-    adUnitId: String = AdMobConstants.BANNER_AD_UNIT_ID
+    adUnitId: String = AdMobConstants.bannerUnitId
 ) {
     BannerAdDisplayManager.BannerAdView(
         modifier = modifier,
