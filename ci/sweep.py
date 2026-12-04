@@ -158,7 +158,7 @@ def scripted(mode):
     shot(f'{mode}-00-home')
     record(P('cold start to home'), 'pass' if crash_check() is None else 'CRASH')
     # open the demo note
-    if not step(P('open note Scene Demo'), 'Scene Demo', 4):
+    if not step(P('open note Video Demo'), 'Video Demo', 4):
         return
     shot(f'{mode}-01-note')
     # tools sheet and every tab
@@ -249,44 +249,33 @@ def scripted(mode):
     # place and manipulate a sticker on the page: drag, pinch via two swipes
     swipe(540, 1100, 700, 900, 500); after(P('drag on page after insert'), 1)
     close_sheets(); relaunch()
-    # scene animator for each action
-    sentences = [('walk', 'man walks three steps'), ('run', 'woman runs two times'), ('jump', 'boy jumps four times'),
-                 ('wave', 'girl waves three times'), ('clap', 'robot claps five times'), ('dance', 'astronaut dances two times'),
-                 ('sit', 'man sits'), ('open door', 'woman opens the door')]
-    for key, sent in sentences:
-        if not step(P('reopen note for scene ' + key), 'Scene Demo', 4):
-            relaunch(); continue
-        if not set_note_text(sent):
-            record(P('type scene text ' + key), 'NOT-FOUND', 'no editor'); close_sheets(); continue
+    # story video: writing-based styles only (Scene Animation was removed)
+    if not step(P('reopen note for story video'), 'Video Demo', 4):
+        relaunch()
+    else:
         back(); time.sleep(0.5)
         tap_text('Tools', wait=2)
         for k in range(6):
             if tap_text('Video Story', wait=1): break
             swipe(900, 1086, 400, 1086); time.sleep(0.4)
         tap_text('Generate', wait=4)
-        if tap_text('Scene Animation', wait=2):
-            time.sleep(4)
-            after(P(f'scene animator "{sent}"'), 3)
-            shot(f'{mode}-scene-{key.replace(" ", "")}')
-        else:
-            record(P(f'scene animator "{sent}"'), 'NOT-FOUND', 'style button')
-        if key in ('walk', 'dance'):
-            # export mp4
-            sh(['shell', 'rm', '-rf', f'/sdcard/Android/data/{PKG}/files/Movies'])
-            if tap_text('Export', wait=3):
-                ok = False
-                for i in range(40):
-                    f = sh(['shell', 'ls', f'/sdcard/Android/data/{PKG}/files/Movies']).strip()
-                    if '.mp4' in f: ok = True; break
-                    time.sleep(4)
-                after(P(f'export MP4 ({key} scene)'), 3)
-                record(P(f'MP4 file produced ({key})'), 'pass' if ok else 'FAIL', '' if ok else 'no mp4 after 160s')
         for style in ('Typewriter', 'Cinematic', 'Cosmic'):
             if tap_text(style, wait=2):
                 after(P(f'story video style {style} preview'), 3)
+        shot(f'{mode}-03-video-styles')
+        # export mp4 once from a writing-based style
+        sh(['shell', 'rm', '-rf', f'/sdcard/Android/data/{PKG}/files/Movies'])
+        if tap_text('Export', wait=3):
+            ok = False
+            for i in range(40):
+                f = sh(['shell', 'ls', f'/sdcard/Android/data/{PKG}/files/Movies']).strip()
+                if '.mp4' in f: ok = True; break
+                time.sleep(4)
+            after(P('export MP4 (writing style)'), 3)
+            record(P('MP4 file produced'), 'pass' if ok else 'FAIL', '' if ok else 'no mp4 after 160s')
         close_sheets(); relaunch()
     # language change mid-note
-    if step(P('open note for language change'), 'Scene Demo', 4):
+    if step(P('open note for language change'), 'Video Demo', 4):
         back(); time.sleep(1)
         for lab in ('Settings', 'الإعدادات'):
             if tap_text(lab, wait=3): break
@@ -296,7 +285,7 @@ def scripted(mode):
             if tap_text(L, wait=3):
                 after(P(f'switch language to {L}'), 2)
                 relaunch()
-                tap_text('Scene Demo', wait=4) or tap(540, 1500)
+                tap_text('Video Demo', wait=4) or tap(540, 1500)
                 after(P(f'open note after switching to {L}'), 2)
                 back(); time.sleep(1)
                 for lab in ('Settings', 'الإعدادات', 'Einstellungen', 'Ajustes', 'Paramètres', '設定'):

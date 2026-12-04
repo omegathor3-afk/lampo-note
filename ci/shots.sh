@@ -89,7 +89,7 @@ launch_test() { $ADB shell am force-stop $PKG; sleep 2; $ADB shell am start -a a
 
 echo "TOUR sticker-drag" >> $OUT/tour.log
 launch_test
-tapText "Scene Demo" 5
+tapText "Video Demo" 5
 snap s-00-note-open
 # find the teddy sticker and record its center
 find_sticker() {
