@@ -109,6 +109,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -183,6 +186,7 @@ import java.util.Date
 import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun HomeScreen(
     repository: NoteRepository,
@@ -1964,6 +1968,9 @@ fun HomeScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
+                        // Dialog content lives in its own window; opt in so the
+                        // tour can address the settings rows by test tag.
+                        .semantics { testTagsAsResourceId = true }
                         .verticalScroll(rememberScrollState())
                 ) {
                     AppIconSettingsRow(onOpen = { showAppIconDialog = true })
