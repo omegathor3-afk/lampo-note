@@ -113,8 +113,8 @@ $ADB push /tmp/loc.xml /data/data/$PKG/shared_prefs/space_ocean_locale_prefs.xml
 launch_test
 open_video_sheet
 snap v-01-styles-ar
-check ar-typewriter "\\u0622\\u0644\\u0629 \\u0643\\u0627\\u062a\\u0628\\u0629"
-check ar-no-scene "\\u0645\\u0634\\u0647\\u062f \\u0645\\u062a\\u062d\\u0631\\u0643"
+check ar-typewriter "آلة كاتبة"
+check ar-no-scene "مشهد متحرك"
 $ADB logcat -d -b crash > $OUT/crash.log 2>&1
 echo "STEP done"
 cd $GITHUB_WORKSPACE
