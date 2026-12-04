@@ -87,6 +87,34 @@ snap() { dump; shot $1; }
 back() { $ADB shell input keyevent 4; sleep 2; }
 launch_test() { $ADB shell am force-stop $PKG; sleep 2; $ADB shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n $PKG/com.example.MainActivity --ez lampo_test_ads true >> $OUT/tour.log 2>&1; sleep 12; }
 
+tapId() {
+  dump
+  local coords
+  coords=$(python3 - "$1" <<'PY2'
+import sys, re, xml.etree.ElementTree as ET
+needle = sys.argv[1]
+try:
+    root = ET.parse('/tmp/ui.xml').getroot()
+except Exception:
+    print(''); raise SystemExit
+for node in root.iter('node'):
+    if (node.get('resource-id') or '') == needle:
+        b = [int(x) for x in re.findall(r'\d+', node.get('bounds', '[0,0][0,0]'))]
+        print((b[0] + b[2]) // 2, (b[1] + b[3]) // 2)
+        raise SystemExit
+print('')
+PY2
+)
+  if [ -z "$coords" ]; then echo "MISSID $1" >> $OUT/tour.log; return 1; fi
+  echo "TAPID $1 -> $coords" >> $OUT/tour.log
+  $ADB shell input tap $coords
+  sleep ${2:-2}
+}
+dismiss_perm() {
+  tapId "com.android.permissioncontroller:id/permission_allow_button" 2 >/dev/null 2>&1 || true
+  $ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+}
+
 echo "TOUR scene-removal" >> $OUT/tour.log
 open_video_sheet() {
   tapText "Video Demo" 5
@@ -99,6 +127,7 @@ open_video_sheet() {
 }
 # English pass
 launch_test
+dismiss_perm
 open_video_sheet
 snap v-00-styles-en
 check en-typewriter "typewriter"
@@ -111,6 +140,7 @@ printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><strin
 $ADB push /tmp/loc.xml /data/data/$PKG/shared_prefs/space_ocean_locale_prefs.xml >/dev/null 2>&1
 $ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
 launch_test
+dismiss_perm
 open_video_sheet
 snap v-01-styles-ar
 check ar-typewriter "آلة كاتبة"
