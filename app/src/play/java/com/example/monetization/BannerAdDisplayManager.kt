@@ -113,7 +113,7 @@ object BannerAdDisplayManager {
     fun BannerAdView(
         modifier: Modifier = Modifier,
         adSize: AdSize? = null,
-        adUnitId: String = AdMobConstants.BANNER_AD_UNIT_ID
+        adUnitId: String = AdMobConstants.bannerUnitId
     ) {
         val monetizationState by MonetizationManager.state.collectAsState()
         val appTheme = LocalAppTheme.current
