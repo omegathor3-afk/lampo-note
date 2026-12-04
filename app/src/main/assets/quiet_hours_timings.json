@@ -1,0 +1,991 @@
+{
+ "title": "All the Quiet Hours",
+ "bpm": 64,
+ "key": "F minor",
+ "lines": [
+  {
+   "section": "verse",
+   "rep": 1,
+   "text": "The lamp is on at half past three",
+   "start": 0.0,
+   "end": 7.5,
+   "syllables": [
+    "The",
+    "lamp",
+    "is",
+    "on",
+    "at",
+    "half",
+    "past",
+    "three"
+   ],
+   "words": [
+    [
+     "The",
+     0.0,
+     0.94
+    ],
+    [
+     "lamp",
+     0.94,
+     1.88
+    ],
+    [
+     "is",
+     1.88,
+     2.81
+    ],
+    [
+     "on",
+     2.81,
+     3.75
+    ],
+    [
+     "at",
+     3.75,
+     4.69
+    ],
+    [
+     "half",
+     4.69,
+     5.62
+    ],
+    [
+     "past",
+     5.62,
+     6.56
+    ],
+    [
+     "three",
+     6.56,
+     7.5
+    ]
+   ],
+   "chord": "Fm"
+  },
+  {
+   "section": "verse",
+   "rep": 1,
+   "text": "the radiator ticks",
+   "start": 7.5,
+   "end": 15.0,
+   "syllables": [
+    "the",
+    "radiator",
+    "ticks"
+   ],
+   "words": [
+    [
+     "the",
+     7.5,
+     8.44
+    ],
+    [
+     "radiator",
+     8.44,
+     9.38
+    ],
+    [
+     "ticks",
+     9.38,
+     10.31
+    ]
+   ],
+   "chord": "Bbm"
+  },
+  {
+   "section": "verse",
+   "rep": 1,
+   "text": "I write the sentence down again",
+   "start": 15.0,
+   "end": 22.5,
+   "syllables": [
+    "I",
+    "write",
+    "the",
+    "sentence",
+    "down",
+    "again"
+   ],
+   "words": [
+    [
+     "I",
+     15.0,
+     15.94
+    ],
+    [
+     "write",
+     15.94,
+     16.88
+    ],
+    [
+     "the",
+     16.88,
+     17.81
+    ],
+    [
+     "sentence",
+     17.81,
+     18.75
+    ],
+    [
+     "down",
+     18.75,
+     19.69
+    ],
+    [
+     "again",
+     19.69,
+     22.5
+    ]
+   ],
+   "chord": "Db"
+  },
+  {
+   "section": "verse",
+   "rep": 1,
+   "text": "and cross it out to bits",
+   "start": 22.5,
+   "end": 30.0,
+   "syllables": [
+    "and",
+    "cross",
+    "it",
+    "out",
+    "to",
+    "bits"
+   ],
+   "words": [
+    [
+     "and",
+     22.5,
+     23.44
+    ],
+    [
+     "cross",
+     23.44,
+     24.38
+    ],
+    [
+     "it",
+     24.38,
+     25.31
+    ],
+    [
+     "out",
+     25.31,
+     26.25
+    ],
+    [
+     "to",
+     26.25,
+     27.19
+    ],
+    [
+     "bits",
+     27.19,
+     30.0
+    ]
+   ],
+   "chord": "Csus"
+  },
+  {
+   "section": "chorus",
+   "rep": 1,
+   "text": "All the quiet hours",
+   "start": 30.0,
+   "end": 37.5,
+   "syllables": [
+    "All",
+    "the",
+    "quiet",
+    "hours"
+   ],
+   "words": [
+    [
+     "All",
+     30.0,
+     30.94
+    ],
+    [
+     "the",
+     30.94,
+     31.88
+    ],
+    [
+     "quiet",
+     31.88,
+     32.81
+    ],
+    [
+     "hours",
+     32.81,
+     33.75
+    ]
+   ],
+   "chord": "Ab"
+  },
+  {
+   "section": "chorus",
+   "rep": 1,
+   "text": "all the words I kept",
+   "start": 37.5,
+   "end": 45.0,
+   "syllables": [
+    "all",
+    "the",
+    "words",
+    "I",
+    "kept"
+   ],
+   "words": [
+    [
+     "all",
+     37.5,
+     38.44
+    ],
+    [
+     "the",
+     38.44,
+     39.38
+    ],
+    [
+     "words",
+     39.38,
+     40.31
+    ],
+    [
+     "I",
+     40.31,
+     41.25
+    ],
+    [
+     "kept",
+     41.25,
+     45.0
+    ]
+   ],
+   "chord": "Eb"
+  },
+  {
+   "section": "chorus",
+   "rep": 1,
+   "text": "I leave them on the page",
+   "start": 45.0,
+   "end": 52.5,
+   "syllables": [
+    "I",
+    "leave",
+    "them",
+    "on",
+    "the",
+    "page"
+   ],
+   "words": [
+    [
+     "I",
+     45.0,
+     45.94
+    ],
+    [
+     "leave",
+     45.94,
+     46.88
+    ],
+    [
+     "them",
+     46.88,
+     47.81
+    ],
+    [
+     "on",
+     47.81,
+     48.75
+    ],
+    [
+     "the",
+     48.75,
+     49.69
+    ],
+    [
+     "page",
+     49.69,
+     52.5
+    ]
+   ],
+   "chord": "Fm"
+  },
+  {
+   "section": "chorus",
+   "rep": 1,
+   "text": "and let the morning read",
+   "start": 52.5,
+   "end": 60.0,
+   "syllables": [
+    "and",
+    "let",
+    "the",
+    "morning",
+    "read"
+   ],
+   "words": [
+    [
+     "and",
+     52.5,
+     53.44
+    ],
+    [
+     "let",
+     53.44,
+     54.38
+    ],
+    [
+     "the",
+     54.38,
+     55.31
+    ],
+    [
+     "morning",
+     55.31,
+     56.25
+    ],
+    [
+     "read",
+     56.25,
+     60.0
+    ]
+   ],
+   "chord": "Csus"
+  },
+  {
+   "section": "verse",
+   "rep": 2,
+   "text": "I told my father's story wrong",
+   "start": 60.0,
+   "end": 67.5,
+   "syllables": [
+    "I",
+    "told",
+    "my",
+    "father's",
+    "story",
+    "wrong"
+   ],
+   "words": [
+    [
+     "I",
+     60.0,
+     60.94
+    ],
+    [
+     "told",
+     60.94,
+     61.88
+    ],
+    [
+     "my",
+     61.88,
+     62.81
+    ],
+    [
+     "father's",
+     62.81,
+     63.75
+    ],
+    [
+     "story",
+     63.75,
+     64.69
+    ],
+    [
+     "wrong",
+     64.69,
+     67.5
+    ]
+   ],
+   "chord": "Fm"
+  },
+  {
+   "section": "verse",
+   "rep": 2,
+   "text": "the year the money went",
+   "start": 67.5,
+   "end": 75.0,
+   "syllables": [
+    "the",
+    "year",
+    "the",
+    "money",
+    "went"
+   ],
+   "words": [
+    [
+     "the",
+     67.5,
+     68.44
+    ],
+    [
+     "year",
+     68.44,
+     69.38
+    ],
+    [
+     "the",
+     69.38,
+     70.31
+    ],
+    [
+     "money",
+     70.31,
+     71.25
+    ],
+    [
+     "went",
+     71.25,
+     75.0
+    ]
+   ],
+   "chord": "Bbm"
+  },
+  {
+   "section": "verse",
+   "rep": 2,
+   "text": "I left out how he held the house",
+   "start": 75.0,
+   "end": 82.5,
+   "syllables": [
+    "I",
+    "left",
+    "out",
+    "how",
+    "he",
+    "held",
+    "the",
+    "house"
+   ],
+   "words": [
+    [
+     "I",
+     75.0,
+     75.94
+    ],
+    [
+     "left",
+     75.94,
+     76.88
+    ],
+    [
+     "out",
+     76.88,
+     77.81
+    ],
+    [
+     "how",
+     77.81,
+     78.75
+    ],
+    [
+     "he",
+     78.75,
+     79.69
+    ],
+    [
+     "held",
+     79.69,
+     80.62
+    ],
+    [
+     "the",
+     80.62,
+     81.56
+    ],
+    [
+     "house",
+     81.56,
+     82.5
+    ]
+   ],
+   "chord": "Db"
+  },
+  {
+   "section": "verse",
+   "rep": 2,
+   "text": "and what he never said",
+   "start": 82.5,
+   "end": 90.0,
+   "syllables": [
+    "and",
+    "what",
+    "he",
+    "never",
+    "said"
+   ],
+   "words": [
+    [
+     "and",
+     82.5,
+     83.44
+    ],
+    [
+     "what",
+     83.44,
+     84.38
+    ],
+    [
+     "he",
+     84.38,
+     85.31
+    ],
+    [
+     "never",
+     85.31,
+     86.25
+    ],
+    [
+     "said",
+     86.25,
+     90.0
+    ]
+   ],
+   "chord": "Csus"
+  },
+  {
+   "section": "chorus",
+   "rep": 2,
+   "text": "All the quiet hours",
+   "start": 90.0,
+   "end": 97.5,
+   "syllables": [
+    "All",
+    "the",
+    "quiet",
+    "hours"
+   ],
+   "words": [
+    [
+     "All",
+     90.0,
+     90.94
+    ],
+    [
+     "the",
+     90.94,
+     91.88
+    ],
+    [
+     "quiet",
+     91.88,
+     92.81
+    ],
+    [
+     "hours",
+     92.81,
+     93.75
+    ]
+   ],
+   "chord": "Ab"
+  },
+  {
+   "section": "chorus",
+   "rep": 2,
+   "text": "all the words I kept",
+   "start": 97.5,
+   "end": 105.0,
+   "syllables": [
+    "all",
+    "the",
+    "words",
+    "I",
+    "kept"
+   ],
+   "words": [
+    [
+     "all",
+     97.5,
+     98.44
+    ],
+    [
+     "the",
+     98.44,
+     99.38
+    ],
+    [
+     "words",
+     99.38,
+     100.31
+    ],
+    [
+     "I",
+     100.31,
+     101.25
+    ],
+    [
+     "kept",
+     101.25,
+     105.0
+    ]
+   ],
+   "chord": "Eb"
+  },
+  {
+   "section": "chorus",
+   "rep": 2,
+   "text": "I leave them on the page",
+   "start": 105.0,
+   "end": 112.5,
+   "syllables": [
+    "I",
+    "leave",
+    "them",
+    "on",
+    "the",
+    "page"
+   ],
+   "words": [
+    [
+     "I",
+     105.0,
+     105.94
+    ],
+    [
+     "leave",
+     105.94,
+     106.88
+    ],
+    [
+     "them",
+     106.88,
+     107.81
+    ],
+    [
+     "on",
+     107.81,
+     108.75
+    ],
+    [
+     "the",
+     108.75,
+     109.69
+    ],
+    [
+     "page",
+     109.69,
+     112.5
+    ]
+   ],
+   "chord": "Fm"
+  },
+  {
+   "section": "chorus",
+   "rep": 2,
+   "text": "and let the morning read",
+   "start": 112.5,
+   "end": 120.0,
+   "syllables": [
+    "and",
+    "let",
+    "the",
+    "morning",
+    "read"
+   ],
+   "words": [
+    [
+     "and",
+     112.5,
+     113.44
+    ],
+    [
+     "let",
+     113.44,
+     114.38
+    ],
+    [
+     "the",
+     114.38,
+     115.31
+    ],
+    [
+     "morning",
+     115.31,
+     116.25
+    ],
+    [
+     "read",
+     116.25,
+     120.0
+    ]
+   ],
+   "chord": "Csus"
+  },
+  {
+   "section": "bridge",
+   "rep": 1,
+   "text": "The pen runs out. I don't get up.",
+   "start": 120.0,
+   "end": 127.5,
+   "syllables": [
+    "The",
+    "pen",
+    "runs",
+    "out",
+    "I",
+    "don't",
+    "get",
+    "up"
+   ],
+   "words": [
+    [
+     "The",
+     120.0,
+     120.94
+    ],
+    [
+     "pen",
+     120.94,
+     121.88
+    ],
+    [
+     "runs",
+     121.88,
+     122.81
+    ],
+    [
+     "out",
+     122.81,
+     123.75
+    ],
+    [
+     "I",
+     123.75,
+     124.69
+    ],
+    [
+     "don't",
+     124.69,
+     125.62
+    ],
+    [
+     "get",
+     125.62,
+     126.56
+    ],
+    [
+     "up",
+     126.56,
+     127.5
+    ]
+   ],
+   "chord": "Db"
+  },
+  {
+   "section": "bridge",
+   "rep": 1,
+   "text": "I finish with the light.",
+   "start": 127.5,
+   "end": 135.0,
+   "syllables": [
+    "I",
+    "finish",
+    "with",
+    "the",
+    "light"
+   ],
+   "words": [
+    [
+     "I",
+     127.5,
+     128.44
+    ],
+    [
+     "finish",
+     128.44,
+     129.38
+    ],
+    [
+     "with",
+     129.38,
+     130.31
+    ],
+    [
+     "the",
+     130.31,
+     131.25
+    ],
+    [
+     "light",
+     131.25,
+     135.0
+    ]
+   ],
+   "chord": "Csus"
+  },
+  {
+   "section": "chorus",
+   "rep": 3,
+   "text": "All the quiet hours",
+   "start": 135.0,
+   "end": 142.5,
+   "syllables": [
+    "All",
+    "the",
+    "quiet",
+    "hours"
+   ],
+   "words": [
+    [
+     "All",
+     135.0,
+     135.94
+    ],
+    [
+     "the",
+     135.94,
+     136.88
+    ],
+    [
+     "quiet",
+     136.88,
+     137.81
+    ],
+    [
+     "hours",
+     137.81,
+     138.75
+    ]
+   ],
+   "chord": "Fm"
+  },
+  {
+   "section": "chorus",
+   "rep": 3,
+   "text": "all the words I kept",
+   "start": 142.5,
+   "end": 150.0,
+   "syllables": [
+    "all",
+    "the",
+    "words",
+    "I",
+    "kept"
+   ],
+   "words": [
+    [
+     "all",
+     142.5,
+     143.44
+    ],
+    [
+     "the",
+     143.44,
+     144.38
+    ],
+    [
+     "words",
+     144.38,
+     145.31
+    ],
+    [
+     "I",
+     145.31,
+     146.25
+    ],
+    [
+     "kept",
+     146.25,
+     150.0
+    ]
+   ],
+   "chord": "Csus"
+  },
+  {
+   "section": "chorus",
+   "rep": 3,
+   "text": "I leave them on the page",
+   "start": 150.0,
+   "end": 157.5,
+   "syllables": [
+    "I",
+    "leave",
+    "them",
+    "on",
+    "the",
+    "page"
+   ],
+   "words": [
+    [
+     "I",
+     150.0,
+     150.94
+    ],
+    [
+     "leave",
+     150.94,
+     151.88
+    ],
+    [
+     "them",
+     151.88,
+     152.81
+    ],
+    [
+     "on",
+     152.81,
+     153.75
+    ],
+    [
+     "the",
+     153.75,
+     154.69
+    ],
+    [
+     "page",
+     154.69,
+     157.5
+    ]
+   ],
+   "chord": "Ab"
+  },
+  {
+   "section": "chorus",
+   "rep": 3,
+   "text": "and let the morning read",
+   "start": 157.5,
+   "end": 165.0,
+   "syllables": [
+    "and",
+    "let",
+    "the",
+    "morning",
+    "read"
+   ],
+   "words": [
+    [
+     "and",
+     157.5,
+     158.44
+    ],
+    [
+     "let",
+     158.44,
+     159.38
+    ],
+    [
+     "the",
+     159.38,
+     160.31
+    ],
+    [
+     "morning",
+     160.31,
+     161.25
+    ],
+    [
+     "read",
+     161.25,
+     165.0
+    ]
+   ],
+   "chord": "Eb"
+  }
+ ]
+}

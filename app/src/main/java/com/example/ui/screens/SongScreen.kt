@@ -1,0 +1,204 @@
+package com.example.ui.screens
+
+import android.media.MediaPlayer
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.delay
+import org.json.JSONObject
+
+data class SungWord(val text: String, val startMs: Long, val endMs: Long)
+
+data class SungLine(val words: List<SungWord>) {
+    val startMs: Long get() = words.firstOrNull()?.startMs ?: 0L
+    val endMs: Long get() = words.lastOrNull()?.endMs ?: 0L
+    val text: String get() = words.joinToString(" ") { it.text }
+}
+
+fun loadSungLines(json: String): List<SungLine> {
+    val root = JSONObject(json)
+    val arr = root.optJSONArray("lines") ?: return emptyList()
+    val out = ArrayList<SungLine>(arr.length())
+    for (i in 0 until arr.length()) {
+        val o = arr.optJSONObject(i) ?: continue
+        val words = ArrayList<SungWord>()
+        val wa = o.optJSONArray("words")
+        if (wa != null) {
+            for (j in 0 until wa.length()) {
+                val w = wa.optJSONArray(j) ?: continue
+                val text = w.optString(0, "")
+                if (text.isBlank()) continue
+                words.add(
+                    SungWord(
+                        text = text,
+                        startMs = (w.optDouble(1, 0.0) * 1000.0).toLong(),
+                        endMs = (w.optDouble(2, 0.0) * 1000.0).toLong()
+                    )
+                )
+            }
+        }
+        if (words.isNotEmpty()) out.add(SungLine(words))
+    }
+    return out
+}
+
+fun activeLine(lines: List<SungLine>, positionMs: Long): Int {
+    if (lines.isEmpty()) return -1
+    for (i in lines.indices) {
+        if (positionMs >= lines[i].startMs && positionMs < lines[i].endMs) return i
+    }
+    var last = -1
+    for (i in lines.indices) if (positionMs >= lines[i].startMs) last = i
+    return last
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun SongScreen(onBack: () -> Unit) {
+    val context = LocalContext.current
+    val lines = remember {
+        val json = runCatching {
+            context.assets.open("quiet_hours_timings.json").bufferedReader().use { it.readText() }
+        }.getOrDefault("")
+        loadSungLines(json)
+    }
+    var player by remember { mutableStateOf<MediaPlayer?>(null) }
+    var isPlaying by remember { mutableStateOf(false) }
+    var positionMs by remember { mutableLongStateOf(0L) }
+    val listState = rememberLazyListState()
+    val active = activeLine(lines, positionMs)
+
+    DisposableEffect(Unit) {
+        val mp = MediaPlayer.create(context, com.example.R.raw.all_the_quiet_hours)
+        player = mp
+        mp?.setOnCompletionListener { isPlaying = false }
+        onDispose {
+            runCatching { mp?.release() }
+            player = null
+        }
+    }
+
+    LaunchedEffect(isPlaying) {
+        while (isPlaying) {
+            positionMs = runCatching { player?.currentPosition?.toLong() ?: 0L }.getOrDefault(0L)
+            delay(60)
+        }
+    }
+
+    LaunchedEffect(active) {
+        if (active >= 0) {
+            runCatching { listState.animateScrollToItem((active - 1).coerceAtLeast(0)) }
+        }
+    }
+
+    Box(modifier = Modifier.fillMaxSize().background(Color(0xFF07080C))) {
+        Column(modifier = Modifier.fillMaxSize().padding(horizontal = 22.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 4.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                TextButton(onClick = onBack) {
+                    Text("Back", color = Color(0xFF9CA3AF), fontSize = 13.sp)
+                }
+                Text(
+                    "ALL THE QUIET HOURS",
+                    color = Color(0xFF5B6472),
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Medium
+                )
+            }
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.weight(1f),
+                contentPadding = PaddingValues(top = 140.dp, bottom = 160.dp)
+            ) {
+                itemsIndexed(lines) { index, line ->
+                    val isActive = index == active
+                    val drift by animateFloatAsState(
+                        targetValue = if (isActive) 0f else -6f,
+                        animationSpec = tween(durationMillis = 260),
+                        label = "drift"
+                    )
+                    FlowRow(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .offset(y = drift.dp)
+                            .padding(vertical = if (isActive) 14.dp else 8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(7.dp),
+                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                    ) {
+                        line.words.forEach { word ->
+                            val sung = positionMs >= word.startMs
+                            val singing = positionMs >= word.startMs && positionMs < word.endMs
+                            val color = when {
+                                singing -> Color(0xFF7DD3FC)
+                                sung && isActive -> Color(0xFFE8EDF5).copy(alpha = 0.72f)
+                                isActive -> Color(0xFFE8EDF5).copy(alpha = 0.26f)
+                                else -> Color(0xFFE8EDF5).copy(alpha = 0.13f)
+                            }
+                            Text(
+                                text = word.text,
+                                color = color,
+                                fontSize = if (isActive) 23.sp else 18.sp,
+                                lineHeight = if (isActive) 26.sp else 22.sp,
+                                fontWeight = when {
+                                    singing -> FontWeight.Bold
+                                    isActive -> FontWeight.Medium
+                                    else -> FontWeight.Normal
+                                }
+                            )
+                        }
+                    }
+                }
+            }
+            Button(
+                onClick = {
+                    val mp = player ?: return@Button
+                    if (mp.isPlaying) {
+                        mp.pause()
+                        isPlaying = false
+                    } else {
+                        mp.start()
+                        isPlaying = true
+                    }
+                },
+                modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp)
+            ) {
+                Text(if (isPlaying) "Pause" else "Play")
+            }
+        }
+    }
+}
