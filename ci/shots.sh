@@ -338,7 +338,8 @@ set_lang() {
   # user. A root-owned shared_prefs directory makes every later prefs write
   # from the app fail, which used to bring the guide back on every launch.
   $ADB shell run-as $PKG mkdir -p shared_prefs >/dev/null 2>&1
-  $ADB shell run-as $PKG sh -c 'cat > shared_prefs/space_ocean_locale_prefs.xml' < /tmp/loc.xml >/dev/null 2>&1
+  $ADB push /tmp/loc.xml /data/local/tmp/loc.xml >/dev/null 2>&1
+  $ADB shell run-as $PKG sh -c 'cp /data/local/tmp/loc.xml shared_prefs/space_ocean_locale_prefs.xml && chmod 660 shared_prefs/space_ocean_locale_prefs.xml' >/dev/null 2>&1
   $ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
 }
 launch_test() { $ADB shell am force-stop $PKG; sleep 2; $ADB shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n $PKG/com.example.MainActivity --ez lampo_test_ads true >> $OUT/tour.log 2>&1; sleep 12; }
