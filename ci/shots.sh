@@ -26,6 +26,7 @@ publish() {
 }
 trap publish EXIT
 echo "STEP start"
+[ -n "$UNIT_TEST_LOG" ] && cp "$UNIT_TEST_LOG" $OUT/unit-test.log 2>/dev/null
 # Snapshot what the sweep needs: another gradle step can change the working tree
 # before this script starts, and the marker has to survive that.
 SWEEP_ON=0
