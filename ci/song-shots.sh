@@ -139,6 +139,18 @@ snap lw-00-idle
 check lw-title "long way home"
 tapExact "Play" 1
 for i in $(seq 1 8); do sleep 1; snap lw-$(printf %02d $i)-play; done
+
+for pair in "second-cup:the second cup:sc" "house-keeps:what the house keeps:hk"; do
+  SLUG=${pair%%:*}; REST=${pair#*:}; TITLE=${REST%%:*}; PFX=${REST##*:}
+  $ADB shell am force-stop $PKG; sleep 2
+  $ADB shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n $PKG/com.example.MainActivity --ez lampo_open_song true --es lampo_song $SLUG >> $OUT/tour.log 2>&1
+  sleep 8
+  dismiss_perm
+  snap $PFX-00-idle
+  check $PFX-title "$TITLE"
+  tapExact "Play" 1
+  for i in 1 2 3 4 5; do sleep 1; snap $PFX-$(printf %02d $i)-play; done
+done
 $ADB logcat -d -b crash > $OUT/crash.log 2>&1
 echo "STEP done"
 cd $GITHUB_WORKSPACE
