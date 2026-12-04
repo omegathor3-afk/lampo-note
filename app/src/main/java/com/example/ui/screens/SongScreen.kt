@@ -4,6 +4,10 @@ import android.media.MediaPlayer
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -32,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -154,12 +160,16 @@ fun SongScreen(onBack: () -> Unit) {
             ) {
                 itemsIndexed(lines) { index, line ->
                     val isActive = index == active
-                    val lineAlpha = when {
-                        isActive -> 1f
-                        index == active + 1 -> 0.10f
-                        index == active - 1 -> 0.06f
-                        else -> 0f
-                    }
+                    if (index < active - 1 || index > active + 1) return@itemsIndexed
+                    val lineFade by animateFloatAsState(
+                        targetValue = when {
+                            isActive -> 1f
+                            index == active + 1 -> 0.12f
+                            else -> 0f
+                        },
+                        animationSpec = tween(durationMillis = 200),
+                        label = "lineFade"
+                    )
                     val drift by animateFloatAsState(
                         targetValue = if (isActive) 0f else -6f,
                         animationSpec = tween(durationMillis = 260),
@@ -180,7 +190,7 @@ fun SongScreen(onBack: () -> Unit) {
                                 singing -> Color(0xFF7DD3FC)
                                 sung && isActive -> Color(0xFFE8EDF5).copy(alpha = 0.72f)
                                 isActive -> Color(0xFFE8EDF5).copy(alpha = 0.38f)
-                                else -> Color(0xFFE8EDF5).copy(alpha = 0.13f * lineAlpha)
+                                else -> Color(0xFFE8EDF5).copy(alpha = 0.13f * lineFade)
                             }
                             val breath by animateFloatAsState(
                                 targetValue = if (singing) 1.04f else 1f,
@@ -189,7 +199,7 @@ fun SongScreen(onBack: () -> Unit) {
                             )
                             Text(
                                 modifier = Modifier.graphicsLayer {
-                                    alpha = if (isActive) 1f else lineAlpha
+                                    alpha = if (isActive) 1f else lineFade
                                     scaleX = breath
                                     scaleY = breath
                                 },
@@ -207,23 +217,31 @@ fun SongScreen(onBack: () -> Unit) {
                     }
                 }
             }
-            TextButton(
-                onClick = {
-                    val mp = player ?: return@Button
-                    if (mp.isPlaying) {
-                        mp.pause()
-                        isPlaying = false
-                    } else {
-                        mp.start()
-                        isPlaying = true
-                    }
-                },
-                modifier = Modifier.align(Alignment.CenterHorizontally).padding(bottom = 28.dp)
+            val interaction = remember { MutableInteractionSource() }
+            val pressed by interaction.collectIsPressedAsState()
+            Box(
+                modifier = Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .padding(bottom = 30.dp)
+                    .size(52.dp)
+                    .clip(CircleShape)
+                    .background(Color(0xFF7DD3FC).copy(alpha = if (pressed) 0.22f else 0.07f))
+                    .clickable(interactionSource = interaction, indication = null) {
+                        val mp = player ?: return@clickable
+                        if (mp.isPlaying) {
+                            mp.pause()
+                            isPlaying = false
+                        } else {
+                            mp.start()
+                            isPlaying = true
+                        }
+                    },
+                contentAlignment = Alignment.Center
             ) {
                 Text(
-                    if (isPlaying) "Pause" else "Play",
-                    color = Color(0xFF6B7482),
-                    fontSize = 12.sp,
+                    if (isPlaying) "II" else ">",
+                    color = Color(0xFF8E99A8),
+                    fontSize = 14.sp,
                     fontWeight = FontWeight.Medium
                 )
             }
