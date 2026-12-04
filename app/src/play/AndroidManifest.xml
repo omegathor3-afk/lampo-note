@@ -5,10 +5,11 @@
     <uses-permission android:name="com.android.vending.BILLING" />
 
     <application>
-        <!-- Google AdMob App ID (keep in sync with AdMobConstants.ADMOB_APP_ID) -->
+        <!-- Google AdMob App ID. Google's test id while AdMobConstants ships
+             test unit ids; swap both together when the console ids are confirmed. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-9364958832360252~7356580871"/>
+            android:value="ca-app-pub-3940256099942544~3347511713"/>
 
         <!-- Optimize AdMob and delay app measurement initialization -->
         <meta-data
