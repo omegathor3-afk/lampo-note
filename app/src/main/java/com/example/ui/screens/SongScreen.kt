@@ -40,6 +40,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -164,7 +166,7 @@ fun SongScreen(onBack: () -> Unit) {
                     val lineFade by animateFloatAsState(
                         targetValue = when {
                             isActive -> 1f
-                            index == active + 1 -> 0.12f
+                            index == active + 1 -> 0.18f
                             else -> 0f
                         },
                         animationSpec = tween(durationMillis = 200),
@@ -225,6 +227,7 @@ fun SongScreen(onBack: () -> Unit) {
                     .padding(bottom = 30.dp)
                     .size(52.dp)
                     .clip(CircleShape)
+                    .semantics { contentDescription = if (isPlaying) "Pause" else "Play" }
                     .background(Color(0xFF7DD3FC).copy(alpha = if (pressed) 0.22f else 0.07f))
                     .clickable(interactionSource = interaction, indication = null) {
                         val mp = player ?: return@clickable
@@ -240,8 +243,8 @@ fun SongScreen(onBack: () -> Unit) {
             ) {
                 Text(
                     if (isPlaying) "II" else ">",
-                    color = Color(0xFF8E99A8),
-                    fontSize = 14.sp,
+                    color = Color(0xFFAAB3C0),
+                    fontSize = 16.sp,
                     fontWeight = FontWeight.Medium
                 )
             }
