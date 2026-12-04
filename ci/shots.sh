@@ -108,8 +108,8 @@ check en-no-scene "scene animation"
 back; sleep 1; back; sleep 1
 # Arabic pass
 printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><string name=\"preferred_language\">ar</string></map>" > /tmp/loc.xml
-$ADB shell pm clear $PKG >/dev/null 2>&1
 $ADB push /tmp/loc.xml /data/data/$PKG/shared_prefs/space_ocean_locale_prefs.xml >/dev/null 2>&1
+$ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
 launch_test
 open_video_sheet
 snap v-01-styles-ar
