@@ -34,7 +34,13 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --stacktrace
+        run: |
+          for i in 1 2 3; do
+            ./gradlew assembleDebug --stacktrace && exit 0
+            echo "gradle attempt $i failed, retrying in 20s"
+            sleep 20
+          done
+          exit 1
 
       - name: Enable KVM
         run: |
