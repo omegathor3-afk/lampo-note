@@ -199,7 +199,8 @@ abstract class AppDatabase : RoomDatabase() {
                     content = if (java.util.Locale.getDefault().language == "ar") "رجل يمشي ٣ خطوات ثم يقفز مرتين" else "The robot waves, then dances 3 times",
                     listId = ideasListId,
                     mood = "Inspired",
-                    tagsJson = """["Video"]"""
+                    tagsJson = """["Video"]""",
+                    stickersJson = """[{"id":"seed-teddy-1","stickerId":"cute_teddy","category":"Cute","xPercent":0.5,"yPercent":0.62,"scale":1.2,"rotation":0.0,"zIndex":0,"hasWhiteOutline":true,"outlineThickness":2.5,"hasShadow":true,"opacity":1.0}]"""
                 )
             )
         }

@@ -961,6 +961,8 @@ fun NoteEditorScreen(
                     onSelectSticker = { selectedStickerId = it },
                     onUpdateSticker = { updated ->
                         stickers = stickers.map { if (it.id == updated.id) updated else it }
+                    },
+                    onStickerGestureEnd = {
                         saveNote(stickersToSave = stickers)
                     },
                     onDeleteSticker = { stickerId ->
