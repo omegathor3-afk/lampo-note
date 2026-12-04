@@ -166,10 +166,12 @@ tapTabId() {
   y=$(tabY)
   echo "TABROW y=$y for id '$id'" >> $OUT/tour.log
   tapImplId "$id" inexact 3 && return 0
-  for dir in "900 400" "400 900"; do
+  # Controlled drags, not flings: a fling can overshoot the tab or be read as a
+  # sheet drag. Try both directions because RTL reverses the row.
+  for dir in "1000 120" "120 1000"; do
     set -- $dir
-    for i in $(seq 1 7); do
-      $ADB shell input swipe $1 "$y" $2 "$y"; sleep 1
+    for i in $(seq 1 5); do
+      $ADB shell input swipe $1 "$y" $2 "$y" 400; sleep 1
       tapImplId "$id" inexact 2 && return 0
     done
   done

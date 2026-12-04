@@ -90,6 +90,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -143,7 +145,7 @@ enum class ToolsSection(val labelEn: String, val labelAr: String) {
     fun getLabel(lang: AppLanguage): String = if (lang == AppLanguage.ARABIC) labelAr else labelEn
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 fun WriterToolsSheet(
     noteTitle: String = "",
@@ -245,7 +247,9 @@ fun WriterToolsSheet(
         sheetState = sheetState,
         containerColor = appTheme.surfaceColor,
         tonalElevation = 6.dp,
-        modifier = Modifier.testTag("writer_tools_sheet")
+        modifier = Modifier
+            .testTag("writer_tools_sheet")
+            .semantics { testTagsAsResourceId = true }
     ) {
         Column(
             modifier = Modifier
