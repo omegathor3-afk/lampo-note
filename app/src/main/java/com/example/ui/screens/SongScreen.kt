@@ -197,7 +197,9 @@ fun SongScreen(onBack: () -> Unit, song: Song = Songs.all.first()) {
                         horizontalArrangement = Arrangement.spacedBy(11.dp),
                         verticalArrangement = Arrangement.spacedBy(2.dp)
                     ) {
-                        line.words.forEach { word ->
+                        line.words.forEachIndexed { wi, word ->
+                            // the next line previews only its first three words, or not at all
+                            if (!isActive && (line.words.size < 3 || wi > 2)) return@forEachIndexed
                             val sung = positionMs >= word.startMs
                             val singing = positionMs >= word.startMs && positionMs < word.endMs
                             val color = when {
