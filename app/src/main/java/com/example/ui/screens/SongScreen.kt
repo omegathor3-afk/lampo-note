@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -155,6 +154,12 @@ fun SongScreen(onBack: () -> Unit) {
             ) {
                 itemsIndexed(lines) { index, line ->
                     val isActive = index == active
+                    val lineAlpha = when {
+                        isActive -> 1f
+                        index == active + 1 -> 0.10f
+                        index == active - 1 -> 0.06f
+                        else -> 0f
+                    }
                     val drift by animateFloatAsState(
                         targetValue = if (isActive) 0f else -6f,
                         animationSpec = tween(durationMillis = 260),
@@ -175,7 +180,7 @@ fun SongScreen(onBack: () -> Unit) {
                                 singing -> Color(0xFF7DD3FC)
                                 sung && isActive -> Color(0xFFE8EDF5).copy(alpha = 0.72f)
                                 isActive -> Color(0xFFE8EDF5).copy(alpha = 0.38f)
-                                else -> Color(0xFFE8EDF5).copy(alpha = 0.15f)
+                                else -> Color(0xFFE8EDF5).copy(alpha = 0.13f * lineAlpha)
                             }
                             val breath by animateFloatAsState(
                                 targetValue = if (singing) 1.04f else 1f,
@@ -184,6 +189,7 @@ fun SongScreen(onBack: () -> Unit) {
                             )
                             Text(
                                 modifier = Modifier.graphicsLayer {
+                                    alpha = if (isActive) 1f else lineAlpha
                                     scaleX = breath
                                     scaleY = breath
                                 },
@@ -201,7 +207,7 @@ fun SongScreen(onBack: () -> Unit) {
                     }
                 }
             }
-            Button(
+            TextButton(
                 onClick = {
                     val mp = player ?: return@Button
                     if (mp.isPlaying) {
@@ -212,9 +218,14 @@ fun SongScreen(onBack: () -> Unit) {
                         isPlaying = true
                     }
                 },
-                modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp)
+                modifier = Modifier.align(Alignment.CenterHorizontally).padding(bottom = 28.dp)
             ) {
-                Text(if (isPlaying) "Pause" else "Play")
+                Text(
+                    if (isPlaying) "Pause" else "Play",
+                    color = Color(0xFF6B7482),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium
+                )
             }
         }
     }
