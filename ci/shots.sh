@@ -1,4 +1,8 @@
 #!/bin/bash
+# Video-style proof tour: the three writing-based styles are present in both
+# languages and the removed Scene Animation style is gone.
+# Runs on the emulator from the shots workflow; all evidence lands in /tmp/shots
+# (uploaded as a run artifact) and /tmp/shots/tour.log.
 set +e
 PKG=com.aistudio.spaceocean.rvmpxq
 OUT=/tmp/shots; mkdir -p $OUT
@@ -21,10 +25,6 @@ sleep 5
 echo "STEP install"
 $ADB install -r app/build/outputs/apk/play/debug/*.apk
 $ADB root >/dev/null 2>&1; sleep 3
-$ADB shell pm clear $PKG >/dev/null 2>&1
-printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><string name=\"preferred_language\">en</string></map>" > /tmp/loc.xml
-$ADB shell mkdir -p /data/data/$PKG/shared_prefs
-$ADB push /tmp/loc.xml /data/data/$PKG/shared_prefs/space_ocean_locale_prefs.xml
 $ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
 dump() {
   rm -f /tmp/ui.xml
@@ -63,6 +63,60 @@ PY
 }
 tapText() { tapImpl "$1" inexact "${2:-3}"; }
 tapExact() { tapImpl "$1" exact "${2:-3}"; }
+# Vertical centre of the tools-sheet tab row, taken from whichever tab label is
+# currently on screen. RTL reverses the row, so swipes are tried in both
+# directions and the y is read from the dump instead of assumed.
+tabY() {
+  dump
+  python3 - <<'PY'
+import re, xml.etree.ElementTree as ET
+labels = ["الملصقات","الكتابة","مساعد الذكاء","الأجواء","التفاصيل","تصدير وقراءة","الفصول","السمات","الورق والخط","جلسة تركيز","فيديو القصة",
+          "Stickers","Writing","AI Muse","Atmosphere","Details","Export & Read","Chapters","Themes","Paper & Font","Focus Sprint","Video Story"]
+try:
+    root = ET.parse('/tmp/ui.xml').getroot()
+except Exception:
+    print(1086); raise SystemExit
+for node in root.iter('node'):
+    if (node.get('text') or '').strip() in labels:
+        b = [int(x) for x in re.findall(r'\d+', node.get('bounds', '[0,0][0,0]'))]
+        print((b[1] + b[3]) // 2); raise SystemExit
+print(1086)
+PY
+}
+tapTab() {
+  local label="$1" y dir
+  y=$(tabY)
+  echo "TABROW y=$y for '$label'" >> $OUT/tour.log
+  tapText "$label" 3 && return 0
+  for dir in "900 400" "400 900"; do
+    set -- $dir
+    for i in $(seq 1 7); do
+      $ADB shell input swipe $1 "$y" $2 "$y"; sleep 1
+      tapText "$label" 2 && return 0
+    done
+  done
+  return 1
+}
+# Every visible label, for the record and for debugging a failed tap.
+dumpTexts() {
+  dump
+  python3 - "$1" <<'PY'
+import sys, xml.etree.ElementTree as ET
+tag = sys.argv[1]
+seen = []
+try:
+    root = ET.parse('/tmp/ui.xml').getroot()
+    for node in root.iter('node'):
+        for attr in ('text', 'content-desc'):
+            v = (node.get(attr) or '').strip()
+            if v and v not in seen:
+                seen.append(v)
+except Exception:
+    pass
+with open('/tmp/shots/tour.log', 'a') as f:
+    f.write("TEXTS %s: %s\n" % (tag, " | ".join(seen)))
+PY
+}
 check() {
   dump
   python3 - "$1" "$2" <<'PY'
@@ -85,50 +139,64 @@ PY
 shot() { $ADB exec-out screencap -p > $OUT/$1.png; echo "SHOT $1" >> $OUT/tour.log; cp /tmp/ui.xml $OUT/ui-$1.xml 2>/dev/null; }
 snap() { dump; shot $1; }
 back() { $ADB shell input keyevent 4; sleep 2; }
+set_lang() {
+  printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><string name=\"preferred_language\">$1</string></map>" > /tmp/loc.xml
+  $ADB push /tmp/loc.xml /data/data/$PKG/shared_prefs/space_ocean_locale_prefs.xml >/dev/null 2>&1
+  $ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+}
 launch_test() { $ADB shell am force-stop $PKG; sleep 2; $ADB shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n $PKG/com.example.MainActivity --ez lampo_test_ads true >> $OUT/tour.log 2>&1; sleep 12; }
 
 echo "TOUR scene-removal" >> $OUT/tour.log
+# The seeded note keeps its English title in both languages (it is a DB seed),
+# so it is the same tap target either way.
 open_video_sheet() {
+  local tools="$1" tab="$2" card="$3"
   tapText "Video Demo" 5
-  tapText "Tools" 3
-  for k in 1 2 3 4 5 6; do
-    tapText "Video Story" 1 && break
-    $ADB shell input swipe 900 1086 400 1086; sleep 1
-  done
-  tapText "Generate" 5
+  tapText "$tools" 3
+  tapTab "$tab"
+  dumpTexts "video-tab-${4:-en}"
+  tapText "$card" 5
+  sleep 3
+  dumpTexts "video-sheet-${4:-en}"
 }
-# English pass
+
+# ---- English pass
+set_lang en
 launch_test
-open_video_sheet
+open_video_sheet "Tools" "Video Story" "Generate" en
 snap v-00-styles-en
 check en-typewriter "typewriter"
-check en-cinematic "cinematic"
-check en-cosmic "cosmic"
+check en-cinematic "cinematic scroll"
+check en-cosmic "cosmic glow"
 check en-no-scene "scene animation"
 back; sleep 1; back; sleep 1
-# Arabic pass
-printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><string name=\"preferred_language\">ar</string></map>" > /tmp/loc.xml
-$ADB push /tmp/loc.xml /data/data/$PKG/shared_prefs/space_ocean_locale_prefs.xml >/dev/null 2>&1
-$ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+
+# ---- Arabic pass
+set_lang ar
 launch_test
-open_video_sheet
+open_video_sheet "الأدوات" "فيديو القصة" "استوديو توليد" ar
 snap v-01-styles-ar
 check ar-typewriter "آلة كاتبة"
+check ar-scroll "تمرير سينمائي"
+check ar-cosmic "توهج كوني"
 check ar-no-scene "مشهد متحرك"
+
 $ADB logcat -d -b crash > $OUT/crash.log 2>&1
-echo "STEP done"
-cd $GITHUB_WORKSPACE
+echo "STEP done" >> $OUT/tour.log
+
+cd "$GITHUB_WORKSPACE"
 git config user.name "ci"; git config user.email "ci@example.com"
-# Push results with plumbing only: never check out an orphan here, the build
-# outputs in this workspace are still needed by the upload/release steps.
+# Publish the evidence to a results branch with plumbing only: never check out
+# an orphan here, the build outputs in this workspace are still needed by the
+# upload/release steps. Entries go through a file so mktree gets a clean list.
 BRANCH=scene-removal-out
-ENTRIES=""
+: > /tmp/entries.txt
 for f in $OUT/*; do
   [ -f "$f" ] || continue
   H=$(git hash-object -w "$f")
-  ENTRIES="$ENTRIES$(printf '100644 blob %s\t%s\n' "$H" "$(basename "$f")"))"
+  printf '100644 blob %s\t%s\n' "$H" "$(basename "$f")" >> /tmp/entries.txt
 done
-TREE=$(printf '%b' "$ENTRIES" | git mktree)
-COMMIT=$(git commit-tree "$TREE" -m shots)
+TREE=$(git mktree < /tmp/entries.txt)
+COMMIT=$(git commit-tree "$TREE" -m "scene style shots")
 git update-ref refs/heads/$BRANCH "$COMMIT"
-git push -f origin $BRANCH > $OUT/push.log 2>&1
+git push -f origin "$BRANCH" > $OUT/push.log 2>&1
