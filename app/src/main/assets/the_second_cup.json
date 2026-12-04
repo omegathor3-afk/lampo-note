@@ -1,0 +1,919 @@
+{
+ "title": "The Second Cup",
+ "bpm": 60,
+ "key": "D minor",
+ "lines": [
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "I fill the kettle up for two",
+   "start": 0.0,
+   "end": 8.0,
+   "syllables": [
+    "I",
+    "fill",
+    "the",
+    "kettle",
+    "up",
+    "for",
+    "two"
+   ],
+   "words": [
+    [
+     "I",
+     0.0,
+     1.0
+    ],
+    [
+     "fill",
+     1.0,
+     2.0
+    ],
+    [
+     "the",
+     2.0,
+     3.0
+    ],
+    [
+     "kettle",
+     3.0,
+     4.0
+    ],
+    [
+     "up",
+     4.0,
+     5.0
+    ],
+    [
+     "for",
+     5.0,
+     6.0
+    ],
+    [
+     "two",
+     6.0,
+     8.0
+    ]
+   ],
+   "chord": "i"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "take one cup down from the shelf",
+   "start": 8.0,
+   "end": 16.0,
+   "syllables": [
+    "take",
+    "one",
+    "cup",
+    "down",
+    "from",
+    "the",
+    "shelf"
+   ],
+   "words": [
+    [
+     "take",
+     8.0,
+     9.0
+    ],
+    [
+     "one",
+     9.0,
+     10.0
+    ],
+    [
+     "cup",
+     10.0,
+     11.0
+    ],
+    [
+     "down",
+     11.0,
+     12.0
+    ],
+    [
+     "from",
+     12.0,
+     13.0
+    ],
+    [
+     "the",
+     13.0,
+     14.0
+    ],
+    [
+     "shelf",
+     14.0,
+     16.0
+    ]
+   ],
+   "chord": "iv"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "the chipped one stays at the back",
+   "start": 16.0,
+   "end": 24.0,
+   "syllables": [
+    "the",
+    "chipped",
+    "one",
+    "stays",
+    "at",
+    "the",
+    "back"
+   ],
+   "words": [
+    [
+     "the",
+     16.0,
+     17.0
+    ],
+    [
+     "chipped",
+     17.0,
+     18.0
+    ],
+    [
+     "one",
+     18.0,
+     19.0
+    ],
+    [
+     "stays",
+     19.0,
+     20.0
+    ],
+    [
+     "at",
+     20.0,
+     21.0
+    ],
+    [
+     "the",
+     21.0,
+     22.0
+    ],
+    [
+     "back",
+     22.0,
+     24.0
+    ]
+   ],
+   "chord": "VI"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "where it's been since you went",
+   "start": 24.0,
+   "end": 32.0,
+   "syllables": [
+    "where",
+    "it's",
+    "been",
+    "since",
+    "you",
+    "went"
+   ],
+   "words": [
+    [
+     "where",
+     24.0,
+     25.0
+    ],
+    [
+     "it's",
+     25.0,
+     26.0
+    ],
+    [
+     "been",
+     26.0,
+     27.0
+    ],
+    [
+     "since",
+     27.0,
+     28.0
+    ],
+    [
+     "you",
+     28.0,
+     29.0
+    ],
+    [
+     "went",
+     29.0,
+     32.0
+    ]
+   ],
+   "chord": "VIIsus"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "The radio is on too low",
+   "start": 32.0,
+   "end": 40.0,
+   "syllables": [
+    "The",
+    "radio",
+    "is",
+    "on",
+    "too",
+    "low"
+   ],
+   "words": [
+    [
+     "The",
+     32.0,
+     33.0
+    ],
+    [
+     "radio",
+     33.0,
+     34.0
+    ],
+    [
+     "is",
+     34.0,
+     35.0
+    ],
+    [
+     "on",
+     35.0,
+     36.0
+    ],
+    [
+     "too",
+     36.0,
+     37.0
+    ],
+    [
+     "low",
+     37.0,
+     40.0
+    ]
+   ],
+   "chord": "i"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "a voice I don't quite catch",
+   "start": 40.0,
+   "end": 48.0,
+   "syllables": [
+    "a",
+    "voice",
+    "I",
+    "don't",
+    "quite",
+    "catch"
+   ],
+   "words": [
+    [
+     "a",
+     40.0,
+     41.0
+    ],
+    [
+     "voice",
+     41.0,
+     42.0
+    ],
+    [
+     "I",
+     42.0,
+     43.0
+    ],
+    [
+     "don't",
+     43.0,
+     44.0
+    ],
+    [
+     "quite",
+     44.0,
+     45.0
+    ],
+    [
+     "catch",
+     45.0,
+     48.0
+    ]
+   ],
+   "chord": "iv"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "the window holds the morning traffic",
+   "start": 48.0,
+   "end": 56.0,
+   "syllables": [
+    "the",
+    "window",
+    "holds",
+    "the",
+    "morning",
+    "traffic"
+   ],
+   "words": [
+    [
+     "the",
+     48.0,
+     49.0
+    ],
+    [
+     "window",
+     49.0,
+     50.0
+    ],
+    [
+     "holds",
+     50.0,
+     51.0
+    ],
+    [
+     "the",
+     51.0,
+     52.0
+    ],
+    [
+     "morning",
+     52.0,
+     53.0
+    ],
+    [
+     "traffic",
+     53.0,
+     56.0
+    ]
+   ],
+   "chord": "VI"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "and lets the cold come in",
+   "start": 56.0,
+   "end": 64.0,
+   "syllables": [
+    "and",
+    "lets",
+    "the",
+    "cold",
+    "come",
+    "in"
+   ],
+   "words": [
+    [
+     "and",
+     56.0,
+     57.0
+    ],
+    [
+     "lets",
+     57.0,
+     58.0
+    ],
+    [
+     "the",
+     58.0,
+     59.0
+    ],
+    [
+     "cold",
+     59.0,
+     60.0
+    ],
+    [
+     "come",
+     60.0,
+     61.0
+    ],
+    [
+     "in",
+     61.0,
+     64.0
+    ]
+   ],
+   "chord": "VIIsus"
+  },
+  {
+   "section": "chorus",
+   "rep": 1,
+   "text": "I keep on making two of everything",
+   "start": 64.0,
+   "end": 72.0,
+   "syllables": [
+    "I",
+    "keep",
+    "on",
+    "making",
+    "two",
+    "of",
+    "everything"
+   ],
+   "words": [
+    [
+     "I",
+     64.0,
+     65.0
+    ],
+    [
+     "keep",
+     65.0,
+     66.0
+    ],
+    [
+     "on",
+     66.0,
+     67.0
+    ],
+    [
+     "making",
+     67.0,
+     68.0
+    ],
+    [
+     "two",
+     68.0,
+     69.0
+    ],
+    [
+     "of",
+     69.0,
+     70.0
+    ],
+    [
+     "everything",
+     70.0,
+     72.0
+    ]
+   ],
+   "chord": "III"
+  },
+  {
+   "section": "chorus",
+   "rep": 1,
+   "text": "and pouring one away",
+   "start": 72.0,
+   "end": 80.0,
+   "syllables": [
+    "and",
+    "pouring",
+    "one",
+    "away"
+   ],
+   "words": [
+    [
+     "and",
+     72.0,
+     73.0
+    ],
+    [
+     "pouring",
+     73.0,
+     74.0
+    ],
+    [
+     "one",
+     74.0,
+     75.0
+    ],
+    [
+     "away",
+     75.0,
+     76.0
+    ]
+   ],
+   "chord": "v"
+  },
+  {
+   "section": "chorus",
+   "rep": 1,
+   "text": "the second cup is how I say",
+   "start": 80.0,
+   "end": 88.0,
+   "syllables": [
+    "the",
+    "second",
+    "cup",
+    "is",
+    "how",
+    "I",
+    "say"
+   ],
+   "words": [
+    [
+     "the",
+     80.0,
+     81.0
+    ],
+    [
+     "second",
+     81.0,
+     82.0
+    ],
+    [
+     "cup",
+     82.0,
+     83.0
+    ],
+    [
+     "is",
+     83.0,
+     84.0
+    ],
+    [
+     "how",
+     84.0,
+     85.0
+    ],
+    [
+     "I",
+     85.0,
+     86.0
+    ],
+    [
+     "say",
+     86.0,
+     88.0
+    ]
+   ],
+   "chord": "i"
+  },
+  {
+   "section": "chorus",
+   "rep": 1,
+   "text": "that I still count you in",
+   "start": 88.0,
+   "end": 96.0,
+   "syllables": [
+    "that",
+    "I",
+    "still",
+    "count",
+    "you",
+    "in"
+   ],
+   "words": [
+    [
+     "that",
+     88.0,
+     89.0
+    ],
+    [
+     "I",
+     89.0,
+     90.0
+    ],
+    [
+     "still",
+     90.0,
+     91.0
+    ],
+    [
+     "count",
+     91.0,
+     92.0
+    ],
+    [
+     "you",
+     92.0,
+     93.0
+    ],
+    [
+     "in",
+     93.0,
+     96.0
+    ]
+   ],
+   "chord": "VIIsus"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "You'd say the kettle's too full",
+   "start": 96.0,
+   "end": 104.0,
+   "syllables": [
+    "You'd",
+    "say",
+    "the",
+    "kettle's",
+    "too",
+    "full"
+   ],
+   "words": [
+    [
+     "You'd",
+     96.0,
+     97.0
+    ],
+    [
+     "say",
+     97.0,
+     98.0
+    ],
+    [
+     "the",
+     98.0,
+     99.0
+    ],
+    [
+     "kettle's",
+     99.0,
+     100.0
+    ],
+    [
+     "too",
+     100.0,
+     101.0
+    ],
+    [
+     "full",
+     101.0,
+     104.0
+    ]
+   ],
+   "chord": "i"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "you'd have said I always do",
+   "start": 104.0,
+   "end": 112.0,
+   "syllables": [
+    "you'd",
+    "have",
+    "said",
+    "I",
+    "always",
+    "do"
+   ],
+   "words": [
+    [
+     "you'd",
+     104.0,
+     105.0
+    ],
+    [
+     "have",
+     105.0,
+     106.0
+    ],
+    [
+     "said",
+     106.0,
+     107.0
+    ],
+    [
+     "I",
+     107.0,
+     108.0
+    ],
+    [
+     "always",
+     108.0,
+     109.0
+    ],
+    [
+     "do",
+     109.0,
+     112.0
+    ]
+   ],
+   "chord": "iv"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "so I fill it to the line you drew",
+   "start": 112.0,
+   "end": 120.0,
+   "syllables": [
+    "so",
+    "I",
+    "fill",
+    "it",
+    "to",
+    "the",
+    "line",
+    "you",
+    "drew"
+   ],
+   "words": [
+    [
+     "so",
+     112.0,
+     113.0
+    ],
+    [
+     "I",
+     113.0,
+     114.0
+    ],
+    [
+     "fill",
+     114.0,
+     115.0
+    ],
+    [
+     "it",
+     115.0,
+     116.0
+    ],
+    [
+     "to",
+     116.0,
+     117.0
+    ],
+    [
+     "the",
+     117.0,
+     118.0
+    ],
+    [
+     "line",
+     118.0,
+     119.0
+    ],
+    [
+     "you",
+     119.0,
+     120.0
+    ],
+    [
+     "drew",
+     120.0,
+     121.0
+    ]
+   ],
+   "chord": "VI"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "and stand here while it boils",
+   "start": 120.0,
+   "end": 128.0,
+   "syllables": [
+    "and",
+    "stand",
+    "here",
+    "while",
+    "it",
+    "boils"
+   ],
+   "words": [
+    [
+     "and",
+     120.0,
+     121.0
+    ],
+    [
+     "stand",
+     121.0,
+     122.0
+    ],
+    [
+     "here",
+     122.0,
+     123.0
+    ],
+    [
+     "while",
+     123.0,
+     124.0
+    ],
+    [
+     "it",
+     124.0,
+     125.0
+    ],
+    [
+     "boils",
+     125.0,
+     128.0
+    ]
+   ],
+   "chord": "VIIsus"
+  },
+  {
+   "section": "bridge",
+   "rep": 0,
+   "text": "The steam clears. The window fogs.",
+   "start": 128.0,
+   "end": 136.0,
+   "syllables": [
+    "The",
+    "steam",
+    "clears",
+    "The",
+    "window",
+    "fogs"
+   ],
+   "words": [
+    [
+     "The",
+     128.0,
+     129.0
+    ],
+    [
+     "steam",
+     129.0,
+     130.0
+    ],
+    [
+     "clears",
+     130.0,
+     131.0
+    ],
+    [
+     "The",
+     131.0,
+     132.0
+    ],
+    [
+     "window",
+     132.0,
+     133.0
+    ],
+    [
+     "fogs",
+     133.0,
+     136.0
+    ]
+   ],
+   "chord": "VI"
+  },
+  {
+   "section": "bridge",
+   "rep": 0,
+   "text": "I write your name and wipe it off.",
+   "start": 136.0,
+   "end": 144.0,
+   "syllables": [
+    "I",
+    "write",
+    "your",
+    "name",
+    "and",
+    "wipe",
+    "it",
+    "off"
+   ],
+   "words": [
+    [
+     "I",
+     136.0,
+     137.0
+    ],
+    [
+     "write",
+     137.0,
+     138.0
+    ],
+    [
+     "your",
+     138.0,
+     139.0
+    ],
+    [
+     "name",
+     139.0,
+     140.0
+    ],
+    [
+     "and",
+     140.0,
+     141.0
+    ],
+    [
+     "wipe",
+     141.0,
+     142.0
+    ],
+    [
+     "it",
+     142.0,
+     143.0
+    ],
+    [
+     "off",
+     143.0,
+     144.0
+    ]
+   ],
+   "chord": "VIIsus"
+  }
+ ]
+}

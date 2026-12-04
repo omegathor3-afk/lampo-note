@@ -1,0 +1,985 @@
+{
+ "title": "The Long Way Home",
+ "bpm": 68,
+ "key": "A minor",
+ "lines": [
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "The bus goes past and I let it go",
+   "start": 0.0,
+   "end": 7.06,
+   "syllables": [
+    "The",
+    "bus",
+    "goes",
+    "past",
+    "and",
+    "I",
+    "let",
+    "it",
+    "go"
+   ],
+   "words": [
+    [
+     "The",
+     0.0,
+     0.88
+    ],
+    [
+     "bus",
+     0.88,
+     1.76
+    ],
+    [
+     "goes",
+     1.76,
+     2.65
+    ],
+    [
+     "past",
+     2.65,
+     3.53
+    ],
+    [
+     "and",
+     3.53,
+     4.41
+    ],
+    [
+     "I",
+     4.41,
+     5.29
+    ],
+    [
+     "let",
+     5.29,
+     6.18
+    ],
+    [
+     "it",
+     6.18,
+     7.06
+    ],
+    [
+     "go",
+     7.06,
+     7.94
+    ]
+   ],
+   "chord": "i"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "wet kerb, one shutter down",
+   "start": 7.06,
+   "end": 14.12,
+   "syllables": [
+    "wet",
+    "kerb",
+    "one",
+    "shutter",
+    "down"
+   ],
+   "words": [
+    [
+     "wet",
+     7.06,
+     7.94
+    ],
+    [
+     "kerb",
+     7.94,
+     8.82
+    ],
+    [
+     "one",
+     8.82,
+     9.71
+    ],
+    [
+     "shutter",
+     9.71,
+     10.59
+    ],
+    [
+     "down",
+     10.59,
+     14.12
+    ]
+   ],
+   "chord": "iv"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "a dog behind a gate knows me",
+   "start": 14.12,
+   "end": 21.18,
+   "syllables": [
+    "a",
+    "dog",
+    "behind",
+    "a",
+    "gate",
+    "knows",
+    "me"
+   ],
+   "words": [
+    [
+     "a",
+     14.12,
+     15.0
+    ],
+    [
+     "dog",
+     15.0,
+     15.88
+    ],
+    [
+     "behind",
+     15.88,
+     16.76
+    ],
+    [
+     "a",
+     16.76,
+     17.65
+    ],
+    [
+     "gate",
+     17.65,
+     18.53
+    ],
+    [
+     "knows",
+     18.53,
+     19.41
+    ],
+    [
+     "me",
+     19.41,
+     21.18
+    ]
+   ],
+   "chord": "VI"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "and does not bother getting up",
+   "start": 21.18,
+   "end": 28.24,
+   "syllables": [
+    "and",
+    "does",
+    "not",
+    "bother",
+    "getting",
+    "up"
+   ],
+   "words": [
+    [
+     "and",
+     21.18,
+     22.06
+    ],
+    [
+     "does",
+     22.06,
+     22.94
+    ],
+    [
+     "not",
+     22.94,
+     23.82
+    ],
+    [
+     "bother",
+     23.82,
+     24.71
+    ],
+    [
+     "getting",
+     24.71,
+     25.59
+    ],
+    [
+     "up",
+     25.59,
+     28.24
+    ]
+   ],
+   "chord": "VIIsus"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "I count streetlights to the turn",
+   "start": 28.24,
+   "end": 35.29,
+   "syllables": [
+    "I",
+    "count",
+    "streetlights",
+    "to",
+    "the",
+    "turn"
+   ],
+   "words": [
+    [
+     "I",
+     28.24,
+     29.12
+    ],
+    [
+     "count",
+     29.12,
+     30.0
+    ],
+    [
+     "streetlights",
+     30.0,
+     30.88
+    ],
+    [
+     "to",
+     30.88,
+     31.76
+    ],
+    [
+     "the",
+     31.76,
+     32.65
+    ],
+    [
+     "turn",
+     32.65,
+     35.29
+    ]
+   ],
+   "chord": "i"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "eleven, then the one that's out",
+   "start": 35.29,
+   "end": 42.35,
+   "syllables": [
+    "eleven",
+    "then",
+    "the",
+    "one",
+    "that's",
+    "out"
+   ],
+   "words": [
+    [
+     "eleven",
+     35.29,
+     36.18
+    ],
+    [
+     "then",
+     36.18,
+     37.06
+    ],
+    [
+     "the",
+     37.06,
+     37.94
+    ],
+    [
+     "one",
+     37.94,
+     38.82
+    ],
+    [
+     "that's",
+     38.82,
+     39.71
+    ],
+    [
+     "out",
+     39.71,
+     42.35
+    ]
+   ],
+   "chord": "iv"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "the chip shop sign still saying open",
+   "start": 42.35,
+   "end": 49.41,
+   "syllables": [
+    "the",
+    "chip",
+    "shop",
+    "sign",
+    "still",
+    "saying",
+    "open"
+   ],
+   "words": [
+    [
+     "the",
+     42.35,
+     43.24
+    ],
+    [
+     "chip",
+     43.24,
+     44.12
+    ],
+    [
+     "shop",
+     44.12,
+     45.0
+    ],
+    [
+     "sign",
+     45.0,
+     45.88
+    ],
+    [
+     "still",
+     45.88,
+     46.76
+    ],
+    [
+     "saying",
+     46.76,
+     47.65
+    ],
+    [
+     "open",
+     47.65,
+     49.41
+    ]
+   ],
+   "chord": "VI"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "to nobody, at half past ten",
+   "start": 49.41,
+   "end": 56.47,
+   "syllables": [
+    "to",
+    "nobody",
+    "at",
+    "half",
+    "past",
+    "ten"
+   ],
+   "words": [
+    [
+     "to",
+     49.41,
+     50.29
+    ],
+    [
+     "nobody",
+     50.29,
+     51.18
+    ],
+    [
+     "at",
+     51.18,
+     52.06
+    ],
+    [
+     "half",
+     52.06,
+     52.94
+    ],
+    [
+     "past",
+     52.94,
+     53.82
+    ],
+    [
+     "ten",
+     53.82,
+     56.47
+    ]
+   ],
+   "chord": "VIIsus"
+  },
+  {
+   "section": "chorus",
+   "rep": 1,
+   "text": "I'm not walking off the day",
+   "start": 56.47,
+   "end": 63.53,
+   "syllables": [
+    "I'm",
+    "not",
+    "walking",
+    "off",
+    "the",
+    "day"
+   ],
+   "words": [
+    [
+     "I'm",
+     56.47,
+     57.35
+    ],
+    [
+     "not",
+     57.35,
+     58.24
+    ],
+    [
+     "walking",
+     58.24,
+     59.12
+    ],
+    [
+     "off",
+     59.12,
+     60.0
+    ],
+    [
+     "the",
+     60.0,
+     60.88
+    ],
+    [
+     "day",
+     60.88,
+     63.53
+    ]
+   ],
+   "chord": "III"
+  },
+  {
+   "section": "chorus",
+   "rep": 1,
+   "text": "I'm walking off the way it ended",
+   "start": 63.53,
+   "end": 70.59,
+   "syllables": [
+    "I'm",
+    "walking",
+    "off",
+    "the",
+    "way",
+    "it",
+    "ended"
+   ],
+   "words": [
+    [
+     "I'm",
+     63.53,
+     64.41
+    ],
+    [
+     "walking",
+     64.41,
+     65.29
+    ],
+    [
+     "off",
+     65.29,
+     66.18
+    ],
+    [
+     "the",
+     66.18,
+     67.06
+    ],
+    [
+     "way",
+     67.06,
+     67.94
+    ],
+    [
+     "it",
+     67.94,
+     68.82
+    ],
+    [
+     "ended",
+     68.82,
+     70.59
+    ]
+   ],
+   "chord": "v"
+  },
+  {
+   "section": "chorus",
+   "rep": 1,
+   "text": "nothing in my hands to bring you",
+   "start": 70.59,
+   "end": 77.65,
+   "syllables": [
+    "nothing",
+    "in",
+    "my",
+    "hands",
+    "to",
+    "bring",
+    "you"
+   ],
+   "words": [
+    [
+     "nothing",
+     70.59,
+     71.47
+    ],
+    [
+     "in",
+     71.47,
+     72.35
+    ],
+    [
+     "my",
+     72.35,
+     73.24
+    ],
+    [
+     "hands",
+     73.24,
+     74.12
+    ],
+    [
+     "to",
+     74.12,
+     75.0
+    ],
+    [
+     "bring",
+     75.0,
+     75.88
+    ],
+    [
+     "you",
+     75.88,
+     77.65
+    ]
+   ],
+   "chord": "i"
+  },
+  {
+   "section": "chorus",
+   "rep": 1,
+   "text": "so I take the long way home",
+   "start": 77.65,
+   "end": 84.71,
+   "syllables": [
+    "so",
+    "I",
+    "take",
+    "the",
+    "long",
+    "way",
+    "home"
+   ],
+   "words": [
+    [
+     "so",
+     77.65,
+     78.53
+    ],
+    [
+     "I",
+     78.53,
+     79.41
+    ],
+    [
+     "take",
+     79.41,
+     80.29
+    ],
+    [
+     "the",
+     80.29,
+     81.18
+    ],
+    [
+     "long",
+     81.18,
+     82.06
+    ],
+    [
+     "way",
+     82.06,
+     82.94
+    ],
+    [
+     "home",
+     82.94,
+     84.71
+    ]
+   ],
+   "chord": "VIIsus"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "you'll be at the table with the lamp",
+   "start": 84.71,
+   "end": 91.76,
+   "syllables": [
+    "you'll",
+    "be",
+    "at",
+    "the",
+    "table",
+    "with",
+    "the",
+    "lamp"
+   ],
+   "words": [
+    [
+     "you'll",
+     84.71,
+     85.59
+    ],
+    [
+     "be",
+     85.59,
+     86.47
+    ],
+    [
+     "at",
+     86.47,
+     87.35
+    ],
+    [
+     "the",
+     87.35,
+     88.24
+    ],
+    [
+     "table",
+     88.24,
+     89.12
+    ],
+    [
+     "with",
+     89.12,
+     90.0
+    ],
+    [
+     "the",
+     90.0,
+     90.88
+    ],
+    [
+     "lamp",
+     90.88,
+     91.76
+    ]
+   ],
+   "chord": "i"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "you ask how it went and I say fine",
+   "start": 91.76,
+   "end": 98.82,
+   "syllables": [
+    "you",
+    "ask",
+    "how",
+    "it",
+    "went",
+    "and",
+    "I",
+    "say",
+    "fine"
+   ],
+   "words": [
+    [
+     "you",
+     91.76,
+     92.65
+    ],
+    [
+     "ask",
+     92.65,
+     93.53
+    ],
+    [
+     "how",
+     93.53,
+     94.41
+    ],
+    [
+     "it",
+     94.41,
+     95.29
+    ],
+    [
+     "went",
+     95.29,
+     96.18
+    ],
+    [
+     "and",
+     96.18,
+     97.06
+    ],
+    [
+     "I",
+     97.06,
+     97.94
+    ],
+    [
+     "say",
+     97.94,
+     98.82
+    ],
+    [
+     "fine",
+     98.82,
+     99.71
+    ]
+   ],
+   "chord": "iv"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "and mean the walk, the dog, the rain",
+   "start": 98.82,
+   "end": 105.88,
+   "syllables": [
+    "and",
+    "mean",
+    "the",
+    "walk",
+    "the",
+    "dog",
+    "the",
+    "rain"
+   ],
+   "words": [
+    [
+     "and",
+     98.82,
+     99.71
+    ],
+    [
+     "mean",
+     99.71,
+     100.59
+    ],
+    [
+     "the",
+     100.59,
+     101.47
+    ],
+    [
+     "walk",
+     101.47,
+     102.35
+    ],
+    [
+     "the",
+     102.35,
+     103.24
+    ],
+    [
+     "dog",
+     103.24,
+     104.12
+    ],
+    [
+     "the",
+     104.12,
+     105.0
+    ],
+    [
+     "rain",
+     105.0,
+     105.88
+    ]
+   ],
+   "chord": "VI"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "and not the part I'm walking off",
+   "start": 105.88,
+   "end": 112.94,
+   "syllables": [
+    "and",
+    "not",
+    "the",
+    "part",
+    "I'm",
+    "walking",
+    "off"
+   ],
+   "words": [
+    [
+     "and",
+     105.88,
+     106.76
+    ],
+    [
+     "not",
+     106.76,
+     107.65
+    ],
+    [
+     "the",
+     107.65,
+     108.53
+    ],
+    [
+     "part",
+     108.53,
+     109.41
+    ],
+    [
+     "I'm",
+     109.41,
+     110.29
+    ],
+    [
+     "walking",
+     110.29,
+     111.18
+    ],
+    [
+     "off",
+     111.18,
+     112.94
+    ]
+   ],
+   "chord": "VIIsus"
+  },
+  {
+   "section": "bridge",
+   "rep": 0,
+   "text": "The key is cold. The stair is dark.",
+   "start": 112.94,
+   "end": 120.0,
+   "syllables": [
+    "The",
+    "key",
+    "is",
+    "cold",
+    "The",
+    "stair",
+    "is",
+    "dark"
+   ],
+   "words": [
+    [
+     "The",
+     112.94,
+     113.82
+    ],
+    [
+     "key",
+     113.82,
+     114.71
+    ],
+    [
+     "is",
+     114.71,
+     115.59
+    ],
+    [
+     "cold",
+     115.59,
+     116.47
+    ],
+    [
+     "The",
+     116.47,
+     117.35
+    ],
+    [
+     "stair",
+     117.35,
+     118.24
+    ],
+    [
+     "is",
+     118.24,
+     119.12
+    ],
+    [
+     "dark",
+     119.12,
+     120.0
+    ]
+   ],
+   "chord": "VI"
+  },
+  {
+   "section": "bridge",
+   "rep": 0,
+   "text": "I put my hand flat on the door.",
+   "start": 120.0,
+   "end": 127.06,
+   "syllables": [
+    "I",
+    "put",
+    "my",
+    "hand",
+    "flat",
+    "on",
+    "the",
+    "door"
+   ],
+   "words": [
+    [
+     "I",
+     120.0,
+     120.88
+    ],
+    [
+     "put",
+     120.88,
+     121.76
+    ],
+    [
+     "my",
+     121.76,
+     122.65
+    ],
+    [
+     "hand",
+     122.65,
+     123.53
+    ],
+    [
+     "flat",
+     123.53,
+     124.41
+    ],
+    [
+     "on",
+     124.41,
+     125.29
+    ],
+    [
+     "the",
+     125.29,
+     126.18
+    ],
+    [
+     "door",
+     126.18,
+     127.06
+    ]
+   ],
+   "chord": "VIIsus"
+  }
+ ]
+}

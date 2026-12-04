@@ -34,7 +34,7 @@ sealed class AppScreen {
     object Home : AppScreen()
     data class Editor(val noteId: Long, val listId: Long) : AppScreen()
     data class Reader(val noteId: Long) : AppScreen()
-    object Song : AppScreen()
+    data class Song(val songId: String) : AppScreen()
 }
 
 class MainActivity : ComponentActivity() {
@@ -46,6 +46,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         com.example.monetization.AdMobConstants.testAds = intent?.getBooleanExtra("lampo_test_ads", false) == true
         val openSong = intent?.getBooleanExtra("lampo_open_song", false) == true
+        val openSongId = intent?.getStringExtra("lampo_song") ?: "quiet-hours"
         current = this
         enableEdgeToEdge()
 
@@ -85,7 +86,7 @@ class MainActivity : ComponentActivity() {
             var highContrast by remember { mutableStateOf(false) }
             var lowPowerMode by remember { mutableStateOf(false) }
             var currentScreen by remember {
-                mutableStateOf<AppScreen>(if (openSong) AppScreen.Song else AppScreen.Home)
+                mutableStateOf<AppScreen>(if (openSong) AppScreen.Song(openSongId) else AppScreen.Home)
             }
 
             ProvideAppLanguage {
@@ -110,7 +111,10 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                         is AppScreen.Song -> {
-                            SongScreen(onBack = { currentScreen = AppScreen.Home })
+                            SongScreen(
+                                onBack = { currentScreen = AppScreen.Home },
+                                song = com.example.ui.screens.Songs.byId(screen.songId)
+                            )
                         }
                         is AppScreen.Editor -> {
                             BackHandler {

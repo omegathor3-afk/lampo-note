@@ -1,0 +1,967 @@
+{
+ "title": "What the House Keeps",
+ "bpm": 66,
+ "key": "E minor",
+ "lines": [
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "The hall light's out since March",
+   "start": 0.0,
+   "end": 7.27,
+   "syllables": [
+    "The",
+    "hall",
+    "light's",
+    "out",
+    "since",
+    "March"
+   ],
+   "words": [
+    [
+     "The",
+     0.0,
+     0.91
+    ],
+    [
+     "hall",
+     0.91,
+     1.82
+    ],
+    [
+     "light's",
+     1.82,
+     2.73
+    ],
+    [
+     "out",
+     2.73,
+     3.64
+    ],
+    [
+     "since",
+     3.64,
+     4.55
+    ],
+    [
+     "March",
+     4.55,
+     7.27
+    ]
+   ],
+   "chord": "i"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "I carry the bulb around in my coat",
+   "start": 7.27,
+   "end": 14.55,
+   "syllables": [
+    "I",
+    "carry",
+    "the",
+    "bulb",
+    "around",
+    "in",
+    "my",
+    "coat"
+   ],
+   "words": [
+    [
+     "I",
+     7.27,
+     8.18
+    ],
+    [
+     "carry",
+     8.18,
+     9.09
+    ],
+    [
+     "the",
+     9.09,
+     10.0
+    ],
+    [
+     "bulb",
+     10.0,
+     10.91
+    ],
+    [
+     "around",
+     10.91,
+     11.82
+    ],
+    [
+     "in",
+     11.82,
+     12.73
+    ],
+    [
+     "my",
+     12.73,
+     13.64
+    ],
+    [
+     "coat",
+     13.64,
+     14.55
+    ]
+   ],
+   "chord": "iv"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "as if the fitting might appear",
+   "start": 14.55,
+   "end": 21.82,
+   "syllables": [
+    "as",
+    "if",
+    "the",
+    "fitting",
+    "might",
+    "appear"
+   ],
+   "words": [
+    [
+     "as",
+     14.55,
+     15.45
+    ],
+    [
+     "if",
+     15.45,
+     16.36
+    ],
+    [
+     "the",
+     16.36,
+     17.27
+    ],
+    [
+     "fitting",
+     17.27,
+     18.18
+    ],
+    [
+     "might",
+     18.18,
+     19.09
+    ],
+    [
+     "appear",
+     19.09,
+     21.82
+    ]
+   ],
+   "chord": "VI"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "in some room I haven't been in",
+   "start": 21.82,
+   "end": 29.09,
+   "syllables": [
+    "in",
+    "some",
+    "room",
+    "I",
+    "haven't",
+    "been",
+    "in"
+   ],
+   "words": [
+    [
+     "in",
+     21.82,
+     22.73
+    ],
+    [
+     "some",
+     22.73,
+     23.64
+    ],
+    [
+     "room",
+     23.64,
+     24.55
+    ],
+    [
+     "I",
+     24.55,
+     25.45
+    ],
+    [
+     "haven't",
+     25.45,
+     26.36
+    ],
+    [
+     "been",
+     26.36,
+     27.27
+    ],
+    [
+     "in",
+     27.27,
+     29.09
+    ]
+   ],
+   "chord": "VIIsus"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "The boiler ticks like it's thinking",
+   "start": 29.09,
+   "end": 36.36,
+   "syllables": [
+    "The",
+    "boiler",
+    "ticks",
+    "like",
+    "it's",
+    "thinking"
+   ],
+   "words": [
+    [
+     "The",
+     29.09,
+     30.0
+    ],
+    [
+     "boiler",
+     30.0,
+     30.91
+    ],
+    [
+     "ticks",
+     30.91,
+     31.82
+    ],
+    [
+     "like",
+     31.82,
+     32.73
+    ],
+    [
+     "it's",
+     32.73,
+     33.64
+    ],
+    [
+     "thinking",
+     33.64,
+     36.36
+    ]
+   ],
+   "chord": "i"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "the tap in the yard runs brown",
+   "start": 36.36,
+   "end": 43.64,
+   "syllables": [
+    "the",
+    "tap",
+    "in",
+    "the",
+    "yard",
+    "runs",
+    "brown"
+   ],
+   "words": [
+    [
+     "the",
+     36.36,
+     37.27
+    ],
+    [
+     "tap",
+     37.27,
+     38.18
+    ],
+    [
+     "in",
+     38.18,
+     39.09
+    ],
+    [
+     "the",
+     39.09,
+     40.0
+    ],
+    [
+     "yard",
+     40.0,
+     40.91
+    ],
+    [
+     "runs",
+     40.91,
+     41.82
+    ],
+    [
+     "brown",
+     41.82,
+     43.64
+    ]
+   ],
+   "chord": "iv"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "the good chair is where she left it",
+   "start": 43.64,
+   "end": 50.91,
+   "syllables": [
+    "the",
+    "good",
+    "chair",
+    "is",
+    "where",
+    "she",
+    "left",
+    "it"
+   ],
+   "words": [
+    [
+     "the",
+     43.64,
+     44.55
+    ],
+    [
+     "good",
+     44.55,
+     45.45
+    ],
+    [
+     "chair",
+     45.45,
+     46.36
+    ],
+    [
+     "is",
+     46.36,
+     47.27
+    ],
+    [
+     "where",
+     47.27,
+     48.18
+    ],
+    [
+     "she",
+     48.18,
+     49.09
+    ],
+    [
+     "left",
+     49.09,
+     50.0
+    ],
+    [
+     "it",
+     50.0,
+     50.91
+    ]
+   ],
+   "chord": "VI"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "and nobody sits in it",
+   "start": 50.91,
+   "end": 58.18,
+   "syllables": [
+    "and",
+    "nobody",
+    "sits",
+    "in",
+    "it"
+   ],
+   "words": [
+    [
+     "and",
+     50.91,
+     51.82
+    ],
+    [
+     "nobody",
+     51.82,
+     52.73
+    ],
+    [
+     "sits",
+     52.73,
+     53.64
+    ],
+    [
+     "in",
+     53.64,
+     54.55
+    ],
+    [
+     "it",
+     54.55,
+     58.18
+    ]
+   ],
+   "chord": "VIIsus"
+  },
+  {
+   "section": "chorus",
+   "rep": 1,
+   "text": "Nothing in this house is broken",
+   "start": 58.18,
+   "end": 65.45,
+   "syllables": [
+    "Nothing",
+    "in",
+    "this",
+    "house",
+    "is",
+    "broken"
+   ],
+   "words": [
+    [
+     "Nothing",
+     58.18,
+     59.09
+    ],
+    [
+     "in",
+     59.09,
+     60.0
+    ],
+    [
+     "this",
+     60.0,
+     60.91
+    ],
+    [
+     "house",
+     60.91,
+     61.82
+    ],
+    [
+     "is",
+     61.82,
+     62.73
+    ],
+    [
+     "broken",
+     62.73,
+     65.45
+    ]
+   ],
+   "chord": "III"
+  },
+  {
+   "section": "chorus",
+   "rep": 1,
+   "text": "it just keeps what it was given",
+   "start": 65.45,
+   "end": 72.73,
+   "syllables": [
+    "it",
+    "just",
+    "keeps",
+    "what",
+    "it",
+    "was",
+    "given"
+   ],
+   "words": [
+    [
+     "it",
+     65.45,
+     66.36
+    ],
+    [
+     "just",
+     66.36,
+     67.27
+    ],
+    [
+     "keeps",
+     67.27,
+     68.18
+    ],
+    [
+     "what",
+     68.18,
+     69.09
+    ],
+    [
+     "it",
+     69.09,
+     70.0
+    ],
+    [
+     "was",
+     70.0,
+     70.91
+    ],
+    [
+     "given",
+     70.91,
+     72.73
+    ]
+   ],
+   "chord": "v"
+  },
+  {
+   "section": "chorus",
+   "rep": 1,
+   "text": "a coat, a bulb, a chair, a name",
+   "start": 72.73,
+   "end": 80.0,
+   "syllables": [
+    "a",
+    "coat",
+    "a",
+    "bulb",
+    "a",
+    "chair",
+    "a",
+    "name"
+   ],
+   "words": [
+    [
+     "a",
+     72.73,
+     73.64
+    ],
+    [
+     "coat",
+     73.64,
+     74.55
+    ],
+    [
+     "a",
+     74.55,
+     75.45
+    ],
+    [
+     "bulb",
+     75.45,
+     76.36
+    ],
+    [
+     "a",
+     76.36,
+     77.27
+    ],
+    [
+     "chair",
+     77.27,
+     78.18
+    ],
+    [
+     "a",
+     78.18,
+     79.09
+    ],
+    [
+     "name",
+     79.09,
+     80.0
+    ]
+   ],
+   "chord": "i"
+  },
+  {
+   "section": "chorus",
+   "rep": 1,
+   "text": "and me, not fixing any of it",
+   "start": 80.0,
+   "end": 87.27,
+   "syllables": [
+    "and",
+    "me",
+    "not",
+    "fixing",
+    "any",
+    "of",
+    "it"
+   ],
+   "words": [
+    [
+     "and",
+     80.0,
+     80.91
+    ],
+    [
+     "me",
+     80.91,
+     81.82
+    ],
+    [
+     "not",
+     81.82,
+     82.73
+    ],
+    [
+     "fixing",
+     82.73,
+     83.64
+    ],
+    [
+     "any",
+     83.64,
+     84.55
+    ],
+    [
+     "of",
+     84.55,
+     85.45
+    ],
+    [
+     "it",
+     85.45,
+     87.27
+    ]
+   ],
+   "chord": "VIIsus"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "I said I'd sort it all in spring",
+   "start": 87.27,
+   "end": 94.55,
+   "syllables": [
+    "I",
+    "said",
+    "I'd",
+    "sort",
+    "it",
+    "all",
+    "in",
+    "spring"
+   ],
+   "words": [
+    [
+     "I",
+     87.27,
+     88.18
+    ],
+    [
+     "said",
+     88.18,
+     89.09
+    ],
+    [
+     "I'd",
+     89.09,
+     90.0
+    ],
+    [
+     "sort",
+     90.0,
+     90.91
+    ],
+    [
+     "it",
+     90.91,
+     91.82
+    ],
+    [
+     "all",
+     91.82,
+     92.73
+    ],
+    [
+     "in",
+     92.73,
+     93.64
+    ],
+    [
+     "spring",
+     93.64,
+     94.55
+    ]
+   ],
+   "chord": "i"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "I said that in another spring",
+   "start": 94.55,
+   "end": 101.82,
+   "syllables": [
+    "I",
+    "said",
+    "that",
+    "in",
+    "another",
+    "spring"
+   ],
+   "words": [
+    [
+     "I",
+     94.55,
+     95.45
+    ],
+    [
+     "said",
+     95.45,
+     96.36
+    ],
+    [
+     "that",
+     96.36,
+     97.27
+    ],
+    [
+     "in",
+     97.27,
+     98.18
+    ],
+    [
+     "another",
+     98.18,
+     99.09
+    ],
+    [
+     "spring",
+     99.09,
+     101.82
+    ]
+   ],
+   "chord": "iv"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "light stays out, the tap stays on",
+   "start": 101.82,
+   "end": 109.09,
+   "syllables": [
+    "light",
+    "stays",
+    "out",
+    "the",
+    "tap",
+    "stays",
+    "on"
+   ],
+   "words": [
+    [
+     "light",
+     101.82,
+     102.73
+    ],
+    [
+     "stays",
+     102.73,
+     103.64
+    ],
+    [
+     "out",
+     103.64,
+     104.55
+    ],
+    [
+     "the",
+     104.55,
+     105.45
+    ],
+    [
+     "tap",
+     105.45,
+     106.36
+    ],
+    [
+     "stays",
+     106.36,
+     107.27
+    ],
+    [
+     "on",
+     107.27,
+     109.09
+    ]
+   ],
+   "chord": "VI"
+  },
+  {
+   "section": "verse",
+   "rep": 0,
+   "text": "and nobody comes in to mind",
+   "start": 109.09,
+   "end": 116.36,
+   "syllables": [
+    "and",
+    "nobody",
+    "comes",
+    "in",
+    "to",
+    "mind"
+   ],
+   "words": [
+    [
+     "and",
+     109.09,
+     110.0
+    ],
+    [
+     "nobody",
+     110.0,
+     110.91
+    ],
+    [
+     "comes",
+     110.91,
+     111.82
+    ],
+    [
+     "in",
+     111.82,
+     112.73
+    ],
+    [
+     "to",
+     112.73,
+     113.64
+    ],
+    [
+     "mind",
+     113.64,
+     116.36
+    ]
+   ],
+   "chord": "VIIsus"
+  },
+  {
+   "section": "bridge",
+   "rep": 0,
+   "text": "I put the bulb back in my coat.",
+   "start": 116.36,
+   "end": 123.64,
+   "syllables": [
+    "I",
+    "put",
+    "the",
+    "bulb",
+    "back",
+    "in",
+    "my",
+    "coat"
+   ],
+   "words": [
+    [
+     "I",
+     116.36,
+     117.27
+    ],
+    [
+     "put",
+     117.27,
+     118.18
+    ],
+    [
+     "the",
+     118.18,
+     119.09
+    ],
+    [
+     "bulb",
+     119.09,
+     120.0
+    ],
+    [
+     "back",
+     120.0,
+     120.91
+    ],
+    [
+     "in",
+     120.91,
+     121.82
+    ],
+    [
+     "my",
+     121.82,
+     122.73
+    ],
+    [
+     "coat",
+     122.73,
+     123.64
+    ]
+   ],
+   "chord": "VI"
+  },
+  {
+   "section": "bridge",
+   "rep": 0,
+   "text": "I turn the key. The hall stays dark.",
+   "start": 123.64,
+   "end": 130.91,
+   "syllables": [
+    "I",
+    "turn",
+    "the",
+    "key",
+    "The",
+    "hall",
+    "stays",
+    "dark"
+   ],
+   "words": [
+    [
+     "I",
+     123.64,
+     124.55
+    ],
+    [
+     "turn",
+     124.55,
+     125.45
+    ],
+    [
+     "the",
+     125.45,
+     126.36
+    ],
+    [
+     "key",
+     126.36,
+     127.27
+    ],
+    [
+     "The",
+     127.27,
+     128.18
+    ],
+    [
+     "hall",
+     128.18,
+     129.09
+    ],
+    [
+     "stays",
+     129.09,
+     130.0
+    ],
+    [
+     "dark",
+     130.0,
+     130.91
+    ]
+   ],
+   "chord": "VIIsus"
+  }
+ ]
+}

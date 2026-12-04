@@ -131,6 +131,14 @@ for i in $(seq 1 13); do
   snap s-$(printf %02d $i)-play
 done
 check s-play-words "past three"
+$ADB shell am force-stop $PKG; sleep 2
+$ADB shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n $PKG/com.example.MainActivity --ez lampo_open_song true --es lampo_song long-way-home >> $OUT/tour.log 2>&1
+sleep 8
+dismiss_perm
+snap lw-00-idle
+check lw-title "long way home"
+tapExact "Play" 1
+for i in $(seq 1 8); do sleep 1; snap lw-$(printf %02d $i)-play; done
 $ADB logcat -d -b crash > $OUT/crash.log 2>&1
 echo "STEP done"
 cd $GITHUB_WORKSPACE

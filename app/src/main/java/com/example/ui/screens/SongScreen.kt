@@ -48,6 +48,18 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import org.json.JSONObject
 
+data class Song(val id: String, val title: String, val rawRes: Int, val asset: String)
+
+object Songs {
+    val all = listOf(
+        Song("quiet-hours", "All the Quiet Hours", com.example.R.raw.all_the_quiet_hours, "quiet_hours_timings.json"),
+        Song("long-way-home", "The Long Way Home", com.example.R.raw.the_long_way_home, "the_long_way_home.json"),
+        Song("second-cup", "The Second Cup", com.example.R.raw.the_second_cup, "the_second_cup.json"),
+        Song("house-keeps", "What the House Keeps", com.example.R.raw.what_the_house_keeps, "what_the_house_keeps.json")
+    )
+    fun byId(id: String): Song = all.firstOrNull { it.id == id } ?: all.first()
+}
+
 data class SungWord(val text: String, val startMs: Long, val endMs: Long)
 
 data class SungLine(val words: List<SungWord>) {
@@ -95,11 +107,11 @@ fun activeLine(lines: List<SungLine>, positionMs: Long): Int {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun SongScreen(onBack: () -> Unit) {
+fun SongScreen(onBack: () -> Unit, song: Song = Songs.all.first()) {
     val context = LocalContext.current
-    val lines = remember {
+    val lines = remember(song.id) {
         val json = runCatching {
-            context.assets.open("quiet_hours_timings.json").bufferedReader().use { it.readText() }
+            context.assets.open(song.asset).bufferedReader().use { it.readText() }
         }.getOrDefault("")
         loadSungLines(json)
     }
@@ -109,8 +121,8 @@ fun SongScreen(onBack: () -> Unit) {
     val listState = rememberLazyListState()
     val active = activeLine(lines, positionMs)
 
-    DisposableEffect(Unit) {
-        val mp = MediaPlayer.create(context, com.example.R.raw.all_the_quiet_hours)
+    DisposableEffect(song.id) {
+        val mp = MediaPlayer.create(context, song.rawRes)
         player = mp
         mp?.setOnCompletionListener { isPlaying = false }
         onDispose {
@@ -149,7 +161,7 @@ fun SongScreen(onBack: () -> Unit) {
                     Text("Back", color = Color(0xFF9CA3AF), fontSize = 13.sp)
                 }
                 Text(
-                    "ALL THE QUIET HOURS",
+                    song.title.uppercase(),
                     color = Color(0xFF5B6472),
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Medium
