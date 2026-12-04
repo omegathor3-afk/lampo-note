@@ -334,7 +334,11 @@ snap() { dump; shot $1; }
 back() { $ADB shell input keyevent 4; sleep 2; }
 set_lang() {
   printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><string name=\"preferred_language\">$1</string></map>" > /tmp/loc.xml
-  $ADB push /tmp/loc.xml /data/data/$PKG/shared_prefs/space_ocean_locale_prefs.xml >/dev/null 2>&1
+  # Write through run-as so the file and its directory stay owned by the app
+  # user. A root-owned shared_prefs directory makes every later prefs write
+  # from the app fail, which used to bring the guide back on every launch.
+  $ADB shell run-as $PKG mkdir -p shared_prefs >/dev/null 2>&1
+  $ADB shell run-as $PKG sh -c 'cat > shared_prefs/space_ocean_locale_prefs.xml' < /tmp/loc.xml >/dev/null 2>&1
   $ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
 }
 launch_test() { $ADB shell am force-stop $PKG; sleep 2; $ADB shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n $PKG/com.example.MainActivity --ez lampo_test_ads true >> $OUT/tour.log 2>&1; sleep 12; }
@@ -456,6 +460,30 @@ open_video_sheet ar
 prove_styles ar "آلة كاتبة" "تمرير سينمائي" "توهج كوني" "مشهد متحرك"
 back; sleep 1; back; sleep 1
 prove_companion ar
+
+# ---- Alternate launcher icon: the original activity must stay, one alias on
+prove_icon() {
+  launch_test
+  tapImplId "btn_settings" inexact 3
+  sleep 2
+  tapImplId "card_settings_app_icon" inexact 3
+  sleep 2
+  snap "icon-picker"
+  tapImplId "icon_choice_moon" inexact 3
+  sleep 3
+  $ADB shell dumpsys package $PKG | grep -E 'IconMoon|IconWave|IconStar' | head -6 >> $OUT/tour.log 2>&1
+  $ADB shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER $PKG >> $OUT/tour.log 2>&1
+  # leave the device on the original icon
+  tapImplId "btn_settings" inexact 3
+  sleep 2
+  tapImplId "card_settings_app_icon" inexact 3
+  sleep 2
+  tapImplId "icon_choice_default" inexact 3
+  sleep 2
+  $ADB shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER $PKG >> $OUT/tour.log 2>&1
+}
+
+prove_icon
 
 # ---- German / Spanish / French / Japanese passes (i18n audit proof)
 # The video sheet and its style names are routed through AppStrings in every

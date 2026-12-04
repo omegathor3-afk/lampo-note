@@ -35,7 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ui.AppLanguage
 import com.example.ui.LocalAppLanguage
-import com.example.ui.LocalAppTheme
+import com.example.ui.theme.LocalAppTheme
 import com.example.ui.theme.AppTheme
 
 private data class IconStrings(
