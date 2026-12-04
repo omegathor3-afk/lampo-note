@@ -7,7 +7,26 @@ set +e
 PKG=com.aistudio.spaceocean.rvmpxq
 OUT=/tmp/shots; mkdir -p $OUT
 exec > $OUT/script.log 2>&1
+publish() {
+  # Always publish whatever evidence exists, even if the tour died early.
+  cd "$GITHUB_WORKSPACE" || return 0
+  git config user.name "ci"; git config user.email "ci@example.com"
+  echo "STEP publish" >> $OUT/script.log
+  BRANCH=scene-removal-out
+  : > /tmp/entries.txt
+  for f in $OUT/*; do
+    [ -f "$f" ] || continue
+    H=$(git hash-object -w "$f") || continue
+    printf '100644 blob %s\t%s\n' "$H" "$(basename "$f")" >> /tmp/entries.txt
+  done
+  TREE=$(git mktree < /tmp/entries.txt) || return 0
+  COMMIT=$(git commit-tree "$TREE" -m "scene style shots") || return 0
+  git update-ref refs/heads/$BRANCH "$COMMIT"
+  git push -f origin "$BRANCH" > $OUT/push.log 2>&1
+}
+trap publish EXIT
 echo "STEP start"
+
 sudo apt-get install -y libpulse0 libnss3 libxkbfile1 libgl1 >/dev/null 2>&1
 echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
 sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
@@ -247,20 +266,3 @@ prove_styles ar "آلة كاتبة" "تمرير سينمائي" "توهج كون
 
 $ADB logcat -d -b crash > $OUT/crash.log 2>&1
 echo "STEP done" >> $OUT/tour.log
-
-cd "$GITHUB_WORKSPACE"
-git config user.name "ci"; git config user.email "ci@example.com"
-# Publish the evidence to a results branch with plumbing only: never check out
-# an orphan here, the build outputs in this workspace are still needed by the
-# upload/release steps. Entries go through a file so mktree gets a clean list.
-BRANCH=scene-removal-out
-: > /tmp/entries.txt
-for f in $OUT/*; do
-  [ -f "$f" ] || continue
-  H=$(git hash-object -w "$f")
-  printf '100644 blob %s\t%s\n' "$H" "$(basename "$f")" >> /tmp/entries.txt
-done
-TREE=$(git mktree < /tmp/entries.txt)
-COMMIT=$(git commit-tree "$TREE" -m "scene style shots")
-git update-ref refs/heads/$BRANCH "$COMMIT"
-git push -f origin "$BRANCH" > $OUT/push.log 2>&1
