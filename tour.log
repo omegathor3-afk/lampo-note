@@ -1,0 +1,11 @@
+TOUR sticker-drag
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity (has extras) }
+TAP Scene Demo -> 263 1660
+SHOT s-00-note-open
+STICKER-BEFORE: 473 1544
+SHOT s-01-after-drag1
+STICKER-AFTER-1: 735 1894 (expected +300 +400)
+DRAG1-RESULT: dx=262 dy=350 -> PASS
+STICKER-AFTER-2: 484 1559 (expected back near 473 1544)
+DRAG2-RESULT: dx=11 dy=15 -> PASS
+SHOT s-02-after-drag2
