@@ -153,16 +153,5 @@ for pair in "second-cup:the second cup:sc" "house-keeps:what the house keeps:hk"
 done
 $ADB logcat -d -b crash > $OUT/crash.log 2>&1
 echo "STEP done"
-cd $GITHUB_WORKSPACE
-git config user.name "ci"; git config user.email "ci@example.com"
-BRANCH=song-tier-out
-ENTRIES=""
-for f in $OUT/*; do
-  [ -f "$f" ] || continue
-  H=$(git hash-object -w "$f")
-  ENTRIES="$ENTRIES$(printf '100644 blob %s\t%s\n' "$H" "$(basename "$f")"))"
-done
-TREE=$(printf '%b' "$ENTRIES" | git mktree)
-COMMIT=$(git commit-tree "$TREE" -m shots)
-git update-ref refs/heads/$BRANCH "$COMMIT"
-git push -f origin $BRANCH > $OUT/push.log 2>&1
+echo "shots kept in $OUT for the upload step"
+exit 0
