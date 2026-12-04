@@ -401,7 +401,9 @@ fun VideoGeneratorSheet(
                         shape = RoundedCornerShape(10.dp),
                         color = if (selected) appTheme.accentColor.copy(alpha = 0.22f) else appTheme.cardColor,
                         border = BorderStroke(1.dp, if (selected) appTheme.accentColor else appTheme.cardBorderColor),
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("style_${style.name.lowercase()}")
                     ) {
                         Text(
                             text = label,

@@ -28,6 +28,10 @@ import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.NoteEditorScreen
 import com.example.ui.screens.ReaderScreen
 import com.example.ui.theme.SpaceOceanTheme
+import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.Box
 
 sealed class AppScreen {
     object Home : AppScreen()
@@ -40,6 +44,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var audioEngine: CosmicAudioEngine
     private lateinit var readerSpeaker: ReaderSpeakerEngine
 
+    @androidx.compose.ui.ExperimentalComposeUiApi
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         com.example.monetization.AdMobConstants.testAds = intent?.getBooleanExtra("lampo_test_ads", false) == true
@@ -85,6 +90,10 @@ class MainActivity : ComponentActivity() {
 
             ProvideAppLanguage {
                 SpaceOceanTheme(highContrast = highContrast) {
+                    // Compose testTags are exposed to uiautomator as resource-ids so
+                    // automated tours and accessibility tooling can address a widget by
+                    // its stable id instead of by a label that changes per language.
+                    Box(modifier = Modifier.semantics { testTagsAsResourceId = true }) {
                     when (val screen = currentScreen) {
                         is AppScreen.Home -> {
                             HomeScreen(
@@ -137,6 +146,7 @@ class MainActivity : ComponentActivity() {
                                 }
                             )
                         }
+                    }
                     }
                 }
             }

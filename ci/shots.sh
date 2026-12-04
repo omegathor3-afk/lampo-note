@@ -97,6 +97,66 @@ tapTab() {
   done
   return 1
 }
+# Address a widget by its stable Compose testTag (exposed to uiautomator as
+# resource-id), so the same tap works in every language.
+tapImplId() {
+  dump
+  local coords
+  coords=$(python3 - "$1" "$2" <<'PY'
+import sys, re, xml.etree.ElementTree as ET
+needle = sys.argv[1]; exact = sys.argv[2] == 'exact'
+try:
+    root = ET.parse('/tmp/ui.xml').getroot()
+except Exception:
+    print(''); raise SystemExit
+for node in root.iter('node'):
+    rid = (node.get('resource-id') or '')
+    hit = (rid == needle) if exact else (needle in rid)
+    if hit:
+        b = [int(x) for x in re.findall(r'\d+', node.get('bounds', '[0,0][0,0]'))]
+        print((b[0] + b[2]) // 2, (b[1] + b[3]) // 2)
+        raise SystemExit
+print('')
+PY
+)
+  if [ -z "$coords" ]; then echo "MISS-ID $1" >> $OUT/tour.log; return 1; fi
+  echo "TAP-ID $1 -> $coords" >> $OUT/tour.log
+  $ADB shell input tap $coords
+  sleep ${3:-3}
+}
+checkId() {
+  dump
+  python3 - "$1" "$2" <<'PY'
+import sys, xml.etree.ElementTree as ET
+label, needle = sys.argv[1], sys.argv[2]
+present = False
+try:
+    root = ET.parse('/tmp/ui.xml').getroot()
+    for node in root.iter('node'):
+        if needle in (node.get('resource-id') or ''):
+            present = True; break
+except Exception:
+    pass
+with open('/tmp/shots/tour.log', 'a') as f:
+    f.write(f"CHECK-ID {label}: {'PRESENT' if present else 'ABSENT'}\n")
+PY
+}
+# Swipe the tab row until the tab id is on screen, then tap it.
+tapTabId() {
+  local id="$1" y dir
+  y=$(tabY)
+  echo "TABROW y=$y for id '$id'" >> $OUT/tour.log
+  tapImplId "$id" inexact 3 && return 0
+  for dir in "900 400" "400 900"; do
+    set -- $dir
+    for i in $(seq 1 7); do
+      $ADB shell input swipe $1 "$y" $2 "$y"; sleep 1
+      tapImplId "$id" inexact 2 && return 0
+    done
+  done
+  return 1
+}
+
 # Every visible label, for the record and for debugging a failed tap.
 dumpTexts() {
   dump
@@ -147,39 +207,43 @@ set_lang() {
 launch_test() { $ADB shell am force-stop $PKG; sleep 2; $ADB shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n $PKG/com.example.MainActivity --ez lampo_test_ads true >> $OUT/tour.log 2>&1; sleep 12; }
 
 echo "TOUR scene-removal" >> $OUT/tour.log
-# The seeded note keeps its English title in both languages (it is a DB seed),
-# so it is the same tap target either way.
+# The note is a database seed, so its title is the same string in every language.
+# Everything after that is addressed by testTag, never by label.
 open_video_sheet() {
-  local tools="$1" tab="$2" card="$3"
+  local tag="$1"
   tapText "Video Demo" 5
-  tapText "$tools" 3
-  tapTab "$tab"
-  dumpTexts "video-tab-${4:-en}"
-  tapText "$card" 5
+  tapImplId "btn_writer_tools" inexact 3
+  tapTabId "tab_tools_video"
+  dumpTexts "video-tab-$tag"
+  tapImplId "card_tools_video_generator" inexact 5
   sleep 3
-  dumpTexts "video-sheet-${4:-en}"
+  dumpTexts "video-sheet-$tag"
+}
+prove_styles() {
+  local tag="$1"
+  snap "v-$tag"
+  checkId "$tag-typewriter" "style_typewriter"
+  checkId "$tag-scroll" "style_cinematic_scroll"
+  checkId "$tag-cosmic" "style_cosmic_glow"
+  checkId "$tag-no-scene" "style_scene"
+  check "$tag-typewriter-text" "$2"
+  check "$tag-scroll-text" "$3"
+  check "$tag-cosmic-text" "$4"
+  check "$tag-no-scene-text" "$5"
 }
 
 # ---- English pass
 set_lang en
 launch_test
-open_video_sheet "Tools" "Video Story" "Generate" en
-snap v-00-styles-en
-check en-typewriter "typewriter"
-check en-cinematic "cinematic scroll"
-check en-cosmic "cosmic glow"
-check en-no-scene "scene animation"
+open_video_sheet en
+prove_styles en "typewriter" "cinematic scroll" "cosmic glow" "scene animation"
 back; sleep 1; back; sleep 1
 
 # ---- Arabic pass
 set_lang ar
 launch_test
-open_video_sheet "الأدوات" "فيديو القصة" "استوديو توليد" ar
-snap v-01-styles-ar
-check ar-typewriter "آلة كاتبة"
-check ar-scroll "تمرير سينمائي"
-check ar-cosmic "توهج كوني"
-check ar-no-scene "مشهد متحرك"
+open_video_sheet ar
+prove_styles ar "آلة كاتبة" "تمرير سينمائي" "توهج كوني" "مشهد متحرك"
 
 $ADB logcat -d -b crash > $OUT/crash.log 2>&1
 echo "STEP done" >> $OUT/tour.log
