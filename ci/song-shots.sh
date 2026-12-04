@@ -116,6 +116,23 @@ dismiss_perm() {
   $ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
 }
 
+log_texts() {
+  dump
+  python3 - <<'PY2' >> $OUT/tour.log 2>&1
+import xml.etree.ElementTree as ET
+try:
+    root=ET.parse('/tmp/ui.xml').getroot()
+except Exception:
+    print('TEXTS none'); raise SystemExit
+seen=[]
+for n in root.iter('node'):
+    for a in ('text','content-desc'):
+        v=(n.get(a) or '').strip()
+        if v and v not in seen: seen.append(v)
+print('TEXTS ' + ' | '.join(seen[:40]))
+PY2
+}
+
 echo "TOUR song" >> $OUT/tour.log
 $ADB shell am force-stop $PKG; sleep 2
 $ADB shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n $PKG/com.example.MainActivity --ez lampo_open_song true >> $OUT/tour.log 2>&1
@@ -153,5 +170,44 @@ for pair in "second-cup:the second cup:sc" "house-keeps:what the house keeps:hk"
 done
 $ADB logcat -d -b crash > $OUT/crash.log 2>&1
 echo "STEP done"
+
+echo "TOUR styles" >> $OUT/tour.log
+$ADB shell am force-stop $PKG; sleep 2
+$ADB shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n $PKG/com.example.MainActivity --ez lampo_test_ads true >> $OUT/tour.log 2>&1
+sleep 10
+dismiss_perm
+sleep 1
+log_texts
+tapText "Video Demo" 5
+tapText "Tools" 3
+for k in 1 2 3 4 5 6; do
+  tapText "Video Story" 1 && break
+  $ADB shell input swipe 900 1086 400 1086; sleep 1
+done
+tapText "Generate" 5
+snap st-00-styles-en
+check st-typewriter "typewriter"
+check st-cinematic "cinematic"
+check st-cosmic "cosmic"
+check st-no-scene "scene animation"
+printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><string name=\"preferred_language\">ar</string></map>" > /tmp/loc.xml
+$ADB push /tmp/loc.xml /data/data/$PKG/shared_prefs/space_ocean_locale_prefs.xml >/dev/null 2>&1
+$ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+$ADB shell am force-stop $PKG; sleep 2
+$ADB shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n $PKG/com.example.MainActivity --ez lampo_test_ads true >> $OUT/tour.log 2>&1
+sleep 10
+dismiss_perm
+sleep 1
+log_texts
+tapText "Video Demo" 5
+tapText "Tools" 3
+for k in 1 2 3 4 5 6; do
+  tapText "Video Story" 1 && break
+  $ADB shell input swipe 400 1086 900 1086; sleep 1
+done
+tapText "Generate" 5
+snap st-01-styles-ar
+log_texts
+
 echo "shots kept in $OUT for the upload step"
 exit 0
