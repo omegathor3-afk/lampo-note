@@ -87,74 +87,38 @@ snap() { dump; shot $1; }
 back() { $ADB shell input keyevent 4; sleep 2; }
 launch_test() { $ADB shell am force-stop $PKG; sleep 2; $ADB shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n $PKG/com.example.MainActivity --ez lampo_test_ads true >> $OUT/tour.log 2>&1; sleep 12; }
 
-echo "TOUR sticker-drag" >> $OUT/tour.log
-launch_test
-tapText "Video Demo" 5
-snap s-00-note-open
-# find the teddy sticker and record its center
-find_sticker() {
-  dump
-  python3 - <<'PY' > /tmp/sticker_pos.txt
-import re, xml.etree.ElementTree as ET
-try:
-    root = ET.parse('/tmp/ui.xml').getroot()
-    for node in root.iter('node'):
-        t = node.get('text') or ''
-        if '\U0001F9F8' in t:
-            b = [int(x) for x in re.findall(r'\d+', node.get('bounds', '[0,0][0,0]'))]
-            print((b[0]+b[2])//2, (b[1]+b[3])//2)
-            break
-except Exception:
-    pass
-PY
+echo "TOUR scene-removal" >> $OUT/tour.log
+open_video_sheet() {
+  tapText "Video Demo" 5
+  tapText "Tools" 3
+  for k in 1 2 3 4 5 6; do
+    tapText "Video Story" 1 && break
+    $ADB shell input swipe 900 1086 400 1086; sleep 1
+  done
+  tapText "Generate" 5
 }
-find_sticker
-BEFORE=$(cat /tmp/sticker_pos.txt)
-echo "STICKER-BEFORE: $BEFORE" >> $OUT/tour.log
-if [ -n "$BEFORE" ]; then
-  CX=$(echo $BEFORE | cut -d' ' -f1); CY=$(echo $BEFORE | cut -d' ' -f2)
-  # slow deliberate drag: +300 x, +400 y
-  $ADB shell input swipe $CX $CY $((CX+300)) $((CY+400)) 900
-  sleep 2
-  snap s-01-after-drag1
-  find_sticker
-  AFTER=$(cat /tmp/sticker_pos.txt)
-  echo "STICKER-AFTER-1: $AFTER (expected +300 +400)" >> $OUT/tour.log
-  python3 - "$BEFORE" "$AFTER" <<'PY' >> $OUT/tour.log
-import sys
-b = sys.argv[1].split(); a = sys.argv[2].split()
-if len(b) == 2 and len(a) == 2:
-    dx, dy = int(a[0])-int(b[0]), int(a[1])-int(b[1])
-    ok = abs(dx-300) <= 60 and abs(dy-400) <= 60
-    print(f"DRAG1-RESULT: dx={dx} dy={dy} -> {'PASS' if ok else 'FAIL'}")
-else:
-    print("DRAG1-RESULT: FAIL (sticker lost)")
-PY
-  # drag back to roughly where it started
-  CX2=$(echo $AFTER | cut -d' ' -f1); CY2=$(echo $AFTER | cut -d' ' -f2)
-  $ADB shell input swipe $CX2 $CY2 $CX $CY 900
-  sleep 2
-  find_sticker
-  BACK=$(cat /tmp/sticker_pos.txt)
-  echo "STICKER-AFTER-2: $BACK (expected back near $BEFORE)" >> $OUT/tour.log
-  python3 - "$BEFORE" "$BACK" <<'PY' >> $OUT/tour.log
-import sys
-b = sys.argv[1].split(); a = sys.argv[2].split()
-if len(b) == 2 and len(a) == 2:
-    dx, dy = int(a[0])-int(b[0]), int(a[1])-int(b[1])
-    ok = abs(dx) <= 60 and abs(dy) <= 60
-    print(f"DRAG2-RESULT: dx={dx} dy={dy} -> {'PASS' if ok else 'FAIL'}")
-else:
-    print("DRAG2-RESULT: FAIL (sticker lost)")
-PY
-  snap s-02-after-drag2
-else
-  echo "DRAG1-RESULT: FAIL (no sticker found)" >> $OUT/tour.log
-fi
+# English pass
+launch_test
+open_video_sheet
+snap v-00-styles-en
+check en-typewriter "typewriter"
+check en-cinematic "cinematic"
+check en-cosmic "cosmic"
+check en-no-scene "scene animation"
+back; sleep 1; back; sleep 1
+# Arabic pass
+printf '%s' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><string name=\"preferred_language\">ar</string></map>" > /tmp/loc.xml
+$ADB shell pm clear $PKG >/dev/null 2>&1
+$ADB push /tmp/loc.xml /data/data/$PKG/shared_prefs/space_ocean_locale_prefs.xml >/dev/null 2>&1
+launch_test
+open_video_sheet
+snap v-01-styles-ar
+check ar-typewriter "\\u0622\\u0644\\u0629 \\u0643\\u0627\\u062a\\u0628\\u0629"
+check ar-no-scene "\\u0645\\u0634\\u0647\\u062f \\u0645\\u062a\\u062d\\u0631\\u0643"
 $ADB logcat -d -b crash > $OUT/crash.log 2>&1
 echo "STEP done"
 cd $GITHUB_WORKSPACE
 git config user.name "ci"; git config user.email "ci@example.com"
-git checkout --orphan sticker-drag-out; git rm -rf . >/dev/null 2>&1
+git checkout --orphan scene-removal-out; git rm -rf . >/dev/null 2>&1
 cp $OUT/* . ; git add -A; git commit -qm shots
-git push -f origin sticker-drag-out > $OUT/push.log 2>&1
+git push -f origin scene-removal-out > $OUT/push.log 2>&1
