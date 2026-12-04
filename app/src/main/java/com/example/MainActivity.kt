@@ -26,6 +26,7 @@ import com.example.ui.LocaleManager
 import com.example.ui.ProvideAppLanguage
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.NoteEditorScreen
+import com.example.ui.screens.SongScreen
 import com.example.ui.screens.ReaderScreen
 import com.example.ui.theme.SpaceOceanTheme
 
@@ -33,6 +34,7 @@ sealed class AppScreen {
     object Home : AppScreen()
     data class Editor(val noteId: Long, val listId: Long) : AppScreen()
     data class Reader(val noteId: Long) : AppScreen()
+    object Song : AppScreen()
 }
 
 class MainActivity : ComponentActivity() {
@@ -43,6 +45,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         com.example.monetization.AdMobConstants.testAds = intent?.getBooleanExtra("lampo_test_ads", false) == true
+        val openSong = intent?.getBooleanExtra("lampo_open_song", false) == true
         current = this
         enableEdgeToEdge()
 
@@ -81,7 +84,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             var highContrast by remember { mutableStateOf(false) }
             var lowPowerMode by remember { mutableStateOf(false) }
-            var currentScreen by remember { mutableStateOf<AppScreen>(AppScreen.Home) }
+            var currentScreen by remember {
+                mutableStateOf<AppScreen>(if (openSong) AppScreen.Song else AppScreen.Home)
+            }
 
             ProvideAppLanguage {
                 SpaceOceanTheme(highContrast = highContrast) {
@@ -103,6 +108,9 @@ class MainActivity : ComponentActivity() {
                                 },
                                 readerSpeaker = readerSpeaker
                             )
+                        }
+                        is AppScreen.Song -> {
+                            SongScreen(onBack = { currentScreen = AppScreen.Home })
                         }
                         is AppScreen.Editor -> {
                             BackHandler {

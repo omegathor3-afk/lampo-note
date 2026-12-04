@@ -164,7 +164,7 @@ fun SongScreen(onBack: () -> Unit) {
                         modifier = Modifier
                             .fillMaxWidth()
                             .offset(y = drift.dp)
-                            .padding(vertical = if (isActive) 22.dp else 10.dp),
+                            .padding(vertical = if (isActive) 28.dp else 10.dp),
                         horizontalArrangement = Arrangement.spacedBy(11.dp),
                         verticalArrangement = Arrangement.spacedBy(2.dp)
                     ) {
@@ -190,7 +190,7 @@ fun SongScreen(onBack: () -> Unit) {
                                 text = word.text,
                                 color = color,
                                 fontSize = if (isActive) 40.sp else 21.sp,
-                                lineHeight = if (isActive) 46.sp else 26.sp,
+                                lineHeight = if (isActive) 43.sp else 25.sp,
                                 fontWeight = when {
                                     singing -> FontWeight.Bold
                                     isActive -> FontWeight.Medium
