@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Deep-ocean variant: three calm waves under a small light. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#8ED8E8"
+        android:pathData="M26,60c6,-6 12,-6 18,0s12,6 18,0 12,-6 20,0v5c-8,-6 -14,-6 -20,0s-12,6 -18,0 -12,-6 -18,0z" />
+    <path
+        android:fillColor="#5EC8DB"
+        android:pathData="M26,70c6,-6 12,-6 18,0s12,6 18,0 12,-6 20,0v5c-8,-6 -14,-6 -20,0s-12,6 -18,0 -12,-6 -18,0z" />
+    <path
+        android:fillColor="#3AA6BE"
+        android:pathData="M26,80c6,-6 12,-6 18,0s12,6 18,0 12,-6 20,0v5c-8,-6 -14,-6 -20,0s-12,6 -18,0 -12,-6 -18,0z" />
+    <path
+        android:fillColor="#FDE68A"
+        android:pathData="M54,34a7,7 0 1,0 0.1,0z" />
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M52,44h4v8h-4z" />
+</vector>
