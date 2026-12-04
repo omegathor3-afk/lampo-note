@@ -31,7 +31,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -123,7 +125,13 @@ fun SongScreen(onBack: () -> Unit) {
         }
     }
 
-    Box(modifier = Modifier.fillMaxSize().background(Color(0xFF07080C))) {
+    Box(
+        modifier = Modifier.fillMaxSize().background(
+            Brush.verticalGradient(
+                listOf(Color(0xFF12151C), Color(0xFF0A0C11), Color(0xFF05060A))
+            )
+        )
+    ) {
         Column(modifier = Modifier.fillMaxSize().padding(horizontal = 22.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 4.dp),
@@ -156,8 +164,8 @@ fun SongScreen(onBack: () -> Unit) {
                         modifier = Modifier
                             .fillMaxWidth()
                             .offset(y = drift.dp)
-                            .padding(vertical = if (isActive) 14.dp else 8.dp),
-                        horizontalArrangement = Arrangement.spacedBy(7.dp),
+                            .padding(vertical = if (isActive) 22.dp else 10.dp),
+                        horizontalArrangement = Arrangement.spacedBy(11.dp),
                         verticalArrangement = Arrangement.spacedBy(2.dp)
                     ) {
                         line.words.forEach { word ->
@@ -166,14 +174,23 @@ fun SongScreen(onBack: () -> Unit) {
                             val color = when {
                                 singing -> Color(0xFF7DD3FC)
                                 sung && isActive -> Color(0xFFE8EDF5).copy(alpha = 0.72f)
-                                isActive -> Color(0xFFE8EDF5).copy(alpha = 0.26f)
-                                else -> Color(0xFFE8EDF5).copy(alpha = 0.13f)
+                                isActive -> Color(0xFFE8EDF5).copy(alpha = 0.38f)
+                                else -> Color(0xFFE8EDF5).copy(alpha = 0.15f)
                             }
+                            val breath by animateFloatAsState(
+                                targetValue = if (singing) 1.04f else 1f,
+                                animationSpec = tween(durationMillis = 220),
+                                label = "breath"
+                            )
                             Text(
+                                modifier = Modifier.graphicsLayer {
+                                    scaleX = breath
+                                    scaleY = breath
+                                },
                                 text = word.text,
                                 color = color,
-                                fontSize = if (isActive) 23.sp else 18.sp,
-                                lineHeight = if (isActive) 26.sp else 22.sp,
+                                fontSize = if (isActive) 40.sp else 21.sp,
+                                lineHeight = if (isActive) 46.sp else 26.sp,
                                 fontWeight = when {
                                     singing -> FontWeight.Bold
                                     isActive -> FontWeight.Medium
