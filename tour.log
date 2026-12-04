@@ -1,0 +1,36 @@
+TOUR scene-removal
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity (has extras) }
+TAP Video Demo -> 258 1660
+TAP-ID btn_writer_tools -> 801 350
+TABROW y=1087 for id 'tab_tools_video'
+TAP-ID tab_tools_video -> 912 1088
+TEXTS video-tab-en: Close sheet | Drag handle | Writer Tools | Close tools | Video Story | Stickers | Writing | AI Muse | Atmosphere | Story Video Generator | Present what you wrote in an animated video with custom aspect ratios & music | Animated Story Video Studio | Animates your written words with cinematic motion | 🎬 Video Demo | The robot waves, then dances 3 times ▌ | Generate & Preview Story Video Now
+TAP-ID card_tools_video_generator -> 540 2001
+TEXTS video-sheet-en: Close sheet | Drag handle | Story Video Generator | Animated video of what you wrote | Close | Video preview | ‎00:01 / 00:08‎ | Replay | Pause | 1.0x | Aspect Ratio (Screen Format): | 16:9 Cinema | 9:16 Shorts | 1:1 Square | Animation & Visual Style: | Typewriter | Cinematic Scroll | Cosmic Glow | Ambient music included | Export & Share Story Video
+SHOT v-en
+CHECK-ID en-typewriter: PRESENT
+CHECK-ID en-scroll: PRESENT
+CHECK-ID en-cosmic: PRESENT
+CHECK-ID en-no-scene: ABSENT
+CHECK en-typewriter-text: PRESENT
+CHECK en-scroll-text: PRESENT
+CHECK en-cosmic-text: PRESENT
+CHECK en-no-scene-text: ABSENT
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity (has extras) }
+TAP Video Demo -> 821 1660
+TAP-ID btn_writer_tools -> 402 350
+TABROW y=1087 for id 'tab_tools_video'
+TAP-ID tab_tools_video -> 333 1088
+TEXTS video-tab-ar: Close sheet | Drag handle | أدوات الكاتب | إغلاق الأدوات | فيديو القصة | الملصقات | الكتابة | مساعد الذكاء | الأجواء | التفاصيل | توليد فيديو القصة والملاحظة | عرض ما كتبته في فيديو متحرك مع أبعاد متعددة وموسيقى تأملية | استوديو توليد الفيديو المتحرك | عرض ما كتبته كلمة بكلمة مع مؤثرات سينمائية | 🎬 Video Demo | The robot waves, then dances 3 times ▌ | توليد وعرض فيديو القصة الآن
+TAP-ID card_tools_video_generator -> 540 2001
+TEXTS video-sheet-ar: Close sheet | Drag handle | توليد فيديو القصة | عرض متحرك وسينمائي لما كتبته | Close | معاينة الفيديو | ‎00:01 / 00:08‎ | Replay | Pause | 1.0x | أبعاد الفيديو (حجم الشاشة): | 16:9 سينمائي | 9:16 ريلز/تيك توك | 1:1 مربع | أسلوب التحريك والعرض: | آلة كاتبة | تمرير سينمائي | توهج كوني | موسيقى هادئة مع الفيديو | تصدير ومشاركة فيديو القصة
+SHOT v-ar
+CHECK-ID ar-typewriter: PRESENT
+CHECK-ID ar-scroll: PRESENT
+CHECK-ID ar-cosmic: PRESENT
+CHECK-ID ar-no-scene: ABSENT
+CHECK ar-typewriter-text: PRESENT
+CHECK ar-scroll-text: PRESENT
+CHECK ar-cosmic-text: PRESENT
+CHECK ar-no-scene-text: ABSENT
+STEP done
