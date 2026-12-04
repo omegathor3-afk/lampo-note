@@ -278,7 +278,7 @@ fun AmbientMusicPlayerBar(
                     IconButton(
                         onClick = { showInlineVolume = !showInlineVolume },
                         modifier = Modifier
-                            .size(38.dp)
+                            .size(48.dp)
                             .testTag("btn_toggle_ambient_volume")
                     ) {
                         Icon(
@@ -300,7 +300,7 @@ fun AmbientMusicPlayerBar(
                             audioEngine.setTrack(tracks[nextIndex])
                         },
                         modifier = Modifier
-                            .size(38.dp)
+                            .size(48.dp)
                             .testTag("btn_next_ambient_track")
                     ) {
                         Icon(
@@ -313,7 +313,7 @@ fun AmbientMusicPlayerBar(
 
                     Box(
                         modifier = Modifier
-                            .size(38.dp)
+                            .size(48.dp)
                             .clip(CircleShape)
                             .background(
                                 if (isPlaying) appTheme.primaryColor

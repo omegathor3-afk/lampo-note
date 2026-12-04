@@ -67,6 +67,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -1022,7 +1023,8 @@ fun NowPlayingSheet(
 
             Box(
                 modifier = Modifier
-                    .size((160 * pulse).dp)
+                    .size(160.dp)
+                        .graphicsLayer { scaleX = pulse; scaleY = pulse }
                     .clip(CircleShape)
                     .background(
                         Brush.radialGradient(
