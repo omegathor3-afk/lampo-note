@@ -57,8 +57,20 @@ android {
       if (file(keystorePath).exists()) {
         signingConfig = signingConfigs.getByName("release")
       }
+      // Live AdMob ids (account ca-app-pub-9364958832360252).
+      manifestPlaceholders["admobAppId"] = "ca-app-pub-9364958832360252~7356580871"
+      buildConfigField("String", "ADMOB_APP_ID", "\"ca-app-pub-9364958832360252~7356580871\"")
+      buildConfigField("String", "BANNER_AD_UNIT_ID", "\"ca-app-pub-9364958832360252/8174179383\"")
+      buildConfigField("String", "REWARDED_AD_UNIT_ID", "\"ca-app-pub-9364958832360252/3002402897\"")
     }
-    debug { signingConfig = signingConfigs.getByName("debugConfig") }
+    debug {
+      signingConfig = signingConfigs.getByName("debugConfig")
+      // Google's official test ids, so debug builds never touch live inventory.
+      manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
+      buildConfigField("String", "ADMOB_APP_ID", "\"ca-app-pub-3940256099942544~3347511713\"")
+      buildConfigField("String", "BANNER_AD_UNIT_ID", "\"ca-app-pub-3940256099942544/6300978111\"")
+      buildConfigField("String", "REWARDED_AD_UNIT_ID", "\"ca-app-pub-3940256099942544/5224354917\"")
+    }
   }
   compileOptions {
     sourceCompatibility = JavaVersion.VERSION_11

@@ -5,11 +5,11 @@
     <uses-permission android:name="com.android.vending.BILLING" />
 
     <application>
-        <!-- Google AdMob App ID. Google's test id while AdMobConstants ships
-             test unit ids; swap both together when the console ids are confirmed. -->
+        <!-- Google AdMob App ID, injected per build type in app/build.gradle.kts:
+             debug uses Google's test app id, release uses the live one. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713"/>
+            android:value="${admobAppId}"/>
 
         <!-- Optimize AdMob and delay app measurement initialization -->
         <meta-data
