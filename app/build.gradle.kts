@@ -158,7 +158,7 @@ dependencies {
   "ksp"(libs.moshi.kotlin.codegen)
 }
 
-if (rootProject.file("ci/ENABLE_SHOTS").exists()) {
+if (rootProject.file("ci/ENABLE_SHOTS").exists() && System.getenv("GITHUB_REF_NAME") != "main") {
   val emulatorShots = tasks.register<Exec>("emulatorShots") {
     workingDir = rootProject.projectDir
     commandLine("bash", "ci/shots.sh")

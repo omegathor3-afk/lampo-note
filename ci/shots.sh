@@ -119,6 +119,16 @@ $ADB logcat -d -b crash > $OUT/crash.log 2>&1
 echo "STEP done"
 cd $GITHUB_WORKSPACE
 git config user.name "ci"; git config user.email "ci@example.com"
-git checkout --orphan scene-removal-out; git rm -rf . >/dev/null 2>&1
-cp $OUT/* . ; git add -A; git commit -qm shots
-git push -f origin scene-removal-out > $OUT/push.log 2>&1
+# Push results with plumbing only: never check out an orphan here, the build
+# outputs in this workspace are still needed by the upload/release steps.
+BRANCH=scene-removal-out
+ENTRIES=""
+for f in $OUT/*; do
+  [ -f "$f" ] || continue
+  H=$(git hash-object -w "$f")
+  ENTRIES="$ENTRIES$(printf '100644 blob %s\t%s\n' "$H" "$(basename "$f")"))"
+done
+TREE=$(printf '%b' "$ENTRIES" | git mktree)
+COMMIT=$(git commit-tree "$TREE" -m shots)
+git update-ref refs/heads/$BRANCH "$COMMIT"
+git push -f origin $BRANCH > $OUT/push.log 2>&1
