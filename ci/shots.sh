@@ -465,6 +465,9 @@ prove_companion ar
 # ---- Alternate launcher icon: the original activity must stay, one alias on
 prove_icon() {
   launch_test
+  local launchers
+  launchers() { $ADB shell cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER 2>/dev/null | grep "$PKG"; }
+  echo "ICON-PROOF: before = $(launchers | tr '\n' ' ')" >> $OUT/tour.log
   tapImplId "btn_settings" inexact 3
   sleep 2
   tapImplId "card_settings_app_icon" inexact 3
@@ -472,16 +475,31 @@ prove_icon() {
   snap "icon-picker"
   tapImplId "icon_choice_moon" inexact 3
   sleep 3
-  $ADB shell dumpsys package $PKG | grep -E 'IconMoon|IconWave|IconStar' | head -6 >> $OUT/tour.log 2>&1
-  $ADB shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER $PKG >> $OUT/tour.log 2>&1
+  local moon mooncount
+  moon=$(launchers)
+  mooncount=$(printf '%s\n' "$moon" | grep -c "$PKG")
+  echo "ICON-PROOF: after moon = $(printf '%s' "$moon" | tr '\n' ' ')" >> $OUT/tour.log
+  if printf '%s' "$moon" | grep -q "IconMoon" && [ "$mooncount" = "1" ]; then
+    echo "ICON-PROOF: PASS one launcher, IconMoon enabled" >> $OUT/tour.log
+  else
+    echo "ICON-PROOF: FAIL launchers=$mooncount" >> $OUT/tour.log
+  fi
   # leave the device on the original icon
   tapImplId "btn_settings" inexact 3
   sleep 2
   tapImplId "card_settings_app_icon" inexact 3
   sleep 2
   tapImplId "icon_choice_default" inexact 3
-  sleep 2
-  $ADB shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER $PKG >> $OUT/tour.log 2>&1
+  sleep 3
+  local back backcount
+  back=$(launchers)
+  backcount=$(printf '%s\n' "$back" | grep -c "$PKG")
+  echo "ICON-PROOF: after default = $(printf '%s' "$back" | tr '\n' ' ')" >> $OUT/tour.log
+  if printf '%s' "$back" | grep -q "IconDefault" && [ "$backcount" = "1" ]; then
+    echo "ICON-PROOF: PASS restored to one launcher, IconDefault enabled" >> $OUT/tour.log
+  else
+    echo "ICON-PROOF: FAIL restore launchers=$backcount" >> $OUT/tour.log
+  fi
 }
 
 prove_icon

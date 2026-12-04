@@ -7,9 +7,10 @@ import android.content.pm.PackageManager
 /**
  * Launcher icon switching.
  *
- * The original launcher activity keeps the original icon and is never touched.
- * The other icons are activity-alias entries in the manifest; picking one
- * enables that alias and disables the others, so exactly one launcher exists.
+ * Every icon, including the original one, is an activity-alias in the manifest.
+ * Picking a variant enables that alias and disables the others, so exactly one
+ * launcher entry exists and the home-screen icon is replaced rather than added.
+ * The original artwork is always kept as the IconDefault alias.
  */
 object AppIconManager {
 
@@ -24,6 +25,7 @@ object AppIconManager {
     private const val KEY = "variant"
 
     private val aliasShortNames = mapOf(
+        DEFAULT to "IconDefault",
         MOON to "IconMoon",
         WAVE to "IconWave",
         STAR to "IconStar"
