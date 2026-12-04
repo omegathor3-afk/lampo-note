@@ -8,10 +8,11 @@ package com.example.monetization
  * request Google's official test units instead of touching live inventory.
  */
 object AdMobConstants {
-    const val ADMOB_APP_ID: String = REAL_APP_ID
-    const val BANNER_AD_UNIT_ID: String = REAL_BANNER_AD_UNIT_ID
-    const val REWARDED_AD_UNIT_ID: String = REAL_REWARDED_AD_UNIT_ID
+    const val ADMOB_APP_ID: String = "ca-app-pub-9364958832360252~7356580871"
+    const val BANNER_AD_UNIT_ID: String = "ca-app-pub-9364958832360252/8174179383"
+    const val REWARDED_AD_UNIT_ID: String = "ca-app-pub-9364958832360252/3002402897"
 
+    // Same three values, named, for anything that wants the live ids explicitly.
     const val REAL_APP_ID: String = "ca-app-pub-9364958832360252~7356580871"
     const val REAL_BANNER_AD_UNIT_ID: String = "ca-app-pub-9364958832360252/8174179383"
     const val REAL_REWARDED_AD_UNIT_ID: String = "ca-app-pub-9364958832360252/3002402897"

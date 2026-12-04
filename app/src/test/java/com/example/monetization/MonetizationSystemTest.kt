@@ -158,12 +158,22 @@ class MonetizationSystemTest {
     }
 
     @Test
-    fun `test configuration - verified AdMob test IDs are centralized in AdMobConstants`() {
-        assertEquals("ca-app-pub-3940256099942544~3347511713", AdMobConstants.ADMOB_APP_ID)
-        assertEquals("ca-app-pub-3940256099942544/6300978111", AdMobConstants.BANNER_AD_UNIT_ID)
-        assertEquals("ca-app-pub-3940256099942544/5224354917", AdMobConstants.REWARDED_AD_UNIT_ID)
+    fun `test configuration - live AdMob ids ship and test ids sit behind the testAds flag`() {
+        assertEquals("ca-app-pub-9364958832360252~7356580871", AdMobConstants.ADMOB_APP_ID)
+        assertEquals("ca-app-pub-9364958832360252/8174179383", AdMobConstants.BANNER_AD_UNIT_ID)
+        assertEquals("ca-app-pub-9364958832360252/3002402897", AdMobConstants.REWARDED_AD_UNIT_ID)
         assertEquals(AdMobConstants.BANNER_AD_UNIT_ID, MonetizationConfig.bannerAdUnitId)
         assertEquals(AdMobConstants.REWARDED_AD_UNIT_ID, MonetizationConfig.rewardedAdUnitId)
+
+        AdMobConstants.testAds = true
+        try {
+            assertEquals(AdMobConstants.TEST_BANNER_AD_UNIT_ID, AdMobConstants.bannerUnitId)
+            assertEquals(AdMobConstants.TEST_REWARDED_AD_UNIT_ID, AdMobConstants.rewardedUnitId)
+        } finally {
+            AdMobConstants.testAds = false
+        }
+        assertEquals(AdMobConstants.BANNER_AD_UNIT_ID, AdMobConstants.bannerUnitId)
+        assertEquals(AdMobConstants.REWARDED_AD_UNIT_ID, AdMobConstants.rewardedUnitId)
 
         // Independent systems check: AI access does not modify ad-free status
         MonetizationManager.recordAiRewardedAdStep({}, { _, _ -> })
