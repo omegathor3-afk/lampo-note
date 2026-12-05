@@ -1,0 +1,474 @@
+ADB pinned to emulator-5554
+TOUR scene-removal
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity (has extras) }
+CHECK-ID tutorial-open: PRESENT
+SHOT tutorial-1
+CHECK tutorial-title-en: PRESENT
+TAP-ID btn_tutorial_next -> 845 1550
+CHECK tutorial-page2-en: PRESENT
+TAP-ID btn_tutorial_next -> 845 1578
+TAP-ID btn_tutorial_back -> 206 1634
+CHECK tutorial-back2-en: PRESENT
+TAP-ID btn_tutorial_skip -> 897 888
+CHECK-ID-GONE tutorial-closed-en: GONE
+TAP Video Demo -> 258 1660
+TAP-ID btn_writer_tools -> 801 350
+TABROW y=1087 for id 'tab_tools_video'
+TAP-ID tab_tools_video -> 912 1088
+TEXTS video-tab-en: Close sheet | Drag handle | Writer Appearance & Page Styling | Close tools | Video Story | Stickers | Writing | AI Muse | Atmosphere | Story Video Generator | Present what you wrote in an animated video with custom aspect ratios & music | Animated Story Video Studio | Animates your written words with cinematic motion | 🎬 Video Demo | The robot waves, then dances 3 times ▌ | Generate & Preview Story Video Now
+TAP-ID card_tools_video_generator -> 540 2001
+TEXTS video-sheet-en: Close sheet | Drag handle | Story Video Generator | Animated video of what you wrote | Close | Video preview | ‎00:01 / 00:08‎ | Replay | Pause | 1.0x | Aspect Ratio (Screen Format): | 16:9 Cinema | 9:16 Shorts | 1:1 Square | Animation & Visual Style: | Typewriter | Cinematic Scroll | Cosmic Glow | Ambient music included | Export & Share Story Video
+SHOT v-en
+CHECK-ID en-typewriter: PRESENT
+CHECK-ID en-scroll: PRESENT
+CHECK-ID en-cosmic: PRESENT
+CHECK-ID en-no-scene: ABSENT
+CHECK en-typewriter-text: PRESENT
+CHECK en-scroll-text: PRESENT
+CHECK en-cosmic-text: PRESENT
+CHECK en-no-scene-text: ABSENT
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity (has extras) }
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="seen" value="true" />
+</map>
+MISS Companion Demo
+TAP Companion Demo -> 318 1544
+TAP-ID btn_writer_tools -> 801 350
+TABROW y=1087 for id 'tab_tools_ai'
+MISS-ID tab_tools_ai
+TAP-ID tab_tools_ai -> 734 1088
+TEXTS ai-tab-en: Close sheet | Drag handle | Writer Appearance & Page Styling | Close tools | Writing | AI Muse | Atmosphere | Details | Export & Read | Writing ideas | Suggested ideas and endings from the app, without an AI model | ✨ Writing ideas: finish & expand | Analyze your writing and generate natural poetic or informative completions | Cosmic Muse Starters & Words | Overcome writer's block with poetic prompts, ocean musings, and evocative phrases
+TAP-ID card_tools_ai_expand -> 540 1874
+TAP-ID chip_mode_ideas -> 664 1708
+TAP-ID btn_ai_generate -> 540 2179
+SHOT companion-en
+CHECK en-companion-text: PRESENT
+CHECK en-own-word-latin: PRESENT
+CHECK-GONE en-old-fixed-paragraph: GONE
+CHECK-GONE en-old-fixed-paragraph-ar: GONE
+TAP-ID btn_home_tutorial -> 872 212
+CHECK-ID tutorial-reopen: PRESENT
+SHOT tutorial-reopen
+CHECK-ID tutorial-rotate-overlay: PRESENT
+CHECK tutorial-rotate-en: PRESENT
+SHOT tutorial-rotated
+CHECK-ID tutorial-rotate-back: PRESENT
+TAP-ID btn_tutorial_skip -> 897 916
+CHECK-ID-GONE tutorial-closed-reopen: GONE
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity (has extras) }
+TAP-ID btn_home_tutorial -> 872 212
+CHECK-ID tutorial-reopen-ar: PRESENT
+CHECK tutorial-title-ar: ABSENT
+SHOT tutorial-ar
+TAP-ID btn_tutorial_skip -> 897 916
+TAP Video Demo -> 258 1660
+TAP-ID btn_writer_tools -> 801 350
+TABROW y=1087 for id 'tab_tools_video'
+TAP-ID tab_tools_video -> 912 1088
+TEXTS video-tab-ar: Close sheet | Drag handle | Writer Appearance & Page Styling | Close tools | Video Story | Stickers | Writing | AI Muse | Atmosphere | Story Video Generator | Present what you wrote in an animated video with custom aspect ratios & music | Animated Story Video Studio | Animates your written words with cinematic motion | 🎬 Video Demo | The robot waves, then dances 3 times ▌ | Generate & Preview Story Video Now
+TAP-ID card_tools_video_generator -> 540 2001
+TEXTS video-sheet-ar: Close sheet | Drag handle | Story Video Generator | Animated video of what you wrote | Close | Video preview | ‎00:01 / 00:08‎ | Replay | Pause | 1.0x | Aspect Ratio (Screen Format): | 16:9 Cinema | 9:16 Shorts | 1:1 Square | Animation & Visual Style: | Typewriter | Cinematic Scroll | Cosmic Glow | Ambient music included | Export & Share Story Video
+SHOT v-ar
+CHECK-ID ar-typewriter: PRESENT
+CHECK-ID ar-scroll: PRESENT
+CHECK-ID ar-cosmic: PRESENT
+CHECK-ID ar-no-scene: ABSENT
+CHECK ar-typewriter-text: ABSENT
+CHECK ar-scroll-text: ABSENT
+CHECK ar-cosmic-text: ABSENT
+CHECK ar-no-scene-text: ABSENT
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity (has extras) }
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="seen" value="true" />
+</map>
+MISS Companion Demo
+TAP Companion Demo -> 318 1540
+TAP-ID btn_writer_tools -> 801 350
+TABROW y=1087 for id 'tab_tools_ai'
+MISS-ID tab_tools_ai
+TAP-ID tab_tools_ai -> 716 1088
+TEXTS ai-tab-ar: Close sheet | Drag handle | Writer Appearance & Page Styling | Close tools | Writing | AI Muse | Atmosphere | Details | Export & Read | Writing ideas | Suggested ideas and endings from the app, without an AI model | ✨ Writing ideas: finish & expand | Analyze your writing and generate natural poetic or informative completions | Cosmic Muse Starters & Words | Overcome writer's block with poetic prompts, ocean musings, and evocative phrases
+TAP-ID card_tools_ai_expand -> 540 1874
+TAP-ID chip_mode_ideas -> 664 1708
+TAP-ID btn_ai_generate -> 540 2179
+SHOT companion-ar
+CHECK ar-companion-text: ABSENT
+CHECK ar-own-word-latin: PRESENT
+CHECK-GONE ar-old-fixed-paragraph: GONE
+CHECK-GONE ar-old-fixed-paragraph-ar: GONE
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity (has extras) }
+ICON-PROOF: before =     com.aistudio.spaceocean.rvmpxq/com.example.IconDefault 
+TAP-ID btn_settings -> 993 212
+TAP-ID card_settings_app_icon -> 540 962
+SHOT icon-picker
+TAP-ID icon_choice_moon -> 540 1189
+ICON-PROOF: after moon =     com.aistudio.spaceocean.rvmpxq/com.example.IconMoon
+        f71e186 com.aistudio.spaceocean.rvmpxq/com.example.IconStar filter 9d80a47
+          Action: "android.intent.action.MAIN"
+--
+        e083274 com.aistudio.spaceocean.rvmpxq/com.example.IconWave filter 295039d
+          Action: "android.intent.action.MAIN"
+--
+        8fa9012 com.aistudio.spaceocean.rvmpxq/com.example.IconMoon filter a8103e3
+          Action: "android.intent.action.MAIN"
+--
+        147a0b1 com.aistudio.spaceocean.rvmpxq/com.example.IconDefault filter 85b8996
+          Action: "android.intent.action.MAIN"
+--
+        com.example.IconDefault
+        com.example.IconStar
+        com.example.IconWave
+      enabledComponents:
+        com.example.IconMoon
+        androidx.work.impl.background.systemjob.SystemJobService
+ICON-PROOF: PASS one launcher, IconMoon enabled
+MISS-ID btn_settings
+TAP-ID card_settings_app_icon -> 540 962
+TAP-ID icon_choice_default -> 540 1041
+ICON-PROOF: after default =     com.aistudio.spaceocean.rvmpxq/com.example.IconDefault
+        f71e186 com.aistudio.spaceocean.rvmpxq/com.example.IconStar filter 9d80a47
+          Action: "android.intent.action.MAIN"
+--
+        e083274 com.aistudio.spaceocean.rvmpxq/com.example.IconWave filter 295039d
+          Action: "android.intent.action.MAIN"
+--
+        8fa9012 com.aistudio.spaceocean.rvmpxq/com.example.IconMoon filter a8103e3
+          Action: "android.intent.action.MAIN"
+--
+        147a0b1 com.aistudio.spaceocean.rvmpxq/com.example.IconDefault filter 85b8996
+          Action: "android.intent.action.MAIN"
+--
+        com.example.IconMoon
+        com.example.IconStar
+        com.example.IconWave
+      enabledComponents:
+        com.example.IconDefault
+        androidx.work.impl.background.systemjob.SystemJobService
+ICON-PROOF: PASS restored to one launcher, IconDefault enabled
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity (has extras) }
+TAP Video Demo -> 258 1660
+TAP-ID btn_writer_tools -> 801 350
+TABROW y=1087 for id 'tab_tools_video'
+TAP-ID tab_tools_video -> 912 1088
+TEXTS video-tab-de: Close sheet | Drag handle | Writer Appearance & Page Styling | Close tools | Video Story | Stickers | Writing | AI Muse | Atmosphere | Story Video Generator | Present what you wrote in an animated video with custom aspect ratios & music | Animated Story Video Studio | Animates your written words with cinematic motion | 🎬 Video Demo | The robot waves, then dances 3 times ▌ | Generate & Preview Story Video Now
+TAP-ID card_tools_video_generator -> 540 2001
+TEXTS video-sheet-de: Close sheet | Drag handle | Story Video Generator | Animated video of what you wrote | Close | Video preview | ‎00:02 / 00:08‎ | Replay | Pause | 1.0x | Aspect Ratio (Screen Format): | 16:9 Cinema | 9:16 Shorts | 1:1 Square | Animation & Visual Style: | Typewriter | Cinematic Scroll | Cosmic Glow | Ambient music included | Export & Share Story Video
+SHOT v-de
+CHECK-ID de-typewriter: PRESENT
+CHECK-ID de-scroll: PRESENT
+CHECK-ID de-cosmic: PRESENT
+CHECK-ID de-no-scene: ABSENT
+CHECK de-typewriter-text: ABSENT
+CHECK de-scroll-text: ABSENT
+CHECK de-cosmic-text: ABSENT
+CHECK de-no-scene-text: ABSENT
+CHECK de-sheet-title: ABSENT
+CHECK de-export-btn: ABSENT
+SHOT sheet-de
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity (has extras) }
+TAP Video Demo -> 258 1660
+TAP-ID btn_writer_tools -> 801 350
+TABROW y=1087 for id 'tab_tools_video'
+TAP-ID tab_tools_video -> 912 1088
+TEXTS video-tab-es: Close sheet | Drag handle | Writer Appearance & Page Styling | Close tools | Video Story | Stickers | Writing | AI Muse | Atmosphere | Story Video Generator | Present what you wrote in an animated video with custom aspect ratios & music | Animated Story Video Studio | Animates your written words with cinematic motion | 🎬 Video Demo | The robot waves, then dances 3 times ▌ | Generate & Preview Story Video Now
+TAP-ID card_tools_video_generator -> 540 2001
+TEXTS video-sheet-es: Close sheet | Drag handle | Story Video Generator | Animated video of what you wrote | Close | Video preview | ‎00:02 / 00:08‎ | Replay | Pause | 1.0x | Aspect Ratio (Screen Format): | 16:9 Cinema | 9:16 Shorts | 1:1 Square | Animation & Visual Style: | Typewriter | Cinematic Scroll | Cosmic Glow | Ambient music included | Export & Share Story Video
+SHOT v-es
+CHECK-ID es-typewriter: PRESENT
+CHECK-ID es-scroll: PRESENT
+CHECK-ID es-cosmic: PRESENT
+CHECK-ID es-no-scene: ABSENT
+CHECK es-typewriter-text: ABSENT
+CHECK es-scroll-text: ABSENT
+CHECK es-cosmic-text: ABSENT
+CHECK es-no-scene-text: ABSENT
+CHECK es-sheet-title: ABSENT
+CHECK es-export-btn: ABSENT
+SHOT sheet-es
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity (has extras) }
+TAP Video Demo -> 258 1660
+TAP-ID btn_writer_tools -> 801 350
+TABROW y=1087 for id 'tab_tools_video'
+TAP-ID tab_tools_video -> 912 1088
+TEXTS video-tab-fr: Close sheet | Drag handle | Writer Appearance & Page Styling | Close tools | Video Story | Stickers | Writing | AI Muse | Atmosphere | Story Video Generator | Present what you wrote in an animated video with custom aspect ratios & music | Animated Story Video Studio | Animates your written words with cinematic motion | 🎬 Video Demo | The robot waves, then dances 3 times ▌ | Generate & Preview Story Video Now
+TAP-ID card_tools_video_generator -> 540 2001
+TEXTS video-sheet-fr: Close sheet | Drag handle | Story Video Generator | Animated video of what you wrote | Close | Video preview | ‎00:01 / 00:08‎ | Replay | Pause | 1.0x | Aspect Ratio (Screen Format): | 16:9 Cinema | 9:16 Shorts | 1:1 Square | Animation & Visual Style: | Typewriter | Cinematic Scroll | Cosmic Glow | Ambient music included | Export & Share Story Video
+SHOT v-fr
+CHECK-ID fr-typewriter: PRESENT
+CHECK-ID fr-scroll: PRESENT
+CHECK-ID fr-cosmic: PRESENT
+CHECK-ID fr-no-scene: ABSENT
+CHECK fr-typewriter-text: ABSENT
+CHECK fr-scroll-text: ABSENT
+CHECK fr-cosmic-text: ABSENT
+CHECK fr-no-scene-text: ABSENT
+CHECK fr-sheet-title: ABSENT
+CHECK fr-export-btn: ABSENT
+SHOT sheet-fr
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity (has extras) }
+TAP Video Demo -> 258 1660
+TAP-ID btn_writer_tools -> 801 350
+TABROW y=1087 for id 'tab_tools_video'
+TAP-ID tab_tools_video -> 912 1088
+TEXTS video-tab-ja: Close sheet | Drag handle | Writer Appearance & Page Styling | Close tools | Video Story | Stickers | Writing | AI Muse | Atmosphere | Story Video Generator | Present what you wrote in an animated video with custom aspect ratios & music | Animated Story Video Studio | Animates your written words with cinematic motion | 🎬 Video Demo | The robot waves, then dances 3 times ▌ | Generate & Preview Story Video Now
+TAP-ID card_tools_video_generator -> 540 2001
+TEXTS video-sheet-ja: Close sheet | Drag handle | Story Video Generator | Animated video of what you wrote | Close | Video preview | ‎00:02 / 00:08‎ | Replay | Pause | 1.0x | Aspect Ratio (Screen Format): | 16:9 Cinema | 9:16 Shorts | 1:1 Square | Animation & Visual Style: | Typewriter | Cinematic Scroll | Cosmic Glow | Ambient music included | Export & Share Story Video
+SHOT v-ja
+CHECK-ID ja-typewriter: PRESENT
+CHECK-ID ja-scroll: PRESENT
+CHECK-ID ja-cosmic: PRESENT
+CHECK-ID ja-no-scene: ABSENT
+CHECK ja-typewriter-text: ABSENT
+CHECK ja-scroll-text: ABSENT
+CHECK ja-cosmic-text: ABSENT
+CHECK ja-no-scene-text: ABSENT
+CHECK ja-sheet-title: ABSENT
+CHECK ja-export-btn: ABSENT
+SHOT sheet-ja
+STEP done
+UNIT-TEST exit=0
+BUILD SUCCESSFUL in 55s
+ADB pinned to emulator-5554
+TOUR scene-removal
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity (has extras) }
+CHECK-ID tutorial-open: ABSENT
+SHOT tutorial-1
+CHECK tutorial-title-en: ABSENT
+MISS-ID btn_tutorial_next
+MISS-ID btn_tutorial_next
+MISS-ID btn_tutorial_next
+MISS-ID btn_tutorial_next
+CHECK tutorial-page2-en: ABSENT
+MISS-ID btn_tutorial_next
+MISS-ID btn_tutorial_next
+MISS-ID btn_tutorial_next
+MISS-ID btn_tutorial_next
+MISS-ID btn_tutorial_back
+MISS-ID btn_tutorial_back
+MISS-ID btn_tutorial_back
+MISS-ID btn_tutorial_back
+CHECK tutorial-back2-en: ABSENT
+MISS-ID btn_tutorial_skip
+MISS-ID btn_tutorial_skip
+MISS-ID btn_tutorial_skip
+MISS-ID btn_tutorial_skip
+CHECK-ID-GONE tutorial-closed-en: GONE
+TAP Video Demo -> 258 1660
+TAP-ID btn_writer_tools -> 801 350
+TABROW y=1087 for id 'tab_tools_video'
+TAP-ID tab_tools_video -> 912 1088
+TEXTS video-tab-en: Close sheet | Drag handle | Writer Appearance & Page Styling | Close tools | Video Story | Stickers | Writing | AI Muse | Atmosphere | Story Video Generator | Present what you wrote in an animated video with custom aspect ratios & music | Animated Story Video Studio | Animates your written words with cinematic motion | 🎬 Video Demo | The robot waves, then dances 3 times ▌ | Generate & Preview Story Video Now
+TAP-ID card_tools_video_generator -> 540 2001
+TEXTS video-sheet-en: Close sheet | Drag handle | Story Video Generator | Animated video of what you wrote | Close | Video preview | ‎00:01 / 00:08‎ | Replay | Pause | 1.0x | Aspect Ratio (Screen Format): | 16:9 Cinema | 9:16 Shorts | 1:1 Square | Animation & Visual Style: | Typewriter | Cinematic Scroll | Cosmic Glow | Ambient music included | Export & Share Story Video
+SHOT v-en
+CHECK-ID en-typewriter: PRESENT
+CHECK-ID en-scroll: PRESENT
+CHECK-ID en-cosmic: PRESENT
+CHECK-ID en-no-scene: ABSENT
+CHECK en-typewriter-text: PRESENT
+CHECK en-scroll-text: PRESENT
+CHECK en-cosmic-text: PRESENT
+CHECK en-no-scene-text: ABSENT
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity (has extras) }
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="seen" value="true" />
+</map>
+MISS Companion Demo
+TAP Companion Demo -> 318 1600
+TAP-ID btn_writer_tools -> 801 350
+TABROW y=1087 for id 'tab_tools_ai'
+MISS-ID tab_tools_ai
+TAP-ID tab_tools_ai -> 903 1088
+TEXTS ai-tab-en: Close sheet | Drag handle | Writer Appearance & Page Styling | Close tools | Writing | AI Muse | Atmosphere | Details | Export & Read | Writing ideas | Suggested ideas and endings from the app, without an AI model | ✨ Writing ideas: finish & expand | Analyze your writing and generate natural poetic or informative completions | Cosmic Muse Starters & Words | Overcome writer's block with poetic prompts, ocean musings, and evocative phrases
+TAP-ID card_tools_ai_expand -> 540 1874
+TAP-ID chip_mode_ideas -> 664 1708
+TAP-ID btn_ai_generate -> 540 2179
+SHOT companion-en
+CHECK en-companion-text: PRESENT
+CHECK en-own-word-latin: PRESENT
+CHECK-GONE en-old-fixed-paragraph: GONE
+CHECK-GONE en-old-fixed-paragraph-ar: GONE
+TAP-ID btn_home_tutorial -> 872 212
+CHECK-ID tutorial-reopen: PRESENT
+SHOT tutorial-reopen
+CHECK-ID tutorial-rotate-overlay: PRESENT
+CHECK tutorial-rotate-en: PRESENT
+SHOT tutorial-rotated
+CHECK-ID tutorial-rotate-back: PRESENT
+TAP-ID btn_tutorial_skip -> 897 916
+CHECK-ID-GONE tutorial-closed-reopen: GONE
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity (has extras) }
+TAP-ID btn_home_tutorial -> 872 212
+CHECK-ID tutorial-reopen-ar: PRESENT
+CHECK tutorial-title-ar: ABSENT
+SHOT tutorial-ar
+TAP-ID btn_tutorial_skip -> 897 916
+TAP Video Demo -> 258 1660
+TAP-ID btn_writer_tools -> 801 350
+TABROW y=1087 for id 'tab_tools_video'
+TAP-ID tab_tools_video -> 912 1088
+TEXTS video-tab-ar: Close sheet | Drag handle | Writer Appearance & Page Styling | Close tools | Video Story | Stickers | Writing | AI Muse | Atmosphere | Story Video Generator | Present what you wrote in an animated video with custom aspect ratios & music | Animated Story Video Studio | Animates your written words with cinematic motion | 🎬 Video Demo | The robot waves, then dances 3 times ▌ | Generate & Preview Story Video Now
+TAP-ID card_tools_video_generator -> 540 2001
+TEXTS video-sheet-ar: Close sheet | Drag handle | Story Video Generator | Animated video of what you wrote | Close | Video preview | ‎00:02 / 00:08‎ | Replay | Pause | 1.0x | Aspect Ratio (Screen Format): | 16:9 Cinema | 9:16 Shorts | 1:1 Square | Animation & Visual Style: | Typewriter | Cinematic Scroll | Cosmic Glow | Ambient music included | Export & Share Story Video
+SHOT v-ar
+CHECK-ID ar-typewriter: PRESENT
+CHECK-ID ar-scroll: PRESENT
+CHECK-ID ar-cosmic: PRESENT
+CHECK-ID ar-no-scene: ABSENT
+CHECK ar-typewriter-text: ABSENT
+CHECK ar-scroll-text: ABSENT
+CHECK ar-cosmic-text: ABSENT
+CHECK ar-no-scene-text: ABSENT
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity (has extras) }
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="seen" value="true" />
+</map>
+MISS Companion Demo
+TAP Companion Demo -> 318 1581
+TAP-ID btn_writer_tools -> 801 350
+TABROW y=1087 for id 'tab_tools_ai'
+MISS-ID tab_tools_ai
+TAP-ID tab_tools_ai -> 734 1088
+TEXTS ai-tab-ar: Close sheet | Drag handle | Writer Appearance & Page Styling | Close tools | Writing | AI Muse | Atmosphere | Details | Export & Read | Writing ideas | Suggested ideas and endings from the app, without an AI model | ✨ Writing ideas: finish & expand | Analyze your writing and generate natural poetic or informative completions | Cosmic Muse Starters & Words | Overcome writer's block with poetic prompts, ocean musings, and evocative phrases
+TAP-ID card_tools_ai_expand -> 540 1874
+TAP-ID chip_mode_ideas -> 664 1708
+TAP-ID btn_ai_generate -> 540 2179
+SHOT companion-ar
+CHECK ar-companion-text: ABSENT
+CHECK ar-own-word-latin: PRESENT
+CHECK-GONE ar-old-fixed-paragraph: GONE
+CHECK-GONE ar-old-fixed-paragraph-ar: GONE
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity (has extras) }
+ICON-PROOF: before =     com.aistudio.spaceocean.rvmpxq/com.example.IconDefault 
+TAP-ID btn_settings -> 993 212
+TAP-ID card_settings_app_icon -> 540 962
+SHOT icon-picker
+TAP-ID icon_choice_moon -> 540 1189
+ICON-PROOF: after moon =     com.aistudio.spaceocean.rvmpxq/com.example.IconMoon
+        d963987 com.aistudio.spaceocean.rvmpxq/com.example.IconStar filter 3e7d0b4
+          Action: "android.intent.action.MAIN"
+--
+        a82e4dd com.aistudio.spaceocean.rvmpxq/com.example.IconWave filter b64f852
+          Action: "android.intent.action.MAIN"
+--
+        f12e723 com.aistudio.spaceocean.rvmpxq/com.example.IconMoon filter 58b4420
+          Action: "android.intent.action.MAIN"
+--
+        bcdf1d9 com.aistudio.spaceocean.rvmpxq/com.example.IconDefault filter d36479e
+          Action: "android.intent.action.MAIN"
+--
+        com.example.IconDefault
+        com.example.IconStar
+        com.example.IconWave
+      enabledComponents:
+        com.example.IconMoon
+        androidx.work.impl.background.systemjob.SystemJobService
+ICON-PROOF: PASS one launcher, IconMoon enabled
+MISS-ID btn_settings
+TAP-ID card_settings_app_icon -> 540 962
+TAP-ID icon_choice_default -> 540 1041
+ICON-PROOF: after default =     com.aistudio.spaceocean.rvmpxq/com.example.IconDefault
+        d963987 com.aistudio.spaceocean.rvmpxq/com.example.IconStar filter 3e7d0b4
+          Action: "android.intent.action.MAIN"
+--
+        a82e4dd com.aistudio.spaceocean.rvmpxq/com.example.IconWave filter b64f852
+          Action: "android.intent.action.MAIN"
+--
+        f12e723 com.aistudio.spaceocean.rvmpxq/com.example.IconMoon filter 58b4420
+          Action: "android.intent.action.MAIN"
+--
+        bcdf1d9 com.aistudio.spaceocean.rvmpxq/com.example.IconDefault filter d36479e
+          Action: "android.intent.action.MAIN"
+--
+        com.example.IconMoon
+        com.example.IconStar
+        com.example.IconWave
+      enabledComponents:
+        com.example.IconDefault
+        androidx.work.impl.background.systemjob.SystemJobService
+ICON-PROOF: PASS restored to one launcher, IconDefault enabled
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity (has extras) }
+TAP Video Demo -> 258 1660
+TAP-ID btn_writer_tools -> 801 350
+TABROW y=1087 for id 'tab_tools_video'
+TAP-ID tab_tools_video -> 912 1088
+TEXTS video-tab-de: Close sheet | Drag handle | Writer Appearance & Page Styling | Close tools | Video Story | Stickers | Writing | AI Muse | Atmosphere | Story Video Generator | Present what you wrote in an animated video with custom aspect ratios & music | Animated Story Video Studio | Animates your written words with cinematic motion | 🎬 Video Demo | The robot waves, then dances 3 times ▌ | Generate & Preview Story Video Now
+TAP-ID card_tools_video_generator -> 540 2001
+TEXTS video-sheet-de: Close sheet | Drag handle | Story Video Generator | Animated video of what you wrote | Close | Video preview | ‎00:01 / 00:08‎ | Replay | Pause | 1.0x | Aspect Ratio (Screen Format): | 16:9 Cinema | 9:16 Shorts | 1:1 Square | Animation & Visual Style: | Typewriter | Cinematic Scroll | Cosmic Glow | Ambient music included | Export & Share Story Video
+SHOT v-de
+CHECK-ID de-typewriter: PRESENT
+CHECK-ID de-scroll: PRESENT
+CHECK-ID de-cosmic: PRESENT
+CHECK-ID de-no-scene: ABSENT
+CHECK de-typewriter-text: ABSENT
+CHECK de-scroll-text: ABSENT
+CHECK de-cosmic-text: ABSENT
+CHECK de-no-scene-text: ABSENT
+CHECK de-sheet-title: ABSENT
+CHECK de-export-btn: ABSENT
+SHOT sheet-de
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity (has extras) }
+TAP Video Demo -> 258 1660
+TAP-ID btn_writer_tools -> 801 350
+TABROW y=1087 for id 'tab_tools_video'
+TAP-ID tab_tools_video -> 912 1088
+TEXTS video-tab-es: Close sheet | Drag handle | Writer Appearance & Page Styling | Close tools | Video Story | Stickers | Writing | AI Muse | Atmosphere | Story Video Generator | Present what you wrote in an animated video with custom aspect ratios & music | Animated Story Video Studio | Animates your written words with cinematic motion | 🎬 Video Demo | The robot waves, then dances 3 times ▌ | Generate & Preview Story Video Now
+TAP-ID card_tools_video_generator -> 540 2001
+TEXTS video-sheet-es: Close sheet | Drag handle | Story Video Generator | Animated video of what you wrote | Close | Video preview | ‎00:02 / 00:08‎ | Replay | Pause | 1.0x | Aspect Ratio (Screen Format): | 16:9 Cinema | 9:16 Shorts | 1:1 Square | Animation & Visual Style: | Typewriter | Cinematic Scroll | Cosmic Glow | Ambient music included | Export & Share Story Video
+SHOT v-es
+CHECK-ID es-typewriter: PRESENT
+CHECK-ID es-scroll: PRESENT
+CHECK-ID es-cosmic: PRESENT
+CHECK-ID es-no-scene: ABSENT
+CHECK es-typewriter-text: ABSENT
+CHECK es-scroll-text: ABSENT
+CHECK es-cosmic-text: ABSENT
+CHECK es-no-scene-text: ABSENT
+CHECK es-sheet-title: ABSENT
+CHECK es-export-btn: ABSENT
+SHOT sheet-es
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity (has extras) }
+TAP Video Demo -> 258 1660
+TAP-ID btn_writer_tools -> 801 350
+TABROW y=1087 for id 'tab_tools_video'
+TAP-ID tab_tools_video -> 912 1088
+TEXTS video-tab-fr: Close sheet | Drag handle | Writer Appearance & Page Styling | Close tools | Video Story | Stickers | Writing | AI Muse | Atmosphere | Story Video Generator | Present what you wrote in an animated video with custom aspect ratios & music | Animated Story Video Studio | Animates your written words with cinematic motion | 🎬 Video Demo | The robot waves, then dances 3 times ▌ | Generate & Preview Story Video Now
+TAP-ID card_tools_video_generator -> 540 2001
+TEXTS video-sheet-fr: Close sheet | Drag handle | Story Video Generator | Animated video of what you wrote | Close | Video preview | ‎00:02 / 00:08‎ | Replay | Pause | 1.0x | Aspect Ratio (Screen Format): | 16:9 Cinema | 9:16 Shorts | 1:1 Square | Animation & Visual Style: | Typewriter | Cinematic Scroll | Cosmic Glow | Ambient music included | Export & Share Story Video
+SHOT v-fr
+CHECK-ID fr-typewriter: PRESENT
+CHECK-ID fr-scroll: PRESENT
+CHECK-ID fr-cosmic: PRESENT
+CHECK-ID fr-no-scene: ABSENT
+CHECK fr-typewriter-text: ABSENT
+CHECK fr-scroll-text: ABSENT
+CHECK fr-cosmic-text: ABSENT
+CHECK fr-no-scene-text: ABSENT
+CHECK fr-sheet-title: ABSENT
+CHECK fr-export-btn: ABSENT
+SHOT sheet-fr
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity (has extras) }
+TAP Video Demo -> 258 1660
+TAP-ID btn_writer_tools -> 801 350
+TABROW y=1087 for id 'tab_tools_video'
+TAP-ID tab_tools_video -> 912 1088
+TEXTS video-tab-ja: Close sheet | Drag handle | Writer Appearance & Page Styling | Close tools | Video Story | Stickers | Writing | AI Muse | Atmosphere | Story Video Generator | Present what you wrote in an animated video with custom aspect ratios & music | Animated Story Video Studio | Animates your written words with cinematic motion | 🎬 Video Demo | The robot waves, then dances 3 times ▌ | Generate & Preview Story Video Now
+TAP-ID card_tools_video_generator -> 540 2001
+TEXTS video-sheet-ja: Close sheet | Drag handle | Story Video Generator | Animated video of what you wrote | Close | Video preview | ‎00:02 / 00:08‎ | Replay | Pause | 1.0x | Aspect Ratio (Screen Format): | 16:9 Cinema | 9:16 Shorts | 1:1 Square | Animation & Visual Style: | Typewriter | Cinematic Scroll | Cosmic Glow | Ambient music included | Export & Share Story Video
+SHOT v-ja
+CHECK-ID ja-typewriter: PRESENT
+CHECK-ID ja-scroll: PRESENT
+CHECK-ID ja-cosmic: PRESENT
+CHECK-ID ja-no-scene: ABSENT
+CHECK ja-typewriter-text: ABSENT
+CHECK ja-scroll-text: ABSENT
+CHECK ja-cosmic-text: ABSENT
+CHECK ja-no-scene-text: ABSENT
+CHECK ja-sheet-title: ABSENT
+CHECK ja-export-btn: ABSENT
+SHOT sheet-ja
+STEP done
