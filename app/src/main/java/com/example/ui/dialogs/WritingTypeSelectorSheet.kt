@@ -333,15 +333,17 @@ private fun StoryStructureConfigContent(
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        // Option 1: Chapters
+        // Plain prose first and primary: a man opening a note to write three
+        // lines should not be walked into a chapter structure. Chapters is a
+        // real choice and it stays, below, with its label kept as a description.
         Surface(
-            onClick = { onSelectStructure(true) },
+            onClick = { onSelectStructure(false) },
             shape = RoundedCornerShape(16.dp),
             color = appTheme.primaryColor.copy(alpha = 0.1f),
             border = BorderStroke(1.5.dp, appTheme.primaryColor.copy(alpha = 0.7f)),
             modifier = Modifier
                 .fillMaxWidth()
-                .testTag("story_structure_chapters")
+                .testTag("story_structure_no_chapters")
         ) {
             Row(
                 modifier = Modifier.padding(18.dp),
@@ -354,10 +356,59 @@ private fun StoryStructureConfigContent(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.MenuBook,
-                        contentDescription = AppStrings.chaptersLabel(),
+                        imageVector = Icons.Default.AutoStories,
+                        contentDescription = AppStrings.noChapters(),
                         tint = Color.White,
                         modifier = Modifier.size(26.dp)
+                    )
+                }
+
+                Spacer(modifier = Modifier.width(16.dp))
+
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = AppStrings.noChapters(),
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = appTheme.textPrimaryColor
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = AppStrings.noChaptersDesc(),
+                        fontSize = 12.5.sp,
+                        color = appTheme.textMutedColor,
+                        lineHeight = 17.sp
+                    )
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(14.dp))
+
+        Surface(
+            onClick = { onSelectStructure(true) },
+            shape = RoundedCornerShape(16.dp),
+            color = appTheme.backgroundColor.copy(alpha = 0.6f),
+            border = BorderStroke(1.dp, appTheme.cardBorderColor.copy(alpha = 0.6f)),
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("story_structure_chapters")
+        ) {
+            Row(
+                modifier = Modifier.padding(18.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .background(appTheme.surfaceColor, CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.MenuBook,
+                        contentDescription = AppStrings.chaptersLabel(),
+                        tint = appTheme.textPrimaryColor,
+                        modifier = Modifier.size(24.dp)
                     )
                 }
 
@@ -374,13 +425,13 @@ private fun StoryStructureConfigContent(
                         Spacer(modifier = Modifier.width(8.dp))
                         Surface(
                             shape = RoundedCornerShape(6.dp),
-                            color = appTheme.primaryColor.copy(alpha = 0.2f)
+                            color = appTheme.surfaceColor
                         ) {
                             Text(
                                 text = AppStrings.recommendedNovels(),
                                 fontSize = 9.5.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = appTheme.primaryColor,
+                                color = appTheme.textMutedColor,
                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                             )
                         }
@@ -388,56 +439,6 @@ private fun StoryStructureConfigContent(
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = AppStrings.chaptersDesc(),
-                        fontSize = 12.5.sp,
-                        color = appTheme.textMutedColor,
-                        lineHeight = 17.sp
-                    )
-                }
-            }
-        }
-
-        Spacer(modifier = Modifier.height(14.dp))
-
-        // Option 2: No Chapters
-        Surface(
-            onClick = { onSelectStructure(false) },
-            shape = RoundedCornerShape(16.dp),
-            color = appTheme.backgroundColor.copy(alpha = 0.6f),
-            border = BorderStroke(1.dp, appTheme.cardBorderColor.copy(alpha = 0.6f)),
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag("story_structure_no_chapters")
-        ) {
-            Row(
-                modifier = Modifier.padding(18.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(48.dp)
-                        .background(appTheme.surfaceColor, CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.AutoStories,
-                        contentDescription = AppStrings.noChapters(),
-                        tint = appTheme.textPrimaryColor,
-                        modifier = Modifier.size(24.dp)
-                    )
-                }
-
-                Spacer(modifier = Modifier.width(16.dp))
-
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = AppStrings.noChapters(),
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = appTheme.textPrimaryColor
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = AppStrings.noChaptersDesc(),
                         fontSize = 12.5.sp,
                         color = appTheme.textMutedColor,
                         lineHeight = 17.sp
