@@ -141,5 +141,9 @@ tapText "video demo"
 sleep 5
 shot editor_lamp
 dump; cp /tmp/ui.xml $OUT/ui-editor_lamp.xml 2>/dev/null
+tapText "the robot waves"
+sleep 3
+shot editor_typing
+dump; cp /tmp/ui.xml $OUT/ui-editor_typing.xml 2>/dev/null
 
 echo "STEP done" >> $OUT/tour.log

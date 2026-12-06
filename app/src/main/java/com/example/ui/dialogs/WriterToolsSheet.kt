@@ -148,6 +148,7 @@ enum class ToolsSection(val labelEn: String, val labelAr: String) {
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 fun WriterToolsSheet(
+    formattingHint: String = "",
     noteTitle: String = "",
     noteContent: String = "",
     currentThemeId: String,
@@ -347,6 +348,14 @@ fun WriterToolsSheet(
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 20.dp)
             ) {
+                if (formattingHint.isNotEmpty()) {
+                    Text(
+                        text = formattingHint,
+                        color = appTheme.textMutedColor,
+                        fontSize = 11.sp,
+                        modifier = Modifier.padding(bottom = 10.dp)
+                    )
+                }
                 when (currentSection) {
                     ToolsSection.CHAPTERS -> {
                         // Story Chapters Section

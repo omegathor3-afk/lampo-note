@@ -24,6 +24,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.ime
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -236,6 +239,8 @@ fun NoteEditorScreen(
 
     // Tools Bottom Sheet & Dialog States
     var showToolsSheet by remember { mutableStateOf(false) }
+    val imeDensity = LocalDensity.current
+    val keyboardUp = WindowInsets.ime.getBottom(imeDensity) > 0
     var showAiSuggestionSheet by remember { mutableStateOf(false) }
     var showAiUnlockDialog by remember { mutableStateOf(false) }
     var showMuseSheet by remember { mutableStateOf(false) }
@@ -887,7 +892,7 @@ fun NoteEditorScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
-                    .padding(bottom = 92.dp)
+                    .padding(bottom = if (keyboardUp) 0.dp else 64.dp)
                     .imePadding(),
                 contentAlignment = Alignment.TopCenter
             ) {
@@ -1505,11 +1510,6 @@ fun NoteEditorScreen(
                                 }
                             }
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                Text(
-                                    text = if (isAr) guide.tipAr else guide.tipEn,
-                                    color = currentBookTheme.textColor.copy(alpha = 0.55f),
-                                    fontSize = 11.sp
-                                )
                                 FlowRow(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -1742,17 +1742,22 @@ fun NoteEditorScreen(
             }
         }
     
-                LampoRestingLamp(
-                    modifier = Modifier
-                        .align(Alignment.BottomStart)
-                        .padding(start = 20.dp, bottom = 14.dp),
-                    size = 84.dp
-                )
+                if (!keyboardUp) {
+                    LampoRestingLamp(
+                        modifier = Modifier
+                            .align(Alignment.BottomStart)
+                            .padding(start = 20.dp, bottom = 10.dp),
+                        size = 64.dp
+                    )
+                }
             }}
 
     // 1. Comprehensive Writer Tools Sheet (Theme, Paper, Stickers, Chapters, AI, Atmosphere, Details, Export)
     if (showToolsSheet) {
         WriterToolsSheet(
+            formattingHint = WritingTypeGuides.of(writingType).let {
+                if (currentLang == AppLanguage.ARABIC) it.tipAr else it.tipEn
+            },
             noteTitle = noteTitle,
             noteContent = noteContent,
             currentThemeId = pageThemeId,
