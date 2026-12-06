@@ -175,6 +175,9 @@ PYEOF
   [ -z "$coords" ] && { sleep 2; continue; }
   $ADB shell input tap $coords
   sleep 6
+  # Story asks how it is structured before it opens the page.
+  if grep -q 'Story Structure\|structure your story' /tmp/ui.xml 2>/dev/null; then :; else dump; fi
+  if grep -qi 'no chapters' /tmp/ui.xml; then tapText "no chapters" 5; fi
 done
 dump; grep -q 'input_note_content' /tmp/ui.xml && echo "NEW-NOTE editor open" >> $OUT/tour.log || echo "NEW-NOTE editor MISSING" >> $OUT/tour.log
 shot editor_new
