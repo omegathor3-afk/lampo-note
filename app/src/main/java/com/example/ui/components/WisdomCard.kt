@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -20,16 +21,23 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import com.example.R
+import com.example.encourage.WisdomShare
 import com.example.encourage.WisdomStore
 import com.example.ui.theme.LocalAppTheme
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * The line for today, on the home screen.
@@ -49,6 +57,7 @@ fun WisdomCard(
     val context = LocalContext.current
     val appTheme = LocalAppTheme.current
     val today = remember { WisdomStore.today() }
+    val scope = rememberCoroutineScope()
     var line by remember(today, arabic) { mutableStateOf("") }
     LaunchedEffect(today, arabic) {
         line = WisdomStore.lineFor(context, today, arabic)
@@ -70,6 +79,30 @@ fun WisdomCard(
                 fontWeight = FontWeight.SemiBold
             )
             Spacer(modifier = Modifier.weight(1f))
+            Text(
+                text = if (arabic) "مشاركة" else "Share",
+                color = appTheme.accentColor,
+                fontSize = 11.sp,
+                modifier = Modifier.clickable {
+                    val appName = context.getString(R.string.app_name)
+                    val colors = WisdomShare.Colors(
+                        background = appTheme.cardColor.toArgb(),
+                        text = appTheme.textPrimaryColor.toArgb(),
+                        accent = appTheme.accentColor.toArgb()
+                    )
+                    scope.launch {
+                        val uri = withContext(Dispatchers.IO) {
+                            val picture = WisdomShare.render(line, appName, arabic, colors)
+                            WisdomShare.uriFor(
+                                context,
+                                WisdomShare.write(context, picture, System.currentTimeMillis())
+                            )
+                        }
+                        WisdomShare.openChooser(context, uri, arabic)
+                    }
+                }
+            )
+            Spacer(modifier = Modifier.width(14.dp))
             Text(
                 text = if (arabic) "بيت الحكم" else "The house",
                 color = appTheme.textMutedColor,

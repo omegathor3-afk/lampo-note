@@ -170,6 +170,38 @@ sleep 3
 shot home_normal
 dump; cp /tmp/ui.xml $OUT/ui-home_normal.xml 2>/dev/null
 
+# The wisdom card. It is the one thing on the home screen that has to be seen to
+# be believed, so the tour scrolls until its label is on screen and shoots the
+# card, the house behind it, and the share sheet its own button opens.
+for i in 1 2 3 4; do
+  dump
+  grep -q 'Today.s line' /tmp/ui.xml && break
+  $ADB shell input swipe 540 1600 540 900 300
+  sleep 2
+done
+shot wisdom_card
+dump; cp /tmp/ui.xml $OUT/ui-wisdom_card.xml 2>/dev/null
+if grep -q 'Today.s line' /tmp/ui.xml; then
+  echo "WISDOM-CARD on screen" >> $OUT/tour.log
+else
+  echo "WISDOM-CARD not found after scrolling" >> $OUT/tour.log
+fi
+if tapText "The house" 3; then
+  shot wisdom_house
+  dump; cp /tmp/ui.xml $OUT/ui-wisdom_house.xml 2>/dev/null
+  $ADB shell input keyevent 4; sleep 2
+else
+  echo "MISS wisdom house" >> $OUT/tour.log
+fi
+if tapText "Share" 4; then
+  sleep 3
+  shot wisdom_share_sheet
+  echo "WISDOM-SHARE sheet opened" >> $OUT/tour.log
+  $ADB shell input keyevent 4; sleep 2
+else
+  echo "MISS wisdom share" >> $OUT/tour.log
+fi
+
 tapText "all ("
 shot filter_sheet_normal
 $ADB shell input keyevent 4; sleep 2

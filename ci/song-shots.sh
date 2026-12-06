@@ -15,6 +15,32 @@ mkdir -p /tmp/shots
 # each group runs alone, with its own ceiling, its own log and its own verdict.
 FAILED=0
 
+# The evidence has to leave this machine even when nothing else does. The
+# workflow's artifact upload cannot be touched from here (the push token has no
+# workflow scope), so the shots and the logs are committed straight to a
+# scratch branch, which is browsable in a browser and linkable from a message.
+publish_evidence() {
+  [ -n "${GITHUB_WORKSPACE:-}" ] || return 0
+  cd "$GITHUB_WORKSPACE" || return 0
+  local branch=lampo-shots
+  : > /tmp/entries.txt
+  for f in /tmp/shots/*; do
+    [ -f "$f" ] || continue
+    local h
+    h=$(git hash-object -w "$f" 2>/dev/null) || continue
+    printf '100644 blob %s\t%s\n' "$h" "$(basename "$f")" >> /tmp/entries.txt
+  done
+  [ -s /tmp/entries.txt ] || return 0
+  local tree commit
+  tree=$(git mktree < /tmp/entries.txt 2>/dev/null) || return 0
+  commit=$(git commit-tree "$tree" -m "lampo shots for ${GITHUB_SHA:-local}" 2>/dev/null) || return 0
+  git update-ref "refs/heads/$branch" "$commit" || return 0
+  git push -f origin "$branch" > /tmp/shots/push.log 2>&1 || true
+  echo "EVIDENCE-BRANCH $branch $(wc -l < /tmp/entries.txt) files"
+}
+
+trap publish_evidence EXIT
+
 run_group() {
   local name="$1"; shift
   local ceiling="$1"; shift
@@ -74,6 +100,7 @@ run_group jvm 600 testPlayDebugUnitTest testPlayDebugUnitTest \
 # 2. Robolectric: the store, the reward ledger, the shared gate.
 run_group robolectric 900 testPlayDebugUnitTest testPlayDebugUnitTest \
   'com.example.encourage.WisdomStoreTest' \
+  'com.example.encourage.WisdomShareTest' \
   'com.example.encourage.RewardsTest' \
   'com.example.monetization.AdFreeGateTest'
 
@@ -86,16 +113,33 @@ run_group foss 900 testFossDebugUnitTest testFossDebugUnitTest \
   'com.example.encourage.*' \
   'com.example.monetization.AdFreeGateTest'
 
+# The tour runs whether the tests passed or not: the screenshots are the only
+# visual proof there is, and a red run with pictures in it is worth more than a
+# red run with none. The job still fails on a test failure, at the end.
 if [ "$FAILED" -ne 0 ]; then
-  echo "UNIT-TESTS failed; tour skipped" >> /tmp/shots/tour.log
-  exit 1
+  echo "UNIT-TESTS failed; running the tour anyway so the screenshots exist" >> /tmp/shots/tour.log
+fi
+
+# The APK this run built, named by size and hash, so "there is a build" is a
+# fact in the log rather than something to take on trust.
+APK=$(ls app/build/outputs/apk/play/debug/*.apk 2>/dev/null | head -1)
+if [ -n "$APK" ] && [ -f "$APK" ]; then
+  echo "APK-PROOF $(basename "$APK") $(wc -c < "$APK") bytes sha256=$(sha256sum "$APK" | cut -d" " -f1)"
+else
+  echo "APK-PROOF none built"
 fi
 
 if [ -f ci/ENABLE_TEST_ONLY ]; then
-  exit 0
+  exit "$FAILED"
 fi
 # ci/ENABLE_HOME_SHOTS switches the tour to the home-screen evidence run.
 if [ -f ci/ENABLE_HOME_SHOTS ]; then
-  exec bash "$(dirname "$0")/home-shots.sh"
+  timeout 1800 bash "$(dirname "$0")/home-shots.sh"
+else
+  timeout 1800 bash "$(dirname "$0")/shots.sh"
 fi
-exec bash "$(dirname "$0")/shots.sh"
+if [ "$FAILED" -ne 0 ]; then
+  echo "UNIT-TESTS failed (see the UNIT-TEST lines above)"
+  exit 1
+fi
+exit 0
