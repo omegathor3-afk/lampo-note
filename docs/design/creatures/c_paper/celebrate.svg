@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+  <radialGradient id="glowC" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#7fe7ff" stop-opacity="0.45"/>
+    <stop offset="100%" stop-color="#7fe7ff" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowW" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#ffe9a8" stop-opacity="0.45"/>
+    <stop offset="100%" stop-color="#ffe9a8" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="bell" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#8fd8ff"/>
+    <stop offset="45%" stop-color="#4a7cf0"/>
+    <stop offset="100%" stop-color="#1b2a6b"/>
+  </linearGradient>
+  <linearGradient id="wing" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#b9a4ff" stop-opacity="0.95"/>
+    <stop offset="55%" stop-color="#6f6bff" stop-opacity="0.85"/>
+    <stop offset="100%" stop-color="#2b2a72" stop-opacity="0.9"/>
+  </linearGradient>
+  <linearGradient id="paper" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#fdf7e6"/>
+    <stop offset="100%" stop-color="#d9c9a3"/>
+  </linearGradient>
+  <linearGradient id="nib" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#f4f7ff"/>
+    <stop offset="100%" stop-color="#8c96b5"/>
+  </linearGradient>
+  <linearGradient id="inkTail" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#1d2a5c"/>
+    <stop offset="100%" stop-color="#0d1330"/>
+  </linearGradient>
+</defs>
+<rect width="512" height="512" fill="#0b1030"/><path d="M256 392 C 300 404 330 380 318 352 C 308 328 276 336 282 360" stroke="url(#inkTail)" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M256 392 C 210 406 180 382 194 354" stroke="url(#inkTail)" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.85"/><path d="M216 380 L 160 404 L 204 414 Z" fill="url(#paper)" stroke="#b9a97f" stroke-width="3"/><path d="M296 380 L 352 404 L 308 414 Z" fill="url(#paper)" stroke="#b9a97f" stroke-width="3"/><path d="M198 262 L 152 281.0" stroke="#e6d9b6" stroke-width="16" stroke-linecap="round"/><path d="M152 281.0 L 118 194.0" stroke="#f3e8c8" stroke-width="14" stroke-linecap="round"/><path d="M118 194.0 l -16 -6 l -4 22 z" fill="url(#paper)" stroke="#b9a97f" stroke-width="3"/><path d="M314 262 L 360 281.0" stroke="#e6d9b6" stroke-width="16" stroke-linecap="round"/><path d="M360 281.0 L 394 194.0" stroke="#f3e8c8" stroke-width="14" stroke-linecap="round"/><path d="M394 194.0 l 16 -6 l -4 22 z" fill="url(#paper)" stroke="#b9a97f" stroke-width="3"/><g transform="rotate(-4.8 256 330)"><path d="M256 176 L 348 250 L 320 386 L 192 386 L 164 250 Z" fill="url(#paper)" stroke="#b9a97f" stroke-width="4"/><path d="M256 176 L 256 386" stroke="#cbbd97" stroke-width="3.5" opacity="0.9"/><path d="M256 176 L 192 386" stroke="#cbbd97" stroke-width="2.5" opacity="0.6"/><path d="M256 176 L 320 386" stroke="#cbbd97" stroke-width="2.5" opacity="0.6"/><path d="M164 250 L 256 268 L 348 250" stroke="#cbbd97" stroke-width="2.5" fill="none" opacity="0.7"/><path d="M320 386 L 320 336 L 268 386 Z" fill="#efe3c2" stroke="#b9a97f" stroke-width="3"/></g><path d="M214 316 C 232 300 268 306 282 326 C 296 348 268 366 244 358 C 220 350 200 330 214 316 Z" fill="#1d2a5c" opacity="0.28"/><g transform="rotate(-4 256 140)"><path d="M256 44 C 300 72 320 118 306 166 C 296 200 274 222 256 244 C 238 222 216 200 206 166 C 192 118 212 72 256 44 Z" fill="url(#nib)" stroke="#6c7699" stroke-width="4"/><path d="M256 130 L 256 244" stroke="#6c7699" stroke-width="4"/><circle cx="256" cy="134" r="11" fill="#39415c"/><path d="M226 96 C 234 78 244 66 254 58" stroke="#111111" stroke-width="6" fill="none" opacity="0.6" stroke-linecap="round"/></g><path d="M232 98 L237.76 110.6 L250 116 L237.76 121.4 L232 134 L226.24 121.4 L214 116 L226.24 110.6 Z" fill="#ffe9a8"/><path d="M280 98 L285.76 110.6 L298 116 L285.76 121.4 L280 134 L274.24 121.4 L262 116 L274.24 110.6 Z" fill="#ffe9a8"/><path d="M240 152 Q256 170 272 152 Z" fill="#39415c"/></svg>

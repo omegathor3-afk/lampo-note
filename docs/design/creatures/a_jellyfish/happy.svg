@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+  <radialGradient id="glowC" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#7fe7ff" stop-opacity="0.45"/>
+    <stop offset="100%" stop-color="#7fe7ff" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowW" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#ffe9a8" stop-opacity="0.45"/>
+    <stop offset="100%" stop-color="#ffe9a8" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="bell" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#8fd8ff"/>
+    <stop offset="45%" stop-color="#4a7cf0"/>
+    <stop offset="100%" stop-color="#1b2a6b"/>
+  </linearGradient>
+  <linearGradient id="wing" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#b9a4ff" stop-opacity="0.95"/>
+    <stop offset="55%" stop-color="#6f6bff" stop-opacity="0.85"/>
+    <stop offset="100%" stop-color="#2b2a72" stop-opacity="0.9"/>
+  </linearGradient>
+  <linearGradient id="paper" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#fdf7e6"/>
+    <stop offset="100%" stop-color="#d9c9a3"/>
+  </linearGradient>
+  <linearGradient id="nib" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#f4f7ff"/>
+    <stop offset="100%" stop-color="#8c96b5"/>
+  </linearGradient>
+  <linearGradient id="inkTail" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#1d2a5c"/>
+    <stop offset="100%" stop-color="#0d1330"/>
+  </linearGradient>
+</defs>
+<rect width="512" height="512" fill="#0b1030"/><path d="M157.44 296 C 147.44 355.4 115.44 401.6 97.04 428" stroke="#3f6bdc" stroke-width="11" fill="none" stroke-linecap="round" opacity="0.92"/><path d="M195.51999999999998 296 C 188.51999999999998 362.6 156.51999999999998 414.4 138.12 444" stroke="#3f6bdc" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.92"/><path d="M233.6 296 C 229.6 369.8 197.6 427.20000000000005 179.2 460" stroke="#3f6bdc" stroke-width="11" fill="none" stroke-linecap="round" opacity="0.92"/><path d="M271.68 296 C 270.68 355.4 238.68 401.6 220.28000000000003 428" stroke="#3f6bdc" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.92"/><path d="M309.76 296 C 311.76 362.6 279.76 414.4 261.36 444" stroke="#3f6bdc" stroke-width="11" fill="none" stroke-linecap="round" opacity="0.92"/><path d="M347.84000000000003 296 C 352.84000000000003 369.8 320.84000000000003 427.20000000000005 302.44000000000005 460" stroke="#3f6bdc" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.92"/><path d="M230 292 C 194 330 248 352 212 380" stroke="#8fd8ff" stroke-width="9" fill="none" stroke-linecap="round" opacity="0.75"/><path d="M256 292 C 272 330 248 352 264 380" stroke="#8fd8ff" stroke-width="9" fill="none" stroke-linecap="round" opacity="0.75"/><path d="M282 292 C 318 330 264 352 300 380" stroke="#8fd8ff" stroke-width="9" fill="none" stroke-linecap="round" opacity="0.75"/><g transform="translate(256 262) scale(1.12 0.96) translate(-256 -262)"><path d="M118 268 C 118 172 178 118 256 118 C 334 118 394 172 394 268 Q 372 292 350 268 Q 328 292 306 268 Q 284 292 262 268 Q 240 292 218 268 Q 196 292 174 268 Q 152 292 130 268 Z" fill="url(#bell)"/><path d="M118 268 C 118 172 178 118 256 118 C 334 118 394 172 394 268" fill="none" stroke="#bff0ff" stroke-width="6" opacity="0.75"/><ellipse cx="206" cy="186" rx="46" ry="26" fill="#111111" opacity="0.28" transform="rotate(-18 206 186)"/><ellipse cx="256" cy="196" rx="120" ry="46" fill="#7fe7ff" opacity="0.16"/></g><circle cx="150" cy="284" r="5" fill="#c9f6ff" opacity="0.85"/><circle cx="190" cy="288" r="5" fill="#c9f6ff" opacity="0.85"/><circle cx="230" cy="284" r="5" fill="#c9f6ff" opacity="0.85"/><circle cx="270" cy="288" r="5" fill="#c9f6ff" opacity="0.85"/><circle cx="310" cy="284" r="5" fill="#c9f6ff" opacity="0.85"/><circle cx="350" cy="288" r="5" fill="#c9f6ff" opacity="0.85"/><path d="M190 224 Q216 243.5 242 224" stroke="#0e1430" stroke-width="10.9" fill="none" stroke-linecap="round"/><path d="M270 224 Q296 243.5 322 224" stroke="#0e1430" stroke-width="10.9" fill="none" stroke-linecap="round"/><path d="M232 268 Q256 296 280 268 Z" fill="#0e1430" opacity="0.85"/></svg>
