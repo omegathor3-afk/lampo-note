@@ -24,6 +24,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.Surface
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -146,6 +148,28 @@ fun AmbientMusicPlayerBar(
         label = "bar3"
     )
 
+    // Nothing playing: one small control, not a band across the screen saying so.
+    // The full bar comes back the moment something actually plays.
+    if (!isPlaying) {
+        Surface(
+            onClick = { showTrackSheet = true },
+            shape = CircleShape,
+            color = appTheme.cardColor,
+            border = BorderStroke(1.dp, appTheme.cardBorderColor),
+            modifier = modifier.testTag("ambient_music_compact")
+        ) {
+            Icon(
+                imageVector = Icons.Default.MusicNote,
+                contentDescription = currentLang.strings().cdAmbientMusicStatus(),
+                tint = appTheme.primaryColor,
+                modifier = Modifier
+                    .padding(9.dp)
+                    .size(22.dp)
+            )
+        }
+    }
+
+    if (isPlaying) {
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -415,6 +439,8 @@ fun AmbientMusicPlayerBar(
                 }
             }
         }
+    }
+
     }
 
     // Expanded Music Library Sheet with Categories & Icons
