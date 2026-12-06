@@ -240,7 +240,7 @@ fun WriterToolsSheet(
     var showVideoGeneratorSheet by remember { mutableStateOf(false) }
     var gatedTheme by remember { mutableStateOf<BookPageThemeId?>(null) }
     var premiumThemesRefresh by remember { mutableStateOf(0) }
-    var gatedStickerCategory by remember { mutableStateOf<String?>(null) }
+    var pendingSticker by remember { mutableStateOf<com.example.book.StickerDefinition?>(null) }
     var premiumStickersRefresh by remember { mutableStateOf(0) }
 
     ModalBottomSheet(
@@ -1188,8 +1188,10 @@ fun WriterToolsSheet(
                         Spacer(modifier = Modifier.height(10.dp))
 
                         // Category Row
-                        val stickerPacksUnlocked = remember(premiumStickersRefresh) {
-                            com.example.monetization.PremiumGate.isUnlocked(context, com.example.monetization.PremiumFeature.STICKER_PACKS)
+                        fun placeSticker(def: com.example.book.StickerDefinition) {
+                            onAddSticker(BookSticker(stickerId = def.id, category = def.category,
+                                xPercent = 0.5f, yPercent = 0.5f))
+                            premiumStickersRefresh++
                         }
                         LazyRow(
                             modifier = Modifier.fillMaxWidth(),
@@ -1197,14 +1199,10 @@ fun WriterToolsSheet(
                         ) {
                             items(StickerLibrary.categoriesWithCustom()) { cat ->
                                 val isSelected = selectedStickerCategory == cat
-                                val isPremiumCat = StickerLibrary.isPremiumCategory(cat)
+                                val isPremiumCat = false
                                 Surface(
                                     onClick = {
-                                        if (isPremiumCat && !stickerPacksUnlocked) {
-                                            gatedStickerCategory = cat
-                                        } else {
-                                            selectedStickerCategory = cat
-                                        }
+                                        selectedStickerCategory = cat
                                     },
                                     shape = RoundedCornerShape(12.dp),
                                     color = if (isSelected) appTheme.primaryColor.copy(alpha = 0.25f) else appTheme.cardColor,
@@ -1223,7 +1221,7 @@ fun WriterToolsSheet(
                                             fontSize = 11.5.sp,
                                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
                                         )
-                                        if (isPremiumCat && !stickerPacksUnlocked) {
+                                        if (isPremiumCat) {
                                             Spacer(modifier = Modifier.width(4.dp))
                                             Icon(
                                                 imageVector = Icons.Default.Lock,
@@ -1265,17 +1263,9 @@ fun WriterToolsSheet(
                             categoryStickers.forEach { stickerDef ->
                                 Surface(
                                     onClick = {
-                                        val newSticker = BookSticker(
-                                            id = UUID.randomUUID().toString(),
-                                            stickerId = stickerDef.id,
-                                            category = stickerDef.category,
-                                            xPercent = (0.25f + (Math.random() * 0.5f)).toFloat(),
-                                            yPercent = (0.25f + (Math.random() * 0.5f)).toFloat(),
-                                            scale = 1.0f,
-                                            rotation = 0f
-                                        )
-                                        onAddSticker(newSticker)
-                                        Toast.makeText(context, "Added ${stickerDef.name} to page", Toast.LENGTH_SHORT).show()
+                                        if (stickerDef.isCustom || !com.example.book.StickerAccess.isUnlocked(context, stickerDef.id)) {
+                                            pendingSticker = stickerDef
+                                        } else placeSticker(stickerDef)
                                     },
                                     shape = RoundedCornerShape(10.dp),
                                     color = appTheme.cardColor,
@@ -1287,6 +1277,12 @@ fun WriterToolsSheet(
                                         contentAlignment = Alignment.Center
                                     ) {
                                         StickerArt(stickerDef, 38.dp)
+                                        if (stickerDef.isCustom || !com.example.book.StickerAccess.isUnlocked(context, stickerDef.id)) {
+                                            Icon(Icons.Default.Lock,
+                                                contentDescription = if (currentLang == AppLanguage.ARABIC) "افتح بإعلان" else "Open with one ad",
+                                                tint = appTheme.primaryColor,
+                                                modifier = Modifier.align(Alignment.BottomEnd).size(16.dp))
+                                        }
                                     }
                                 }
                             }
@@ -2207,15 +2203,14 @@ fun WriterToolsSheet(
         }
     }
 
-    // Premium sticker pack gate
-    gatedStickerCategory?.let { pendingCategory ->
-        com.example.monetization.PremiumUnlockDialog(
-            feature = com.example.monetization.PremiumFeature.STICKER_PACKS,
-            onDismiss = { gatedStickerCategory = null },
-            onUnlocked = {
-                gatedStickerCategory = null
+    pendingSticker?.let { def ->
+        com.example.monetization.StickerRewardDialog(
+            onDismiss = { pendingSticker = null },
+            onEarned = {
+                if (!def.isCustom) com.example.book.StickerAccess.grant(context, def.id)
+                onAddSticker(BookSticker(stickerId = def.id, category = def.category, xPercent = 0.5f, yPercent = 0.5f))
+                pendingSticker = null
                 premiumStickersRefresh++
-                selectedStickerCategory = pendingCategory
             }
         )
     }
@@ -2249,17 +2244,7 @@ fun WriterToolsSheet(
         CreateStickerDialog(
             onDismiss = { showCreateSticker = false },
             onCreate = { def ->
-                onAddSticker(
-                    BookSticker(
-                        id = UUID.randomUUID().toString(),
-                        stickerId = def.id,
-                        category = def.category,
-                        xPercent = (0.25f + (Math.random() * 0.5f)).toFloat(),
-                        yPercent = (0.25f + (Math.random() * 0.5f)).toFloat(),
-                        scale = 1.0f,
-                        rotation = 0f
-                    )
-                )
+                pendingSticker = def
                 selectedStickerCategory = CustomStickerStore.CATEGORY
                 showCreateSticker = false
             }

@@ -934,10 +934,8 @@ fun NoteEditorScreen(
                 BookPageSurface(
                     theme = currentBookTheme,
                     customAppearance = pageAppearance,
-                    // Stickers no longer float over the page. They live in the
-                    // text flow at the end of the note (see StickerFlowStrip).
-                    stickers = emptyList(),
-                    selectedStickerId = null,
+                    stickers = stickers,
+                    selectedStickerId = selectedStickerId,
                     onSelectSticker = { selectedStickerId = it },
                     onUpdateSticker = { updated ->
                         stickers = stickers.map { if (it.id == updated.id) updated else it }
@@ -1608,31 +1606,6 @@ fun NoteEditorScreen(
                                 .testTag("input_note_content")
                         )
 
-                        // Stickers, in the flow at the end of the note. They take
-                        // their own space on the page, so no word is ever covered.
-                        if (stickers.isNotEmpty()) {
-                            StickerFlowStrip(
-                                stickers = stickers,
-                                selectedStickerId = selectedStickerId,
-                                editable = !isReaderMode,
-                                onSelect = { selectedStickerId = it },
-                                onUpdate = { updated ->
-                                    stickers = stickers.map { if (it.id == updated.id) updated else it }
-                                },
-                                onGestureEnd = { saveNote(stickersToSave = stickers) },
-                                onDelete = { stickerId ->
-                                    stickers = stickers.filterNot { it.id == stickerId }
-                                    selectedStickerId = null
-                                    saveNote(stickersToSave = stickers)
-                                },
-                                onDuplicate = { duplicated ->
-                                    stickers = stickers + duplicated
-                                    selectedStickerId = duplicated.id
-                                    saveNote(stickersToSave = stickers)
-                                }
-                            )
-                        }
-
                         // 5. Story Finish Chapter Action Card (Hidden in Reader Mode)
                         if (!isReaderMode && hasChapters && activeChapter != null) {
                             Spacer(modifier = Modifier.height(24.dp))
@@ -1775,8 +1748,9 @@ fun NoteEditorScreen(
             },
             onAddSticker = { newSticker ->
                 stickers = stickers + newSticker
-                selectedStickerId = newSticker.id
+                selectedStickerId = null
                 saveNote(stickersToSave = stickers)
+                (context as? android.app.Activity)?.window?.decorView?.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
             },
             activeStickersCount = stickers.size,
             onClearAllStickers = {

@@ -10,6 +10,11 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculatePan
+import androidx.compose.foundation.gestures.calculateZoom
+import androidx.compose.foundation.gestures.calculateRotation
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -322,6 +327,8 @@ fun BookPageSurface(
                 // One consistent clamp (0.02..0.98 of the page) for render and gesture,
                 // so where the sticker is drawn is exactly where it is touched.
                 val latestSticker by androidx.compose.runtime.rememberUpdatedState(sticker)
+                val latestSave by androidx.compose.runtime.rememberUpdatedState(onStickerGestureEnd)
+                val latestUpdate by androidx.compose.runtime.rememberUpdatedState(onUpdateSticker)
                 val latestPageW by androidx.compose.runtime.rememberUpdatedState(pageWidthPx)
                 val latestPageH by androidx.compose.runtime.rememberUpdatedState(pageHeightPx)
                 val stickerBoxSizePx = with(androidx.compose.ui.platform.LocalDensity.current) { 72.dp.toPx() }
@@ -338,33 +345,29 @@ fun BookPageSurface(
                             // grab offset; keys stay constant so the page resizing (IME,
                             // toolbar) can never restart a drag mid-flight. Persist once
                             // per gesture, not per move event.
-                            while (true) {
-                                val s0 = latestSticker
+                            awaitEachGesture {
+                                awaitFirstDown(requireUnconsumed = false)
+                                onSelectSticker(sticker.id)
                                 val w = latestPageW.coerceAtLeast(1f)
                                 val h = latestPageH.coerceAtLeast(1f)
-                                var liveX = s0.xPercent.coerceIn(0.02f, 0.98f) * w
-                                var liveY = s0.yPercent.coerceIn(0.02f, 0.98f) * h
-                                var liveScale = s0.scale
-                                var liveRotation = s0.rotation
-                                try {
-                                    detectTransformGestures { _, pan, zoom, rotationDelta ->
-                                        onSelectSticker(sticker.id)
-                                        liveX = (liveX + pan.x).coerceIn(0f, w)
-                                        liveY = (liveY + pan.y).coerceIn(0f, h)
-                                        liveScale = (liveScale * zoom).coerceIn(0.4f, 3.2f)
-                                        liveRotation = (liveRotation + rotationDelta) % 360f
-                                        onUpdateSticker(
-                                            latestSticker.copy(
-                                                xPercent = (liveX / w).coerceIn(0.02f, 0.98f),
-                                                yPercent = (liveY / h).coerceIn(0.02f, 0.98f),
-                                                scale = liveScale,
-                                                rotation = liveRotation
-                                            )
+                                var live = latestSticker
+                                do {
+                                    val event = awaitPointerEvent()
+                                    val pan = event.calculatePan()
+                                    val zoom = event.calculateZoom()
+                                    val rotation = event.calculateRotation()
+                                    if (pan != Offset.Zero || zoom != 1f || rotation != 0f) {
+                                        live = live.copy(
+                                            xPercent = (live.xPercent + pan.x / w).coerceIn(0.02f, 0.98f),
+                                            yPercent = (live.yPercent + pan.y / h).coerceIn(0.02f, 0.98f),
+                                            scale = (live.scale * zoom).coerceIn(0.4f, 3f),
+                                            rotation = (live.rotation + rotation) % 360f
                                         )
+                                        latestUpdate(live)
+                                        event.changes.forEach { it.consume() }
                                     }
-                                } finally {
-                                    onStickerGestureEnd()
-                                }
+                                } while (event.changes.any { it.pressed })
+                                latestSave()
                             }
                         }
                         .clickable(
@@ -453,7 +456,7 @@ fun BookPageSurface(
                     val capsuleXOffset = if (capsuleWidthPx > 0) {
                         (xPos - capsuleWidthPx / 2f).coerceIn(8f, (pageWidthPx - capsuleWidthPx - 8f).coerceAtLeast(8f))
                     } else {
-                        (xPos - 120f).coerceIn(12f, pageWidthPx - 260f)
+                        (xPos - 120f).coerceIn(12f, (pageWidthPx - 260f).coerceAtLeast(12f))
                     }
 
                     Surface(
