@@ -26,6 +26,26 @@ class MonetizationSystemTest {
     }
 
     @Test
+    fun `starter pack stays free and each paid sticker has independent permanent ownership`() {
+        val access = com.example.book.StickerAccess
+        context.getSharedPreferences("sticker_rewards", Context.MODE_PRIVATE).edit().clear().commit()
+        assertTrue(access.isUnlocked(context, "cute_teddy"))
+        assertFalse(access.isUnlocked(context, "fem_rose_bloom"))
+        assertFalse(access.isUnlocked(context, "fem_tulip"))
+        access.grant(context, "fem_rose_bloom")
+        assertTrue(access.isUnlocked(context.applicationContext, "fem_rose_bloom"))
+        assertFalse(access.isUnlocked(context, "fem_tulip"))
+    }
+
+    @Test
+    fun `sticker position scale and rotation survive serialization`() {
+        val sticker = com.example.book.BookSticker(stickerId = "cute_teddy", xPercent = 0.23f,
+            yPercent = 0.72f, scale = 1.8f, rotation = 43f)
+        val restored = com.example.book.BookSticker.parseList(com.example.book.BookSticker.serializeList(listOf(sticker))).single()
+        assertEquals(sticker, restored)
+    }
+
+    @Test
     fun `test A - normal free user state has ads enabled and AI inactive`() {
         val state = MonetizationManager.state.value
         assertFalse("Ad-free must be false for default free user", state.isAdFree)
