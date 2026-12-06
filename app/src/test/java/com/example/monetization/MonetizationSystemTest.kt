@@ -49,27 +49,49 @@ class MonetizationSystemTest {
     }
 
     @Test
-    fun `legacy cleanup removes exact samples but keeps edited and annotated notes`() {
+    fun `a user note that copies a demo word for word survives the upgrade`() {
         val db = androidx.room.Room.inMemoryDatabaseBuilder(context, com.example.data.db.AppDatabase::class.java)
             .allowMainThreadQueries().build()
         val sql = db.openHelper.writableDatabase
         val dao = db.noteDao()
         kotlinx.coroutines.runBlocking {
-            val original = "The robot waves, then dances 3 times"
-            dao.insertNote(com.example.data.model.NoteEntity(title = "Video Demo", content = original))
-            dao.insertNote(com.example.data.model.NoteEntity(title = "Video Demo", content = original + " my ending"))
-            dao.insertNote(com.example.data.model.NoteEntity(title = "My title", content = original))
-            val annotated = dao.insertNote(com.example.data.model.NoteEntity(title = "Video Demo", content = original))
-            dao.insertHighlight(com.example.data.model.HighlightEntity(noteId = annotated, textSnippet = "robot", annotationText = "My thought"))
+            val copied = dao.insertNote(
+                com.example.data.model.NoteEntity(
+                    title = "Video Demo",
+                    content = "The robot waves, then dances 3 times"
+                )
+            )
+            sql.execSQL("DELETE FROM app_settings WHERE `key` = 'legacy_seed_cleanup_v1'")
             com.example.data.db.LegacySeedCleanup.run(sql)
             val remaining = dao.getAllNotesSync()
-            assertEquals(3, remaining.size)
-            assertTrue(remaining.any { it.content.endsWith("my ending") })
-            assertTrue(remaining.any { it.title == "My title" })
-            assertTrue(remaining.any { it.id == annotated })
-            assertTrue(dao.getSetting("legacy_seed_cleanup_v1")!!.value.startsWith("removed=1:"))
+            assertEquals(1, remaining.size)
+            assertEquals(copied, remaining.first().id)
+            val report = dao.getSetting("legacy_seed_cleanup_v1")!!.value
+            assertTrue(report.contains("removed=0"))
+            assertTrue(report.contains("mechanism=provenance-absent"))
+        }
+        db.close()
+    }
+
+    @Test
+    fun `only a recorded seed row is removed, and only while its text is unchanged`() {
+        val db = androidx.room.Room.inMemoryDatabaseBuilder(context, com.example.data.db.AppDatabase::class.java)
+            .allowMainThreadQueries().build()
+        val sql = db.openHelper.writableDatabase
+        val dao = db.noteDao()
+        kotlinx.coroutines.runBlocking {
+            dao.insertNote(com.example.data.model.NoteEntity(id = 1L, title = "Video Demo", content = "The robot waves, then dances 3 times"))
+            dao.insertNote(com.example.data.model.NoteEntity(id = 2L, title = "Video Demo", content = "The robot waves, then dances 3 times, and I kept it"))
+            dao.insertSetting(com.example.data.model.AppSettingEntity(key = "seed_note_ids", value = "1|Video Demo\n2|Video Demo"))
+            sql.execSQL("DELETE FROM app_settings WHERE `key` = 'legacy_seed_cleanup_v1'")
             com.example.data.db.LegacySeedCleanup.run(sql)
-            assertEquals(3, dao.getAllNotesSync().size)
+            val remaining = dao.getAllNotesSync()
+            assertEquals(1, remaining.size)
+            assertEquals(2L, remaining.first().id)
+            val report = dao.getSetting("legacy_seed_cleanup_v1")!!.value
+            assertTrue(report.contains("removed=1"))
+            assertTrue(report.contains("kept=1"))
+            assertTrue(report.contains("mechanism=provenance"))
         }
         db.close()
     }
