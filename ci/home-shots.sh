@@ -206,6 +206,10 @@ done
 dump; grep -q 'input_note_content' /tmp/ui.xml && echo "NEW-NOTE editor open" >> $OUT/tour.log || echo "NEW-NOTE editor MISSING" >> $OUT/tour.log
 shot editor_new
 cp /tmp/ui.xml $OUT/ui-editor_new.xml 2>/dev/null
+$ADB shell input text "The%slamp%son%sthe%desk%sflickers%swhen%sthe%stide%scome%sin"
+sleep 3
+shot editor_typed
+dump; cp /tmp/ui.xml $OUT/ui-editor_typed.xml 2>/dev/null
 $ADB shell input keyevent 4; sleep 2
 $ADB shell input keyevent 4; sleep 2
 $ADB shell input keyevent 4; sleep 2
