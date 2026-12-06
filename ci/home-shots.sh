@@ -262,11 +262,13 @@ PYEOF
 )
 if [ -n "$coords" ]; then
   read sx sy <<< "$coords"
+  $ADB shell settings put system show_touches 1
   $ADB shell input swipe $sx $sy $((sx+130)) $((sy-170)) 1200
   sleep 2
   shot sticker_dragged
   # Multi-pointer gesture injector runs with adb shell authority.
   BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
+  mkdir -p /tmp/touch
   javac -source 8 -target 8 -cp "$ANDROID_HOME/platforms/android-34/android.jar" -d /tmp/touch ci/StickerTouch.java
   "$ANDROID_HOME/build-tools/$BT/d8" --output /tmp/touch /tmp/touch/StickerTouch.class
   (cd /tmp/touch && zip -q /tmp/touch.jar classes.dex)
