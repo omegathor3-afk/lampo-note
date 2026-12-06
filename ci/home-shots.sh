@@ -5,7 +5,7 @@
 set +e
 PKG=com.aistudio.spaceocean.rvmpxq
 OUT=/tmp/shots; mkdir -p $OUT
-exec > $OUT/script.log 2>&1
+exec > >(tee -a $OUT/script.log) 2>&1
 
 sudo apt-get install -y libpulse0 libnss3 libxkbfile1 libgl1 >/dev/null 2>&1
 echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -51,6 +51,13 @@ if [ -f ci/ENABLE_GESTURE_TEST ]; then
   # The test APK is signed with the debug key, so the store build could not be
   # installed over it; remove it before the update-in-place proof.
   $ADB uninstall $PKG >/dev/null 2>&1
+fi
+# ci/ENABLE_GESTURE_ONLY stops after the gesture test: a short run that proves
+# the gesture without re-running the whole store tour.
+if [ -f ci/ENABLE_GESTURE_ONLY ]; then
+  echo "GESTURE-ONLY-DONE" >> $OUT/tour.log
+  cat $OUT/tour.log
+  exit 0
 fi
 
 echo "STEP install" >> $OUT/tour.log
