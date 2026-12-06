@@ -120,6 +120,77 @@ tapTextWait() {
   return 1
 }
 
+switchState() {
+  dump
+  python3 - "$1" <<'PY'
+import sys, re, xml.etree.ElementTree as ET
+needle = sys.argv[1].lower()
+try:
+    root = ET.parse('/tmp/ui.xml').getroot()
+except Exception:
+    print('unknown'); raise SystemExit
+label = None
+for node in root.iter('node'):
+    if (node.get('text') or '').lower().startswith(needle):
+        label = [int(x) for x in re.findall(r'\d+', node.get('bounds', '[0,0][0,0]'))]
+        break
+if not label:
+    print('no-label'); raise SystemExit
+best = None
+for node in root.iter('node'):
+    if node.get('checkable') != 'true':
+        continue
+    b = [int(x) for x in re.findall(r'\d+', node.get('bounds', ''))]
+    if len(b) != 4:
+        continue
+    d = abs(((b[1] + b[3]) // 2) - ((label[1] + label[3]) // 2))
+    if best is None or d < best[0]:
+        best = (d, node)
+if not best or best[0] > 90:
+    print('no-switch'); raise SystemExit
+print('checked=' + (best[1].get('checked') or '?'))
+PY
+}
+
+tapSwitchNear() {
+  dump
+  local coords
+  coords=$(python3 - "$1" <<'PY'
+import sys, re, xml.etree.ElementTree as ET
+needle = sys.argv[1].lower()
+try:
+    root = ET.parse('/tmp/ui.xml').getroot()
+except Exception:
+    print(''); raise SystemExit
+label = None
+for node in root.iter('node'):
+    if (node.get('text') or '').lower().startswith(needle):
+        label = [int(x) for x in re.findall(r'\d+', node.get('bounds', '[0,0][0,0]'))]
+        break
+if not label:
+    print(''); raise SystemExit
+best = None
+for node in root.iter('node'):
+    if node.get('checkable') != 'true':
+        continue
+    b = [int(x) for x in re.findall(r'\d+', node.get('bounds', ''))]
+    if len(b) != 4:
+        continue
+    d = abs(((b[1] + b[3]) // 2) - ((label[1] + label[3]) // 2))
+    if best is None or d < best[0]:
+        best = (d, b)
+if not best or best[0] > 90:
+    print(''); raise SystemExit
+b = best[1]
+print((b[0] + b[2]) // 2, (b[1] + b[3]) // 2)
+PY
+)
+  if [ -z "$coords" ]; then echo "MISS-SWITCH $1" >> $OUT/tour.log; return 1; fi
+  echo "TAP-SWITCH $1 -> $coords" >> $OUT/tour.log
+  $ADB shell input tap $coords
+  sleep ${2:-3}
+}
+
 set_font() {
   $ADB shell settings put system font_scale "$1"
   echo "FONT-SCALE $1" >> $OUT/tour.log
@@ -194,43 +265,73 @@ sleep 6
 shot lamp_idle
 for n in 1 2 3; do tapId "lampo_resting_lamp"; done
 shot lamp_tapped
-tapText "more" 3
+# The lamp switch is two sheets deep: more -> Preferences & Styling -> Basic Settings.
+# Each step is verified by the text it must reveal, never assumed.
+tapTextWait "more" 4 3
 sleep 2
 dump; cp /tmp/ui.xml $OUT/ui-more_sheet.xml 2>/dev/null
-for n in 1 2 3; do
-  tapId "btn_settings" 3 && break
-  tapText "Settings" 3 && break
-  $ADB shell input swipe 540 1900 540 900 400
-  sleep 2
-done
-sleep 2
-dump; cp /tmp/ui.xml $OUT/ui-settings_dialog.xml 2>/dev/null
-for n in 1 2 3; do
-  tapId "card_settings_basic_settings" 3 && break
-  tapText "Basic settings" 3 && break
-  $ADB shell input swipe 540 1800 540 900 400
-  sleep 2
-done
-sleep 2
-dump; cp /tmp/ui.xml $OUT/ui-basic_settings.xml 2>/dev/null
-HID=0
-for n in 1 2 3 4 5; do
-  if tapId "switch_show_lamp" 3; then HID=1; break; fi
-  $ADB shell input swipe 540 1900 540 800 500
-  sleep 2
-done
-echo "LAMP-SWITCH-TAPPED $HID" >> $OUT/tour.log
+OPENED=0
+tapText "Preferences & Styling" 4 || true
 sleep 3
-$ADB shell input keyevent 4; sleep 2
-$ADB shell input keyevent 4; sleep 2
-$ADB shell input keyevent 4; sleep 2
+for n in 1 2 3 4; do
+  dump
+  if grep -q 'Basic Settings' /tmp/ui.xml; then OPENED=1; break; fi
+  $ADB shell input swipe 540 2000 540 1200 400; sleep 2
+done
+if [ "$OPENED" != "1" ]; then
+  tapText "Preferences & Styling" 4 || true
+  sleep 3
+  for n in 1 2 3; do
+    dump
+    if grep -q 'Basic Settings' /tmp/ui.xml; then OPENED=1; break; fi
+    $ADB shell input swipe 540 2000 540 1200 400; sleep 2
+  done
+fi
+echo "LAMP-SETTINGS-SHEET $OPENED" >> $OUT/tour.log
+dump; cp /tmp/ui.xml $OUT/ui-settings_sheet.xml 2>/dev/null
+BASIC=0
+for attempt in 1 2 3; do
+  if ! grep -qi 'Show the lamp' /tmp/ui.xml 2>/dev/null; then
+    tapText "Basic Settings" 3 || true
+    sleep 3
+  fi
+  for n in 1 2 3; do
+    dump
+    if grep -qi 'Show the lamp' /tmp/ui.xml; then BASIC=1; break; fi
+    $ADB shell input swipe 540 1800 540 900 500; sleep 2
+  done
+  [ "$BASIC" = "1" ] && break
+done
+echo "LAMP-BASIC-SETTINGS $BASIC" >> $OUT/tour.log
+dump; cp /tmp/ui.xml $OUT/ui-basic_settings.xml 2>/dev/null
+STATE_BEFORE=$(switchState "Show the lamp")
+HID=0
+for n in 1 2 3; do
+  if tapSwitchNear "Show the lamp" 4; then HID=1; break; fi
+  $ADB shell input swipe 540 1900 540 800 500; sleep 2
+done
+STATE_AFTER=$(switchState "Show the lamp")
+echo "LAMP-SWITCH-TAPPED $HID STATE before=$STATE_BEFORE after=$STATE_AFTER" >> $OUT/tour.log
+sleep 3
+# Back out until the app's own home screen is really on screen; a launcher
+# screen also lacks the lamp, so absence alone proves nothing.
+HOME=0
+for n in 1 2 3 4 5; do
+  $ADB shell input keyevent 4; sleep 2; dump
+  if grep -q 'btn_more' /tmp/ui.xml; then HOME=1; break; fi
+done
+echo "LAMP-BACK-HOME $HOME" >> $OUT/tour.log
 shot lamp_hidden
 dump; cp /tmp/ui.xml $OUT/ui-lamp_hidden.xml 2>/dev/null
-if grep -q 'lampo_resting_lamp' /tmp/ui.xml; then echo "LAMP-HIDDEN-FAIL" >> $OUT/tour.log; else echo "LAMP-HIDDEN-PASS" >> $OUT/tour.log; fi
+if [ "$HOME" != "1" ]; then echo "LAMP-HIDDEN-INCONCLUSIVE not-on-home" >> $OUT/tour.log
+elif grep -q 'lampo_resting_lamp' /tmp/ui.xml; then echo "LAMP-HIDDEN-FAIL" >> $OUT/tour.log
+else echo "LAMP-HIDDEN-PASS" >> $OUT/tour.log; fi
 launch
 shot lamp_hidden_restarted
 dump; cp /tmp/ui.xml $OUT/ui-lamp_hidden_restarted.xml
-if grep -q 'lampo_resting_lamp' /tmp/ui.xml; then echo "LAMP-HIDDEN-RESTART-FAIL" >> $OUT/tour.log; else echo "LAMP-HIDDEN-RESTART-PASS" >> $OUT/tour.log; fi
+if ! grep -q 'btn_more' /tmp/ui.xml; then echo "LAMP-HIDDEN-RESTART-INCONCLUSIVE not-on-home" >> $OUT/tour.log
+elif grep -q 'lampo_resting_lamp' /tmp/ui.xml; then echo "LAMP-HIDDEN-RESTART-FAIL" >> $OUT/tour.log
+else echo "LAMP-HIDDEN-RESTART-PASS" >> $OUT/tour.log; fi
 $ADB shell pkill -INT screenrecord
 wait $LAMP_PID
 $ADB pull /sdcard/lamp.mp4 $OUT/lamp.mp4
@@ -341,16 +442,78 @@ if [ -n "$coords" ]; then
   $ADB shell input swipe $sx $sy $((sx+130)) $((sy-170)) 1200
   sleep 2
   shot sticker_dragged
-  # Multi-pointer gesture injector runs with adb shell authority.
-  BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
-  mkdir -p /tmp/touch
-  javac -source 8 -target 8 -cp "$ANDROID_HOME/platforms/android-34/android.jar" -d /tmp/touch ci/StickerTouch.java
-  "$ANDROID_HOME/build-tools/$BT/d8" --output /tmp/touch /tmp/touch/StickerTouch.class
-  (cd /tmp/touch && zip -q /tmp/touch.jar classes.dex)
-  $ADB push /tmp/touch.jar /data/local/tmp/touch.jar
-  # dalvikvm runs the injector as the adb shell user and prints any failure;
-  # app_process was killed silently on this image.
-  $ADB shell dalvikvm -cp /data/local/tmp/touch.jar StickerTouch $((sx+130)) $((sy-170)) >> $OUT/touch.log 2>&1
+  # Two-finger pinch and rotate as real kernel input events: the emulator
+  # touchscreen is driven with sendevent, so the gesture arrives through the
+  # normal input pipeline instead of a JVM injector that this image kills.
+  dump; cp /tmp/ui.xml /tmp/proof-dragged.xml
+  GC=$(python3 - <<'PY'
+import re, xml.etree.ElementTree as ET
+try:
+    root = ET.parse('/tmp/proof-dragged.xml').getroot()
+except Exception:
+    print(''); raise SystemExit
+for n in root.iter('node'):
+    rid = n.get('resource-id') or ''
+    if rid.startswith('sticker_') and 'capsule' not in rid and 'action' not in rid:
+        b = [int(x) for x in re.findall(r'\d+', n.get('bounds', ''))]
+        if len(b) == 4:
+            print((b[0] + b[2]) // 2, (b[1] + b[3]) // 2); break
+PY
+)
+  [ -z "$GC" ] && GC="$((sx+130)) $((sy-170))"
+  read gx gy <<< "$GC"
+  echo "STICKER-GESTURE-CENTRE $gx $gy" >> $OUT/tour.log
+  $ADB root >/dev/null 2>&1; $ADB wait-for-device
+  $ADB shell getevent -pl > /tmp/ge.txt 2>/dev/null || true
+  cat /tmp/ge.txt >> $OUT/touch.log
+  SCREEN=$($ADB shell wm size 2>/dev/null | tr -d '\r' | grep -o '[0-9]*x[0-9]*' | tail -1 | tr 'x' ' ')
+  [ -z "$SCREEN" ] && SCREEN="1080 2400"
+  echo "TOUCH-SCREEN $SCREEN" >> $OUT/tour.log
+  python3 - "$gx" "$gy" "$SCREEN" /tmp/pinch.sh >> $OUT/touch.log 2>&1 <<'PY'
+import sys, re, math
+gx, gy = int(sys.argv[1]), int(sys.argv[2])
+sw, sh = [int(v) for v in sys.argv[3].split()]
+out = sys.argv[4]
+dev = None; ranges = {}; cur = None
+for line in open('/tmp/ge.txt', errors='ignore'):
+    m = re.match(r'add device \d+: (\S+)', line)
+    if m:
+        cur = m.group(1); continue
+    m = re.search(r'(ABS_MT_POSITION_[XY])\s*:\s*value -?\d+, min (-?\d+), max (-?\d+)', line)
+    if m and cur:
+        ranges.setdefault(cur, {})[m.group(1)] = (int(m.group(2)), int(m.group(3)))
+xr = yr = None
+for d, r in ranges.items():
+    if 'ABS_MT_POSITION_X' in r and 'ABS_MT_POSITION_Y' in r:
+        dev = d; xr = r['ABS_MT_POSITION_X']; yr = r['ABS_MT_POSITION_Y']; break
+if not dev:
+    open(out, 'w').write('echo NO-MULTITOUCH-DEVICE\n')
+    print('NO-MULTITOUCH-DEVICE')
+    raise SystemExit
+mx = lambda px: int(xr[0] + px * (xr[1] - xr[0]) / float(sw))
+my = lambda py: int(yr[0] + py * (yr[1] - yr[0]) / float(sh))
+L = ['#!/system/bin/sh', 'D=' + dev, 'echo PINCH-DEVICE $D %s %s' % (xr, yr), 'sendevent $D 1 330 1']
+steps = 12
+r0, r1, a1 = 40.0, 120.0, math.radians(28)
+for step in range(steps + 1):
+    t = step / float(steps)
+    r = r0 + (r1 - r0) * t
+    a = a1 * t
+    p0 = (gx - r * math.cos(a), gy - r * math.sin(a))
+    p1 = (gx + r * math.cos(a), gy + r * math.sin(a))
+    if step == 0:
+        L += ['sendevent $D 3 47 0', 'sendevent $D 3 57 7001', 'sendevent $D 3 53 %d' % mx(p0[0]), 'sendevent $D 3 54 %d' % my(p0[1])]
+        L += ['sendevent $D 3 47 1', 'sendevent $D 3 57 7002', 'sendevent $D 3 53 %d' % mx(p1[0]), 'sendevent $D 3 54 %d' % my(p1[1])]
+    else:
+        L += ['sendevent $D 3 47 0', 'sendevent $D 3 53 %d' % mx(p0[0]), 'sendevent $D 3 54 %d' % my(p0[1])]
+        L += ['sendevent $D 3 47 1', 'sendevent $D 3 53 %d' % mx(p1[0]), 'sendevent $D 3 54 %d' % my(p1[1])]
+    L += ['sendevent $D 0 0 0', 'sleep 0.03']
+L += ['sendevent $D 3 47 0', 'sendevent $D 3 57 -1', 'sendevent $D 3 47 1', 'sendevent $D 3 57 -1', 'sendevent $D 0 0 0', 'sendevent $D 1 330 0', 'sendevent $D 0 0 0']
+open(out, 'w').write('\n'.join(L) + '\n')
+print('PINCH-SCRIPT %s device=%s x=%s y=%s' % (out, dev, xr, yr))
+PY
+  $ADB push /tmp/pinch.sh /data/local/tmp/pinch.sh >/dev/null 2>&1
+  $ADB shell sh /data/local/tmp/pinch.sh >> $OUT/touch.log 2>&1
   echo "TOUCH-EXIT $?" >> $OUT/tour.log
   sleep 3
   shot sticker_transformed
@@ -392,13 +555,16 @@ $ADB shell am force-stop $PKG
 sleep 2
 launch
 sleep 3
-# Saved note must be reopened without touching its sticker data.
-tapText "untitled" 4 || tapText "the lamp" 4
-$ADB shell input keyevent 4; sleep 2
+# Saved note must be reopened and still carry its sticker after a cold start.
+tapText "untitled" 5 || tapText "the lamp" 5
+sleep 4
 shot sticker_restarted
 dump; cp /tmp/ui.xml $OUT/ui-sticker_restarted.xml
+if grep -q 'resource-id="sticker_' /tmp/ui.xml; then echo "STICKER-RESTART-PASS" >> $OUT/tour.log; else echo "STICKER-RESTART-FAIL" >> $OUT/tour.log; fi
+$ADB shell input keyevent 4; sleep 2
 $ADB shell pkill -INT screenrecord
 wait $RECORD_PID
 $ADB pull /sdcard/stickers.mp4 $OUT/stickers.mp4
 
 echo "STEP done" >> $OUT/tour.log
+exit 0
