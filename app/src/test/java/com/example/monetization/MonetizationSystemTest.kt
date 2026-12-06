@@ -158,29 +158,15 @@ class MonetizationSystemTest {
     }
 
     @Test
-    fun `live AdMob ids are the defaults and only a debug build can reach a test unit`() {
+    fun `only live AdMob identifiers are available`() {
         assertEquals("ca-app-pub-9364958832360252~7356580871", AdMobConstants.ADMOB_APP_ID)
         assertEquals("ca-app-pub-9364958832360252/8174179383", AdMobConstants.BANNER_AD_UNIT_ID)
         assertEquals("ca-app-pub-9364958832360252/3002402897", AdMobConstants.REWARDED_AD_UNIT_ID)
         assertEquals(AdMobConstants.BANNER_AD_UNIT_ID, MonetizationConfig.bannerAdUnitId)
         assertEquals(AdMobConstants.REWARDED_AD_UNIT_ID, MonetizationConfig.rewardedAdUnitId)
 
-        AdMobConstants.bannerOverride = null
-        AdMobConstants.rewardedOverride = null
         assertEquals(AdMobConstants.BANNER_AD_UNIT_ID, AdMobConstants.bannerUnitId)
         assertEquals(AdMobConstants.REWARDED_AD_UNIT_ID, AdMobConstants.rewardedUnitId)
-
-        // The debug build type is the only place the sample units exist.
-        AdMobConstants.bannerOverride = com.example.BuildConfig.TEST_BANNER_AD_UNIT_ID
-        AdMobConstants.rewardedOverride = com.example.BuildConfig.TEST_REWARDED_AD_UNIT_ID
-        try {
-            assertEquals(com.example.BuildConfig.TEST_BANNER_AD_UNIT_ID, AdMobConstants.bannerUnitId)
-            assertEquals(com.example.BuildConfig.TEST_REWARDED_AD_UNIT_ID, AdMobConstants.rewardedUnitId)
-        } finally {
-            AdMobConstants.bannerOverride = null
-            AdMobConstants.rewardedOverride = null
-        }
-        assertEquals(AdMobConstants.BANNER_AD_UNIT_ID, AdMobConstants.bannerUnitId)
 
         // Independent systems check: AI access does not modify ad-free status
         MonetizationManager.recordAiRewardedAdStep({}, { _, _ -> })

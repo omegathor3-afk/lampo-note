@@ -5,8 +5,7 @@
     <uses-permission android:name="com.android.vending.BILLING" />
 
     <application>
-        <!-- Google AdMob App ID for account ca-app-pub-9364958832360252.
-             Test unit ids (launch extra lampo_test_ads) work under this app id. -->
+        <!-- Production Google AdMob application ID. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="ca-app-pub-9364958832360252~7356580871"/>

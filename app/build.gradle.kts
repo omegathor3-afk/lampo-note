@@ -53,8 +53,6 @@ android {
       isCrunchPngs = false
       isMinifyEnabled = true
       // Google's sample units must not exist in a store build at all.
-      buildConfigField("String", "TEST_BANNER_AD_UNIT_ID", "\"\"")
-      buildConfigField("String", "TEST_REWARDED_AD_UNIT_ID", "\"\"")
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
       val keystorePath = System.getenv("KEYSTORE_PATH") ?: "${rootDir}/my-upload-key.jks"
       if (file(keystorePath).exists()) {
@@ -63,8 +61,6 @@ android {
     }
     debug {
       signingConfig = signingConfigs.getByName("debugConfig")
-      buildConfigField("String", "TEST_BANNER_AD_UNIT_ID", "\"ca-app-pub-3940256099942544/6300978111\"")
-      buildConfigField("String", "TEST_REWARDED_AD_UNIT_ID", "\"ca-app-pub-3940256099942544/5224354917\"")
     }
   }
   compileOptions {

@@ -555,21 +555,6 @@ fun HomeScreen(
                             modifier = Modifier.size(64.dp)
                         )
                         Spacer(modifier = Modifier.height(16.dp))
-                        Text(
-                            text = AppStrings.emptyTitle(currentLang),
-                            color = appTheme.textPrimaryColor,
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Spacer(modifier = Modifier.height(8.dp))
-                        Text(
-                            text = AppStrings.emptySubtitle(currentLang),
-                            color = appTheme.textMutedColor,
-                            fontSize = 13.sp,
-                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                            lineHeight = 20.sp
-                        )
-                        Spacer(modifier = Modifier.height(20.dp))
                         Surface(
                             onClick = { showWritingTypeSelector = true },
                             shape = RoundedCornerShape(14.dp),
