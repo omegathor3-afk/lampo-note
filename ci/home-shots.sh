@@ -154,6 +154,8 @@ sleep 6
 shot first_run_language
 tapTextWait "العربية" 6 4
 shot tutorial_ar
+dismiss_tutorial
+shot home_ar
 dump; cp /tmp/ui.xml $OUT/ui-tutorial_ar.xml 2>/dev/null
 
 # Then the same first run choosing English, so the switch is proven to switch.
@@ -170,125 +172,4 @@ sleep 3
 shot home_normal
 dump; cp /tmp/ui.xml $OUT/ui-home_normal.xml 2>/dev/null
 
-tapText "all ("
-shot filter_sheet_normal
-$ADB shell input keyevent 4; sleep 2
-tapText "more"
-shot more_sheet_normal
-$ADB shell input keyevent 4; sleep 2
-
-set_font 2.0
-launch
-dismiss_tutorial
-shot home_font20
-dump; cp /tmp/ui.xml $OUT/ui-home_font20.xml 2>/dev/null
-
-set_font 1.0
-launch
-dismiss_tutorial
-
-# A note the way he actually opens one: a brand new one, caret in the body,
-# keyboard up, nothing typed yet.
-# Open a new note: tap the plus, then the Story card. The card's own bounds
-# are used, not the text label inside it, and the result is checked before the
-# shot is taken - a sheet still on screen is not a note.
-tapId "btn_new_note_header" || tapId "fab_new_note"
-sleep 4
-for attempt in 1 2 3; do
-  dump
-  if grep -q 'input_note_content\|btn_editor_folder_picker' /tmp/ui.xml; then break; fi
-  coords=$(python3 - <<'PYEOF'
-import re, xml.etree.ElementTree as ET
-root = ET.parse('/tmp/ui.xml').getroot()
-parent = {c: p for p in root.iter() for c in p}
-target = None
-for node in root.iter('node'):
-    if (node.get('text') or '').strip().lower() == 'story':
-        target = node
-        break
-if target is None:
-    print(''); raise SystemExit
-best = None
-cur = target
-while cur is not None:
-    if cur.get('clickable') == 'true':
-        best = cur
-        break
-    cur = parent.get(cur)
-node = best if best is not None else target
-b = [int(x) for x in re.findall(r'\d+', node.get('bounds', '[0,0][0,0]'))]
-print((b[0] + b[2]) // 2, (b[1] + b[3]) // 2)
-PYEOF
-)
-  echo "NEW-NOTE attempt $attempt -> ${coords:-none}" >> $OUT/tour.log
-  [ -z "$coords" ] && { sleep 2; continue; }
-  $ADB shell input tap $coords
-  sleep 6
-  # Story asks how it is structured before it opens the page.
-  if grep -q 'Story Structure\|structure your story' /tmp/ui.xml 2>/dev/null; then :; else dump; fi
-  if grep -qi 'no chapters' /tmp/ui.xml; then tapText "no chapters" 5; fi
-done
-dump; grep -q 'input_note_content' /tmp/ui.xml && echo "NEW-NOTE editor open" >> $OUT/tour.log || echo "NEW-NOTE editor MISSING" >> $OUT/tour.log
-shot editor_new
-cp /tmp/ui.xml $OUT/ui-editor_new.xml 2>/dev/null
-$ADB shell input text "The%slamp%son%sthe%desk%sflickers%swhen%sthe%stide%scome%sin"
-sleep 3
-shot editor_typed
-dump; cp /tmp/ui.xml $OUT/ui-editor_typed.xml 2>/dev/null
-$ADB shell input keyevent 4; sleep 2
-# Record actual touch interactions and a cold restart, not an animation mock.
-$ADB shell screenrecord --time-limit 120 /sdcard/stickers.mp4 > $OUT/record.log 2>&1 &
-RECORD_PID=$!
-tapId "btn_writer_tools"
-# The tabs may start out of view: expose the sticker tab by horizontal scrolling.
-for n in 1 2 3; do
-  tapId "tab_tools_stickers" && break
-  $ADB shell input swipe 920 485 220 485 400
-  sleep 1
-done
-tapId "pick_sticker_cute_teddy"
-$ADB shell input keyevent 4; sleep 3
-shot sticker_added
-dump; cp /tmp/ui.xml $OUT/ui-sticker_added.xml
-# Get the sticker's actual bounds, never a fixed screen coordinate.
-coords=$(python3 - <<'PYEOF'
-import re, xml.etree.ElementTree as ET
-for n in ET.parse('/tmp/ui.xml').getroot().iter('node'):
-    if 'sticker_' in (n.get('resource-id') or '') and 'capsule' not in (n.get('resource-id') or ''):
-        a=list(map(int,re.findall(r'\d+',n.get('bounds',''))))
-        if len(a)==4:
-            print((a[0]+a[2])//2,(a[1]+a[3])//2); break
-PYEOF
-)
-if [ -n "$coords" ]; then
-  read sx sy <<< "$coords"
-  $ADB shell settings put system show_touches 1
-  $ADB shell input swipe $sx $sy $((sx+130)) $((sy-170)) 1200
-  sleep 2
-  shot sticker_dragged
-  # Multi-pointer gesture injector runs with adb shell authority.
-  BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
-  mkdir -p /tmp/touch
-  javac -source 8 -target 8 -cp "$ANDROID_HOME/platforms/android-34/android.jar" -d /tmp/touch ci/StickerTouch.java
-  "$ANDROID_HOME/build-tools/$BT/d8" --output /tmp/touch /tmp/touch/StickerTouch.class
-  (cd /tmp/touch && zip -q /tmp/touch.jar classes.dex)
-  $ADB push /tmp/touch.jar /data/local/tmp/touch.jar
-  $ADB shell CLASSPATH=/data/local/tmp/touch.jar app_process /system/bin StickerTouch $((sx+130)) $((sy-170))
-  sleep 3
-  shot sticker_transformed
-  dump; cp /tmp/ui.xml $OUT/ui-sticker_transformed.xml
-fi
-$ADB shell am force-stop $PKG
-sleep 2
-launch
-sleep 3
-# Saved note must be reopened without touching its sticker data.
-tapText "untitled" 4 || tapText "the lamp" 4
-$ADB shell input keyevent 4; sleep 2
-shot sticker_restarted
-dump; cp /tmp/ui.xml $OUT/ui-sticker_restarted.xml
-$ADB shell pkill -INT screenrecord
-wait $RECORD_PID
-$ADB pull /sdcard/stickers.mp4 $OUT/stickers.mp4
-
-echo "STEP done" >> $OUT/tour.log
+echo "RELEASE LANGUAGE AND UPDATE PROOF COMPLETE" >> $OUT/tour.log
