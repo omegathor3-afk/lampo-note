@@ -24,6 +24,25 @@ sleep 5
 ADB_SERIAL=$($ADB devices | awk '/emulator-/{print $1; exit}')
 if [ -n "$ADB_SERIAL" ]; then ADB="$ADB -s $ADB_SERIAL"; fi
 echo "ADB pinned to ${ADB_SERIAL:-none}" >> $OUT/tour.log
+# Two-finger gestures cannot be delivered to an installed APK on this emulator,
+# so the sticker's pinch and rotate handling is proven by an instrumented test
+# on the debug build. ci/ENABLE_GESTURE_TEST switches it on.
+if [ -f ci/ENABLE_GESTURE_TEST ]; then
+  export ANDROID_SERIAL="$ADB_SERIAL"
+  ./gradlew :app:connectedPlayDebugAndroidTest \
+    -Pandroid.testInstrumentationRunnerArguments.class=com.example.StickerGestureTest \
+    > $OUT/gesture-test.log 2>&1
+  GT=$?
+  echo "GESTURE-TEST-EXIT $GT" >> $OUT/tour.log
+  grep -E "PINCH-RESULT|ROTATE-RESULT|FAILED|tests completed|BUILD |^e: " $OUT/gesture-test.log | tail -30 >> $OUT/tour.log
+  if [ "$GT" -ne 0 ]; then
+    echo "GESTURE-TEST-TAIL" >> $OUT/tour.log
+    tail -40 $OUT/gesture-test.log >> $OUT/tour.log
+  fi
+  # The test APK is signed with the debug key, so the store build could not be
+  # installed over it; remove it before the update-in-place proof.
+  $ADB uninstall $PKG >/dev/null 2>&1
+fi
 
 echo "STEP install" >> $OUT/tour.log
 # If ci/STORE_URL names a published APK, prove that exact file runs, not the
