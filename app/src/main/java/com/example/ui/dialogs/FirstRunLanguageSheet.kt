@@ -112,14 +112,6 @@ fun FirstRunLanguageSheet(onChosen: (AppLanguage) -> Unit) {
                             fontSize = 18.sp,
                             fontWeight = FontWeight.SemiBold
                         )
-                        if (lang.nativeName != lang.displayName) {
-                            Spacer(modifier = Modifier.size(8.dp))
-                            Text(
-                                text = lang.displayName,
-                                color = theme.textMutedColor,
-                                fontSize = 13.sp
-                            )
-                        }
                     }
                 }
             }
