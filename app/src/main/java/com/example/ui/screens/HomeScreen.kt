@@ -135,6 +135,9 @@ import com.example.ui.LocaleManager
 import com.example.ui.strings
 import com.example.reader.ReaderSpeakerEngine
 import com.example.ui.components.AmbientMusicPlayerBar
+import com.example.ui.components.LampoRestingLamp
+import com.example.ui.components.LampoButterfly
+import com.example.encourage.ButterflyState
 import com.example.ui.components.VoiceReaderMiniPlayer
 import com.example.ui.components.DeepSpaceOceanBackground
 import com.example.ui.components.ListIconHelper
@@ -227,6 +230,8 @@ fun HomeScreen(
     var searchOpen by remember { mutableStateOf(false) }
     var showFilterSheet by remember { mutableStateOf(false) }
     var showMoreSheet by remember { mutableStateOf(false) }
+    // The butterfly is absent while nothing is happening; events set it.
+    var butterfly by remember { mutableStateOf(ButterflyState.NONE) }
     var showPulseDetail by remember { mutableStateOf(false) }
 
     // Dialog states
@@ -496,6 +501,15 @@ fun HomeScreen(
                             readerSpeaker = readerSpeaker,
                             onOpenReader = onOpenReader
                         )
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.Bottom,
+                        horizontalArrangement = Arrangement.Start
+                    ) {
+                        LampoRestingLamp(size = 60.dp)
+                        Spacer(modifier = Modifier.width(6.dp))
+                        LampoButterfly(state = butterfly, size = 44.dp)
                     }
                     AmbientMusicPlayerBar(audioEngine = audioEngine)
                     LampoBannerAd()
