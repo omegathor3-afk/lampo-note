@@ -296,6 +296,24 @@ fun HomeScreen(
         }
     }
 
+    // What the achievements are earned from: facts the app already has.
+    val rewardCounts = remember(notes.size, focusSessions.size) {
+        val stickerCount = notes.count { note ->
+            val raw = note.stickersJson.trim()
+            raw.isNotEmpty() && raw != "[]"
+        }
+        val daysWritten = notes
+            .map { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(it.createdAt)) }
+            .toSet()
+            .size
+        com.example.encourage.Rewards.Counts(
+            notes = notes.size,
+            stickers = stickerCount,
+            focusSessions = focusSessions.size,
+            daysWritten = daysWritten
+        )
+    }
+
     DeepSpaceOceanBackground(lowPowerMode = lowPowerMode) {
         Scaffold(
             containerColor = Color.Transparent,
@@ -586,6 +604,13 @@ fun HomeScreen(
                 ) {
                     item(key = "home_header_cards") {
                         Column {
+                            if (searchQuery.isBlank()) {
+                                com.example.ui.components.RewardHost(
+                                    languageCode = currentLang.code,
+                                    counts = rewardCounts
+                                )
+                                Spacer(modifier = Modifier.height(10.dp))
+                            }
                             // One line a day, above everything else on the home screen.
                             if (searchQuery.isBlank()) {
                                 com.example.ui.components.WisdomCard(

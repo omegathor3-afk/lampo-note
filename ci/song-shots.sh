@@ -47,6 +47,28 @@ if [ "$status" -ne 0 ]; then
   echo "UNIT-TEST failed; tour skipped" >> /tmp/shots/tour.log
   exit "$status"
 fi
+# The reward ledger and the ad-free gate live in main and are asked by both
+# flavors, so the foss build runs the same tests rather than trusting the play one.
+timeout 2400 ./gradlew testFossDebugUnitTest \
+  --tests 'com.example.encourage.*' \
+  --tests 'com.example.monetization.AdFreeGateTest' \
+  --stacktrace > /tmp/shots/unit-test-foss.log 2>&1
+fossStatus=$?
+echo "UNIT-TEST-FOSS exit=$fossStatus" >> /tmp/shots/tour.log
+grep -E 'FAILED|tests completed|BUILD ' /tmp/shots/unit-test-foss.log | tail -5 >> /tmp/shots/tour.log
+for X in app/build/test-results/testFossDebugUnitTest/*.xml; do
+  [ -f "$X" ] || continue
+  grep -oE 'testcase name="[^"]+"' "$X" | sed 's/testcase name="/FOSS-TEST-CASE /;s/"$//' >> /tmp/shots/tour.log
+  printf 'FOSS-TEST-FAILURES %s\n' "$(grep -c '<failure' "$X")" >> /tmp/shots/tour.log
+done
+if [ "$fossStatus" -ne 0 ]; then
+  echo "UNIT-TEST-FOSS-ERRORS"
+  grep -E '^e: |^FAILURE:|^\* What went wrong:' /tmp/shots/unit-test-foss.log | head -40
+  tail -40 /tmp/shots/unit-test-foss.log
+  echo "foss unit tests failed" >> /tmp/shots/tour.log
+  exit "$fossStatus"
+fi
+
 if [ -f ci/ENABLE_TEST_ONLY ]; then
   exit 0
 fi

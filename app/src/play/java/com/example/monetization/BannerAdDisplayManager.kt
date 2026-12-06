@@ -122,8 +122,9 @@ object BannerAdDisplayManager {
         val context = LocalContext.current
         val density = LocalDensity.current
 
-        // Check if user is ad-free (purchased premium or active 24h pass)
-        if (monetizationState.isAdFree) {
+        // Ad-free if premium, if an ad-earned pass is open, or if an achievement
+        // opened one. AdFreeGate is the single answer both flavors ask.
+        if (AdFreeGate.isAdFree(context, monetizationState.isAdFree)) {
             return
         }
 
