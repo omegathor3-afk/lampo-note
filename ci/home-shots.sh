@@ -134,6 +134,10 @@ dismiss_tutorial() {
   # The first-run guide is a card with Skip and Next buttons, not a dialog.
   for i in 1 2 3 4 5 6; do
     dump
+    if grep -q 'text="تخطي"' /tmp/ui.xml; then
+      tapText "تخطي" 2
+      continue
+    fi
     if grep -q 'text="Skip"' /tmp/ui.xml; then
       tapText "Skip" 2
       continue
