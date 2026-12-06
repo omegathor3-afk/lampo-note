@@ -26,19 +26,23 @@ class MonetizationSystemTest {
     }
 
     @Test
-    fun `depth starts on land and never resets after missed days`() {
+    fun `depth rewards opening and writing without loss after gaps`() {
         context.getSharedPreferences("ocean_depth", Context.MODE_PRIVATE).edit().clear().commit()
         val store = com.example.encourage.OceanDepthStore
-        store.visit(context)
+        store.visit(context, "2026-12-06")
         assertEquals(0, store.metres.value)
-        store.recordWriting(context, "2026-12-06")
-        assertEquals(1, store.metres.value)
-        store.recordWriting(context, "2026-12-06")
+        store.visit(context, "2026-12-06")
+        assertEquals(0, store.metres.value)
+        store.visit(context, "2026-12-09")
         assertEquals(1, store.metres.value)
         store.recordWriting(context, "2026-12-09")
         assertEquals(2, store.metres.value)
-        store.recordWriting(context, "2026-12-01")
+        store.recordWriting(context, "2026-12-09")
+        assertEquals(2, store.metres.value)
+        store.visit(context, "2026-12-20")
         assertEquals(3, store.metres.value)
+        store.recordWriting(context, "2026-12-20")
+        assertEquals(4, store.metres.value)
         assertEquals(0, store.zone(0))
         assertEquals(1, store.zone(1))
         assertEquals(5, store.zone(365))

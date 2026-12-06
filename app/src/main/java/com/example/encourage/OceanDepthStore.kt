@@ -7,19 +7,24 @@ import java.util.Locale
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-/** Each distinct day after arrival adds one metre. Missed days never subtract. */
+/** Arrival starts on land. Later open days earn one step; writing days earn two. */
 object OceanDepthStore {
     private val value = MutableStateFlow(0)
     val metres = value.asStateFlow()
-    fun visit(context: Context) {
-        value.value = context.getSharedPreferences("ocean_depth", Context.MODE_PRIVATE).getInt("metres", 0)
-    }
-    fun recordWriting(context: Context, date: String = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())) {
+    private fun today() = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+    fun visit(context: Context, date: String = today()) = update(context, date, false)
+    fun recordWriting(context: Context, date: String = today()) = update(context, date, true)
+    private fun update(context: Context, date: String, writing: Boolean) {
         val prefs = context.getSharedPreferences("ocean_depth", Context.MODE_PRIVATE)
-        val days = prefs.getStringSet("visited_dates", emptySet()).orEmpty().toMutableSet()
-        days.add(date)
-        val depth = maxOf(prefs.getInt("metres", 0), days.size)
-        prefs.edit().putStringSet("visited_dates", days).putInt("metres", depth).commit()
+        val arrival = prefs.getString("arrival", null) ?: date
+        val opens = prefs.getStringSet("opened_dates", emptySet()).orEmpty().toMutableSet()
+        val written = prefs.getStringSet("written_dates", emptySet()).orEmpty().toMutableSet()
+        opens.add(date)
+        if (writing) written.add(date)
+        val calculated = opens.sumOf { if (it in written) 2 else if (it == arrival) 0 else 1 }
+        val depth = maxOf(prefs.getInt("metres", 0), calculated)
+        prefs.edit().putString("arrival", arrival).putStringSet("opened_dates", opens)
+            .putStringSet("written_dates", written).putInt("metres", depth).commit()
         value.value = depth
     }
     fun zone(metres: Int): Int = when {
