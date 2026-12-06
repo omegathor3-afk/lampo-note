@@ -108,16 +108,16 @@ object Rewards {
     }
 
     /**
-     * Awards whatever the counts have reached and returns the achievements that
-     * are new. Asking twice with the same counts returns nothing the second time.
+     * The rule, with no Android in it: what the counts have earned, what that
+     * hands over, and what the ledger looks like afterwards. Kept separate so
+     * the rule can be tested as plain Kotlin, without a Robolectric runtime.
      */
-    fun evaluate(
-        context: Context,
-        counts: Counts,
-        now: Long = System.currentTimeMillis()
-    ): List<Achievement> {
-        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        val state = read(context)
+    data class Outcome(
+        val state: State,
+        val fresh: List<Achievement>
+    )
+
+    fun decide(state: State, counts: Counts, now: Long): Outcome {
         val earned = state.earned.toMutableSet()
         val granted = state.granted.toMutableSet()
         var adFreeUntil = state.adFreeUntil
@@ -148,14 +148,32 @@ object Rewards {
             }
         }
 
-        prefs.edit()
-            .putString("earned", earned.joinToString(","))
-            .putString("granted", granted.joinToString(","))
-            .putLong("ad_free_until", adFreeUntil)
-            .putLong("ai_until", aiUntil)
-            .putString("closed_pending", closed)
+        return Outcome(
+            state = State(earned, granted, adFreeUntil, aiUntil, closed),
+            fresh = fresh
+        )
+    }
+
+    /** Awards whatever the counts have reached and returns what is new. */
+    fun evaluate(
+        context: Context,
+        counts: Counts,
+        now: Long = System.currentTimeMillis()
+    ): List<Achievement> {
+        val outcome = decide(read(context), counts, now)
+        write(context, outcome.state)
+        return outcome.fresh
+    }
+
+    fun write(context: Context, state: State) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .edit()
+            .putString("earned", state.earned.joinToString(","))
+            .putString("granted", state.granted.joinToString(","))
+            .putLong("ad_free_until", state.adFreeUntil)
+            .putLong("ai_until", state.aiUntil)
+            .putString("closed_pending", state.closedPending)
             .commit()
-        return fresh
     }
 
     fun remaining(until: Long, now: Long = System.currentTimeMillis()): Long =

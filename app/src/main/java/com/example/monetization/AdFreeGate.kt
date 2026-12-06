@@ -13,9 +13,16 @@ import com.example.encourage.Rewards
  */
 object AdFreeGate {
 
+    /** The rule on its own, so it can be tested without an Android runtime. */
+    fun decideAdFree(adFreeFromMonetization: Boolean, adFreeUntil: Long, now: Long): Boolean =
+        adFreeFromMonetization || adFreeUntil > now
+
+    fun decideAi(aiFromMonetization: Boolean, aiUntil: Long, now: Long): Boolean =
+        aiFromMonetization || aiUntil > now
+
     fun isAdFree(context: Context, adFreeFromMonetization: Boolean, now: Long = System.currentTimeMillis()): Boolean =
-        adFreeFromMonetization || Rewards.remaining(Rewards.read(context).adFreeUntil, now) > 0L
+        decideAdFree(adFreeFromMonetization, Rewards.read(context).adFreeUntil, now)
 
     fun isAiOpen(context: Context, aiFromMonetization: Boolean, now: Long = System.currentTimeMillis()): Boolean =
-        aiFromMonetization || Rewards.remaining(Rewards.read(context).aiUntil, now) > 0L
+        decideAi(aiFromMonetization, Rewards.read(context).aiUntil, now)
 }
