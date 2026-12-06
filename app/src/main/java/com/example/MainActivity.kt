@@ -58,6 +58,7 @@ class MainActivity : ComponentActivity() {
         com.example.engine.WordSuggestionEngine.init(applicationContext)
 
         com.example.audio.MusicLibraryStore.init(applicationContext)
+        com.example.encourage.GoalStore.init(applicationContext)
         com.example.book.CustomStickerStore.init(applicationContext)
 
         val database = AppDatabase.getInstance(applicationContext)

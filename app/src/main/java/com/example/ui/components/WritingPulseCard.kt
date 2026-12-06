@@ -18,7 +18,10 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import com.example.encourage.GoalStore
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -131,7 +134,7 @@ fun WritingPulseCard(notes: List<NoteEntity>, modifier: Modifier = Modifier) {
                 }
             }
             Spacer(modifier = Modifier.height(10.dp))
-            val goal = 300
+            val goal by GoalStore.goal.collectAsState()
             val progress = (stats.todayWords.toFloat() / goal).coerceIn(0f, 1f)
             Text(
                 text = s.pulseGoalLabel(stats.todayWords, goal),
@@ -227,7 +230,7 @@ fun QuestStreakCard(
     val theme = LocalAppTheme.current
     val s = LocalAppLanguage.current.strings()
     val stats = remember(notes) { computePulse(notes) }
-    val goal = 300
+    val goal by GoalStore.goal.collectAsState()
     val progress = (stats.todayWords.toFloat() / goal).coerceIn(0f, 1f)
 
     Card(
