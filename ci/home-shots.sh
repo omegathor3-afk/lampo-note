@@ -243,7 +243,16 @@ tapId "btn_writer_tools"
 # The tabs may start out of view: expose the sticker tab by horizontal scrolling.
 for n in 1 2 3; do
   tapId "tab_tools_stickers" && break
-  $ADB shell input swipe 920 485 220 485 400
+  dump
+  coords=$(python3 - <<'PYEOF'
+import re, xml.etree.ElementTree as ET
+for n in ET.parse('/tmp/ui.xml').getroot().iter('node'):
+    if (n.get('resource-id') or '').startswith('tab_tools_'):
+        a=list(map(int,re.findall(r'\d+',n.get('bounds',''))))
+        print((a[1]+a[3])//2); break
+PYEOF
+)
+  [ -n "$coords" ] && $ADB shell input swipe 920 "$coords" 220 "$coords" 400
   sleep 1
 done
 tapId "pick_sticker_cute_teddy"
