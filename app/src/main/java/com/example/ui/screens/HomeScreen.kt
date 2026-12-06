@@ -1951,6 +1951,15 @@ fun HomeScreen(
 
                     Spacer(modifier = Modifier.height(14.dp))
 
+                    val lampVisible by com.example.encourage.LampPreferences.isVisible.collectAsState()
+                    Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(if (currentLang == AppLanguage.ARABIC) "إظهار القنديل" else "Show the lamp",
+                            color = appTheme.textPrimaryColor, modifier = Modifier.weight(1f))
+                        Switch(checked = lampVisible,
+                            onCheckedChange = { com.example.encourage.LampPreferences.setVisible(context, it) },
+                            modifier = Modifier.testTag("switch_show_lamp"))
+                    }
+
                     // Word Suggestions Option in Settings
                     val wordSuggestionsEnabled by WordSuggestionEngine.isSuggestionsEnabled.collectAsState()
                     Row(
