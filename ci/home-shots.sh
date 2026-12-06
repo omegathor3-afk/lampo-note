@@ -465,34 +465,44 @@ PY
   echo "STICKER-GESTURE-CENTRE $gx $gy" >> $OUT/tour.log
   $ADB root >/dev/null 2>&1; $ADB wait-for-device
   $ADB shell getevent -pl > /tmp/ge.txt 2>/dev/null || true
-  cat /tmp/ge.txt >> $OUT/touch.log
   SCREEN=$($ADB shell wm size 2>/dev/null | tr -d '\r' | grep -o '[0-9]*x[0-9]*' | tail -1 | tr 'x' ' ')
   [ -z "$SCREEN" ] && SCREEN="1080 2400"
   echo "TOUCH-SCREEN $SCREEN" >> $OUT/tour.log
-  python3 - "$gx" "$gy" "$SCREEN" /tmp/pinch.sh >> $OUT/touch.log 2>&1 <<'PY'
-import sys, re, math
-gx, gy = int(sys.argv[1]), int(sys.argv[2])
-sw, sh = [int(v) for v in sys.argv[3].split()]
-out = sys.argv[4]
-dev = None; ranges = {}; cur = None
-for line in open('/tmp/ge.txt', errors='ignore'):
+  # The emulator exposes one multi_touch device per pointer; the primary one is
+  # tried first and the rest only if it turns out to be inert.
+  python3 - /tmp/ge.txt > /tmp/cands.txt <<'PY'
+import re, sys
+dev = None; ranges = {}; cands = []
+for line in open(sys.argv[1], errors='ignore'):
     m = re.match(r'add device \d+: (\S+)', line)
     if m:
-        cur = m.group(1); continue
+        dev = m.group(1); ranges = {}; continue
     m = re.search(r'(ABS_MT_POSITION_[XY])\s*:\s*value -?\d+, min (-?\d+), max (-?\d+)', line)
-    if m and cur:
-        ranges.setdefault(cur, {})[m.group(1)] = (int(m.group(2)), int(m.group(3)))
-xr = yr = None
-for d, r in ranges.items():
-    if 'ABS_MT_POSITION_X' in r and 'ABS_MT_POSITION_Y' in r:
-        dev = d; xr = r['ABS_MT_POSITION_X']; yr = r['ABS_MT_POSITION_Y']; break
-if not dev:
-    open(out, 'w').write('echo NO-MULTITOUCH-DEVICE\n')
-    print('NO-MULTITOUCH-DEVICE')
-    raise SystemExit
+    if m and dev:
+        ranges[m.group(1)] = (int(m.group(2)), int(m.group(3)))
+        if 'ABS_MT_POSITION_X' in ranges and 'ABS_MT_POSITION_Y' in ranges:
+            cands.append((dev, ranges['ABS_MT_POSITION_X'], ranges['ABS_MT_POSITION_Y']))
+            ranges = {}
+def key(c):
+    m = re.search(r'multi_touch_(\d+)$', c[0])
+    return (0, int(m.group(1))) if m else (1, 0)
+for c in sorted(cands, key=key)[:5]:
+    print(c[0], c[1][0], c[1][1], c[2][0], c[2][1])
+PY
+  echo "TOUCH-CANDIDATES $(tr '\n' '|' < /tmp/cands.txt)" >> $OUT/tour.log
+  PINCH_OK=0
+  while read -r DEV XMIN XMAX YMIN YMAX; do
+    [ -z "$DEV" ] && continue
+    python3 - "$gx" "$gy" "$SCREEN" "$DEV" "$XMIN" "$XMAX" "$YMIN" "$YMAX" > /tmp/pinch.sh <<'PY'
+import sys, math
+gx, gy = int(sys.argv[1]), int(sys.argv[2])
+sw, sh = [int(v) for v in sys.argv[3].split()]
+dev = sys.argv[4]
+xr = (int(sys.argv[5]), int(sys.argv[6]))
+yr = (int(sys.argv[7]), int(sys.argv[8]))
 mx = lambda px: int(xr[0] + px * (xr[1] - xr[0]) / float(sw))
 my = lambda py: int(yr[0] + py * (yr[1] - yr[0]) / float(sh))
-L = ['#!/system/bin/sh', 'D=' + dev, 'echo PINCH-DEVICE $D %s %s' % (xr, yr), 'sendevent $D 1 330 1']
+L = ['#!/system/bin/sh', 'D=' + dev]
 steps = 12
 r0, r1, a1 = 40.0, 120.0, math.radians(28)
 for step in range(steps + 1):
@@ -502,19 +512,40 @@ for step in range(steps + 1):
     p0 = (gx - r * math.cos(a), gy - r * math.sin(a))
     p1 = (gx + r * math.cos(a), gy + r * math.sin(a))
     if step == 0:
-        L += ['sendevent $D 3 47 0', 'sendevent $D 3 57 7001', 'sendevent $D 3 53 %d' % mx(p0[0]), 'sendevent $D 3 54 %d' % my(p0[1])]
-        L += ['sendevent $D 3 47 1', 'sendevent $D 3 57 7002', 'sendevent $D 3 53 %d' % mx(p1[0]), 'sendevent $D 3 54 %d' % my(p1[1])]
+        L += ['sendevent $D 3 47 0', 'sendevent $D 3 57 7001', 'sendevent $D 3 53 %d' % mx(p0[0]), 'sendevent $D 3 54 %d' % my(p0[1]), 'sendevent $D 3 58 512']
+        L += ['sendevent $D 3 47 1', 'sendevent $D 3 57 7002', 'sendevent $D 3 53 %d' % mx(p1[0]), 'sendevent $D 3 54 %d' % my(p1[1]), 'sendevent $D 3 58 512']
     else:
         L += ['sendevent $D 3 47 0', 'sendevent $D 3 53 %d' % mx(p0[0]), 'sendevent $D 3 54 %d' % my(p0[1])]
         L += ['sendevent $D 3 47 1', 'sendevent $D 3 53 %d' % mx(p1[0]), 'sendevent $D 3 54 %d' % my(p1[1])]
     L += ['sendevent $D 0 0 0', 'sleep 0.03']
-L += ['sendevent $D 3 47 0', 'sendevent $D 3 57 -1', 'sendevent $D 3 47 1', 'sendevent $D 3 57 -1', 'sendevent $D 0 0 0', 'sendevent $D 1 330 0', 'sendevent $D 0 0 0']
-open(out, 'w').write('\n'.join(L) + '\n')
-print('PINCH-SCRIPT %s device=%s x=%s y=%s' % (out, dev, xr, yr))
+L += ['sendevent $D 3 47 0', 'sendevent $D 3 57 -1', 'sendevent $D 3 47 1', 'sendevent $D 3 57 -1', 'sendevent $D 0 0 0']
+print('\n'.join(L))
 PY
-  $ADB push /tmp/pinch.sh /data/local/tmp/pinch.sh >/dev/null 2>&1
-  $ADB shell sh /data/local/tmp/pinch.sh >> $OUT/touch.log 2>&1
-  echo "TOUCH-EXIT $?" >> $OUT/tour.log
+    $ADB push /tmp/pinch.sh /data/local/tmp/pinch.sh >/dev/null 2>&1 </dev/null
+    $ADB shell sh /data/local/tmp/pinch.sh >> $OUT/touch.log 2>&1 </dev/null
+    echo "TOUCH-EXIT $? on $DEV" >> $OUT/tour.log
+    sleep 3
+    dump
+    python3 - "$DEV" >> $OUT/tour.log <<'PYT'
+import re, sys, xml.etree.ElementTree as ET
+def box(p):
+    try:
+        root = ET.parse(p).getroot()
+    except Exception:
+        return None
+    for n in root.iter('node'):
+        rid = n.get('resource-id') or ''
+        if rid.startswith('sticker_') and 'capsule' not in rid and 'action' not in rid:
+            return list(map(int, re.findall(r'\d+', n.get('bounds', ''))))
+    return None
+b = box('/tmp/proof-dragged.xml'); a = box('/tmp/ui.xml')
+print('PINCH-TRY %s before=%s after=%s' % (sys.argv[1], b, a))
+if a and b and abs((a[2] - a[0]) - (b[2] - b[0])) > 8:
+    print('PINCH-CHANGED %s' % sys.argv[1])
+PYT
+    if grep -q '^PINCH-CHANGED' $OUT/tour.log; then PINCH_OK=1; break; fi
+  done < /tmp/cands.txt
+  echo "PINCH-DEVICE-USED $PINCH_OK" >> $OUT/tour.log
   sleep 3
   shot sticker_transformed
   dump; cp /tmp/ui.xml $OUT/ui-sticker_transformed.xml
