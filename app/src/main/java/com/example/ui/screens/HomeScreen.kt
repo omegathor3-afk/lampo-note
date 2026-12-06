@@ -705,10 +705,6 @@ fun HomeScreen(
                                                  AppStrings.lockedWithPin(currentLang)
                                              } else if (note.title.isBlank()) {
                                                  AppStrings.untitledBookNote()
-                                             } else if (currentLang == AppLanguage.ARABIC && note.title == "The Deep Ocean of Stars") {
-                                                 "محيط النجوم العميق"
-                                             } else if (currentLang == AppLanguage.ARABIC && note.title == "Cosmic Vision & Ideas") {
-                                                 "رؤية وأفكار كونية"
                                              } else {
                                                  localizedNoteTitle(note.title, WritingType.fromId(note.writingType), currentLang)
                                              },
