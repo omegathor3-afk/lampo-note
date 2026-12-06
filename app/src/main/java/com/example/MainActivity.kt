@@ -157,6 +157,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        com.example.encourage.OceanDepthStore.visit(applicationContext)
         com.example.monetization.MonetizationManager.restoreAndRefreshState()
     }
 
