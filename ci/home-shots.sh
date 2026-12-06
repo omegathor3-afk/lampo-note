@@ -161,5 +161,10 @@ tapText "video demo"
 sleep 4
 shot editor_typing
 dump; cp /tmp/ui.xml $OUT/ui-editor_typing.xml 2>/dev/null
+$ADB shell input keyevent 4; sleep 2
+for i in 1 2 3 4 5; do $ADB shell input swipe 540 1700 540 700 260; sleep 1; done
+shot editor_sticker_flow
+dump; cp /tmp/ui.xml $OUT/ui-editor_sticker_flow.xml 2>/dev/null
+dump; cp /tmp/ui.xml $OUT/ui-editor_typing.xml 2>/dev/null
 
 echo "STEP done" >> $OUT/tour.log

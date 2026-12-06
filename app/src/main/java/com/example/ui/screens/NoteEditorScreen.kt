@@ -98,6 +98,21 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import com.example.ui.components.StickerArt
+import com.example.book.StickerLibrary
+import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.automirrored.filled.RotateRight
+import androidx.compose.foundation.layout.BoxWithConstraints
+import kotlin.math.roundToInt
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.runtime.collectAsState
@@ -915,8 +930,10 @@ fun NoteEditorScreen(
                 BookPageSurface(
                     theme = currentBookTheme,
                     customAppearance = pageAppearance,
-                    stickers = stickers,
-                    selectedStickerId = selectedStickerId,
+                    // Stickers no longer float over the page. They live in the
+                    // text flow at the end of the note (see StickerFlowStrip).
+                    stickers = emptyList(),
+                    selectedStickerId = null,
                     onSelectSticker = { selectedStickerId = it },
                     onUpdateSticker = { updated ->
                         stickers = stickers.map { if (it.id == updated.id) updated else it }
@@ -1583,6 +1600,31 @@ fun NoteEditorScreen(
                                 .testTag("input_note_content")
                         )
 
+                        // Stickers, in the flow at the end of the note. They take
+                        // their own space on the page, so no word is ever covered.
+                        if (stickers.isNotEmpty()) {
+                            StickerFlowStrip(
+                                stickers = stickers,
+                                selectedStickerId = selectedStickerId,
+                                editable = !isReaderMode,
+                                onSelect = { selectedStickerId = it },
+                                onUpdate = { updated ->
+                                    stickers = stickers.map { if (it.id == updated.id) updated else it }
+                                },
+                                onGestureEnd = { saveNote(stickersToSave = stickers) },
+                                onDelete = { stickerId ->
+                                    stickers = stickers.filterNot { it.id == stickerId }
+                                    selectedStickerId = null
+                                    saveNote(stickersToSave = stickers)
+                                },
+                                onDuplicate = { duplicated ->
+                                    stickers = stickers + duplicated
+                                    selectedStickerId = duplicated.id
+                                    saveNote(stickersToSave = stickers)
+                                }
+                            )
+                        }
+
                         // 5. Story Finish Chapter Action Card (Hidden in Reader Mode)
                         if (!isReaderMode && hasChapters && activeChapter != null) {
                             Spacer(modifier = Modifier.height(24.dp))
@@ -2101,6 +2143,127 @@ fun NoteEditorScreen(
             audioEngine = audioEngine,
             repository = repository,
             onDismiss = { showPomodoroSheet = false }
+        )
+    }
+}
+
+
+/**
+ * Stickers, in the text flow at the end of the note.
+ *
+ * A sticker takes its own space on the page instead of floating over the words,
+ * so it can never sit on top of a sentence. It still drags - left and right
+ * inside its own band - and it scrolls with the note, so a long note pushes it
+ * down rather than burying it.
+ */
+@Composable
+private fun StickerFlowStrip(
+    stickers: List<BookSticker>,
+    selectedStickerId: String?,
+    editable: Boolean,
+    onSelect: (String?) -> Unit,
+    onUpdate: (BookSticker) -> Unit,
+    onGestureEnd: () -> Unit,
+    onDelete: (String) -> Unit,
+    onDuplicate: (BookSticker) -> Unit
+) {
+    val density = LocalDensity.current
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        stickers.forEach { sticker ->
+            val def = StickerLibrary.findDefinition(sticker.stickerId)
+            val isSelected = sticker.id == selectedStickerId
+            BoxWithConstraints(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(82.dp)
+                    .testTag("sticker_row_${sticker.id}")
+            ) {
+                val widthPx = with(density) { maxWidth.toPx() }.coerceAtLeast(1f)
+                val boxPx = with(density) { 64.dp.toPx() }
+                val travel = (widthPx - boxPx).coerceAtLeast(1f)
+                val latest by rememberUpdatedState(sticker)
+                val x = sticker.xPercent.coerceIn(0f, 1f) * travel
+                Box(
+                    modifier = Modifier
+                        .offset { IntOffset(x.roundToInt(), 8.dp.roundToPx()) }
+                        .size(64.dp)
+                        .pointerInput(sticker.id, editable) {
+                            if (!editable) return@pointerInput
+                            detectDragGestures(
+                                onDragStart = { onSelect(sticker.id) },
+                                onDragEnd = { onGestureEnd() },
+                                onDragCancel = { onGestureEnd() }
+                            ) { change, drag ->
+                                change.consume()
+                                val cur = latest.xPercent.coerceIn(0f, 1f) * travel
+                                val nx = (cur + drag.x).coerceIn(0f, travel)
+                                onUpdate(latest.copy(xPercent = nx / travel))
+                            }
+                        }
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null
+                        ) {
+                            if (editable) onSelect(if (isSelected) null else sticker.id)
+                        },
+                    contentAlignment = Alignment.Center
+                ) {
+                    StickerArt(
+                        def = def,
+                        sizeDp = (44 * sticker.scale).dp,
+                        modifier = Modifier
+                            .rotate(sticker.rotation)
+                            .alpha(sticker.opacity)
+                            .testTag("sticker_${sticker.id}")
+                    )
+                }
+            }
+            if (isSelected && editable) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    StickerActionButton(Icons.Default.Remove, "Smaller") {
+                        onUpdate(sticker.copy(scale = (sticker.scale - 0.2f).coerceAtLeast(0.5f)))
+                        onGestureEnd()
+                    }
+                    StickerActionButton(Icons.Default.Add, "Bigger") {
+                        onUpdate(sticker.copy(scale = (sticker.scale + 0.2f).coerceAtMost(2.5f)))
+                        onGestureEnd()
+                    }
+                    StickerActionButton(Icons.AutoMirrored.Filled.RotateRight, "Rotate") {
+                        onUpdate(sticker.copy(rotation = (sticker.rotation + 30f) % 360f))
+                        onGestureEnd()
+                    }
+                    StickerActionButton(Icons.Default.ContentCopy, "Duplicate") {
+                        onDuplicate(sticker.copy(id = java.util.UUID.randomUUID().toString()))
+                    }
+                    StickerActionButton(Icons.Default.Delete, "Remove") {
+                        onDelete(sticker.id)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun StickerActionButton(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    label: String,
+    onClick: () -> Unit
+) {
+    IconButton(onClick = onClick, modifier = Modifier.size(34.dp)) {
+        Icon(
+            imageVector = icon,
+            contentDescription = label,
+            modifier = Modifier.size(18.dp)
         )
     }
 }
