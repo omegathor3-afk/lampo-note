@@ -840,71 +840,6 @@ fun NoteEditorScreen(
                             }
 
                             item {
-                                // Offline Translator Action Button
-                                Surface(
-                                    onClick = { showTranslatorSheet = true },
-                                    shape = RoundedCornerShape(16.dp),
-                                    color = appTheme.cardColor,
-                                    border = BorderStroke(1.dp, appTheme.cardBorderColor),
-                                    modifier = Modifier.testTag("btn_writer_translator")
-                                ) {
-                                    Row(
-                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Default.GTranslate,
-                                            contentDescription = AppStrings.cdTranslator(),
-                                            tint = appTheme.accentColor,
-                                            modifier = Modifier.size(15.dp)
-                                        )
-                                        Spacer(modifier = Modifier.width(4.dp))
-                                        Text(
-                                            text = AppStrings.translateLabel(),
-                                            color = appTheme.accentColor,
-                                            fontSize = 11.5.sp,
-                                            fontWeight = FontWeight.SemiBold,
-                                            maxLines = 1,
-                                            softWrap = false
-                                        )
-                                    }
-                                }
-                            }
-
-                            item {
-                                // Pomodoro Focus Timer Action Button
-                                Surface(
-                                    onClick = { showPomodoroSheet = true },
-                                    shape = RoundedCornerShape(16.dp),
-                                    color = if (isFocusActive) Color(0xFFFF5252).copy(alpha = 0.22f) else appTheme.cardColor,
-                                    border = BorderStroke(1.dp, if (isFocusActive) Color(0xFFFF5252) else appTheme.cardBorderColor),
-                                    modifier = Modifier.testTag("btn_writer_pomodoro")
-                                ) {
-                                    Row(
-                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Default.Timer,
-                                            contentDescription = AppStrings.cdPomodoro(),
-                                            tint = if (isFocusActive) Color(0xFFFF5252) else appTheme.primaryColor,
-                                            modifier = Modifier.size(15.dp)
-                                        )
-                                        Spacer(modifier = Modifier.width(4.dp))
-                                        Text(
-                                            text = if (isFocusActive) formattedFocus else (AppStrings.focusLabel()),
-                                            color = if (isFocusActive) Color(0xFFFF5252) else appTheme.primaryColor,
-                                            fontSize = 11.5.sp,
-                                            fontWeight = if (isFocusActive) FontWeight.Bold else FontWeight.SemiBold,
-                                            fontFamily = if (isFocusActive) FontFamily.Monospace else null,
-                                            maxLines = 1,
-                                            softWrap = false
-                                        )
-                                    }
-                                }
-                            }
-
-                            item {
                                 // Tools studio action button
                                 Surface(
                                     onClick = { showToolsSheet = true },
@@ -952,6 +887,7 @@ fun NoteEditorScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
+                    .padding(bottom = 92.dp)
                     .imePadding(),
                 contentAlignment = Alignment.TopCenter
             ) {
@@ -1574,12 +1510,15 @@ fun NoteEditorScreen(
                                     color = currentBookTheme.textColor.copy(alpha = 0.55f),
                                     fontSize = 11.sp
                                 )
-                                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    item {
-                                        Box(
-                                            modifier = Modifier
-                                                .clip(RoundedCornerShape(50))
-                                                .background(currentBookTheme.accentColor.copy(alpha = 0.22f))
+                                FlowRow(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .clip(RoundedCornerShape(50))
+                                            .background(currentBookTheme.accentColor.copy(alpha = 0.22f))
                                                 .clickable {
                                                     val snippet = if (isAr) guide.templateAr else guide.templateEn
                                                     if (snippet.isNotEmpty()) {
@@ -1596,9 +1535,8 @@ fun NoteEditorScreen(
                                                 fontSize = 11.5.sp,
                                                 fontWeight = FontWeight.SemiBold
                                             )
-                                        }
                                     }
-                                    items(guide.inserts.size) { index ->
+                                    for (index in guide.inserts.indices) {
                                         val ins = guide.inserts[index]
                                         Box(
                                             modifier = Modifier
@@ -1807,7 +1745,7 @@ fun NoteEditorScreen(
                 LampoRestingLamp(
                     modifier = Modifier
                         .align(Alignment.BottomStart)
-                        .padding(start = 18.dp, bottom = 110.dp),
+                        .padding(start = 20.dp, bottom = 14.dp),
                     size = 84.dp
                 )
             }}
