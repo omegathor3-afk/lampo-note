@@ -47,7 +47,10 @@ class MainActivity : ComponentActivity() {
     @androidx.compose.ui.ExperimentalComposeUiApi
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        com.example.monetization.AdMobConstants.testAds = intent?.getBooleanExtra("lampo_test_ads", false) == true
+        if (com.example.BuildConfig.DEBUG && intent?.getBooleanExtra("lampo_test_ads", false) == true) {
+            com.example.monetization.AdMobConstants.bannerOverride = com.example.BuildConfig.TEST_BANNER_AD_UNIT_ID
+            com.example.monetization.AdMobConstants.rewardedOverride = com.example.BuildConfig.TEST_REWARDED_AD_UNIT_ID
+        }
         current = this
         enableEdgeToEdge()
 
