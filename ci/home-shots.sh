@@ -99,6 +99,16 @@ PY
   $ADB shell input tap $coords
   sleep 3
 }
+tapTextWait() {
+  local needle="$1" tries="${2:-6}"
+  for i in $(seq 1 $tries); do
+    if tapText "$needle" "${3:-3}"; then return 0; fi
+    sleep 3
+  done
+  echo "MISS-TEXT-AFTER-$tries $needle" >> $OUT/tour.log
+  return 1
+}
+
 set_font() {
   $ADB shell settings put system font_scale "$1"
   echo "FONT-SCALE $1" >> $OUT/tour.log
@@ -129,8 +139,9 @@ set_font 1.0
 
 # First run, as a new user meets it: the language screen comes before the guide.
 launch
+sleep 6
 shot first_run_language
-tapText "العربية" 4
+tapTextWait "العربية" 6 4
 shot tutorial_ar
 dump; cp /tmp/ui.xml $OUT/ui-tutorial_ar.xml 2>/dev/null
 
@@ -138,10 +149,13 @@ dump; cp /tmp/ui.xml $OUT/ui-tutorial_ar.xml 2>/dev/null
 $ADB shell pm clear $PKG >/dev/null 2>&1
 $ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
 launch
-tapText "English" 4
+sleep 6
+tapTextWait "English" 8 4
+sleep 3
 shot tutorial_en
 dump; cp /tmp/ui.xml $OUT/ui-tutorial_en.xml 2>/dev/null
 dismiss_tutorial
+sleep 3
 shot home_normal
 dump; cp /tmp/ui.xml $OUT/ui-home_normal.xml 2>/dev/null
 
