@@ -160,6 +160,15 @@ tapTextWait "العربية" 6 4
 shot tutorial_ar
 dismiss_tutorial
 shot home_ar
+$ADB logcat -d -s LegacySeedCleanup:I > $OUT/seed-cleanup.log
+$ADB shell am force-stop $PKG
+$ADB pull /data/data/$PKG/databases/space_ocean_notes.db $OUT/updated-notes.db
+python3 - "$OUT/updated-notes.db" >> $OUT/tour.log <<'PYDB'
+import sqlite3,sys
+c=sqlite3.connect(sys.argv[1])
+print('UPGRADE NOTES:',c.execute('SELECT id,title FROM notes').fetchall())
+print('SEED CLEANUP:',c.execute("SELECT value FROM app_settings WHERE key='legacy_seed_cleanup_v1'").fetchall())
+PYDB
 dump; cp /tmp/ui.xml $OUT/ui-tutorial_ar.xml 2>/dev/null
 
 # Then the same first run choosing English, so the switch is proven to switch.

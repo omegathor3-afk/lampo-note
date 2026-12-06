@@ -51,6 +51,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         com.example.encourage.LampPreferences.init(applicationContext)
+        com.example.encourage.OceanDepthStore.visit(applicationContext)
         LocaleManager.init(applicationContext)
         com.example.ui.theme.ThemeManager.init(applicationContext)
         com.example.monetization.MonetizationManager.init(applicationContext)
@@ -156,6 +157,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        com.example.encourage.OceanDepthStore.visit(applicationContext)
         com.example.monetization.MonetizationManager.restoreAndRefreshState()
     }
 
