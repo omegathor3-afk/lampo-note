@@ -147,7 +147,6 @@ enum class ToolsSection(val labelEn: String, val labelAr: String) {
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
-@OptIn(ExperimentalLayoutApi::class)
 fun WriterToolsSheet(
     formattingHint: String = "",
     noteTitle: String = "",
