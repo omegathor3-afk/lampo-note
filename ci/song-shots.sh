@@ -13,6 +13,11 @@ mkdir -p /tmp/shots
 status=$?
 echo "UNIT-TEST exit=$status" >> /tmp/shots/tour.log
 grep -E 'FAILED|tests completed|BUILD ' /tmp/shots/unit-test.log | tail -5 >> /tmp/shots/tour.log
+for X in app/build/test-results/testPlayDebugUnitTest/*.xml; do
+  [ -f "$X" ] || continue
+  grep -oE 'testcase name="[^"]+"' "$X" | sed 's/testcase name="/UNIT-TEST-CASE /;s/"$//' >> /tmp/shots/tour.log
+  printf 'UNIT-TEST-FAILURES %s\n' "$(grep -c '<failure' "$X")" >> /tmp/shots/tour.log
+done
 if [ "$status" -ne 0 ]; then
   echo "UNIT-TEST failed; tour skipped" >> /tmp/shots/tour.log
   exit "$status"

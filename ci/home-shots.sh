@@ -194,20 +194,43 @@ sleep 6
 shot lamp_idle
 for n in 1 2 3; do tapId "lampo_resting_lamp"; done
 shot lamp_tapped
-tapText "more"
-tapId "btn_settings"
-tapId "card_settings_basic_settings"
+tapText "more" 3
+sleep 2
+dump; cp /tmp/ui.xml $OUT/ui-more_sheet.xml 2>/dev/null
 for n in 1 2 3; do
-  tapId "switch_show_lamp" && break
-  $ADB shell input swipe 540 1800 540 850 500
+  tapId "btn_settings" 3 && break
+  tapText "Settings" 3 && break
+  $ADB shell input swipe 540 1900 540 900 400
   sleep 2
 done
+sleep 2
+dump; cp /tmp/ui.xml $OUT/ui-settings_dialog.xml 2>/dev/null
+for n in 1 2 3; do
+  tapId "card_settings_basic_settings" 3 && break
+  tapText "Basic settings" 3 && break
+  $ADB shell input swipe 540 1800 540 900 400
+  sleep 2
+done
+sleep 2
+dump; cp /tmp/ui.xml $OUT/ui-basic_settings.xml 2>/dev/null
+HID=0
+for n in 1 2 3 4 5; do
+  if tapId "switch_show_lamp" 3; then HID=1; break; fi
+  $ADB shell input swipe 540 1900 540 800 500
+  sleep 2
+done
+echo "LAMP-SWITCH-TAPPED $HID" >> $OUT/tour.log
+sleep 3
+$ADB shell input keyevent 4; sleep 2
 $ADB shell input keyevent 4; sleep 2
 $ADB shell input keyevent 4; sleep 2
 shot lamp_hidden
+dump; cp /tmp/ui.xml $OUT/ui-lamp_hidden.xml 2>/dev/null
+if grep -q 'lampo_resting_lamp' /tmp/ui.xml; then echo "LAMP-HIDDEN-FAIL" >> $OUT/tour.log; else echo "LAMP-HIDDEN-PASS" >> $OUT/tour.log; fi
 launch
 shot lamp_hidden_restarted
 dump; cp /tmp/ui.xml $OUT/ui-lamp_hidden_restarted.xml
+if grep -q 'lampo_resting_lamp' /tmp/ui.xml; then echo "LAMP-HIDDEN-RESTART-FAIL" >> $OUT/tour.log; else echo "LAMP-HIDDEN-RESTART-PASS" >> $OUT/tour.log; fi
 $ADB shell pkill -INT screenrecord
 wait $LAMP_PID
 $ADB pull /sdcard/lamp.mp4 $OUT/lamp.mp4
@@ -301,7 +324,7 @@ tapText "Cute" 2
 tapId "pick_sticker_cute_teddy" || { echo "STICKER-PICK-FAILED" >> $OUT/tour.log; exit 1; }
 $ADB shell input keyevent 4; sleep 3
 shot sticker_added
-dump; cp /tmp/ui.xml $OUT/ui-sticker_added.xml
+dump; cp /tmp/ui.xml $OUT/ui-sticker_added.xml; cp /tmp/ui.xml /tmp/proof-added.xml 2>/dev/null
 # Get the sticker's actual bounds, never a fixed screen coordinate.
 coords=$(python3 - <<'PYEOF'
 import re, xml.etree.ElementTree as ET
@@ -325,10 +348,45 @@ if [ -n "$coords" ]; then
   "$ANDROID_HOME/build-tools/$BT/d8" --output /tmp/touch /tmp/touch/StickerTouch.class
   (cd /tmp/touch && zip -q /tmp/touch.jar classes.dex)
   $ADB push /tmp/touch.jar /data/local/tmp/touch.jar
-  $ADB shell CLASSPATH=/data/local/tmp/touch.jar app_process /system/bin StickerTouch $((sx+130)) $((sy-170))
+  # dalvikvm runs the injector as the adb shell user and prints any failure;
+  # app_process was killed silently on this image.
+  $ADB shell dalvikvm -cp /data/local/tmp/touch.jar StickerTouch $((sx+130)) $((sy-170)) >> $OUT/touch.log 2>&1
+  echo "TOUCH-EXIT $?" >> $OUT/tour.log
   sleep 3
   shot sticker_transformed
   dump; cp /tmp/ui.xml $OUT/ui-sticker_transformed.xml
+  python3 - >> $OUT/tour.log <<'PYT'
+import re, xml.etree.ElementTree as ET
+
+def sticker_box(path):
+    try:
+        root = ET.parse(path).getroot()
+    except Exception:
+        return None
+    for n in root.iter('node'):
+        rid = n.get('resource-id') or ''
+        if rid.startswith('sticker_') and 'capsule' not in rid and 'action' not in rid:
+            return list(map(int, re.findall(r'\d+', n.get('bounds', ''))))
+    return None
+
+before = sticker_box('/tmp/proof-added.xml')
+after = sticker_box('/tmp/ui.xml')
+print('STICKER-GESTURE before=%s after=%s' % (before, after))
+if before and after:
+    moved = abs(after[0] - before[0]) > 20 or abs(after[1] - before[1]) > 20
+    scaled = abs((after[2] - after[0]) - (before[2] - before[0])) > 8
+    print('STICKER-DRAG-%s STICKER-TRANSFORM-%s' % ('PASS' if moved else 'FAIL', 'PASS' if scaled else 'FAIL'))
+PYT
+  if ! grep -q 'STICKER-TRANSFORM-PASS' $OUT/tour.log; then
+    # Fallback evidence: the sticker's own scale and rotate controls.
+    tapId "Enlarge sticker" 2
+    tapId "Enlarge sticker" 2
+    tapId "Rotate sticker" 2
+    sleep 2
+    shot sticker_capsule_scaled
+    dump; cp /tmp/ui.xml $OUT/ui-sticker_capsule_scaled.xml
+    echo "CAPSULE-FALLBACK-USED" >> $OUT/tour.log
+  fi
 fi
 $ADB shell am force-stop $PKG
 sleep 2
