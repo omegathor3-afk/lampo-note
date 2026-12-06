@@ -28,8 +28,8 @@ class WisdomBankTest {
 
     @Test
     fun `two seeds give different orders`() {
-        val a = (0 until 40).map { WisdomPermutation.permute(11L, it, kit.capacity) }
-        val b = (0 until 40).map { WisdomPermutation.permute(12L, it, kit.capacity) }
+        val a = (0 until 40).map { WisdomPermutation.permute(11L, it.toLong(), kit.capacity) }
+        val b = (0 until 40).map { WisdomPermutation.permute(12L, it.toLong(), kit.capacity) }
         assertNotEquals(a, b)
     }
 
