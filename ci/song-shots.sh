@@ -20,4 +20,8 @@ fi
 if [ -f ci/ENABLE_TEST_ONLY ]; then
   exit 0
 fi
+# ci/ENABLE_HOME_SHOTS switches the tour to the home-screen evidence run.
+if [ -f ci/ENABLE_HOME_SHOTS ]; then
+  exec bash "$(dirname "$0")/home-shots.sh"
+fi
 exec bash "$(dirname "$0")/shots.sh"
