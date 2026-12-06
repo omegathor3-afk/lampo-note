@@ -17,7 +17,7 @@ import org.robolectric.annotation.Config
  * against the same answer rather than its own copy of the rule.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36])
+@Config(sdk = [35])
 class AdFreeGateTest {
 
     private val context: Context get() = ApplicationProvider.getApplicationContext()

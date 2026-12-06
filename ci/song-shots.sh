@@ -24,21 +24,29 @@ run_group() {
   local args=(--tests "$1"); shift
   while [ "$#" -gt 0 ]; do args+=(--tests "$1"); shift; done
   echo "UNIT-TEST-$name START $(date -u +%H:%M:%SZ)"
-  timeout "$ceiling" ./gradlew "$task" "${args[@]}" --stacktrace > "$log" 2>&1
+  # --no-daemon and the --stop below keep one group out of the next: a group that
+  # hit its ceiling used to leave its test task running in the daemon, and the
+  # next group then looked like it was the one hanging.
+  timeout --kill-after=30 "$ceiling" ./gradlew "$task" "${args[@]}" --no-daemon --stacktrace > "$log" 2>&1
   local st=$?
+  ./gradlew --stop > /dev/null 2>&1 || true
+  echo "UNIT-TEST-$name END $(date -u +%H:%M:%SZ) exit=$st"
   if [ "$st" -eq 124 ]; then
     echo "UNIT-TEST-$name TIMEOUT ${ceiling}s"
     echo "UNIT-TEST-$name TIMEOUT ${ceiling}s" >> /tmp/shots/tour.log
   fi
   echo "UNIT-TEST-$name exit=$st" >> /tmp/shots/tour.log
-  grep -E 'FAILED|tests completed|BUILD ' "$log" | tail -5 >> /tmp/shots/tour.log
+  # Everything the group produced goes to stdout as well as to tour.log: the
+  # upload step is skipped when the tests fail, and a number that only reached
+  # tour.log was a number nobody could read.
+  grep -E 'tests completed|BUILD (SUCCESSFUL|FAILED)' "$log" | tail -3 | tee -a /tmp/shots/tour.log
   for X in app/build/test-results/"$results"/*.xml; do
     [ -f "$X" ] || continue
-    grep -oE 'testcase name="[^"]+"' "$X" | sed "s/testcase name=\"/CASE-$name /;s/\"\$//" >> /tmp/shots/tour.log
-    printf 'UNIT-TEST-%s FAILURES %s\n' "$name" "$(grep -c '<failure' "$X")" >> /tmp/shots/tour.log
+    grep -oE 'testcase name="[^"]+"' "$X" | sed "s/testcase name=\"/CASE-$name /;s/\"\$//" | tee -a /tmp/shots/tour.log
+    printf 'UNIT-TEST-%s FAILURES %s\n' "$name" "$(grep -c '<failure' "$X")" | tee -a /tmp/shots/tour.log
   done
   # The tests print their own numbers; the XML keeps what the console drops.
-  grep -h -o 'WISDOM-[A-Z-]*[^<]*' app/build/test-results/"$results"/*.xml 2>/dev/null | head -20 >> /tmp/shots/tour.log
+  grep -h -o 'WISDOM-[A-Z-]*[^<]*' app/build/test-results/"$results"/*.xml 2>/dev/null | head -20 | tee -a /tmp/shots/tour.log
   if [ "$st" -ne 0 ]; then
     FAILED=1
     echo "UNIT-TEST-$name ERRORS"
