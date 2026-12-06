@@ -60,7 +60,8 @@ run_group() {
 # 1. Pure JVM: the bank, the permutation and the duplicate rule. No Android.
 run_group jvm 600 testPlayDebugUnitTest testPlayDebugUnitTest \
   'com.example.encourage.WisdomBankTest' \
-  'com.example.encourage.WisdomDuplicateTest'
+  'com.example.encourage.WisdomDuplicateTest' \
+  'com.example.encourage.RewardsRuleTest'
 
 # 2. Robolectric: the store, the reward ledger, the shared gate.
 run_group robolectric 900 testPlayDebugUnitTest testPlayDebugUnitTest \
