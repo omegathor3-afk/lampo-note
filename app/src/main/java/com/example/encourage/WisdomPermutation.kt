@@ -19,32 +19,44 @@ object WisdomPermutation {
 
     fun permute(seed: Long, index: Long, space: Long): Long {
         require(space in 1..MAX_SPACE) { "space out of range: $space" }
+        if (space == 1L) return 0L
+        // The network is a bijection on 2^(2*half) values, and the walk below
+        // trims that down to [space]. The domain has to sit just above space or
+        // the walk never ends: with a fixed 40-bit domain, a bank of a couple
+        // thousand lines needed hundreds of millions of steps per call and a
+        // space of one or two never returned at all. Sizing the domain from the
+        // space keeps the walk at a handful of steps for any space.
+        var bits = 0
+        var rest = space - 1
+        while (rest > 0) {
+            bits++
+            rest = rest ushr 1
+        }
+        val half = (bits + 1) / 2
         var value = index.mod(space)
         do {
-            value = feistel(seed, value)
+            value = feistel(seed, value, half)
         } while (value >= space)
         return value
     }
 
-    private const val HALF = 20
-    private const val MASK = (1L shl HALF) - 1
-
-    private fun feistel(seed: Long, value: Long): Long {
-        var left = (value ushr HALF) and MASK
-        var right = value and MASK
+    private fun feistel(seed: Long, value: Long, half: Int): Long {
+        val mask = (1L shl half) - 1
+        var left = (value ushr half) and mask
+        var right = value and mask
         for (round in 0 until 4) {
-            val mixed = left xor mix(seed, round, right)
+            val mixed = left xor mix(seed, round, right, mask)
             left = right
-            right = mixed and MASK
+            right = mixed and mask
         }
-        return (left shl HALF) or right
+        return (left shl half) or right
     }
 
-    private fun mix(seed: Long, round: Int, value: Long): Long {
+    private fun mix(seed: Long, round: Int, value: Long, mask: Long): Long {
         var z = seed + GOLDEN * (round + 1) + value * MIX_A
         z = (z xor (z ushr 30)) * MIX_A
         z = (z xor (z ushr 27)) * MIX_B
-        return (z xor (z ushr 31)) and MASK
+        return (z xor (z ushr 31)) and mask
     }
 
     private const val GOLDEN = -7046029254386353131L // 0x9E3779B97F4A7C15

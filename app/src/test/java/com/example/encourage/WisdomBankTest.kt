@@ -10,7 +10,7 @@ class WisdomBankTest {
 
     private val kit = WisdomBank.latest
 
-    @Test
+    @Test(timeout = 60_000)
     fun `permutation covers every index exactly once`() {
         val spaces = longArrayOf(1L, 2L, 7L, 1_000L, kit.capacity)
         for (space in spaces) {
