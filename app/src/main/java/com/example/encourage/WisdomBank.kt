@@ -498,7 +498,7 @@ private val framesV0: List<WisdomFrame> = listOf(
         WisdomLine("حد بتحبه وبقالك فترة مشوفتوش، اسمه بييجي في دماغك من غير مناسبة.", "Someone you love and have not seen in a while turns up in your head uninvited."),
         WisdomLine("اكتب الحاجة اللي بتخليك تفضل صاحي.", "Write the thing that keeps you awake."),
         WisdomLine("مش لازم حاجة جديدة، ممكن تكتب نفس الحاجة بشكل تاني.", "You do not have to write something new. Write the same thing differently."),
-        WisdomLine("لو حسّيت إنك بتكتب عشان حد، اكتب لنفسك.", "If it feels like you are writing for someone, write for yourself."),
+        WisdomLine("مش كل سطر لازم يطلع حلو، بعض السطور بتشتغل وهي وحشة.", "Not every line has to come out nice. Some lines work while they are ugly."),
         WisdomLine("المكان اللي نفسك تروحه، فيه حاجة واحدة عايز تشوفها.", "The place you want to go has one thing you want to see."),
         WisdomLine("كل صفحة بتبقى ذكرى حتى لو مش مهمة.", "Every page becomes a memory, even the unimportant ones."),
         WisdomLine("اكتب اللي بيحصل في دماغك قبل ما تنام.", "Write what happens in your head before you sleep."),
