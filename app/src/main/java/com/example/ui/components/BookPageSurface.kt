@@ -545,6 +545,7 @@ fun BookPageSurface(
                                 )
                             }
 
+                            if (!def.isCustom) {
                             // Duplicate
                             IconButton(
                                 onClick = {
@@ -563,6 +564,8 @@ fun BookPageSurface(
                                     tint = Color.White,
                                     modifier = Modifier.size(15.dp)
                                 )
+                            }
+
                             }
 
                             // Delete
