@@ -95,7 +95,7 @@ fun HomeHeaderRow(
         ) {
             Icon(
                 imageVector = if (searchOpen) Icons.Default.Close else Icons.Default.Search,
-                contentDescription = null,
+                contentDescription = if (searchOpen) "Close search" else "Search",
                 tint = theme.primaryColor,
                 modifier = Modifier.size(21.dp)
             )
@@ -106,7 +106,7 @@ fun HomeHeaderRow(
         ) {
             Icon(
                 imageVector = Icons.Default.MoreVert,
-                contentDescription = null,
+                contentDescription = "More",
                 tint = theme.textMutedColor,
                 modifier = Modifier.size(22.dp)
             )

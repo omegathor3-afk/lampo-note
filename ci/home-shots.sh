@@ -40,6 +40,32 @@ dump() {
     sleep 2
   done
 }
+tapText() {
+  dump
+  local coords
+  coords=$(python3 - "$1" <<'PYEOF'
+import sys, re, xml.etree.ElementTree as ET
+needle = sys.argv[1].lower()
+try:
+    root = ET.parse('/tmp/ui.xml').getroot()
+except Exception:
+    print(''); raise SystemExit
+for node in root.iter('node'):
+    for attr in ('text', 'content-desc'):
+        v = (node.get(attr) or '').lower()
+        if v.startswith(needle):
+            b = [int(x) for x in re.findall(r'\d+', node.get('bounds', '[0,0][0,0]'))]
+            print((b[0] + b[2]) // 2, (b[1] + b[3]) // 2)
+            raise SystemExit
+print('')
+PYEOF
+)
+  if [ -z "$coords" ]; then echo "MISS-TEXT $1" >> $OUT/tour.log; return 1; fi
+  echo "TAP-TEXT $1 -> $coords" >> $OUT/tour.log
+  $ADB shell input tap $coords
+  sleep ${2:-3}
+}
+
 tapId() {
   dump
   local coords
@@ -70,15 +96,22 @@ set_font() {
 launch() {
   $ADB shell am force-stop $PKG; sleep 2
   $ADB shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER \
-    -n $PKG/com.example.MainActivity --ez lampo_test_ads true >> $OUT/tour.log 2>&1
+    -n $PKG/com.example.MainActivity >> $OUT/tour.log 2>&1
   sleep 14
 }
 dismiss_tutorial() {
-  # The first-run guide covers the list; close it if it is up.
-  for i in 1 2 3 4; do
+  # The first-run guide is a card with Skip and Next buttons, not a dialog.
+  for i in 1 2 3 4 5 6; do
     dump
-    grep -qi "tutorial" /tmp/ui.xml || break
-    $ADB shell input keyevent 4; sleep 2
+    if grep -q 'text="Skip"' /tmp/ui.xml; then
+      tapText "Skip" 2
+      continue
+    fi
+    if grep -q 'text="Next"' /tmp/ui.xml; then
+      tapText "Next" 2
+      continue
+    fi
+    break
   done
 }
 
@@ -88,10 +121,10 @@ dismiss_tutorial
 shot home_normal
 dump; cp /tmp/ui.xml $OUT/ui-home_normal.xml 2>/dev/null
 
-tapId btn_filter_sort
+tapText "all ("
 shot filter_sheet_normal
 $ADB shell input keyevent 4; sleep 2
-tapId btn_more
+tapText "more"
 shot more_sheet_normal
 $ADB shell input keyevent 4; sleep 2
 
