@@ -142,7 +142,7 @@ dismiss_tutorial
 # keyboard up, nothing typed yet.
 tapId "fab_new_note"
 sleep 3
-tapId "writing_type_diary" || tapId "writing_type_story" || tapId "writing_type_ideas"
+tapText "story" || tapText "poetry" || tapText "ideas"
 sleep 6
 shot editor_new
 dump; cp /tmp/ui.xml $OUT/ui-editor_new.xml 2>/dev/null
@@ -156,8 +156,6 @@ tapText "video demo"
 sleep 5
 shot editor_lamp
 dump; cp /tmp/ui.xml $OUT/ui-editor_lamp.xml 2>/dev/null
-$ADB shell settings put secure show_ime_with_hard_keyboard 1 >/dev/null 2>&1
-tapText "video demo"
 sleep 4
 shot editor_typing
 dump; cp /tmp/ui.xml $OUT/ui-editor_typing.xml 2>/dev/null
