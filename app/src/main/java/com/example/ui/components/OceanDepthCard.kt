@@ -59,7 +59,7 @@ fun OceanDepthCard(modifier: Modifier = Modifier) {
                 Text(if (ar) "${names[zone]} · $metres م" else "${names[zone]} · $metres m",
                     color = theme.textPrimaryColor, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(4.dp))
-                Text(lines[zone], color = theme.textSecondaryColor, fontSize = 12.sp)
+                Text(lines[zone], color = theme.textMutedColor, fontSize = 12.sp)
             }
         }
     }
