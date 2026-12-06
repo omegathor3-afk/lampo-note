@@ -78,6 +78,20 @@ class WisdomStoreTest {
     }
 
     @Test
+    fun `a full shown set rotates the seed instead of repeating`() {
+        val prefs = context.getSharedPreferences(WisdomStore.PREFS, Context.MODE_PRIVATE)
+        val keys = (1..WisdomStore.ISSUED_LIMIT + 1).joinToString(",") { "0:$it" }
+        prefs.edit()
+            .putLong("seed", 12_345L)
+            .putString("issued", keys)
+            .putLong("shown_total", 25_000L)
+            .commit()
+        WisdomStore.lineFor(context, "cap-day-1")
+        assertNotEquals("the seed must rotate when the shown set is full", 12_345L, prefs.getLong("seed", 0L))
+        assertTrue("the shown count must be kept", prefs.getLong("shown_total", 0L) > 25_000L)
+    }
+
+    @Test
     fun `the counter survives a restart`() {
         WisdomStore.lineFor(context, "2026-12-06")
         val before = WisdomStore.historyKeys(context).size

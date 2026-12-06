@@ -1,6 +1,7 @@
 package com.example.encourage
 
 import android.content.Context
+import android.util.Log
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -61,10 +62,19 @@ object WisdomStore {
             }
         }
         val kit = kits.last()
-        val seed = if (prefs.contains("seed")) prefs.getLong("seed", 0L) else newSeed()
+        var seed = if (prefs.contains("seed")) prefs.getLong("seed", 0L) else newSeed()
         var counter = if (prefs.getInt("version", -1) == kit.version) prefs.getLong("counter", 0L) else 0L
-        val issued = prefs.getString("issued", "").orEmpty()
+        var issued = prefs.getString("issued", "").orEmpty()
             .split(',').filter { it.isNotEmpty() }.toMutableList()
+        var shownTotal = prefs.getLong("shown_total", issued.size.toLong())
+        // A full shown set means this install has seen more lines than the set holds.
+        // Never quietly repeat: start a fresh order, keep the count, and say so.
+        if (issued.size > ISSUED_LIMIT) {
+            Log.w(TAG, "shown set full at ${issued.size}; rotating the seed, kept $shownTotal shown")
+            seed = newSeed()
+            issued = issued.takeLast(ISSUED_LIMIT).toMutableList()
+            counter = 0
+        }
         val seen = issued.toHashSet()
         val versionSeed = seed xor (kit.version.toLong() * GOLDEN)
         var id = 0L
@@ -85,12 +95,15 @@ object WisdomStore {
         }
         val key = "${kit.version}:$id"
         val history = (historyKeys(context) + key).takeLast(HISTORY_DAYS)
-        val trimmed = if (issued.size > ISSUED_LIMIT) issued.takeLast(ISSUED_LIMIT) else issued
+        shownTotal += 1
+        // One editor, one commit: the counter, the shown set and the day can never
+        // disagree, so a crash cannot repeat a line or burn one.
         prefs.edit()
             .putLong("seed", seed)
             .putInt("version", kit.version)
             .putLong("counter", counter)
-            .putString("issued", trimmed.joinToString(","))
+            .putString("issued", issued.joinToString(","))
+            .putLong("shown_total", shownTotal)
             .putString("last_date", date)
             .putString("last_text", text)
             .putString("history", history.joinToString(","))
@@ -121,4 +134,6 @@ object WisdomStore {
     private fun newSeed(): Long = java.security.SecureRandom().nextLong()
 
     private const val GOLDEN = -7046029254386353131L // 0x9E3779B97F4A7C15
+
+    private const val TAG = "WisdomStore"
 }
