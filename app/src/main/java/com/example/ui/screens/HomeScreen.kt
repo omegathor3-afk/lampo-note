@@ -396,6 +396,11 @@ fun HomeScreen(
                         )
                     }
 
+                    if (selectedTab == 0 && searchQuery.isBlank()) {
+                        Spacer(modifier = Modifier.height(6.dp))
+                        com.example.ui.components.OceanDepthCard()
+                    }
+
                     FocusRibbonBar(
                         audioEngine = audioEngine,
                         onExpandFocusSheet = { showPomodoroSheet = true }
@@ -536,8 +541,6 @@ fun HomeScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        com.example.ui.components.OceanDepthCard()
-                        Spacer(modifier = Modifier.height(24.dp))
                         Icon(
                             imageVector = Icons.Default.AutoStories,
                             contentDescription = null,
@@ -584,7 +587,7 @@ fun HomeScreen(
                         Column {
                         if (notes.isNotEmpty() && searchQuery.isBlank()) {
                                 Spacer(modifier = Modifier.height(10.dp))
-                                com.example.ui.components.OceanDepthCard()
+
                             }
     
                             if (notes.isNotEmpty() && searchQuery.isBlank()) {
