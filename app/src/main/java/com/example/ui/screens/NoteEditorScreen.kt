@@ -264,6 +264,9 @@ fun NoteEditorScreen(
     var showToolsSheet by remember { mutableStateOf(false) }
     val imeDensity = LocalDensity.current
     val keyboardUp = WindowInsets.ime.getBottom(imeDensity) > 0
+    // With the keyboard up the page has less room, so the writing area gives up
+    // its minimum height instead of pushing the title and chips off the top.
+    val bodyMinHeight = if (keyboardUp) 200.dp else 400.dp
 
     LaunchedEffect(isReaderMode) {
         if (!isReaderMode && !bodyFocusRequested) {
@@ -1570,7 +1573,7 @@ fun NoteEditorScreen(
                                 Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .heightIn(min = 360.dp)
+                                        .heightIn(min = if (keyboardUp) 160.dp else 360.dp)
                                 ) {
                                     if (contentTextFieldValue.text.isEmpty()) {
                                         Text(
@@ -1600,7 +1603,7 @@ fun NoteEditorScreen(
                             },
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .heightIn(min = 400.dp)
+                                .heightIn(min = bodyMinHeight)
                                 .focusRequester(bodyFocusRequester)
                                 .testTag("input_note_content")
                         )
