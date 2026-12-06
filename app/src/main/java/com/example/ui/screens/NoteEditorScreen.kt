@@ -266,7 +266,7 @@ fun NoteEditorScreen(
     val keyboardUp = WindowInsets.ime.getBottom(imeDensity) > 0
     // With the keyboard up the page has less room, so the writing area gives up
     // its minimum height instead of pushing the title and chips off the top.
-    val bodyMinHeight = if (keyboardUp) 200.dp else 400.dp
+    val bodyMinHeight = if (keyboardUp) 120.dp else 400.dp
 
     LaunchedEffect(isReaderMode) {
         if (!isReaderMode && !bodyFocusRequested) {
@@ -1009,7 +1009,7 @@ fun NoteEditorScreen(
 
                         // 1.5 Quick Folder & Tags Categorization Ribbon
                         if (!isReaderMode) {
-                            Spacer(modifier = Modifier.height(22.dp))
+                            Spacer(modifier = Modifier.height(if (keyboardUp) 10.dp else 22.dp))
                             val currentList = allLists.find { it.id == selectedListId } ?: allLists.firstOrNull()
                             val listColor = currentList?.let { ListIconHelper.parseColor(it.colorHex) } ?: currentBookTheme.accentColor
 
@@ -1573,7 +1573,7 @@ fun NoteEditorScreen(
                                 Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .heightIn(min = if (keyboardUp) 160.dp else 360.dp)
+                                        .heightIn(min = if (keyboardUp) 110.dp else 360.dp)
                                 ) {
                                     if (contentTextFieldValue.text.isEmpty()) {
                                         Text(
