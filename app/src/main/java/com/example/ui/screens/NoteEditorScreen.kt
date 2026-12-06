@@ -98,6 +98,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -237,10 +239,24 @@ fun NoteEditorScreen(
     var stickers by remember { mutableStateOf<List<BookSticker>>(emptyList()) }
     var selectedStickerId by remember { mutableStateOf<String?>(null) }
 
+    // Opening a note puts the caret in the body, not the title: the first thing
+    // he does is write, and the caret marker belongs where the typing happens.
+    val bodyFocusRequester = remember { FocusRequester() }
+    var bodyFocusRequested by remember { mutableStateOf(false) }
+
     // Tools Bottom Sheet & Dialog States
     var showToolsSheet by remember { mutableStateOf(false) }
     val imeDensity = LocalDensity.current
     val keyboardUp = WindowInsets.ime.getBottom(imeDensity) > 0
+
+    LaunchedEffect(isReaderMode) {
+        if (!isReaderMode && !bodyFocusRequested) {
+            // One short beat so the page is laid out before the caret lands in it.
+            kotlinx.coroutines.delay(180)
+            runCatching { bodyFocusRequester.requestFocus() }
+            bodyFocusRequested = true
+        }
+    }
     var showAiSuggestionSheet by remember { mutableStateOf(false) }
     var showAiUnlockDialog by remember { mutableStateOf(false) }
     var showMuseSheet by remember { mutableStateOf(false) }
@@ -1563,6 +1579,7 @@ fun NoteEditorScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .heightIn(min = 400.dp)
+                                .focusRequester(bodyFocusRequester)
                                 .testTag("input_note_content")
                         )
 

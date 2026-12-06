@@ -137,6 +137,21 @@ dump; cp /tmp/ui.xml $OUT/ui-home_font20.xml 2>/dev/null
 set_font 1.0
 launch
 dismiss_tutorial
+
+# A note the way he actually opens one: a brand new one, caret in the body,
+# keyboard up, nothing typed yet.
+tapId "fab_new_note"
+sleep 3
+tapId "writing_type_diary" || tapId "writing_type_story" || tapId "writing_type_ideas"
+sleep 6
+shot editor_new
+dump; cp /tmp/ui.xml $OUT/ui-editor_new.xml 2>/dev/null
+$ADB shell input keyevent 4; sleep 2
+$ADB shell input keyevent 4; sleep 2
+$ADB shell input keyevent 4; sleep 2
+
+launch
+dismiss_tutorial
 tapText "video demo"
 sleep 5
 shot editor_lamp
