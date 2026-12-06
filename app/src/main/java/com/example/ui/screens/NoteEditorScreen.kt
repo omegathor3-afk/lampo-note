@@ -972,7 +972,7 @@ fun NoteEditorScreen(
 
                         // 1.5 Quick Folder & Tags Categorization Ribbon
                         if (!isReaderMode) {
-                            Spacer(modifier = Modifier.height(10.dp))
+                            Spacer(modifier = Modifier.height(22.dp))
                             val currentList = allLists.find { it.id == selectedListId } ?: allLists.firstOrNull()
                             val listColor = currentList?.let { ListIconHelper.parseColor(it.colorHex) } ?: currentBookTheme.accentColor
 
@@ -1051,72 +1051,8 @@ fun NoteEditorScreen(
                                     }
                                 }
 
-                                // Tags
-                                noteTags.forEach { t ->
-                                    val matchingTag = allTagsFromDb.find { it.name.equals(t, ignoreCase = true) }
-                                    val tagColor = matchingTag?.let { ListIconHelper.parseColor(it.colorHex) } ?: currentBookTheme.accentColor
-
-                                    Surface(
-                                        shape = RoundedCornerShape(12.dp),
-                                        color = tagColor.copy(alpha = 0.16f),
-                                        border = BorderStroke(0.8.dp, tagColor.copy(alpha = 0.55f)),
-                                        modifier = Modifier.testTag("editor_tag_$t")
-                                    ) {
-                                        Row(
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.5.dp)
-                                        ) {
-                                            Text(
-                                                text = "#$t",
-                                                color = currentBookTheme.textColor,
-                                                fontSize = 11.sp,
-                                                fontWeight = FontWeight.Medium
-                                            )
-                                            Spacer(modifier = Modifier.width(3.dp))
-                                            Icon(
-                                                imageVector = Icons.Default.Close,
-                                                contentDescription = AppStrings.cdRemoveTag(),
-                                                tint = currentBookTheme.textColor.copy(alpha = 0.5f),
-                                                modifier = Modifier
-                                                    .size(12.dp)
-                                                    .clickable {
-                                                        val updated = noteTags.filterNot { it.equals(t, ignoreCase = true) }
-                                                        noteTags = updated
-                                                        saveNote(tagsToSave = updated, immediate = true)
-                                                    }
-                                            )
-                                        }
-                                    }
-                                }
-
-                                // Add Tag Button
-                                Surface(
-                                    onClick = { showTagPickerDialog = true },
-                                    shape = RoundedCornerShape(12.dp),
-                                    color = currentBookTheme.accentColor.copy(alpha = 0.12f),
-                                    border = BorderStroke(0.8.dp, currentBookTheme.accentColor.copy(alpha = 0.45f)),
-                                    modifier = Modifier.testTag("btn_editor_add_tag")
-                                ) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.5.dp)
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Default.Add,
-                                            contentDescription = AppStrings.cdAddTag(),
-                                            tint = currentBookTheme.accentColor,
-                                            modifier = Modifier.size(12.dp)
-                                        )
-                                        Spacer(modifier = Modifier.width(2.dp))
-                                        Text(
-                                            text = AppStrings.tagLabel(),
-                                            color = currentBookTheme.accentColor,
-                                            fontSize = 11.sp,
-                                            fontWeight = FontWeight.SemiBold
-                                        )
-                                    }
-                                }
                             }
+
                         }
 
                         // 2. Mode-Specific Header Ribbons (Hidden in Reader Mode for distraction-free view)

@@ -147,6 +147,7 @@ enum class ToolsSection(val labelEn: String, val labelAr: String) {
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
+@OptIn(ExperimentalLayoutApi::class)
 fun WriterToolsSheet(
     formattingHint: String = "",
     noteTitle: String = "",
@@ -355,6 +356,49 @@ fun WriterToolsSheet(
                         fontSize = 11.sp,
                         modifier = Modifier.padding(bottom = 10.dp)
                     )
+                }
+                if (tags.isNotEmpty() || onOpenTagPicker != null) {
+                    FlowRow(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        tags.forEach { t ->
+                            Surface(
+                                shape = RoundedCornerShape(12.dp),
+                                color = appTheme.primaryColor.copy(alpha = 0.14f),
+                                border = BorderStroke(0.8.dp, appTheme.primaryColor.copy(alpha = 0.5f)),
+                                modifier = Modifier.testTag("chip_sheet_tag_$t")
+                            ) {
+                                Text(
+                                    text = t,
+                                    color = appTheme.textPrimaryColor,
+                                    fontSize = 11.5.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
+                                )
+                            }
+                        }
+                        if (onOpenTagPicker != null) {
+                            Surface(
+                                onClick = onOpenTagPicker,
+                                shape = RoundedCornerShape(12.dp),
+                                color = appTheme.cardColor,
+                                border = BorderStroke(0.8.dp, appTheme.cardBorderColor),
+                                modifier = Modifier.testTag("btn_sheet_add_tag")
+                            ) {
+                                Text(
+                                    text = AppStrings.tagLabel(),
+                                    color = appTheme.textMutedColor,
+                                    fontSize = 11.5.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
+                                )
+                            }
+                        }
+                    }
                 }
                 when (currentSection) {
                     ToolsSection.CHAPTERS -> {
