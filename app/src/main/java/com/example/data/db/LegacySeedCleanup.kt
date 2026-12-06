@@ -16,7 +16,7 @@ internal object LegacySeedCleanup {
     private const val SEED_STICKER =
         """[{"id":"seed-teddy-1","stickerId":"cute_teddy","category":"Cute","xPercent":0.5,"yPercent":0.62,"scale":1.2,"rotation":0.0,"zIndex":0,"hasWhiteOutline":true,"outlineThickness":2.5,"hasShadow":true,"opacity":1.0}]"""
 
-    private val originals = listOf(
+    internal val originals = listOf(
         "The Deep Ocean of Stars" to "Look up at the midnight celestial expanse and gaze down into the abyssal ocean trenches. They are twins: infinite, silent, and glowing with bioluminescent wonder.\n\nHere in this space notebook, time slows down. The weight of the hurried world dissolves into calming waves and starlight drones. \n\nWhenever you need clarity, pause and listen to the ambient lo-fi tracks. Let the cosmic muse suggest your next line, or simply journal whatever whispers from the deep.\n\n\"The cosmos is within us. We are made of star-stuff. We are a way for the cosmos to know itself.\" — Carl Sagan",
         "Cosmic Vision & Ideas" to "1. A journal that breathes with the user through gentle starlight animations.\n2. Binaural theta waves paired with resonant ocean tides to induce calm focus.\n3. A reader mode that paces words gently, letting the soul absorb each paragraph.\n4. Secure private locks for dreams and midnight reflections.",
         "Companion Demo" to "المصباح على المكتب يومض حين يأتي المد. أحتفظ بقائمة أشياء أريد إنهاءها قبل الشتاء، والمصباح أولها.",
