@@ -64,6 +64,7 @@ fun HomeHeaderRow(
     searchOpen: Boolean,
     onToggleSearch: () -> Unit,
     onOpenMore: () -> Unit,
+    onCreate: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val theme = LocalAppTheme.current
@@ -80,6 +81,21 @@ fun HomeHeaderRow(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
+        }
+        // Writing is the main thing this screen is for, so the create action sits
+        // in the header where it can never cover a note.
+        if (onCreate != null) {
+            IconButton(
+                onClick = onCreate,
+                modifier = Modifier.testTag("btn_new_note_header")
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Add,
+                    contentDescription = "New note",
+                    tint = theme.primaryColor,
+                    modifier = Modifier.size(24.dp)
+                )
+            }
         }
         IconButton(
             onClick = onToggleSearch,

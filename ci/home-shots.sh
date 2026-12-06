@@ -143,7 +143,7 @@ dismiss_tutorial
 # Open a new note: tap the plus, then the Story card. The card's own bounds
 # are used, not the text label inside it, and the result is checked before the
 # shot is taken - a sheet still on screen is not a note.
-tapId "fab_new_note"
+tapId "btn_new_note_header" || tapId "fab_new_note"
 sleep 4
 for attempt in 1 2 3; do
   dump

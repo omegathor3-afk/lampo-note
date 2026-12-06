@@ -327,7 +327,8 @@ fun HomeScreen(
                             searchOpen = !searchOpen
                             if (!searchOpen) searchQuery = ""
                         },
-                        onOpenMore = { showMoreSheet = true }
+                        onOpenMore = { showMoreSheet = true },
+                        onCreate = { showWritingTypeSelector = true }
                     )
 
                     if (searchOpen) {
@@ -516,25 +517,8 @@ fun HomeScreen(
                 }
             },
             floatingActionButton = {
-                if (selectedTab == 0) {
-                    FloatingActionButton(
-                        onClick = {
-                            showWritingTypeSelector = true
-                        },
-                        containerColor = appTheme.primaryColor,
-                        contentColor = if (appTheme.isLight) Color.White else appTheme.backgroundColor,
-                        shape = CircleShape,
-                        modifier = Modifier
-                            .padding(bottom = 70.dp)
-                            .testTag("fab_new_note")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Add,
-                            contentDescription = LocalAppLanguage.current.strings().cdCreateWriting(),
-                            modifier = Modifier.size(28.dp)
-                        )
-                    }
-                }
+                // The create button lives in the header now: a floating button
+                // sat on top of the note text underneath it.
             }
         ) { innerPadding ->
             if (selectedTab == 1) {
