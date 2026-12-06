@@ -141,8 +141,9 @@ tapText "video demo"
 sleep 5
 shot editor_lamp
 dump; cp /tmp/ui.xml $OUT/ui-editor_lamp.xml 2>/dev/null
-tapText "the robot waves"
-sleep 3
+$ADB shell settings put secure show_ime_with_hard_keyboard 1 >/dev/null 2>&1
+tapText "video demo"
+sleep 4
 shot editor_typing
 dump; cp /tmp/ui.xml $OUT/ui-editor_typing.xml 2>/dev/null
 
