@@ -375,6 +375,17 @@ fun NoteEditorScreen(
         }
     }
 
+    var depthBaseline by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(noteContent, isInitialLoadComplete) {
+        if (isInitialLoadComplete) {
+            val before = depthBaseline
+            if (before != null && noteContent != before && noteContent.isNotBlank()) {
+                com.example.encourage.OceanDepthStore.recordWriting(context)
+            }
+            depthBaseline = noteContent
+        }
+    }
+
     fun buildCurrentSnapshot(
         titleToSave: String = noteTitle,
         contentToSave: String = noteContent,
