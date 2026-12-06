@@ -9,11 +9,24 @@
 # ci/ENABLE_TEST_ONLY stops after the tests, for a run that only needs them.
 set -u
 mkdir -p /tmp/shots
-./gradlew testPlayDebugUnitTest --tests com.example.monetization.MonetizationSystemTest --stacktrace > /tmp/shots/unit-test.log 2>&1
+./gradlew testPlayDebugUnitTest \
+  --tests 'com.example.monetization.MonetizationSystemTest' \
+  --tests 'com.example.encourage.*' \
+  --stacktrace > /tmp/shots/unit-test.log 2>&1
 status=$?
 echo "UNIT-TEST exit=$status" >> /tmp/shots/tour.log
 grep -E 'FAILED|tests completed|BUILD ' /tmp/shots/unit-test.log | tail -5 >> /tmp/shots/tour.log
+# The tests report their own numbers; the XML keeps what the console drops.
+for X in app/build/test-results/testPlayDebugUnitTest/*.xml; do
+  [ -f "$X" ] || continue
+  grep -oE 'testcase name="[^"]+"' "$X" | sed 's/testcase name="/UNIT-TEST-CASE /;s/"$//' >> /tmp/shots/tour.log
+  printf 'UNIT-TEST-FAILURES %s\n' "$(grep -c '<failure' "$X")" >> /tmp/shots/tour.log
+done
+grep -h -o 'WISDOM-CAPACITY [0-9]*' app/build/test-results/testPlayDebugUnitTest/*.xml 2>/dev/null | head -1 >> /tmp/shots/tour.log
 if [ "$status" -ne 0 ]; then
+  echo "UNIT-TEST-TAIL"
+  tail -40 /tmp/shots/unit-test.log
+  grep -h -A6 '<failure' app/build/test-results/testPlayDebugUnitTest/*.xml 2>/dev/null | head -60
   echo "UNIT-TEST failed; tour skipped" >> /tmp/shots/tour.log
   exit "$status"
 fi
