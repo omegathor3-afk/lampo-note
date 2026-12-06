@@ -552,13 +552,34 @@ fun HomeScreen(
                         .padding(innerPadding)
                 )
             } else if (filteredNotes.isEmpty()) {
-                Box(
+                Column(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(innerPadding)
-                        .padding(horizontal = 32.dp),
-                    contentAlignment = Alignment.Center
                 ) {
+                    // A brand new notebook still gets the line of the day. The card
+                    // used to exist only in the list branch, so the one reader it was
+                    // written for, someone with nothing written yet, never saw it.
+                    if (searchQuery.isBlank()) {
+                        Column(modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp)) {
+                            com.example.ui.components.RewardHost(
+                                languageCode = currentLang.code,
+                                counts = rewardCounts
+                            )
+                            Spacer(modifier = Modifier.height(10.dp))
+                            com.example.ui.components.WisdomCard(
+                                languageCode = currentLang.code,
+                                onOpenHouse = { showWisdomHouse = true }
+                            )
+                        }
+                    }
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f)
+                            .padding(horizontal = 32.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Icon(
                             imageVector = Icons.Default.AutoStories,
@@ -592,6 +613,7 @@ fun HomeScreen(
                                 )
                             }
                         }
+                    }
                     }
                 }
             } else {
