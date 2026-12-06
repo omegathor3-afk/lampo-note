@@ -1270,7 +1270,7 @@ fun WriterToolsSheet(
                                     shape = RoundedCornerShape(10.dp),
                                     color = appTheme.cardColor,
                                     border = BorderStroke(1.dp, appTheme.cardBorderColor),
-                                    modifier = Modifier.size(54.dp)
+                                    modifier = Modifier.size(54.dp).testTag("pick_sticker_${stickerDef.id}")
                                 ) {
                                     Box(
                                         modifier = Modifier.fillMaxSize(),
