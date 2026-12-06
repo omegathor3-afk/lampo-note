@@ -231,7 +231,7 @@ done
 dump; grep -q 'input_note_content' /tmp/ui.xml && echo "NEW-NOTE editor open" >> $OUT/tour.log || echo "NEW-NOTE editor MISSING" >> $OUT/tour.log
 shot editor_new
 cp /tmp/ui.xml $OUT/ui-editor_new.xml 2>/dev/null
-$ADB shell input text "The%slamp%son%sthe%desk%sflickers%swhen%sthe%stide%scome%sin"
+$ADB shell input text "A%squiet%sline%sbeside%sthe%ssea"
 sleep 3
 shot editor_typed
 dump; cp /tmp/ui.xml $OUT/ui-editor_typed.xml 2>/dev/null
@@ -255,7 +255,8 @@ PYEOF
   [ -n "$coords" ] && $ADB shell input swipe 920 "$coords" 220 "$coords" 400
   sleep 1
 done
-tapId "pick_sticker_cute_teddy"
+tapText "Cute" 2
+tapId "pick_sticker_cute_teddy" || { echo "STICKER-PICK-FAILED" >> $OUT/tour.log; exit 1; }
 $ADB shell input keyevent 4; sleep 3
 shot sticker_added
 dump; cp /tmp/ui.xml $OUT/ui-sticker_added.xml
