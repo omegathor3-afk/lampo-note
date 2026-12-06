@@ -171,6 +171,12 @@ import com.example.ui.theme.titleFor
 import com.example.ui.theme.subtitleFor
 import com.example.ui.theme.descriptionFor
 import com.example.ui.components.FocusRibbonBar
+import com.example.ui.components.ChromeAction
+import com.example.ui.components.FilterBarButton
+import com.example.ui.components.FilterSortSheet
+import com.example.ui.components.HomeHeaderRow
+import com.example.ui.components.HomeTabs
+import com.example.ui.components.MoreSheet
 import com.example.ui.dialogs.PomodoroFocusSheet
 import com.example.ui.theme.DeepAbyssDark
 import com.example.ui.theme.DeepCoral
@@ -217,6 +223,10 @@ fun HomeScreen(
     var selectedTagName by remember { mutableStateOf<String?>(null) } // null for All Tags
     var searchQuery by remember { mutableStateOf("") }
     var selectedTab by remember { mutableIntStateOf(0) } // 0: Notes & Lists, 1: Music Playlists
+    var searchOpen by remember { mutableStateOf(false) }
+    var showFilterSheet by remember { mutableStateOf(false) }
+    var showMoreSheet by remember { mutableStateOf(false) }
+    var showPulseDetail by remember { mutableStateOf(false) }
 
     // Dialog states
     var showWritingTypeSelector by remember { mutableStateOf(false) }
@@ -275,314 +285,63 @@ fun HomeScreen(
             containerColor = Color.Transparent,
             snackbarHost = { androidx.compose.material3.SnackbarHost(snackbarHostState) },
             topBar = {
+                val sTop = LocalAppLanguage.current.strings()
+                val sortLabelsTop = listOf(
+                    sTop.sortNewest(),
+                    sTop.sortOldest(),
+                    sTop.sortAz(),
+                    sTop.sortLongest()
+                )
+                val activeList = lists.firstOrNull { it.id == selectedListId }
+                val listLabel = if (activeList == null) {
+                    "${AppStrings.allNotes(currentLang)} (${notes.size})"
+                } else {
+                    ListIconHelper.getLocalizedListName(activeList.name, currentLang)
+                }
+                val filterSummary = buildString {
+                    append(listLabel)
+                    selectedTagName?.let { append(" \u00B7 #").append(it) }
+                    append(" \u00B7 ")
+                    append(sortLabelsTop.getOrElse(sortMode) { sortLabelsTop.first() })
+                }
+                val filterActive = selectedListId != -1L || selectedTagName != null || sortMode != 0
+
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(appTheme.surfaceColor.copy(alpha = 0.95f))
                         .statusBarsPadding()
-                        .padding(horizontal = 14.dp, vertical = 8.dp)
+                        .padding(horizontal = 14.dp, vertical = 6.dp)
                 ) {
-                    // Header row (App Title + Primary Language & Settings)
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Column(
-                            modifier = Modifier
-                                .weight(1f)
-                                .padding(end = 8.dp)
-                        ) {
-                            Text(
-                                text = AppStrings.appName(currentLang),
-                                color = appTheme.textPrimaryColor,
-                                fontSize = 19.sp,
-                                fontWeight = FontWeight.Bold,
-                                letterSpacing = 0.5.sp,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                            Text(
-                                text = AppStrings.appSubtitle(currentLang),
-                                color = appTheme.textMutedColor,
-                                fontSize = 10.5.sp,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
+                    HomeHeaderRow(
+                        title = AppStrings.appName(currentLang),
+                        subtitle = AppStrings.appSubtitle(currentLang),
+                        searchOpen = searchOpen,
+                        onToggleSearch = {
+                            searchOpen = !searchOpen
+                            if (!searchOpen) searchQuery = ""
+                        },
+                        onOpenMore = { showMoreSheet = true }
+                    )
 
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            // Polished Modern Language Capsule
-                            Surface(
-                                onClick = { showLanguageDialog = true },
-                                shape = RoundedCornerShape(10.dp),
-                                color = appTheme.cardColor.copy(alpha = 0.9f),
-                                border = androidx.compose.foundation.BorderStroke(
-                                    1.dp,
-                                    appTheme.primaryColor.copy(alpha = 0.5f)
-                                ),
-                                modifier = Modifier
-                                    .height(34.dp)
-                                    .testTag("btn_toggle_language")
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Translate,
-                                        contentDescription = LocalAppLanguage.current.strings().cdLanguage(),
-                                        tint = appTheme.primaryColor,
-                                        modifier = Modifier.size(15.dp)
-                                    )
-                                    Text(
-                                        text = currentLang.code.uppercase(),
-                                        color = appTheme.textPrimaryColor,
-                                        fontSize = 11.sp,
-                                        fontWeight = FontWeight.SemiBold,
-                                        letterSpacing = 0.4.sp,
-                                        maxLines = 1,
-                                        softWrap = false
-                                    )
-                                }
-                            }
-
-                            IconButton(
-                                onClick = { showTutorial = true },
-                                modifier = Modifier
-                                    .size(38.dp)
-                                    .testTag("btn_home_tutorial")
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Help,
-                                    contentDescription = tutorialGuideLabel(currentLang),
-                                    tint = StardustMuted,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
-
-                            IconButton(
-                                onClick = { showSettingsDialog = true },
-                                modifier = Modifier
-                                    .size(38.dp)
-                                    .testTag("btn_settings")
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Settings,
-                                    contentDescription = LocalAppLanguage.current.strings().cdSettings(),
-                                    tint = StardustMuted,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    // Secondary Quick Studio Tools Strip (Prevents cramping on 360dp phones)
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        // Pomodoro Focus Sanctuary Trigger
-                        Surface(
-                            onClick = { showPomodoroSheet = true },
-                            shape = RoundedCornerShape(10.dp),
-                            color = appTheme.cardColor.copy(alpha = 0.85f),
-                            border = BorderStroke(1.dp, appTheme.cardBorderColor),
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(36.dp)
-                                .testTag("btn_home_pomodoro")
-                        ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                Icon(
-                                    imageVector = Icons.Default.Timer,
-                                    contentDescription = LocalAppLanguage.current.strings().cdPomodoro(),
-                                    tint = appTheme.primaryColor,
-                                    modifier = Modifier.size(19.dp)
-                                )
-                            }
-                        }
-
-                        // Themes & Animations Dialog Trigger
-                        Surface(
-                            onClick = { showThemesDialog = true },
-                            shape = RoundedCornerShape(10.dp),
-                            color = appTheme.cardColor.copy(alpha = 0.85f),
-                            border = BorderStroke(1.dp, appTheme.cardBorderColor),
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(36.dp)
-                                .testTag("btn_themes_animations")
-                        ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                Icon(
-                                    imageVector = Icons.Default.Palette,
-                                    contentDescription = LocalAppLanguage.current.strings().cdThemes(),
-                                    tint = appTheme.accentColor,
-                                    modifier = Modifier.size(19.dp)
-                                )
-                            }
-                        }
-
-                        // Offline Translator (English <-> Arabic)
-                        Surface(
-                            onClick = { showTranslatorSheet = true },
-                            shape = RoundedCornerShape(10.dp),
-                            color = appTheme.cardColor.copy(alpha = 0.85f),
-                            border = BorderStroke(1.dp, appTheme.cardBorderColor),
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(36.dp)
-                                .testTag("btn_offline_translator")
-                        ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                Icon(
-                                    imageVector = Icons.Default.GTranslate,
-                                    contentDescription = LocalAppLanguage.current.strings().cdTranslator(),
-                                    tint = appTheme.primaryColor,
-                                    modifier = Modifier.size(19.dp)
-                                )
-                            }
-                        }
-
-                        // Sync & Backup
-                        Surface(
-                            onClick = { showBackupDialog = true },
-                            shape = RoundedCornerShape(10.dp),
-                            color = appTheme.cardColor.copy(alpha = 0.85f),
-                            border = BorderStroke(1.dp, appTheme.cardBorderColor),
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(36.dp)
-                                .testTag("btn_sync_backup")
-                        ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                Icon(
-                                    imageVector = Icons.Default.CloudSync,
-                                    contentDescription = LocalAppLanguage.current.strings().cdSync(),
-                                    tint = appTheme.primaryColor,
-                                    modifier = Modifier.size(19.dp)
-                                )
-                            }
-                        }
-
-                        // Monetization / Premium & AI Access Hub
-                        Surface(
-                            onClick = { showMonetizationSheet = true },
-                            shape = RoundedCornerShape(10.dp),
-                            color = appTheme.cardColor.copy(alpha = 0.85f),
-                            border = BorderStroke(1.dp, appTheme.accentColor.copy(alpha = 0.45f)),
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(36.dp)
-                                .testTag("btn_monetization_hub")
-                        ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                Icon(
-                                    imageVector = Icons.Default.WorkspacePremium,
-                                    contentDescription = LocalAppLanguage.current.strings().cdPremium(),
-                                    tint = appTheme.accentColor,
-                                    modifier = Modifier.size(19.dp)
-                                )
-                            }
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(10.dp))
-
-                    // Segmented Tab Switcher: Notes & Lists vs Music Playlists
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(appTheme.cardColor)
-                            .border(1.dp, appTheme.cardBorderColor, RoundedCornerShape(12.dp))
-                            .padding(3.dp)
-                    ) {
-                        // Notes & Lists Tab
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.Center,
-                            modifier = Modifier
-                                .weight(1f)
-                                .clip(RoundedCornerShape(9.dp))
-                                .background(
-                                    if (selectedTab == 0) appTheme.primaryColor.copy(alpha = 0.22f)
-                                    else Color.Transparent
-                                )
-                                .clickable { selectedTab = 0 }
-                                .padding(horizontal = 6.dp, vertical = 7.dp)
-                                .testTag("tab_notes_and_lists")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.AutoStories,
-                                contentDescription = null,
-                                tint = if (selectedTab == 0) appTheme.primaryColor else appTheme.textMutedColor,
-                                modifier = Modifier.size(15.dp)
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(
-                                text = AppStrings.notesTab(currentLang),
-                                color = if (selectedTab == 0) appTheme.textPrimaryColor else appTheme.textMutedColor,
-                                fontSize = 12.sp,
-                                fontWeight = if (selectedTab == 0) FontWeight.Bold else FontWeight.Normal,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
-
-                        // Music Playlists Tab
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.Center,
-                            modifier = Modifier
-                                .weight(1f)
-                                .clip(RoundedCornerShape(9.dp))
-                                .background(
-                                    if (selectedTab == 1) appTheme.primaryColor.copy(alpha = 0.22f)
-                                    else Color.Transparent
-                                )
-                                .clickable { selectedTab = 1 }
-                                .padding(horizontal = 6.dp, vertical = 7.dp)
-                                .testTag("tab_music_playlists")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.MusicNote,
-                                contentDescription = null,
-                                tint = if (selectedTab == 1) appTheme.primaryColor else appTheme.textMutedColor,
-                                modifier = Modifier.size(15.dp)
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(
-                                text = AppStrings.musicPlaylistsTab(currentLang),
-                                color = if (selectedTab == 1) appTheme.textPrimaryColor else appTheme.textMutedColor,
-                                fontSize = 12.sp,
-                                fontWeight = if (selectedTab == 1) FontWeight.Bold else FontWeight.Normal,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
-                    }
-
-                    if (selectedTab == 0) {
-                        Spacer(modifier = Modifier.height(10.dp))
-
-                        // Search input
+                    if (searchOpen) {
+                        Spacer(modifier = Modifier.height(6.dp))
                         OutlinedTextField(
                             value = searchQuery,
                             onValueChange = { searchQuery = it },
-                            placeholder = { Text(AppStrings.searchPlaceholder(currentLang), color = appTheme.textMutedColor, fontSize = 13.sp) },
+                            placeholder = {
+                                Text(
+                                    AppStrings.searchPlaceholder(currentLang),
+                                    color = appTheme.textMutedColor,
+                                    fontSize = 13.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            },
                             leadingIcon = {
                                 Icon(
                                     imageVector = Icons.Default.Search,
-                                    contentDescription = LocalAppLanguage.current.strings().cdSearch(),
+                                    contentDescription = sTop.cdSearch(),
                                     tint = appTheme.textMutedColor,
                                     modifier = Modifier.size(18.dp)
                                 )
@@ -598,247 +357,129 @@ fun HomeScreen(
                             ),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(50.dp)
+                                .heightIn(min = 48.dp)
                                 .testTag("input_search_notes")
                         )
-
-                        Spacer(modifier = Modifier.height(10.dp))
-
-                        // Organized Lists Filter Row
-                        LazyRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            // "All Notes" chip
-                            item {
-                                val isSelected = selectedListId == -1L
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    modifier = Modifier
-                                        .clip(RoundedCornerShape(20.dp))
-                                        .background(
-                                            if (isSelected) appTheme.primaryColor.copy(alpha = 0.22f)
-                                            else appTheme.cardColor
-                                        )
-                                        .border(
-                                            width = 1.dp,
-                                            color = if (isSelected) appTheme.primaryColor else appTheme.cardBorderColor,
-                                            shape = RoundedCornerShape(20.dp)
-                                        )
-                                        .clickable { selectedListId = -1L }
-                                        .padding(horizontal = 12.dp, vertical = 7.dp)
-                                        .testTag("chip_list_all")
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.AllInclusive,
-                                        contentDescription = LocalAppLanguage.current.strings().cdAllNotes(),
-                                        tint = if (isSelected) appTheme.primaryColor else appTheme.textMutedColor,
-                                        modifier = Modifier.size(16.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(6.dp))
-                                    Text(
-                                        text = "${AppStrings.allNotes(currentLang)} (${notes.size})",
-                                        color = if (isSelected) appTheme.textPrimaryColor else appTheme.textMutedColor,
-                                        fontSize = 12.sp,
-                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
-                                    )
-                                }
-                            }
-
-                            // User created lists
-                            items(lists) { list ->
-                                val isSelected = selectedListId == list.id
-                                val listIcon = ListIconHelper.getIcon(list.iconName)
-                                val listColor = ListIconHelper.parseColor(list.colorHex)
-                                val noteCountInList = notes.count { it.listId == list.id }
-
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    modifier = Modifier
-                                        .clip(RoundedCornerShape(20.dp))
-                                        .background(
-                                            if (isSelected) listColor.copy(alpha = 0.22f)
-                                            else appTheme.cardColor
-                                        )
-                                        .border(
-                                            width = 1.dp,
-                                            color = if (isSelected) listColor else appTheme.cardBorderColor,
-                                            shape = RoundedCornerShape(20.dp)
-                                        )
-                                        .clickable { selectedListId = list.id }
-                                        .padding(horizontal = 12.dp, vertical = 7.dp)
-                                        .testTag("chip_list_${list.id}")
-                                ) {
-                                    Icon(
-                                        imageVector = listIcon,
-                                        contentDescription = list.name,
-                                        tint = listColor,
-                                        modifier = Modifier.size(16.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(6.dp))
-                                    Text(
-                                        text = "${ListIconHelper.getLocalizedListName(list.name, currentLang)} ($noteCountInList)",
-                                        color = if (isSelected) appTheme.textPrimaryColor else appTheme.textMutedColor,
-                                        fontSize = 12.sp,
-                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
-                                    )
-                                }
-                            }
-
-                            // "+ Add List" button
-                            item {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    modifier = Modifier
-                                        .clip(RoundedCornerShape(20.dp))
-                                        .background(appTheme.cardColor)
-                                        .border(1.dp, appTheme.accentColor.copy(alpha = 0.6f), RoundedCornerShape(20.dp))
-                                        .clickable { 
-                                            editingFolder = null
-                                            showCreateListDialog = true 
-                                        }
-                                        .padding(horizontal = 12.dp, vertical = 7.dp)
-                                        .testTag("btn_add_new_list")
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Add,
-                                        contentDescription = LocalAppLanguage.current.strings().cdCreateList(),
-                                        tint = appTheme.accentColor,
-                                        modifier = Modifier.size(16.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(4.dp))
-                                    Text(
-                                        text = AppStrings.newList(currentLang),
-                                        color = appTheme.accentColor,
-                                        fontSize = 12.sp,
-                                        fontWeight = FontWeight.SemiBold
-                                    )
-                                }
-                            }
-
-                            // "Manage Folders" button
-                            item {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    modifier = Modifier
-                                        .clip(RoundedCornerShape(20.dp))
-                                        .background(appTheme.cardColor)
-                                        .border(1.dp, appTheme.cardBorderColor, RoundedCornerShape(20.dp))
-                                        .clickable { showManageFoldersDialog = true }
-                                        .padding(horizontal = 11.dp, vertical = 7.dp)
-                                        .testTag("btn_manage_folders")
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Folder,
-                                        contentDescription = LocalAppLanguage.current.strings().cdManageFolders(),
-                                        tint = appTheme.textMutedColor,
-                                        modifier = Modifier.size(15.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(4.dp))
-                                    Text(
-                                        text = AppStrings.foldersLabel(),
-                                        color = appTheme.textMutedColor,
-                                        fontSize = 12.sp,
-                                        fontWeight = FontWeight.Medium
-                                    )
-                                }
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        // Interactive Tags Filter Row
-                        LazyRow(
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            // "All Tags" pill
-                            item {
-                                val isAllSelected = selectedTagName == null
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    modifier = Modifier
-                                        .clip(RoundedCornerShape(16.dp))
-                                        .background(
-                                            if (isAllSelected) appTheme.accentColor.copy(alpha = 0.22f)
-                                            else appTheme.cardColor
-                                        )
-                                        .border(
-                                            width = 1.dp,
-                                            color = if (isAllSelected) appTheme.accentColor else appTheme.cardBorderColor,
-                                            shape = RoundedCornerShape(16.dp)
-                                        )
-                                        .clickable { selectedTagName = null }
-                                        .padding(horizontal = 10.dp, vertical = 5.dp)
-                                        .testTag("chip_tag_all")
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Tag,
-                                        contentDescription = null,
-                                        tint = if (isAllSelected) appTheme.accentColor else appTheme.textMutedColor,
-                                        modifier = Modifier.size(13.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(4.dp))
-                                    Text(
-                                        text = AppStrings.allTags(),
-                                        color = if (isAllSelected) appTheme.textPrimaryColor else appTheme.textMutedColor,
-                                        fontSize = 11.5.sp,
-                                        fontWeight = if (isAllSelected) FontWeight.Bold else FontWeight.Normal
-                                    )
-                                }
-                            }
-
-                            // Dynamic tags from Room database
-                            items(tags) { tagEntity ->
-                                val isTagSelected = selectedTagName?.equals(tagEntity.name, ignoreCase = true) == true
-                                val tagColor = ListIconHelper.parseColor(tagEntity.colorHex)
-                                val noteCountWithTag = notes.count {
-                                    TagHelper.parseTags(it.tagsJson).any { t -> t.equals(tagEntity.name, ignoreCase = true) }
-                                }
-
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    modifier = Modifier
-                                        .clip(RoundedCornerShape(16.dp))
-                                        .background(
-                                            if (isTagSelected) tagColor.copy(alpha = 0.26f)
-                                            else appTheme.cardColor
-                                        )
-                                        .border(
-                                            width = 1.dp,
-                                            color = if (isTagSelected) tagColor else appTheme.cardBorderColor,
-                                            shape = RoundedCornerShape(16.dp)
-                                        )
-                                        .clickable {
-                                            selectedTagName = if (isTagSelected) null else tagEntity.name
-                                        }
-                                        .padding(horizontal = 9.dp, vertical = 5.dp)
-                                        .testTag("chip_tag_${tagEntity.name}")
-                                ) {
-                                    Box(
-                                        modifier = Modifier
-                                            .size(6.dp)
-                                            .clip(CircleShape)
-                                            .background(tagColor)
-                                    )
-                                    Spacer(modifier = Modifier.width(5.dp))
-                                    Text(
-                                        text = "#${tagEntity.name} ($noteCountWithTag)",
-                                        color = if (isTagSelected) appTheme.textPrimaryColor else appTheme.textMutedColor,
-                                        fontSize = 11.5.sp,
-                                        fontWeight = if (isTagSelected) FontWeight.Bold else FontWeight.Normal
-                                    )
-                                }
-                            }
-                        }
                     }
 
-                    // Active Pomodoro Focus Ribbon Bar
+                    Spacer(modifier = Modifier.height(6.dp))
+
+                    HomeTabs(
+                        selectedTab = selectedTab,
+                        notesLabel = AppStrings.notesTab(currentLang),
+                        musicLabel = AppStrings.musicPlaylistsTab(currentLang),
+                        onSelect = { selectedTab = it }
+                    )
+
+                    if (selectedTab == 0) {
+                        Spacer(modifier = Modifier.height(6.dp))
+                        FilterBarButton(
+                            summary = filterSummary,
+                            active = filterActive,
+                            onClick = { showFilterSheet = true }
+                        )
+                    }
+
                     FocusRibbonBar(
                         audioEngine = audioEngine,
                         onExpandFocusSheet = { showPomodoroSheet = true }
                     )
+
+                    if (showMoreSheet) {
+                        MoreSheet(
+                            title = AppStrings.appName(currentLang),
+                            actions = listOf(
+                                ChromeAction(
+                                    label = AppStrings.languagePickerTitle(currentLang),
+                                    icon = Icons.Default.Translate,
+                                    testTag = "btn_toggle_language",
+                                    onClick = { showLanguageDialog = true }
+                                ),
+                                ChromeAction(
+                                    label = tutorialGuideLabel(currentLang),
+                                    icon = Icons.Default.Help,
+                                    testTag = "btn_home_tutorial",
+                                    onClick = { showTutorial = true }
+                                ),
+                                ChromeAction(
+                                    label = AppStrings.pomodoroTitle(currentLang),
+                                    icon = Icons.Default.Timer,
+                                    testTag = "btn_home_pomodoro",
+                                    onClick = { showPomodoroSheet = true }
+                                ),
+                                ChromeAction(
+                                    label = AppStrings.themesAndAnimationsTitle(currentLang),
+                                    icon = Icons.Default.Palette,
+                                    testTag = "btn_themes_animations",
+                                    onClick = { showThemesDialog = true }
+                                ),
+                                ChromeAction(
+                                    label = AppStrings.offlineTranslatorTitle(currentLang),
+                                    icon = Icons.Default.GTranslate,
+                                    testTag = "btn_offline_translator",
+                                    onClick = { showTranslatorSheet = true }
+                                ),
+                                ChromeAction(
+                                    label = AppStrings.backupTitle(currentLang),
+                                    icon = Icons.Default.CloudSync,
+                                    testTag = "btn_sync_backup",
+                                    onClick = { showBackupDialog = true }
+                                ),
+                                ChromeAction(
+                                    label = sTop.cdPremium(),
+                                    icon = Icons.Default.WorkspacePremium,
+                                    testTag = "btn_monetization_hub",
+                                    onClick = { showMonetizationSheet = true }
+                                ),
+                                ChromeAction(
+                                    label = AppStrings.settingsTitle(currentLang),
+                                    icon = Icons.Default.Settings,
+                                    testTag = "btn_settings",
+                                    onClick = { showSettingsDialog = true }
+                                )
+                            ),
+                            onDismiss = { showMoreSheet = false }
+                        )
+                    }
+
+                    if (showPulseDetail) {
+                        androidx.compose.material3.ModalBottomSheet(
+                            onDismissRequest = { showPulseDetail = false },
+                            containerColor = appTheme.surfaceColor
+                        ) {
+                            Column(modifier = Modifier.padding(16.dp)) {
+                                com.example.ui.components.WritingPulseCard(notes = notes)
+                            }
+                        }
+                    }
+
+                    if (showFilterSheet) {
+                        FilterSortSheet(
+                            title = filterSummary,
+                            listsTitle = AppStrings.notesTab(currentLang),
+                            tagsTitle = AppStrings.allTags(currentLang),
+                            sortTitle = "",
+                            allLabel = "${AppStrings.allNotes(currentLang)} (${notes.size})",
+                            allTagsLabel = AppStrings.allTags(currentLang),
+                            addListLabel = AppStrings.newList(currentLang),
+                            manageFoldersLabel = AppStrings.foldersLabel(currentLang),
+                            lists = lists.map { it.id to ListIconHelper.getLocalizedListName(it.name, currentLang) },
+                            selectedListId = selectedListId,
+                            onSelectList = { selectedListId = it },
+                            tags = tags.map { it.name },
+                            selectedTagName = selectedTagName,
+                            onSelectTag = { selectedTagName = it },
+                            sortLabels = sortLabelsTop,
+                            sortMode = sortMode,
+                            onSelectSort = { sortMode = it },
+                            onAddList = {
+                                editingFolder = null
+                                showCreateListDialog = true
+                            },
+                            onManageFolders = { showManageFoldersDialog = true },
+                            onDismiss = { showFilterSheet = false }
+                        )
+                    }
                 }
             },
             bottomBar = {
@@ -959,7 +600,10 @@ fun HomeScreen(
                         Column {
                         if (notes.isNotEmpty() && searchQuery.isBlank()) {
                                 Spacer(modifier = Modifier.height(10.dp))
-                                com.example.ui.components.WritingPulseCard(notes = notes)
+                                com.example.ui.components.QuestStreakCard(
+                                    notes = notes,
+                                    onClick = { showPulseDetail = true }
+                                )
                             }
     
                             if (notes.isNotEmpty() && searchQuery.isBlank()) {
@@ -970,34 +614,6 @@ fun HomeScreen(
                                 )
                             }
     
-                            if (notes.size > 1) {
-                                Spacer(modifier = Modifier.height(8.dp))
-                                val sortStrings = LocalAppLanguage.current.strings()
-                                val sortLabels = listOf(sortStrings.sortNewest(), sortStrings.sortOldest(), sortStrings.sortAz(), sortStrings.sortLongest())
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                                ) {
-                                    sortLabels.forEachIndexed { idx, label ->
-                                        val selectedSort = sortMode == idx
-                                        Box(
-                                            modifier = Modifier
-                                                .clip(RoundedCornerShape(50))
-                                                .background(if (selectedSort) appTheme.primaryColor.copy(alpha = 0.25f) else appTheme.cardColor)
-                                                .clickable { sortMode = idx }
-                                                .padding(horizontal = 10.dp, vertical = 5.dp)
-                                        ) {
-                                            Text(
-                                                text = label,
-                                                color = if (selectedSort) appTheme.textPrimaryColor else appTheme.textMutedColor,
-                                                fontSize = 11.sp,
-                                                fontWeight = if (selectedSort) FontWeight.Bold else FontWeight.Normal,
-                                                maxLines = 1
-                                            )
-                                        }
-                                    }
-                                }
-                            }
                         }
                     }
                     items(filteredNotes, key = { it.id }) { note ->

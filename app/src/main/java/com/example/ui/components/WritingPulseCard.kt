@@ -25,6 +25,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.LocalFireDepartment
+import androidx.compose.ui.platform.testTag
 import com.example.data.model.NoteEntity
 import com.example.ui.LocalAppLanguage
 import com.example.ui.strings
@@ -202,6 +207,90 @@ fun RevisitNoteCard(notes: List<NoteEntity>, onOpen: (NoteEntity) -> Unit, modif
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+/**
+ * Compact, playful version of the pulse card for the top of the home list:
+ * the streak is the fun element and the daily goal reads as a small quest.
+ * The full dashboard (total words, notes, last-7-days bars) stays one tap away.
+ */
+@Composable
+fun QuestStreakCard(
+    notes: List<NoteEntity>,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val theme = LocalAppTheme.current
+    val s = LocalAppLanguage.current.strings()
+    val stats = remember(notes) { computePulse(notes) }
+    val goal = 300
+    val progress = (stats.todayWords.toFloat() / goal).coerceIn(0f, 1f)
+
+    Card(
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = theme.cardColor),
+        border = BorderStroke(1.dp, theme.cardBorderColor),
+        modifier = modifier
+            .fillMaxWidth()
+            .clickable { onClick() }
+            .testTag("card_streak_quest")
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = Icons.Filled.LocalFireDepartment,
+                contentDescription = null,
+                tint = theme.primaryColor,
+                modifier = Modifier.size(22.dp)
+            )
+            Spacer(modifier = Modifier.width(10.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "${stats.streakDays} · ${s.pulseStreak()}",
+                    color = theme.textPrimaryColor,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Spacer(modifier = Modifier.height(5.dp))
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(6.dp)
+                        .clip(RoundedCornerShape(3.dp))
+                        .background(theme.cardBorderColor)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth(progress)
+                            .height(6.dp)
+                            .clip(RoundedCornerShape(3.dp))
+                            .background(theme.primaryColor)
+                    )
+                }
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = s.pulseGoalLabel(stats.todayWords, goal),
+                    color = theme.textMutedColor,
+                    fontSize = 11.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            Spacer(modifier = Modifier.width(6.dp))
+            Icon(
+                imageVector = Icons.Filled.ChevronRight,
+                contentDescription = null,
+                tint = theme.textMutedColor,
+                modifier = Modifier.size(18.dp)
             )
         }
     }
