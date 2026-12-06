@@ -23,13 +23,16 @@ internal object LegacySeedCleanup {
             val removed = mutableListOf<String>()
             val kept = mutableListOf<String>()
             for (title in originals.map { it.first }.distinct()) {
-                db.query("SELECT id, content FROM notes WHERE title = ?", arrayOf(title)).use { rows ->
+                db.query("SELECT id, content, stickersJson, pageAppearanceJson, chaptersJson, writingMetadataJson FROM notes WHERE title = ?", arrayOf(title)).use { rows ->
                     while (rows.moveToNext()) {
                         val id = rows.getLong(0)
                         val body = rows.getString(1)
                         val exact = originals.any { it.first == title && it.second == body }
                         val annotated = db.query("SELECT 1 FROM highlights WHERE noteId = ? LIMIT 1", arrayOf(id)).use { it.moveToFirst() }
-                        if (exact && !annotated) {
+                        val stickers = rows.getString(2)
+                        val originalSticker = title == "Video Demo" && stickers == """[{"id":"seed-teddy-1","stickerId":"cute_teddy","category":"Cute","xPercent":0.5,"yPercent":0.62,"scale":1.2,"rotation":0.0,"zIndex":0,"hasWhiteOutline":true,"outlineThickness":2.5,"hasShadow":true,"opacity":1.0}]"""
+                        val decorated = (stickers != "[]" && !originalSticker) || rows.getString(3) != "{}" || rows.getString(4) != "[]" || rows.getString(5) != "{}"
+                        if (exact && !annotated && !decorated) {
                             db.execSQL("DELETE FROM notes WHERE id = ? AND title = ? AND content = ?", arrayOf(id, title, body))
                             removed.add(title)
                         } else kept.add(title)
