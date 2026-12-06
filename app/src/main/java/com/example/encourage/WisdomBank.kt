@@ -10,12 +10,73 @@ data class WisdomFrame(val ar: String, val en: String, val slots: List<List<Wisd
 data class WisdomLine(val ar: String, val en: String)
 
 /**
+ * One released version of the bank.
+ *
+ * Once a version ships, its material is frozen: its capacity and the line behind
+ * every id are facts of that version, so a later version can never change what
+ * an id already meant. New material ships as a new version with its own seed,
+ * and the store's issued set is what keeps the boundary from repeating a line.
+ */
+class WisdomKit(
+    val version: Int,
+    val curated: List<WisdomLine>,
+    val openers: List<WisdomWord>,
+    val frames: List<WisdomFrame>
+) {
+    private val combos: LongArray = LongArray(frames.size) { index ->
+        frames[index].slots.fold(1L) { acc, list -> acc * list.size }
+    }
+
+    /** Combinations inside the frames, before the openers multiply them. */
+    val frameTotal: Long = combos.sum()
+
+    /** Every distinct line this version can produce. */
+    val capacity: Long = curated.size + openers.size * frameTotal
+
+    fun line(id: Long, arabic: Boolean = true): String {
+        val index = id.mod(capacity)
+        if (index < curated.size) {
+            val fixed = curated[index.toInt()]
+            return if (arabic) fixed.ar else fixed.en
+        }
+        var rest = index - curated.size
+        val opener = openers[(rest / frameTotal).toInt()]
+        rest %= frameTotal
+        var seen = 0L
+        for (i in frames.indices) {
+            val size = combos[i]
+            if (rest < seen + size) return compose(frames[i], opener, rest - seen, arabic)
+            seen += size
+        }
+        return if (arabic) curated.first().ar else curated.first().en
+    }
+
+    private fun compose(frame: WisdomFrame, opener: WisdomWord, local: Long, arabic: Boolean): String {
+        var rest = local
+        val picks = ArrayList<WisdomWord>(frame.slots.size)
+        for (i in frame.slots.indices) picks.add(frame.slots[i].first())
+        for (i in frame.slots.indices.reversed()) {
+            val list = frame.slots[i]
+            picks[i] = list[(rest % list.size).toInt()]
+            rest /= list.size
+        }
+        var text = if (arabic) frame.ar else frame.en
+        picks.forEachIndexed { i, word ->
+            text = text.replace("{" + i + "}", if (arabic) word.ar else word.en)
+        }
+        val lead = if (arabic) opener.ar else opener.en
+        return "$lead $text"
+    }
+}
+
+/**
  * The wisdom bank: a hand-written core first, then generated lines.
  *
- * Capacity is a fact of the kit, not a promise: curated.size plus openers times
+ * Capacity is a fact of the kit, not a promise: curated lines plus openers times
  * every frame's slot combinations. The permutation walks exactly that range, so
- * no line can repeat until the whole bank has been used. Growing the kit grows
- * the range; the test pins the current number so a change is always visible.
+ * within a version no line can repeat. Growing the kit ships a new version; the
+ * store moves to it immediately and skips anything it has already shown, so a
+ * content update can never repeat a line either.
  *
  * Frames are written so the slots cannot break Arabic agreement: each slot list
  * belongs to one frame only, and the words in it agree with the fixed noun or
@@ -23,7 +84,9 @@ data class WisdomLine(val ar: String, val en: String)
  */
 object WisdomBank {
 
-    val curated: List<WisdomLine> = listOf(
+    private fun w(ar: String, en: String) = WisdomWord(ar, en)
+
+private val curatedV0: List<WisdomLine> = listOf(
         WisdomLine("الصفحة الفاضية مش حكم عليك، هي بس مستنية أول سطر.", "An empty page is not a verdict on you. It is just waiting for the first line."),
         WisdomLine("مش لازم تبدأ من الأول كل يوم. كمل من اللي وقفت عنده.", "You do not have to start over every day. Pick up where you stopped."),
         WisdomLine("اللي كتبته امبارح لسه موجود، حتى لو حسّيت إنه قليل.", "What you wrote yesterday is still here, even if it felt small."),
@@ -38,8 +101,7 @@ object WisdomBank {
         WisdomLine("كل صفحة بتكتبها بتخلي الصفحة اللي بعدها أسهل.", "Every page you write makes the next one easier.")
     )
 
-    /** Short lead-ins; each one reads as a sentence opener in front of any frame. */
-    val openers: List<WisdomWord> = listOf(
+private val openersV0: List<WisdomWord> = listOf(
         WisdomWord("تذكّر:", "Remember:"),
         WisdomWord("النهاردة:", "Today:"),
         WisdomWord("بهدوء:", "Gently:"),
@@ -52,9 +114,7 @@ object WisdomBank {
         WisdomWord("لو مش عارف تبدأ:", "If you cannot start:")
     )
 
-    private fun w(ar: String, en: String) = WisdomWord(ar, en)
-
-    val frames: List<WisdomFrame> = listOf(
+private val framesV0: List<WisdomFrame> = listOf(
         WisdomFrame(
             "سطر واحد {0} النهاردة أفضل من صفحة كاملة بكرة.",
             "One {0} line today beats a whole page tomorrow.",
@@ -160,49 +220,14 @@ object WisdomBank {
         )
     )
 
-    private fun combos(frame: WisdomFrame): Long =
-        frame.slots.fold(1L) { acc, list -> acc * list.size }
+    /** Version 0: the first released kit. */
+    val kitV0 = WisdomKit(0, curatedV0, openersV0, framesV0)
 
-    /** Combinations inside the frames, before the openers multiply them. */
-    val frameTotal: Long = frames.sumOf { combos(it) }
+    /** Every released version, oldest first. A new kit is appended here. */
+    val kits: List<WisdomKit> = listOf(kitV0)
 
-    /** Every distinct line the bank can produce right now. */
-    val capacity: Long = curated.size + openers.size * frameTotal
+    val latest: WisdomKit get() = kits.last()
 
-    fun line(id: Long, arabic: Boolean = true): String {
-        val index = id.mod(capacity)
-        if (index < curated.size) {
-            val fixed = curated[index.toInt()]
-            return if (arabic) fixed.ar else fixed.en
-        }
-        var rest = index - curated.size
-        val opener = openers[(rest / frameTotal).toInt()]
-        rest %= frameTotal
-        var seen = 0L
-        for (frame in frames) {
-            val size = combos(frame)
-            if (rest < seen + size) {
-                return compose(frame, opener, rest - seen, arabic)
-            }
-            seen += size
-        }
-        return if (arabic) curated.first().ar else curated.first().en
-    }
-
-    private fun compose(frame: WisdomFrame, opener: WisdomWord, local: Long, arabic: Boolean): String {
-        var rest = local
-        val picks = ArrayList<WisdomWord>(frame.slots.size)
-        for (i in frame.slots.indices) picks.add(frame.slots[i].first())
-        for (i in frame.slots.indices.reversed()) {
-            val list = frame.slots[i]
-            picks[i] = list[(rest % list.size).toInt()]
-            rest /= list.size
-        }
-        var text = if (arabic) frame.ar else frame.en
-        picks.forEachIndexed { i, word ->
-            text = text.replace("{" + i + "}", if (arabic) word.ar else word.en)
-        }
-        val lead = if (arabic) opener.ar else opener.en
-        return "$lead $text"
-    }
+    /** Every distinct line the released bank can produce right now. */
+    val capacity: Long get() = kits.sumOf { it.capacity }
 }

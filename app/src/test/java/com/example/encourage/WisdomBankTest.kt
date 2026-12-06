@@ -8,9 +8,11 @@ import org.junit.Test
 
 class WisdomBankTest {
 
+    private val kit = WisdomBank.latest
+
     @Test
     fun `permutation covers every index exactly once`() {
-        val spaces = longArrayOf(1L, 2L, 7L, 1_000L, WisdomBank.capacity)
+        val spaces = longArrayOf(1L, 2L, 7L, 1_000L, kit.capacity)
         for (space in spaces) {
             for (seed in longArrayOf(0L, 1L, -42L, Long.MAX_VALUE)) {
                 val seen = HashSet<Long>()
@@ -26,18 +28,18 @@ class WisdomBankTest {
 
     @Test
     fun `two seeds give different orders`() {
-        val a = (0 until 40).map { WisdomPermutation.permute(11L, it, WisdomBank.capacity) }
-        val b = (0 until 40).map { WisdomPermutation.permute(12L, it, WisdomBank.capacity) }
+        val a = (0 until 40).map { WisdomPermutation.permute(11L, it, kit.capacity) }
+        val b = (0 until 40).map { WisdomPermutation.permute(12L, it, kit.capacity) }
         assertNotEquals(a, b)
     }
 
     @Test
     fun `capacity is the number the kit produces`() {
-        println("WISDOM-CAPACITY ${WisdomBank.capacity}")
+        println("WISDOM-CAPACITY ${kit.capacity}")
         assertEquals(
             "the kit changed: update this number and the plan with it",
             1702L,
-            WisdomBank.capacity
+            kit.capacity
         )
     }
 
@@ -45,9 +47,9 @@ class WisdomBankTest {
     fun `every line in the bank is distinct, non-empty and short enough`() {
         val arabic = HashSet<String>()
         val english = HashSet<String>()
-        for (id in 0 until WisdomBank.capacity) {
-            val ar = WisdomBank.line(id, arabic = true)
-            val en = WisdomBank.line(id, arabic = false)
+        for (id in 0 until kit.capacity) {
+            val ar = kit.line(id, arabic = true)
+            val en = kit.line(id, arabic = false)
             assertTrue("blank arabic at $id", ar.isNotBlank())
             assertTrue("blank english at $id", en.isNotBlank())
             assertTrue("too long at $id: ${ar.length}", ar.length <= 140)
@@ -57,23 +59,23 @@ class WisdomBankTest {
             assertTrue("duplicate arabic line at $id: $ar", arabic.add(ar))
             assertTrue("duplicate english line at $id: $en", english.add(en))
         }
-        assertEquals(WisdomBank.capacity, arabic.size.toLong())
-        assertEquals(WisdomBank.capacity, english.size.toLong())
+        assertEquals(kit.capacity, arabic.size.toLong())
+        assertEquals(kit.capacity, english.size.toLong())
     }
 
     @Test
     fun `generated lines never collide with the curated core`() {
-        val curatedAr = WisdomBank.curated.map { it.ar }.toSet()
-        val curatedEn = WisdomBank.curated.map { it.en }.toSet()
-        for (id in WisdomBank.curated.size until WisdomBank.capacity) {
-            assertFalse(WisdomBank.line(id, true) in curatedAr)
-            assertFalse(WisdomBank.line(id, false) in curatedEn)
+        val curatedAr = kit.curated.map { it.ar }.toSet()
+        val curatedEn = kit.curated.map { it.en }.toSet()
+        for (id in kit.curated.size until kit.capacity) {
+            assertFalse(kit.line(id, true) in curatedAr)
+            assertFalse(kit.line(id, false) in curatedEn)
         }
     }
 
     @Test
     fun `no frame reuses a slot list or repeats a word inside itself`() {
-        for (frame in WisdomBank.frames) {
+        for (frame in kit.frames) {
             val lists = frame.slots
             assertEquals("a frame aliases the same slot list", lists.size, lists.toSet().size)
             val words = lists.flatten()

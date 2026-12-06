@@ -17,6 +17,30 @@ class WisdomStoreTest {
 
     private val context: Context get() = ApplicationProvider.getApplicationContext()
 
+    private fun grown(): List<WisdomKit> {
+        val base = WisdomBank.latest
+        val extraLine = WisdomLine(
+            "الصفحة اللي مش عاجباك لسه بتعدّ، متشيلهاش.",
+            "A page you do not like still counts. Do not delete it."
+        )
+        val extraFrame = WisdomFrame(
+            "سيب لنفسك {0}، وخد {1}.",
+            "Leave yourself {0}. Take {1}.",
+            listOf(
+                listOf(WisdomWord("دقيقة", "a minute"), WisdomWord("سطر", "a line")),
+                listOf(WisdomWord("نفس", "a breath"), WisdomWord("راحة", "a rest"))
+            )
+        )
+        return listOf(
+            WisdomKit(
+                version = 1,
+                curated = base.curated + extraLine,
+                openers = base.openers,
+                frames = base.frames + extraFrame
+            )
+        )
+    }
+
     @Test
     fun `the same day returns the same line`() {
         val first = WisdomStore.lineFor(context, "2026-12-06")
@@ -33,25 +57,36 @@ class WisdomStoreTest {
 
     @Test
     fun `sixty days never repeat and the history keeps thirty`() {
-        val ids = LinkedHashSet<Long>()
+        val lines = LinkedHashSet<String>()
+        for (day in 1..60) lines.add(WisdomStore.lineFor(context, "day-$day"))
+        assertEquals("a line repeated inside sixty days", 60, lines.size)
+        assertTrue(WisdomStore.historyKeys(context).size <= WisdomStore.HISTORY_DAYS)
+    }
+
+    @Test
+    fun `growing the bank never repeats a line`() {
+        val before = LinkedHashSet<String>()
+        for (day in 1..60) before.add(WisdomStore.lineFor(context, "v0-day-$day"))
+        val grownKits = grown()
+        assertTrue("the grown kit must be bigger", grownKits.last().capacity > WisdomBank.latest.capacity)
+        val after = HashSet(before)
         for (day in 1..60) {
-            WisdomStore.lineFor(context, "day-$day")
-            WisdomStore.history(context).lastOrNull()?.let { ids.add(it) }
+            val line = WisdomStore.lineFor(context, "v1-day-$day", kits = grownKits)
+            assertTrue("a line repeated across the version boundary: $line", after.add(line))
         }
-        assertEquals("a line repeated inside sixty days", 60, ids.size)
-        assertTrue(WisdomStore.history(context).size <= WisdomStore.HISTORY_DAYS)
+        assertEquals(120, after.size)
     }
 
     @Test
     fun `the counter survives a restart`() {
         WisdomStore.lineFor(context, "2026-12-06")
-        val before = WisdomStore.history(context).size
+        val before = WisdomStore.historyKeys(context).size
         // A restart is a fresh read of the same preferences, which is all the store keeps.
         val counter = context.getSharedPreferences(WisdomStore.PREFS, Context.MODE_PRIVATE)
             .getLong("counter", -1L)
         assertTrue("the counter was not persisted", counter > 0)
         WisdomStore.lineFor(context, "2026-12-07")
-        assertTrue(WisdomStore.history(context).size > before)
+        assertTrue(WisdomStore.historyKeys(context).size > before)
     }
 
     @Test
