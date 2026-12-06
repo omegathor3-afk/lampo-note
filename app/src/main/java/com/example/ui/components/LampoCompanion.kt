@@ -72,19 +72,21 @@ fun LampoRestingLamp(
                 rotationZ = sway + kotlin.math.sin(puff.value * 12f) * puff.value * (if (taps % 2 == 0) 4f else 2f)
             })
         Canvas(Modifier.size(size)) {
+            val canvasWidth = this.size.width
+            val canvasHeight = this.size.height
             val p = puff.value
             if (p > 0f) {
-                val rise = (1f-p)*this.size.height*0.45f
+                val rise = (1f-p)*canvasHeight*0.45f
                 for (i in 0..1) {
-                    val x = this.size.width*(0.43f+i*0.13f)
-                    val y = this.size.height*0.25f-rise
+                    val x = canvasWidth*(0.43f+i*0.13f)
+                    val y = canvasHeight*0.25f-rise
                     val steam = Path().apply {
-                        moveTo(x,y+this.size.height*0.15f)
-                        cubicTo(x-this.size.width*0.1f,y+this.size.height*0.08f,x+this.size.width*0.1f,y,x,y-this.size.height*0.08f)
+                        moveTo(x,y+canvasHeight*0.15f)
+                        cubicTo(x-canvasWidth*0.1f,y+canvasHeight*0.08f,x+canvasWidth*0.1f,y,x,y-canvasHeight*0.08f)
                     }
                     drawPath(steam,Color(0xFFE1EFF5).copy(alpha=p*0.65f),style=Stroke(width=2.dp.toPx()))
                     drawCircle(Color(0xFFFFD78B).copy(alpha=p),1.6.dp.toPx(),
-                        Offset(this.size.width*(0.36f+i*0.28f),this.size.height*0.36f-rise*0.65f))
+                        Offset(canvasWidth*(0.36f+i*0.28f),canvasHeight*0.36f-rise*0.65f))
                 }
             }
         }
