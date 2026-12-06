@@ -266,6 +266,7 @@ fun HomeScreen(
     var showTranslatorSheet by remember { mutableStateOf(false) }
     var showMonetizationSheet by remember { mutableStateOf(false) }
     var showPomodoroSheet by remember { mutableStateOf(false) }
+    var showWisdomHouse by remember { mutableStateOf(false) }
     var noteToUnlock by remember { mutableStateOf<NoteEntity?>(null) }
     var noteToMove by remember { mutableStateOf<NoteEntity?>(null) }
     var noteToEditTags by remember { mutableStateOf<NoteEntity?>(null) }
@@ -585,6 +586,13 @@ fun HomeScreen(
                 ) {
                     item(key = "home_header_cards") {
                         Column {
+                            // One line a day, above everything else on the home screen.
+                            if (searchQuery.isBlank()) {
+                                com.example.ui.components.WisdomCard(
+                                    languageCode = currentLang.code,
+                                    onOpenHouse = { showWisdomHouse = true }
+                                )
+                            }
                         if (notes.isNotEmpty() && searchQuery.isBlank()) {
                                 Spacer(modifier = Modifier.height(10.dp))
 
@@ -2108,6 +2116,13 @@ fun HomeScreen(
             audioEngine = audioEngine,
             repository = repository,
             onDismiss = { showPomodoroSheet = false }
+        )
+    }
+
+    if (showWisdomHouse) {
+        com.example.ui.components.WisdomHouseDialog(
+            languageCode = currentLang.code,
+            onDismiss = { showWisdomHouse = false }
         )
     }
 }
