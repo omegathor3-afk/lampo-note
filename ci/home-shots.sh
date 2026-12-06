@@ -187,6 +187,30 @@ shot home_normal
 dump; cp /tmp/ui.xml $OUT/ui-home_normal.xml 2>/dev/null
 
 echo "RELEASE LANGUAGE AND UPDATE PROOF COMPLETE" >> $OUT/tour.log
+# Lamp proof from the same store artifact: idle, three taps, hide, restart.
+$ADB shell screenrecord --time-limit 180 /sdcard/lamp.mp4 > $OUT/lamp-record.log 2>&1 &
+LAMP_PID=$!
+sleep 6
+shot lamp_idle
+for n in 1 2 3; do tapId "lampo_resting_lamp"; done
+shot lamp_tapped
+tapText "more"
+tapId "btn_settings"
+tapId "card_settings_basic_settings"
+for n in 1 2 3; do
+  tapId "switch_show_lamp" && break
+  $ADB shell input swipe 540 1800 540 850 500
+  sleep 2
+done
+$ADB shell input keyevent 4; sleep 2
+$ADB shell input keyevent 4; sleep 2
+shot lamp_hidden
+launch
+shot lamp_hidden_restarted
+dump; cp /tmp/ui.xml $OUT/ui-lamp_hidden_restarted.xml
+$ADB shell pkill -INT screenrecord
+wait $LAMP_PID
+$ADB pull /sdcard/lamp.mp4 $OUT/lamp.mp4
 tapText "all ("
 
 shot filter_sheet_normal
