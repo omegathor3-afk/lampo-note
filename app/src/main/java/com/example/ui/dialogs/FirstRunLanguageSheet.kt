@@ -126,7 +126,15 @@ fun FirstRunLanguageSheet(onChosen: (AppLanguage) -> Unit) {
 
             Spacer(modifier = Modifier.height(20.dp))
             Text(
-                text = "يمكنك تغيير اللغة في أي وقت من الإعدادات · You can change this any time in settings",
+                text = "يمكنك تغيير اللغة في أي وقت من الإعدادات",
+                color = theme.textMutedColor,
+                fontSize = 11.5.sp,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
+            )
+            Spacer(modifier = Modifier.height(3.dp))
+            Text(
+                text = "You can change this any time in settings",
                 color = theme.textMutedColor,
                 fontSize = 11.5.sp,
                 textAlign = TextAlign.Center,
