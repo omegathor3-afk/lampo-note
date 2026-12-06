@@ -126,7 +126,21 @@ dismiss_tutorial() {
 }
 
 set_font 1.0
+
+# First run, as a new user meets it: the language screen comes before the guide.
 launch
+shot first_run_language
+tapText "العربية" 4
+shot tutorial_ar
+dump; cp /tmp/ui.xml $OUT/ui-tutorial_ar.xml 2>/dev/null
+
+# Then the same first run choosing English, so the switch is proven to switch.
+$ADB shell pm clear $PKG >/dev/null 2>&1
+$ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+launch
+tapText "English" 4
+shot tutorial_en
+dump; cp /tmp/ui.xml $OUT/ui-tutorial_en.xml 2>/dev/null
 dismiss_tutorial
 shot home_normal
 dump; cp /tmp/ui.xml $OUT/ui-home_normal.xml 2>/dev/null
