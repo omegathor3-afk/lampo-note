@@ -7,14 +7,14 @@ import org.junit.Test
 /**
  * The curated core must not say the same thing twice.
  *
- * Exact-string distinctness is not enough: "one line is enough to keep the day
- * from being lost" and a reworded version of it are the same promise to a
- * reader. But Arabic-only overlap is not a duplicate either: short Arabic lines
- * share roots and function words across completely different meanings, and a
- * metric that fires on that deletes good material to look strict.
+ * Exact-string distinctness is not enough: two reworded versions of one promise
+ * are the same line to a reader. But Arabic-only overlap is not a duplicate
+ * either: short Arabic lines share roots and function words across completely
+ * different meanings, and a metric that fires on that deletes good material to
+ * look strict. Batch 2 lost 105 real lines to that before it was measured.
  *
  * So a pair is flagged only when both languages agree, or when one language is
- * nearly word-for-word the same:
+ * nearly word for word the same:
  *   min(arabic, english) >= 0.50   (the same sentence in both languages)
  *   or max(arabic, english) >= 0.75 (the same sentence in one, suspicious in the other)
  *
@@ -79,36 +79,43 @@ class WisdomDuplicateTest {
     private fun jaccard(a: Set<String>, b: Set<String>): Double {
         if (a.isEmpty() || b.isEmpty()) return 0.0
         val shared = a.count { it in b }
+        if (shared == 0) return 0.0
         return shared.toDouble() / (a.size + b.size - shared)
     }
 
-    /** Arabic score, then English score, each the higher of words and runs. */
-    private fun scores(a: WisdomLine, b: WisdomLine): Pair<Double, Double> {
-        val ar = maxOf(
-            jaccard(words(normalizeArabic(a.ar), arStop), words(normalizeArabic(b.ar), arStop)),
-            jaccard(trigrams(normalizeArabic(a.ar)), trigrams(normalizeArabic(b.ar)))
-        )
-        val en = maxOf(
-            jaccard(words(normalizeEnglish(a.en), enStop), words(normalizeEnglish(b.en), enStop)),
-            jaccard(trigrams(normalizeEnglish(a.en)), trigrams(normalizeEnglish(b.en)))
-        )
-        return ar to en
+    /** Everything a comparison needs, normalized once per line instead of per pair. */
+    private class Sig(
+        val arWords: Set<String>,
+        val arRuns: Set<String>,
+        val enWords: Set<String>,
+        val enRuns: Set<String>
+    )
+
+    private fun sig(line: WisdomLine): Sig {
+        val ar = normalizeArabic(line.ar)
+        val en = normalizeEnglish(line.en)
+        return Sig(words(ar, arStop), trigrams(ar), words(en, enStop), trigrams(en))
     }
 
-    private fun flagged(ar: Double, en: Double): Boolean =
-        minOf(ar, en) >= pairFloor || maxOf(ar, en) >= singleLanguageCeiling
+    private fun flagged(a: Sig, b: Sig): Triple<Boolean, Double, Double> {
+        val ar = maxOf(jaccard(a.arWords, b.arWords), jaccard(a.arRuns, b.arRuns))
+        val en = maxOf(jaccard(a.enWords, b.enWords), jaccard(a.enRuns, b.enRuns))
+        val hit = minOf(ar, en) >= pairFloor || maxOf(ar, en) >= singleLanguageCeiling
+        return Triple(hit, ar, en)
+    }
 
     @Test
     fun `no two curated lines say the same thing in both languages`() {
         val core = WisdomBank.latest.curated
         println("WISDOM-CORE ${core.size}")
+        val sigs = core.map { sig(it) }
         val offenders = ArrayList<String>()
         var worst = 0.0
         for (i in core.indices) {
             for (j in i + 1 until core.size) {
-                val (ar, en) = scores(core[i], core[j])
+                val (hit, ar, en) = flagged(sigs[i], sigs[j])
                 if (maxOf(ar, en) > worst) worst = maxOf(ar, en)
-                if (flagged(ar, en)) {
+                if (hit) {
                     offenders.add(
                         "ar=%.2f en=%.2f%n  A: %s | %s%n  B: %s | %s".format(
                             ar, en, core[i].ar, core[i].en, core[j].ar, core[j].en

@@ -33,7 +33,7 @@ class WisdomStoreTest {
         )
         return listOf(
             WisdomKit(
-                version = 2,
+                version = base.version + 1,
                 curated = base.curated + extraLine,
                 openers = base.openers,
                 frames = base.frames + extraFrame

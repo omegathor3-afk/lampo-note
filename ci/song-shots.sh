@@ -24,6 +24,18 @@ for X in app/build/test-results/testPlayDebugUnitTest/*.xml; do
 done
 grep -h -o 'WISDOM-CAPACITY [0-9]*' app/build/test-results/testPlayDebugUnitTest/*.xml 2>/dev/null | head -1 >> /tmp/shots/tour.log
 if [ "$status" -ne 0 ]; then
+  # The tail is stack trace when the test sources do not compile, so print the
+  # compiler and gradle verdict lines first: an e: line is the actual error.
+  echo "UNIT-TEST-ERRORS"
+  grep -E '^e: |^FAILURE:|^\* What went wrong:|Compilation error' /tmp/shots/unit-test.log | head -40
+  if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+    {
+      echo '### unit test failure'
+      echo '```'
+      grep -E '^e: |^FAILURE:|^\* What went wrong:' /tmp/shots/unit-test.log | head -40
+      echo '```'
+    } >> "$GITHUB_STEP_SUMMARY"
+  fi
   echo "UNIT-TEST-TAIL"
   tail -40 /tmp/shots/unit-test.log
   grep -h -A6 '<failure' app/build/test-results/testPlayDebugUnitTest/*.xml 2>/dev/null | head -60
