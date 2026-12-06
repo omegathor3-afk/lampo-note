@@ -1575,7 +1575,11 @@ fun NoteEditorScreen(
                                     if (contentTextFieldValue.text.isEmpty()) {
                                         Text(
                                             text = when (writingType) {
-                                                WritingType.STORY -> AppStrings.chapterOnePlaceholder()
+                                                // A chapter note asks for chapter one. A plain
+                                                // story asks for its first line, nothing more.
+                                                WritingType.STORY ->
+                                                    if (hasChapters) AppStrings.chapterOnePlaceholder()
+                                                    else AppStrings.startWriting()
                                                 WritingType.POETRY -> AppStrings.poemPlaceholder()
                                                 WritingType.CONVERSATION -> AppStrings.dialoguePlaceholder()
                                                 WritingType.SCRIPT -> AppStrings.scenePlaceholder()
