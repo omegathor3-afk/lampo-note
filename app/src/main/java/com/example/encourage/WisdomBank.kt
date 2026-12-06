@@ -287,7 +287,7 @@ private val curatedV0: List<WisdomLine> = listOf(
         WisdomLine("لو مش عارف تفتكر التفاصيل، اكتب اللي فاكره وكمّل.", "If the details will not come, write what you have and keep going."),
         WisdomLine("اكتب عن يوم تعبان، يمكن تلاقي فيه حاجة حلوة.", "Write about a hard day. You may find something good in it."),
         WisdomLine("اكتب الحاجة اللي بتفكر فيها وانت شايف الشارع.", "Write the thing you think about while watching the street."),
-        WisdomLine("مفيش حد هيحاسبك على اللي بتكتبه، حتى انت.", "Nobody will grade what you write, not even you."),
+        WisdomLine("من حقك تكتب غلط، المكان ده للتجربة.", "You have the right to get it wrong. This place is for trying."),
         WisdomLine("اكتب عن حاجة عايز تنسى إنها وجعاك.", "Write about something you want to stop hurting."),
         WisdomLine("اكتب ببطء، الحاجة اللي بتتكتب ببطء بتفضل.", "Write slowly. What gets written slowly stays."),
         WisdomLine("اكتب عن الحاجة اللي بتعملك أمل.", "Write about the thing that gives you hope."),
