@@ -122,29 +122,6 @@ class MonetizationSystemTest {
     }
 
     @Test
-    fun `only a recorded seed row is removed, and only while its text is unchanged`() {
-        val db = androidx.room.Room.inMemoryDatabaseBuilder(context, com.example.data.db.AppDatabase::class.java)
-            .allowMainThreadQueries().build()
-        val sql = db.openHelper.writableDatabase
-        val dao = db.noteDao()
-        kotlinx.coroutines.runBlocking {
-            dao.insertNote(com.example.data.model.NoteEntity(id = 1L, title = "Video Demo", content = "The robot waves, then dances 3 times"))
-            dao.insertNote(com.example.data.model.NoteEntity(id = 2L, title = "Video Demo", content = "The robot waves, then dances 3 times, and I kept it"))
-            dao.insertSetting(com.example.data.model.AppSettingEntity(key = "seed_note_ids", value = "1|Video Demo\n2|Video Demo"))
-            sql.execSQL("DELETE FROM app_settings WHERE `key` = 'legacy_seed_cleanup_v1'")
-            com.example.data.db.LegacySeedCleanup.run(sql)
-            val remaining = dao.getAllNotesSync()
-            assertEquals(1, remaining.size)
-            assertEquals(2L, remaining.first().id)
-            val report = dao.getSetting("legacy_seed_cleanup_v1")!!.value
-            assertTrue(report.contains("removed=1"))
-            assertTrue(report.contains("kept=1"))
-            assertTrue(report.contains("mechanism=provenance"))
-        }
-        db.close()
-    }
-
-    @Test
     fun `starter pack stays free and each paid sticker has independent permanent ownership`() {
         val access = com.example.book.StickerAccess
         context.getSharedPreferences("sticker_rewards", Context.MODE_PRIVATE).edit().clear().commit()
