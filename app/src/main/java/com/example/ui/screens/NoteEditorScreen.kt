@@ -558,6 +558,7 @@ fun NoteEditorScreen(
     val currentList = allLists.find { it.id == selectedListId } ?: allLists.firstOrNull()
 
     DeepSpaceOceanBackground(lowPowerMode = false) {
+            Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
             containerColor = Color.Transparent,
             topBar = {
@@ -1801,7 +1802,14 @@ fun NoteEditorScreen(
                 }
             }
         }
-    }
+    
+                LampoRestingLamp(
+                    modifier = Modifier
+                        .align(Alignment.BottomStart)
+                        .padding(start = 18.dp, bottom = 110.dp),
+                    size = 84.dp
+                )
+            }}
 
     // 1. Comprehensive Writer Tools Sheet (Theme, Paper, Stickers, Chapters, AI, Atmosphere, Details, Export)
     if (showToolsSheet) {

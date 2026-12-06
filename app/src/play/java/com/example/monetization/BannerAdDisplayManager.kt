@@ -166,7 +166,7 @@ object BannerAdDisplayManager {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(bannerHeightDp)
+                    .height(if (adLoaded || isPreview) bannerHeightDp else 0.dp)
                     .clip(RoundedCornerShape(8.dp))
                     .background(appTheme.cardColor.copy(alpha = 0.45f))
                     .border(0.5.dp, appTheme.primaryColor.copy(alpha = 0.2f), RoundedCornerShape(8.dp)),
@@ -230,14 +230,6 @@ object BannerAdDisplayManager {
                         )
                     }
 
-                    // Placeholder when loading or in case of transient network failure
-                    if (!adLoaded) {
-                        Text(
-                            text = if (adFailed) "LAMPO • Calm Journaling" else "LAMPO Note • Ad Space",
-                            color = appTheme.textMutedColor.copy(alpha = 0.4f),
-                            fontSize = 10.5.sp
-                        )
-                    }
                 }
             }
         }

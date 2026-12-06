@@ -134,4 +134,12 @@ dismiss_tutorial
 shot home_font20
 dump; cp /tmp/ui.xml $OUT/ui-home_font20.xml 2>/dev/null
 
+set_font 1.0
+launch
+dismiss_tutorial
+tapText "video demo"
+sleep 5
+shot editor_lamp
+dump; cp /tmp/ui.xml $OUT/ui-editor_lamp.xml 2>/dev/null
+
 echo "STEP done" >> $OUT/tour.log

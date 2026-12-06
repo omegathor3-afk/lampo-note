@@ -80,15 +80,6 @@ fun HomeHeaderRow(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            if (!searchOpen) {
-                Text(
-                    text = subtitle,
-                    color = theme.textMutedColor,
-                    fontSize = 11.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
         }
         IconButton(
             onClick = onToggleSearch,

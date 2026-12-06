@@ -257,7 +257,7 @@ fun QuestStreakCard(
             Spacer(modifier = Modifier.width(10.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "${stats.streakDays} · ${s.pulseStreak()}",
+                    text = "${stats.streakDays} ${s.pulseStreak()}",
                     color = theme.textPrimaryColor,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
