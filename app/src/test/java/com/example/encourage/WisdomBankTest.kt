@@ -38,7 +38,7 @@ class WisdomBankTest {
         println("WISDOM-CAPACITY ${kit.capacity}")
         assertEquals(
             "the kit changed: update this number and the plan with it",
-            1940L,
+            2197L,
             kit.capacity
         )
     }
