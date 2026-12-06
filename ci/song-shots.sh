@@ -19,6 +19,9 @@ for X in app/build/test-results/testPlayDebugUnitTest/*.xml; do
   printf 'UNIT-TEST-FAILURES %s\n' "$(grep -c '<failure' "$X")" >> /tmp/shots/tour.log
 done
 if [ "$status" -ne 0 ]; then
+  echo "UNIT-TEST-TAIL"
+  tail -60 /tmp/shots/unit-test.log
+  grep -A6 'FAILED' /tmp/shots/unit-test.log | head -80
   echo "UNIT-TEST failed; tour skipped" >> /tmp/shots/tour.log
   exit "$status"
 fi
