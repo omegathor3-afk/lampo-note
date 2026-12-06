@@ -9,11 +9,16 @@
 # ci/ENABLE_TEST_ONLY stops after the tests, for a run that only needs them.
 set -u
 mkdir -p /tmp/shots
-./gradlew testPlayDebugUnitTest \
+# The runner is shared and a hung test holds it for an hour, so the step has a
+# ceiling of its own: 40 minutes, then the log tail says what was still running.
+timeout 2400 ./gradlew testPlayDebugUnitTest \
   --tests 'com.example.monetization.MonetizationSystemTest' \
   --tests 'com.example.encourage.*' \
   --stacktrace > /tmp/shots/unit-test.log 2>&1
 status=$?
+if [ "$status" -eq 124 ]; then
+  echo "UNIT-TEST-TIMEOUT 2400s"
+fi
 echo "UNIT-TEST exit=$status" >> /tmp/shots/tour.log
 grep -E 'FAILED|tests completed|BUILD ' /tmp/shots/unit-test.log | tail -5 >> /tmp/shots/tour.log
 # The tests report their own numbers; the XML keeps what the console drops.
