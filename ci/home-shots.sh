@@ -140,12 +140,45 @@ dismiss_tutorial
 
 # A note the way he actually opens one: a brand new one, caret in the body,
 # keyboard up, nothing typed yet.
+# Open a new note: tap the plus, then the Story card. The card's own bounds
+# are used, not the text label inside it, and the result is checked before the
+# shot is taken - a sheet still on screen is not a note.
 tapId "fab_new_note"
-sleep 3
-tapText "story" || tapText "poetry" || tapText "ideas"
-sleep 6
+sleep 4
+for attempt in 1 2 3; do
+  dump
+  if grep -q 'input_note_content\|btn_editor_folder_picker' /tmp/ui.xml; then break; fi
+  coords=$(python3 - <<'PYEOF'
+import re, xml.etree.ElementTree as ET
+root = ET.parse('/tmp/ui.xml').getroot()
+parent = {c: p for p in root.iter() for c in p}
+target = None
+for node in root.iter('node'):
+    if (node.get('text') or '').strip().lower() == 'story':
+        target = node
+        break
+if target is None:
+    print(''); raise SystemExit
+best = None
+cur = target
+while cur is not None:
+    if cur.get('clickable') == 'true':
+        best = cur
+        break
+    cur = parent.get(cur)
+node = best if best is not None else target
+b = [int(x) for x in re.findall(r'\d+', node.get('bounds', '[0,0][0,0]'))]
+print((b[0] + b[2]) // 2, (b[1] + b[3]) // 2)
+PYEOF
+)
+  echo "NEW-NOTE attempt $attempt -> ${coords:-none}" >> $OUT/tour.log
+  [ -z "$coords" ] && { sleep 2; continue; }
+  $ADB shell input tap $coords
+  sleep 6
+done
+dump; grep -q 'input_note_content' /tmp/ui.xml && echo "NEW-NOTE editor open" >> $OUT/tour.log || echo "NEW-NOTE editor MISSING" >> $OUT/tour.log
 shot editor_new
-dump; cp /tmp/ui.xml $OUT/ui-editor_new.xml 2>/dev/null
+cp /tmp/ui.xml $OUT/ui-editor_new.xml 2>/dev/null
 $ADB shell input keyevent 4; sleep 2
 $ADB shell input keyevent 4; sleep 2
 $ADB shell input keyevent 4; sleep 2
