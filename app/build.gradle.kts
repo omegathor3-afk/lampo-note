@@ -1,3 +1,4 @@
+import java.time.Duration
 import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
 
 plugins {
@@ -205,5 +206,5 @@ tasks.withType<Test>().configureEach {
     events("started", "failed")
     exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
   }
-  timeout.set(java.time.Duration.ofMinutes(8))
+  timeout.set(Duration.ofMinutes(8))
 }

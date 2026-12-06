@@ -65,7 +65,9 @@ object WisdomStore {
         var seed = if (prefs.contains("seed")) prefs.getLong("seed", 0L) else newSeed()
         var counter = if (prefs.getInt("version", -1) == kit.version) prefs.getLong("counter", 0L) else 0L
         var issued = prefs.getString("issued", "").orEmpty()
-            .split(',').filter { it.isNotEmpty() }.toMutableList()
+            .split(',').filter { it.isNotEmpty() }
+            .mapNotNull { contentKeyOf(it, kits) }
+            .toMutableList()
         var shownTotal = prefs.getLong("shown_total", issued.size.toLong())
         // A full shown set means this install has seen more lines than the set holds.
         // Never quietly repeat: start a fresh order, keep the count, and say so.
@@ -85,7 +87,7 @@ object WisdomStore {
             id = WisdomPermutation.permute(versionSeed, counter, kit.capacity)
             counter += 1
             attempts += 1
-            val candidate = "${kit.version}:$id"
+            val candidate = kit.contentKey(id)
             // Past a full cycle every line has been shown; take one rather than hang.
             if (seen.contains(candidate) && attempts <= kit.capacity) continue
             text = kit.line(id, arabic)
@@ -129,6 +131,18 @@ object WisdomStore {
         val version = key.substringBefore(':').toIntOrNull() ?: return@mapNotNull null
         val id = key.substringAfter(':').toLongOrNull() ?: return@mapNotNull null
         kits.firstOrNull { it.version == version }?.line(id, arabic)
+    }
+
+    /**
+     * The content key for an entry in the issued set. Entries written before the
+     * set was keyed by content look like "version:id"; they are converted on read,
+     * so an install that already stored one keeps the line it saw.
+     */
+    private fun contentKeyOf(entry: String, kits: List<WisdomKit>): String? {
+        if (!entry.contains(':')) return entry
+        val version = entry.substringBefore(':').toIntOrNull() ?: return null
+        val id = entry.substringAfter(':').toLongOrNull() ?: return null
+        return kits.firstOrNull { it.version == version }?.contentKey(id)
     }
 
     private fun newSeed(): Long = java.security.SecureRandom().nextLong()

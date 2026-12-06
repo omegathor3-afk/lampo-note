@@ -51,6 +51,30 @@ class WisdomKit(
         return if (arabic) curated.first().ar else curated.first().en
     }
 
+    /**
+     * A version-independent identity for the line at [id].
+     *
+     * The curated core is append-only and the openers and frames are shared by
+     * every version, so one line keeps one key in every later kit. That is what
+     * lets the store's issued set survive a content update: keyed by version:id,
+     * a line that came up under version 2 and again under version 3 looked new
+     * and was shown twice, which is exactly what the growth test caught.
+     */
+    fun contentKey(id: Long): String {
+        val index = id.mod(capacity)
+        if (index < curated.size) return "c$index"
+        var rest = index - curated.size
+        val openerIndex = rest / frameTotal
+        rest %= frameTotal
+        var seen = 0L
+        for (i in frames.indices) {
+            val size = combos[i]
+            if (rest < seen + size) return "g$openerIndex.$i.${rest - seen}"
+            seen += size
+        }
+        return "c0"
+    }
+
     private fun compose(frame: WisdomFrame, opener: WisdomWord, local: Long, arabic: Boolean): String {
         var rest = local
         val picks = ArrayList<WisdomWord>(frame.slots.size)
