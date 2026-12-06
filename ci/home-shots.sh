@@ -26,7 +26,17 @@ if [ -n "$ADB_SERIAL" ]; then ADB="$ADB -s $ADB_SERIAL"; fi
 echo "ADB pinned to ${ADB_SERIAL:-none}" >> $OUT/tour.log
 
 echo "STEP install" >> $OUT/tour.log
-$ADB install -r app/build/outputs/apk/play/debug/*.apk
+# If ci/STORE_URL names a published APK, prove that exact file runs, not the
+# debug build. Used to gate a store upload on the real signed artifact.
+if [ -f ci/STORE_URL ]; then
+  STORE_URL=$(head -1 ci/STORE_URL)
+  echo "STORE-APK $STORE_URL" >> $OUT/tour.log
+  curl -sL -o /tmp/store.apk "$STORE_URL"
+  ls -l /tmp/store.apk >> $OUT/tour.log
+  $ADB install -r /tmp/store.apk
+else
+  $ADB install -r app/build/outputs/apk/play/debug/*.apk
+fi
 $ADB root >/dev/null 2>&1; sleep 3
 $ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
 
