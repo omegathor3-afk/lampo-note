@@ -93,4 +93,34 @@ class WisdomBankTest {
             assertFalse("the card must stay hidden in $code", WisdomStore.supports(code))
         }
     }
+
+    /**
+     * The duplicate check cannot see repetition of shape. Someone reading one
+     * line a day meets the same opener every other day long before any sentence
+     * repeats, so the balance is a test and not a habit: no single first word may
+     * carry more than 20% of the core in either language, and the "write about"
+     * frame may not carry more than 10%. Batch 3 left 44% of the core opening
+     * with the same word; this is the guard against that coming back.
+     */
+    @Test
+    fun `no single opener carries the core`() {
+        val core = WisdomBank.latest.curated
+        val limit = 0.20
+        val arCounts = core.groupingBy { it.ar.trim().split(' ').first() }.eachCount()
+        val enCounts = core.groupingBy { it.en.trim().split(' ').first().lowercase() }.eachCount()
+        val arTop = arCounts.maxByOrNull { it.value }!!
+        val enTop = enCounts.maxByOrNull { it.value }!!
+        val arShare = arTop.value.toDouble() / core.size
+        val enShare = enTop.value.toDouble() / core.size
+        println("WISDOM-OPENER-SHARE ar ${arTop.key} ${arTop.value} of ${core.size} at %.1f%%".format(arShare * 100))
+        println("WISDOM-OPENER-SHARE en ${enTop.key} ${enTop.value} of ${core.size} at %.1f%%".format(enShare * 100))
+        assertTrue("the Arabic opener ${arTop.key} carries %.1f%% of the core".format(arShare * 100), arShare <= limit)
+        assertTrue("the English opener ${enTop.key} carries %.1f%% of the core".format(enShare * 100), enShare <= limit)
+
+        val arPair = core.count { it.ar.trim().startsWith("اكتب عن ") }
+        val enPair = core.count { it.en.trim().startsWith("Write about ") }
+        println("WISDOM-OPENER-PAIR اكتب عن $arPair Write about $enPair")
+        assertTrue("the write-about frame carries $arPair lines", arPair.toDouble() / core.size <= 0.10)
+        assertTrue("the write-about frame carries $enPair lines", enPair.toDouble() / core.size <= 0.10)
+    }
 }
