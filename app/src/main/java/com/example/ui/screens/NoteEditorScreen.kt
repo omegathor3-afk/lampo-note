@@ -938,11 +938,12 @@ fun NoteEditorScreen(
                     selectedStickerId = selectedStickerId,
                     onSelectSticker = { selectedStickerId = it },
                     onUpdateSticker = { updated ->
-                        stickers = stickers.map { if (it.id == updated.id) updated else it }
+                        val next = stickers.map { if (it.id == updated.id) updated else it }
+                        stickers = next
+                        // Snapshot the exact transformed list, not a previous recomposition.
+                        saveNote(stickersToSave = next)
                     },
-                    onStickerGestureEnd = {
-                        saveNote(stickersToSave = stickers)
-                    },
+                    onStickerGestureEnd = {},
                     onDeleteSticker = { stickerId ->
                         stickers = stickers.filterNot { it.id == stickerId }
                         selectedStickerId = null
