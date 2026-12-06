@@ -49,13 +49,40 @@ class MonetizationSystemTest {
     }
 
     @Test
-    fun `a user note that copies a demo word for word survives the upgrade`() {
+    fun `an untouched install loses all four seed notes`() {
         val db = androidx.room.Room.inMemoryDatabaseBuilder(context, com.example.data.db.AppDatabase::class.java)
             .allowMainThreadQueries().build()
         val sql = db.openHelper.writableDatabase
         val dao = db.noteDao()
         kotlinx.coroutines.runBlocking {
-            val copied = dao.insertNote(
+            val originals = com.example.data.db.LegacySeedCleanup.originals
+            originals.map { it.first }.distinct().forEach { title ->
+                val seed = originals.first { it.first == title }
+                dao.insertNote(com.example.data.model.NoteEntity(title = seed.first, content = seed.second))
+            }
+            sql.execSQL("DELETE FROM app_settings WHERE `key` = 'legacy_seed_cleanup_v1'")
+            com.example.data.db.LegacySeedCleanup.run(sql)
+            assertEquals(0, dao.getAllNotesSync().size)
+            val report = dao.getSetting("legacy_seed_cleanup_v1")!!.value
+            assertTrue(report.contains("removed=4"))
+            assertTrue(report.contains("mechanism=untouched-install"))
+        }
+        db.close()
+    }
+
+    @Test
+    fun `a copied demo note keeps the whole notebook`() {
+        val db = androidx.room.Room.inMemoryDatabaseBuilder(context, com.example.data.db.AppDatabase::class.java)
+            .allowMainThreadQueries().build()
+        val sql = db.openHelper.writableDatabase
+        val dao = db.noteDao()
+        kotlinx.coroutines.runBlocking {
+            val originals = com.example.data.db.LegacySeedCleanup.originals
+            originals.map { it.first }.distinct().forEach { title ->
+                val seed = originals.first { it.first == title }
+                dao.insertNote(com.example.data.model.NoteEntity(title = seed.first, content = seed.second))
+            }
+            dao.insertNote(
                 com.example.data.model.NoteEntity(
                     title = "Video Demo",
                     content = "The robot waves, then dances 3 times"
@@ -63,12 +90,33 @@ class MonetizationSystemTest {
             )
             sql.execSQL("DELETE FROM app_settings WHERE `key` = 'legacy_seed_cleanup_v1'")
             com.example.data.db.LegacySeedCleanup.run(sql)
-            val remaining = dao.getAllNotesSync()
-            assertEquals(1, remaining.size)
-            assertEquals(copied, remaining.first().id)
+            assertEquals(5, dao.getAllNotesSync().size)
             val report = dao.getSetting("legacy_seed_cleanup_v1")!!.value
             assertTrue(report.contains("removed=0"))
-            assertTrue(report.contains("mechanism=provenance-absent"))
+            assertTrue(report.contains("mechanism=user-content-present"))
+        }
+        db.close()
+    }
+
+    @Test
+    fun `an annotated seed row keeps the whole notebook`() {
+        val db = androidx.room.Room.inMemoryDatabaseBuilder(context, com.example.data.db.AppDatabase::class.java)
+            .allowMainThreadQueries().build()
+        val sql = db.openHelper.writableDatabase
+        val dao = db.noteDao()
+        kotlinx.coroutines.runBlocking {
+            val originals = com.example.data.db.LegacySeedCleanup.originals
+            var first = 0L
+            originals.map { it.first }.distinct().forEach { title ->
+                val seed = originals.first { it.first == title }
+                val id = dao.insertNote(com.example.data.model.NoteEntity(title = seed.first, content = seed.second))
+                if (first == 0L) first = id
+            }
+            dao.insertHighlight(com.example.data.model.HighlightEntity(noteId = first, textSnippet = "star", annotationText = "mine"))
+            sql.execSQL("DELETE FROM app_settings WHERE `key` = 'legacy_seed_cleanup_v1'")
+            com.example.data.db.LegacySeedCleanup.run(sql)
+            assertEquals(4, dao.getAllNotesSync().size)
+            assertTrue(dao.getSetting("legacy_seed_cleanup_v1")!!.value.contains("mechanism=user-content-present"))
         }
         db.close()
     }
