@@ -26,6 +26,49 @@ class MonetizationSystemTest {
     }
 
     @Test
+    fun `depth starts on land and never resets after missed days`() {
+        context.getSharedPreferences("ocean_depth", Context.MODE_PRIVATE).edit().clear().commit()
+        val store = com.example.encourage.OceanDepthStore
+        store.visit(context, "2026-12-06")
+        assertEquals(0, store.metres.value)
+        store.visit(context, "2026-12-06")
+        assertEquals(0, store.metres.value)
+        store.visit(context, "2026-12-09")
+        assertEquals(1, store.metres.value)
+        store.visit(context, "2026-12-01")
+        assertEquals(2, store.metres.value)
+        assertEquals(0, store.zone(0))
+        assertEquals(1, store.zone(1))
+        assertEquals(5, store.zone(365))
+    }
+
+    @Test
+    fun `legacy cleanup removes exact samples but keeps edited and annotated notes`() {
+        val db = androidx.room.Room.inMemoryDatabaseBuilder(context, com.example.data.db.AppDatabase::class.java)
+            .allowMainThreadQueries().build()
+        val sql = db.openHelper.writableDatabase
+        val dao = db.noteDao()
+        kotlinx.coroutines.runBlocking {
+            val original = "The robot waves, then dances 3 times"
+            dao.insertNote(com.example.data.model.NoteEntity(title = "Video Demo", content = original))
+            dao.insertNote(com.example.data.model.NoteEntity(title = "Video Demo", content = original + " my ending"))
+            dao.insertNote(com.example.data.model.NoteEntity(title = "My title", content = original))
+            val annotated = dao.insertNote(com.example.data.model.NoteEntity(title = "Video Demo", content = original))
+            dao.insertHighlight(com.example.data.model.HighlightEntity(noteId = annotated, textSnippet = "robot", annotationText = "My thought"))
+            com.example.data.db.LegacySeedCleanup.run(sql)
+            val remaining = dao.getAllNotesSync()
+            assertEquals(3, remaining.size)
+            assertTrue(remaining.any { it.content.endsWith("my ending") })
+            assertTrue(remaining.any { it.title == "My title" })
+            assertTrue(remaining.any { it.id == annotated })
+            assertTrue(dao.getSetting("legacy_seed_cleanup_v1")!!.value.startsWith("removed=1:"))
+            com.example.data.db.LegacySeedCleanup.run(sql)
+            assertEquals(3, dao.getAllNotesSync().size)
+        }
+        db.close()
+    }
+
+    @Test
     fun `starter pack stays free and each paid sticker has independent permanent ownership`() {
         val access = com.example.book.StickerAccess
         context.getSharedPreferences("sticker_rewards", Context.MODE_PRIVATE).edit().clear().commit()

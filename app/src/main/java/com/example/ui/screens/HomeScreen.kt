@@ -232,7 +232,6 @@ fun HomeScreen(
     var showMoreSheet by remember { mutableStateOf(false) }
     // The butterfly is absent while nothing is happening; events set it.
     var butterfly by remember { mutableStateOf(ButterflyState.NONE) }
-    var showPulseDetail by remember { mutableStateOf(false) }
 
     // Dialog states
     var showWritingTypeSelector by remember { mutableStateOf(false) }
@@ -459,17 +458,6 @@ fun HomeScreen(
                         )
                     }
 
-                    if (showPulseDetail) {
-                        androidx.compose.material3.ModalBottomSheet(
-                            onDismissRequest = { showPulseDetail = false },
-                            containerColor = appTheme.surfaceColor
-                        ) {
-                            Column(modifier = Modifier.padding(16.dp)) {
-                                com.example.ui.components.WritingPulseCard(notes = notes)
-                            }
-                        }
-                    }
-
                     if (showFilterSheet) {
                         FilterSortSheet(
                             title = filterSummary,
@@ -548,6 +536,8 @@ fun HomeScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        com.example.ui.components.OceanDepthCard()
+                        Spacer(modifier = Modifier.height(24.dp))
                         Icon(
                             imageVector = Icons.Default.AutoStories,
                             contentDescription = null,
@@ -594,10 +584,7 @@ fun HomeScreen(
                         Column {
                         if (notes.isNotEmpty() && searchQuery.isBlank()) {
                                 Spacer(modifier = Modifier.height(10.dp))
-                                com.example.ui.components.QuestStreakCard(
-                                    notes = notes,
-                                    onClick = { showPulseDetail = true }
-                                )
+                                com.example.ui.components.OceanDepthCard()
                             }
     
                             if (notes.isNotEmpty() && searchQuery.isBlank()) {
