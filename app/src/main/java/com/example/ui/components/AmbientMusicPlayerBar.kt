@@ -149,7 +149,7 @@ fun AmbientMusicPlayerBar(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(22.dp))
+            .clip(RoundedCornerShape(16.dp))
             .background(
                 brush = Brush.horizontalGradient(
                     colors = listOf(
@@ -166,9 +166,9 @@ fun AmbientMusicPlayerBar(
                         if (isPlaying) appTheme.accentColor.copy(alpha = 0.75f) else appTheme.accentColor.copy(alpha = 0.35f)
                     )
                 ),
-                shape = RoundedCornerShape(22.dp)
+                shape = RoundedCornerShape(16.dp)
             )
-            .padding(horizontal = 14.dp, vertical = 9.dp)
+            .padding(horizontal = 10.dp, vertical = 5.dp)
             .testTag("ambient_music_player_bar")
     ) {
         Column(
@@ -190,7 +190,7 @@ fun AmbientMusicPlayerBar(
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(42.dp)
+                            .size(34.dp)
                             .clip(CircleShape)
                             .background(
                                 if (isPlaying) appTheme.primaryColor.copy(alpha = 0.22f)
@@ -240,32 +240,32 @@ fun AmbientMusicPlayerBar(
                         }
                     }
 
-                    Spacer(modifier = Modifier.width(12.dp))
+                    Spacer(modifier = Modifier.width(9.dp))
 
-                    Column(modifier = Modifier.weight(1f)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                text = currentTrack.title,
-                                color = appTheme.textPrimaryColor,
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.weight(1f, fill = false)
-                            )
-                            if (isPlaying) {
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Box(
-                                    modifier = Modifier
-                                        .size(6.dp)
-                                        .clip(CircleShape)
-                                        .background(appTheme.primaryColor)
-                                )
-                            }
-                        }
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            text = currentTrack.title,
+                            color = appTheme.textPrimaryColor,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = "\u00b7",
+                            color = appTheme.textMutedColor.copy(alpha = 0.7f),
+                            fontSize = 11.sp,
+                            maxLines = 1
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
                         Text(
                             text = if (isPlaying) AppStrings.playingNow(currentLang) else AppStrings.tapToPlay(currentLang),
-                            color = if (isPlaying) appTheme.primaryColor.copy(alpha = 0.85f) else appTheme.textMutedColor,
+                            color = if (isPlaying) appTheme.primaryColor.copy(alpha = 0.9f) else appTheme.textMutedColor,
                             fontSize = 11.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
@@ -278,7 +278,7 @@ fun AmbientMusicPlayerBar(
                     IconButton(
                         onClick = { showInlineVolume = !showInlineVolume },
                         modifier = Modifier
-                            .size(48.dp)
+                            .size(40.dp)
                             .testTag("btn_toggle_ambient_volume")
                     ) {
                         Icon(
@@ -289,7 +289,7 @@ fun AmbientMusicPlayerBar(
                             },
                             contentDescription = currentLang.strings().cdVolume(),
                             tint = if (showInlineVolume) appTheme.primaryColor else appTheme.textMutedColor,
-                            modifier = Modifier.size(20.dp)
+                            modifier = Modifier.size(18.dp)
                         )
                     }
 
@@ -300,20 +300,20 @@ fun AmbientMusicPlayerBar(
                             audioEngine.setTrack(tracks[nextIndex])
                         },
                         modifier = Modifier
-                            .size(48.dp)
+                            .size(40.dp)
                             .testTag("btn_next_ambient_track")
                     ) {
                         Icon(
                             imageVector = Icons.Default.SkipNext,
                             contentDescription = currentLang.strings().cdNextTrack(),
                             tint = appTheme.textMutedColor,
-                            modifier = Modifier.size(22.dp)
+                            modifier = Modifier.size(20.dp)
                         )
                     }
 
                     Box(
                         modifier = Modifier
-                            .size(48.dp)
+                            .size(40.dp)
                             .clip(CircleShape)
                             .background(
                                 if (isPlaying) appTheme.primaryColor
@@ -332,7 +332,7 @@ fun AmbientMusicPlayerBar(
                             imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
                             contentDescription = if (isPlaying) currentLang.strings().actionPause() else currentLang.strings().actionPlay(),
                             tint = if (isPlaying) (if (appTheme.isLight) Color.White else appTheme.backgroundColor) else appTheme.textPrimaryColor,
-                            modifier = Modifier.size(20.dp)
+                            modifier = Modifier.size(18.dp)
                         )
                     }
                 }
