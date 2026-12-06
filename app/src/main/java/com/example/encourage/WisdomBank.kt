@@ -835,7 +835,7 @@ private val framesV0: List<WisdomFrame> = listOf(
         WisdomLine("مرة كنت محتاج حد يسمعك ومحدش سمع، وده علّمك تسمع نفسك.", "Once you needed to be heard and nobody listened, and it taught you to listen to yourself."),
         WisdomLine("الحاجة اللي بتعملها وانت مستني. اكتبها.", "The thing you do while waiting. Write it."),
         WisdomLine("مرة حسّيت إنك رجعت طفل، ومحستش بالخجل.", "Once you felt like a child again, and felt no shame."),
-        WisdomLine("في العيلة حاجة بتحصل ومحدش بيتكلم عنها، وكلهم عارفينها.", "Something in the family happens and nobody talks about it, and everyone knows.")
+        WisdomLine("في العيلة حاجة بتحصل ومحدش بيتكلم عنها، وكلهم عارفينها.", "Something in the family happens and nobody talks about it, and everyone knows."),
         WisdomLine("النهاردة الصبح، مكنسة الجيران كانت بداية يوم حد.", "This morning the neighbour's vacuum was the start of someone's day."),
         WisdomLine("في الطابور في الفرن، حد حكى حكاية وانت سمعتها كلها.", "In the bakery queue someone told a story and you heard all of it."),
         WisdomLine("آخر الشهر دفعت الفاتورة، وانت عارف إن حاجة اتغيرت فيك.", "At the end of the month you paid the bill, knowing something in you had changed."),
