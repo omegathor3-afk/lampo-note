@@ -39,15 +39,19 @@ if [ -f ci/ENABLE_GESTURE_TEST ]; then
     echo "GESTURE-TEST-TAIL" >> $OUT/tour.log
     tail -40 $OUT/gesture-test.log >> $OUT/tour.log
   fi
-  # The test writes its numbers to a file; pull it before the uninstall below
-  # takes the app's external files dir with it.
-  for P in /sdcard/Android/data/$PKG/files/gesture-result.txt /data/data/$PKG/files/gesture-result.txt; do
-    if $ADB pull "$P" $OUT/gesture-result.txt >/dev/null 2>&1; then
-      echo "GESTURE-RESULT-FILE $P" >> $OUT/tour.log
-      cat $OUT/gesture-result.txt >> $OUT/tour.log
-      break
-    fi
-  done
+  # The test writes its numbers to logcat and to the app's internal files dir;
+  # read both before the uninstall below takes them with it. run-as works
+  # because the test runs against the debuggable debug build.
+  $ADB logcat -d -s StickerGesture:I > $OUT/gesture-logcat.txt 2>&1
+  echo "GESTURE-LOGCAT" >> $OUT/tour.log
+  cat $OUT/gesture-logcat.txt >> $OUT/tour.log
+  $ADB shell run-as $PKG cat files/gesture-result.txt > $OUT/gesture-result.txt 2>/dev/null
+  if [ -s $OUT/gesture-result.txt ]; then
+    echo "GESTURE-RESULT-FILE internal" >> $OUT/tour.log
+    cat $OUT/gesture-result.txt >> $OUT/tour.log
+  else
+    echo "GESTURE-RESULT-FILE missing" >> $OUT/tour.log
+  fi
   # The test APK is signed with the debug key, so the store build could not be
   # installed over it; remove it before the update-in-place proof.
   $ADB uninstall $PKG >/dev/null 2>&1
