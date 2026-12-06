@@ -9,64 +9,77 @@
 # ci/ENABLE_TEST_ONLY stops after the tests, for a run that only needs them.
 set -u
 mkdir -p /tmp/shots
-# The runner is shared and a hung test holds it for an hour, so the step has a
-# ceiling of its own: 40 minutes, then the log tail says what was still running.
-timeout 2400 ./gradlew testPlayDebugUnitTest \
-  --tests 'com.example.monetization.MonetizationSystemTest' \
-  --tests 'com.example.encourage.*' \
-  --stacktrace > /tmp/shots/unit-test.log 2>&1
-status=$?
-if [ "$status" -eq 124 ]; then
-  echo "UNIT-TEST-TIMEOUT 2400s"
-fi
-echo "UNIT-TEST exit=$status" >> /tmp/shots/tour.log
-grep -E 'FAILED|tests completed|BUILD ' /tmp/shots/unit-test.log | tail -5 >> /tmp/shots/tour.log
-# The tests report their own numbers; the XML keeps what the console drops.
-for X in app/build/test-results/testPlayDebugUnitTest/*.xml; do
-  [ -f "$X" ] || continue
-  grep -oE 'testcase name="[^"]+"' "$X" | sed 's/testcase name="/UNIT-TEST-CASE /;s/"$//' >> /tmp/shots/tour.log
-  printf 'UNIT-TEST-FAILURES %s\n' "$(grep -c '<failure' "$X")" >> /tmp/shots/tour.log
-done
-grep -h -o 'WISDOM-CAPACITY [0-9]*' app/build/test-results/testPlayDebugUnitTest/*.xml 2>/dev/null | head -1 >> /tmp/shots/tour.log
-if [ "$status" -ne 0 ]; then
-  # The tail is stack trace when the test sources do not compile, so print the
-  # compiler and gradle verdict lines first: an e: line is the actual error.
-  echo "UNIT-TEST-ERRORS"
-  grep -E '^e: |^FAILURE:|^\* What went wrong:|Compilation error' /tmp/shots/unit-test.log | head -40
-  if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
-    {
-      echo '### unit test failure'
-      echo '```'
-      grep -E '^e: |^FAILURE:|^\* What went wrong:' /tmp/shots/unit-test.log | head -40
-      echo '```'
-    } >> "$GITHUB_STEP_SUMMARY"
+
+# One hung test used to hold this step for forty minutes and look like a slow
+# build, and it hid the results of everything else in the same invocation. So
+# each group runs alone, with its own ceiling, its own log and its own verdict.
+FAILED=0
+
+run_group() {
+  local name="$1"; shift
+  local ceiling="$1"; shift
+  local task="$1"; shift
+  local results="$1"; shift
+  local log="/tmp/shots/unit-test-$name.log"
+  local args=(--tests "$1"); shift
+  while [ "$#" -gt 0 ]; do args+=(--tests "$1"); shift; done
+  echo "UNIT-TEST-$name START $(date -u +%H:%M:%SZ)"
+  timeout "$ceiling" ./gradlew "$task" "${args[@]}" --stacktrace > "$log" 2>&1
+  local st=$?
+  if [ "$st" -eq 124 ]; then
+    echo "UNIT-TEST-$name TIMEOUT ${ceiling}s"
+    echo "UNIT-TEST-$name TIMEOUT ${ceiling}s" >> /tmp/shots/tour.log
   fi
-  echo "UNIT-TEST-TAIL"
-  tail -40 /tmp/shots/unit-test.log
-  grep -h -A6 '<failure' app/build/test-results/testPlayDebugUnitTest/*.xml 2>/dev/null | head -60
-  echo "UNIT-TEST failed; tour skipped" >> /tmp/shots/tour.log
-  exit "$status"
-fi
-# The reward ledger and the ad-free gate live in main and are asked by both
-# flavors, so the foss build runs the same tests rather than trusting the play one.
-timeout 2400 ./gradlew testFossDebugUnitTest \
-  --tests 'com.example.encourage.*' \
-  --tests 'com.example.monetization.AdFreeGateTest' \
-  --stacktrace > /tmp/shots/unit-test-foss.log 2>&1
-fossStatus=$?
-echo "UNIT-TEST-FOSS exit=$fossStatus" >> /tmp/shots/tour.log
-grep -E 'FAILED|tests completed|BUILD ' /tmp/shots/unit-test-foss.log | tail -5 >> /tmp/shots/tour.log
-for X in app/build/test-results/testFossDebugUnitTest/*.xml; do
-  [ -f "$X" ] || continue
-  grep -oE 'testcase name="[^"]+"' "$X" | sed 's/testcase name="/FOSS-TEST-CASE /;s/"$//' >> /tmp/shots/tour.log
-  printf 'FOSS-TEST-FAILURES %s\n' "$(grep -c '<failure' "$X")" >> /tmp/shots/tour.log
-done
-if [ "$fossStatus" -ne 0 ]; then
-  echo "UNIT-TEST-FOSS-ERRORS"
-  grep -E '^e: |^FAILURE:|^\* What went wrong:' /tmp/shots/unit-test-foss.log | head -40
-  tail -40 /tmp/shots/unit-test-foss.log
-  echo "foss unit tests failed" >> /tmp/shots/tour.log
-  exit "$fossStatus"
+  echo "UNIT-TEST-$name exit=$st" >> /tmp/shots/tour.log
+  grep -E 'FAILED|tests completed|BUILD ' "$log" | tail -5 >> /tmp/shots/tour.log
+  for X in app/build/test-results/"$results"/*.xml; do
+    [ -f "$X" ] || continue
+    grep -oE 'testcase name="[^"]+"' "$X" | sed "s/testcase name=\"/CASE-$name /;s/\"\$//" >> /tmp/shots/tour.log
+    printf 'UNIT-TEST-%s FAILURES %s\n' "$name" "$(grep -c '<failure' "$X")" >> /tmp/shots/tour.log
+  done
+  # The tests print their own numbers; the XML keeps what the console drops.
+  grep -h -o 'WISDOM-[A-Z-]*[^<]*' app/build/test-results/"$results"/*.xml 2>/dev/null | head -20 >> /tmp/shots/tour.log
+  if [ "$st" -ne 0 ]; then
+    FAILED=1
+    echo "UNIT-TEST-$name ERRORS"
+    grep -E '^e: |^FAILURE:|^\* What went wrong:|Compilation error' "$log" | head -30
+    echo "UNIT-TEST-$name TAIL"
+    tail -25 "$log"
+    grep -h -A6 '<failure' app/build/test-results/"$results"/*.xml 2>/dev/null | head -40
+    if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+      {
+        echo "### unit test group $name failed"
+        echo '```'
+        grep -E '^e: |^FAILURE:|^\* What went wrong:' "$log" | head -20
+        echo '```'
+      } >> "$GITHUB_STEP_SUMMARY"
+    fi
+  fi
+}
+
+# 1. Pure JVM: the bank, the permutation and the duplicate rule. No Android.
+run_group jvm 600 testPlayDebugUnitTest testPlayDebugUnitTest \
+  'com.example.encourage.WisdomBankTest' \
+  'com.example.encourage.WisdomDuplicateTest'
+
+# 2. Robolectric: the store, the reward ledger, the shared gate.
+run_group robolectric 900 testPlayDebugUnitTest testPlayDebugUnitTest \
+  'com.example.encourage.WisdomStoreTest' \
+  'com.example.encourage.RewardsTest' \
+  'com.example.monetization.AdFreeGateTest'
+
+# 3. The monetization test that already existed and was never run.
+run_group monetization 600 testPlayDebugUnitTest testPlayDebugUnitTest \
+  'com.example.monetization.MonetizationSystemTest'
+
+# 4. The same ledger asked by the other flavor: it must compile and pass there too.
+run_group foss 900 testFossDebugUnitTest testFossDebugUnitTest \
+  'com.example.encourage.*' \
+  'com.example.monetization.AdFreeGateTest'
+
+if [ "$FAILED" -ne 0 ]; then
+  echo "UNIT-TESTS failed; tour skipped" >> /tmp/shots/tour.log
+  exit 1
 fi
 
 if [ -f ci/ENABLE_TEST_ONLY ]; then
