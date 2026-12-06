@@ -97,6 +97,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.LaunchedEffect
 import com.example.ui.components.StickerArt
 import com.example.book.StickerLibrary
