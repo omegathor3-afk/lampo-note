@@ -257,6 +257,96 @@ sleep 3
 shot home_normal
 dump; cp /tmp/ui.xml $OUT/ui-home_normal.xml 2>/dev/null
 
+# Which input device is really wired to the display? A single-finger tap on
+# the more button has to open the sheet; a device that changes nothing is not
+# the touchscreen, whatever getevent advertises.
+dump; cp /tmp/ui.xml /tmp/probe-home.xml
+MOREXY=$(python3 - <<'PY'
+import re, xml.etree.ElementTree as ET
+try:
+    root = ET.parse('/tmp/probe-home.xml').getroot()
+except Exception:
+    print(''); raise SystemExit
+for n in root.iter('node'):
+    if (n.get('resource-id') or '').endswith('btn_more'):
+        b = [int(x) for x in re.findall(r'\d+', n.get('bounds', ''))]
+        if len(b) == 4:
+            print((b[0] + b[2]) // 2, (b[1] + b[3]) // 2); break
+PY
+)
+[ -z "$MOREXY" ] && MOREXY="981 208"
+read mx0 my0 <<< "$MOREXY"
+$ADB root >/dev/null 2>&1; $ADB wait-for-device
+$ADB shell getevent -pl > /tmp/ge.txt 2>/dev/null || true
+SCREEN=$($ADB shell wm size 2>/dev/null | tr -d '\r' | grep -o '[0-9]*x[0-9]*' | tail -1 | tr 'x' ' ')
+[ -z "$SCREEN" ] && SCREEN="1080 2400"
+echo "$SCREEN" > /tmp/touch_screen.txt
+echo "TOUCH-SCREEN $SCREEN" >> $OUT/tour.log
+python3 - /tmp/ge.txt > /tmp/cands.txt <<'PY'
+import re, sys
+dev = None; name = ''; ranges = {}; cands = []
+for line in open(sys.argv[1], errors='ignore'):
+    m = re.match(r'add device \d+: (\S+)', line)
+    if m:
+        dev = m.group(1); name = ''; ranges = {}; continue
+    m = re.match(r'\s*name:\s*"(.*)"', line)
+    if m:
+        name = m.group(1); continue
+    m = re.search(r'(ABS_MT_POSITION_[XY])\s*:\s*value -?\d+, min (-?\d+), max (-?\d+)', line)
+    if m and dev:
+        ranges[m.group(1)] = (int(m.group(2)), int(m.group(3)))
+        if 'ABS_MT_POSITION_X' in ranges and 'ABS_MT_POSITION_Y' in ranges:
+            cands.append((dev, name, ranges['ABS_MT_POSITION_X'], ranges['ABS_MT_POSITION_Y']))
+            ranges = {}
+def key(c):
+    m = re.search(r'multi_touch_(\d+)$', c[1] or '')
+    return (0, int(m.group(1))) if m else (1, 0)
+for c in sorted(cands, key=key):
+    print(c[0], c[1] or '-', c[2][0], c[2][1], c[3][0], c[3][1])
+PY
+echo "TOUCH-CANDIDATES $(tr '\n' '|' < /tmp/cands.txt)" >> $OUT/tour.log
+cat /tmp/cands.txt >> $OUT/touch.log
+mapfile -t CANDS < /tmp/cands.txt
+DEV_OK=""
+for row in "${CANDS[@]}"; do
+  set -- $row
+  python3 - "$1" "$2" "$3" "$4" "$5" "$SCREEN" "$mx0" "$my0" > /tmp/tap.sh <<'PY'
+import sys
+dev = sys.argv[1]
+xmin, xmax, ymin, ymax = int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), int(sys.argv[6])
+sw, sh = [int(v) for v in sys.argv[7].split()]
+px, py = int(sys.argv[8]), int(sys.argv[9])
+mx = int(xmin + px * (xmax - xmin) / float(sw))
+my = int(ymin + py * (ymax - ymin) / float(sh))
+print('#!/system/bin/sh')
+print('D=' + dev)
+print('sendevent $D 3 47 0')
+print('sendevent $D 3 57 9001')
+print('sendevent $D 3 53 %d' % mx)
+print('sendevent $D 3 54 %d' % my)
+print('sendevent $D 3 58 512')
+print('sendevent $D 0 0 0')
+print('sleep 0.15')
+print('sendevent $D 3 47 0')
+print('sendevent $D 3 57 -1')
+print('sendevent $D 0 0 0')
+PY
+  $ADB push /tmp/tap.sh /data/local/tmp/tap.sh >/dev/null 2>&1 </dev/null
+  $ADB shell sh /data/local/tmp/tap.sh >> $OUT/touch.log 2>&1 </dev/null
+  sleep 2
+  dump
+  if grep -q 'Preferences &amp; Styling' /tmp/ui.xml; then
+    DEV_OK=$1
+    echo "PROBE-HIT $1 $2" >> $OUT/tour.log
+    $ADB shell input keyevent 4; sleep 2
+    break
+  fi
+  echo "PROBE-MISS $1 $2" >> $OUT/tour.log
+  if ! grep -q 'btn_more' /tmp/ui.xml; then $ADB shell input keyevent 4; sleep 2; fi
+done
+echo "$DEV_OK" > /tmp/dev_ok.txt
+echo "TOUCH-DEVICE-CHOSEN ${DEV_OK:-none}" >> $OUT/tour.log
+
 echo "RELEASE LANGUAGE AND UPDATE PROOF COMPLETE" >> $OUT/tour.log
 # Lamp proof from the same store artifact: idle, three taps, hide, restart.
 $ADB shell screenrecord --time-limit 180 /sdcard/lamp.mp4 > $OUT/lamp-record.log 2>&1 &
@@ -442,9 +532,6 @@ if [ -n "$coords" ]; then
   $ADB shell input swipe $sx $sy $((sx+130)) $((sy-170)) 1200
   sleep 2
   shot sticker_dragged
-  # Two-finger pinch and rotate as real kernel input events: the emulator
-  # touchscreen is driven with sendevent, so the gesture arrives through the
-  # normal input pipeline instead of a JVM injector that this image kills.
   dump; cp /tmp/ui.xml /tmp/proof-dragged.xml
   GC=$(python3 - <<'PY'
 import re, xml.etree.ElementTree as ET
@@ -463,48 +550,30 @@ PY
   [ -z "$GC" ] && GC="$((sx+130)) $((sy-170))"
   read gx gy <<< "$GC"
   echo "STICKER-GESTURE-CENTRE $gx $gy" >> $OUT/tour.log
-  $ADB root >/dev/null 2>&1; $ADB wait-for-device
-  $ADB shell getevent -pl > /tmp/ge.txt 2>/dev/null || true
-  SCREEN=$($ADB shell wm size 2>/dev/null | tr -d '\r' | grep -o '[0-9]*x[0-9]*' | tail -1 | tr 'x' ' ')
+  DEV_OK=$(head -1 /tmp/dev_ok.txt 2>/dev/null)
+  SCREEN=$(head -1 /tmp/touch_screen.txt 2>/dev/null)
   [ -z "$SCREEN" ] && SCREEN="1080 2400"
-  echo "TOUCH-SCREEN $SCREEN" >> $OUT/tour.log
-  # The emulator exposes one multi_touch device per pointer; the primary one is
-  # tried first and the rest only if it turns out to be inert.
-  python3 - /tmp/ge.txt > /tmp/cands.txt <<'PY'
-import re, sys
-dev = None; ranges = {}; cands = []
-for line in open(sys.argv[1], errors='ignore'):
-    m = re.match(r'add device \d+: (\S+)', line)
-    if m:
-        dev = m.group(1); ranges = {}; continue
-    m = re.search(r'(ABS_MT_POSITION_[XY])\s*:\s*value -?\d+, min (-?\d+), max (-?\d+)', line)
-    if m and dev:
-        ranges[m.group(1)] = (int(m.group(2)), int(m.group(3)))
-        if 'ABS_MT_POSITION_X' in ranges and 'ABS_MT_POSITION_Y' in ranges:
-            cands.append((dev, ranges['ABS_MT_POSITION_X'], ranges['ABS_MT_POSITION_Y']))
-            ranges = {}
-def key(c):
-    m = re.search(r'multi_touch_(\d+)$', c[0])
-    return (0, int(m.group(1))) if m else (1, 0)
-for c in sorted(cands, key=key)[:5]:
-    print(c[0], c[1][0], c[1][1], c[2][0], c[2][1])
-PY
-  echo "TOUCH-CANDIDATES $(tr '\n' '|' < /tmp/cands.txt)" >> $OUT/tour.log
+  mapfile -t CANDS < /tmp/cands.txt
+  echo "TOUCH-DEVICE-CHOSEN ${DEV_OK:-none}" >> $OUT/tour.log
+  # Two-finger pinch and rotate as raw kernel input on that device.
+  TRY=()
+  for row in "${CANDS[@]}"; do
+    [ "${row%% *}" = "$DEV_OK" ] && TRY=("$row" "${TRY[@]}") || TRY+=("$row")
+  done
   PINCH_OK=0
-  while read -r DEV XMIN XMAX YMIN YMAX; do
-    [ -z "$DEV" ] && continue
-    python3 - "$gx" "$gy" "$SCREEN" "$DEV" "$XMIN" "$XMAX" "$YMIN" "$YMAX" > /tmp/pinch.sh <<'PY'
+  for row in "${TRY[@]}"; do
+    set -- $row
+    python3 - "$1" "$2" "$3" "$4" "$5" "$SCREEN" "$gx" "$gy" > /tmp/pinch.sh <<'PY'
 import sys, math
-gx, gy = int(sys.argv[1]), int(sys.argv[2])
-sw, sh = [int(v) for v in sys.argv[3].split()]
-dev = sys.argv[4]
-xr = (int(sys.argv[5]), int(sys.argv[6]))
-yr = (int(sys.argv[7]), int(sys.argv[8]))
-mx = lambda px: int(xr[0] + px * (xr[1] - xr[0]) / float(sw))
-my = lambda py: int(yr[0] + py * (yr[1] - yr[0]) / float(sh))
+dev = sys.argv[1]
+xmin, xmax, ymin, ymax = int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), int(sys.argv[6])
+sw, sh = [int(v) for v in sys.argv[7].split()]
+gx, gy = int(sys.argv[8]), int(sys.argv[9])
+mx = lambda px: int(xmin + px * (xmax - xmin) / float(sw))
+my = lambda py: int(ymin + py * (ymax - ymin) / float(sh))
 L = ['#!/system/bin/sh', 'D=' + dev]
-steps = 12
-r0, r1, a1 = 40.0, 120.0, math.radians(28)
+steps = 14
+r0, r1, a1 = 30.0, 130.0, math.radians(30)
 for step in range(steps + 1):
     t = step / float(steps)
     r = r0 + (r1 - r0) * t
@@ -512,21 +581,21 @@ for step in range(steps + 1):
     p0 = (gx - r * math.cos(a), gy - r * math.sin(a))
     p1 = (gx + r * math.cos(a), gy + r * math.sin(a))
     if step == 0:
-        L += ['sendevent $D 3 47 0', 'sendevent $D 3 57 7001', 'sendevent $D 3 53 %d' % mx(p0[0]), 'sendevent $D 3 54 %d' % my(p0[1]), 'sendevent $D 3 58 512']
-        L += ['sendevent $D 3 47 1', 'sendevent $D 3 57 7002', 'sendevent $D 3 53 %d' % mx(p1[0]), 'sendevent $D 3 54 %d' % my(p1[1]), 'sendevent $D 3 58 512']
+        L += ['sendevent $D 3 47 0', 'sendevent $D 3 57 7001', 'sendevent $D 3 53 %d' % mx(p0[0]), 'sendevent $D 3 54 %d' % my(p0[1]), 'sendevent $D 3 58 512', 'sendevent $D 0 0 0']
+        L += ['sendevent $D 3 47 1', 'sendevent $D 3 57 7002', 'sendevent $D 3 53 %d' % mx(p1[0]), 'sendevent $D 3 54 %d' % my(p1[1]), 'sendevent $D 3 58 512', 'sendevent $D 0 0 0']
     else:
         L += ['sendevent $D 3 47 0', 'sendevent $D 3 53 %d' % mx(p0[0]), 'sendevent $D 3 54 %d' % my(p0[1])]
         L += ['sendevent $D 3 47 1', 'sendevent $D 3 53 %d' % mx(p1[0]), 'sendevent $D 3 54 %d' % my(p1[1])]
-    L += ['sendevent $D 0 0 0', 'sleep 0.03']
+        L += ['sendevent $D 0 0 0', 'sleep 0.04']
 L += ['sendevent $D 3 47 0', 'sendevent $D 3 57 -1', 'sendevent $D 3 47 1', 'sendevent $D 3 57 -1', 'sendevent $D 0 0 0']
 print('\n'.join(L))
 PY
     $ADB push /tmp/pinch.sh /data/local/tmp/pinch.sh >/dev/null 2>&1 </dev/null
     $ADB shell sh /data/local/tmp/pinch.sh >> $OUT/touch.log 2>&1 </dev/null
-    echo "TOUCH-EXIT $? on $DEV" >> $OUT/tour.log
+    echo "TOUCH-EXIT $? on $1" >> $OUT/tour.log
     sleep 3
     dump
-    python3 - "$DEV" >> $OUT/tour.log <<'PYT'
+    python3 - "$1" >> $OUT/tour.log <<'PYT'
 import re, sys, xml.etree.ElementTree as ET
 def box(p):
     try:
@@ -540,11 +609,11 @@ def box(p):
     return None
 b = box('/tmp/proof-dragged.xml'); a = box('/tmp/ui.xml')
 print('PINCH-TRY %s before=%s after=%s' % (sys.argv[1], b, a))
-if a and b and abs((a[2] - a[0]) - (b[2] - b[0])) > 8:
+if a and b and (abs((a[2] - a[0]) - (b[2] - b[0])) > 8 or abs((a[3] - a[1]) - (b[3] - b[1])) > 8):
     print('PINCH-CHANGED %s' % sys.argv[1])
 PYT
     if grep -q '^PINCH-CHANGED' $OUT/tour.log; then PINCH_OK=1; break; fi
-  done < /tmp/cands.txt
+  done
   echo "PINCH-DEVICE-USED $PINCH_OK" >> $OUT/tour.log
   sleep 3
   shot sticker_transformed
