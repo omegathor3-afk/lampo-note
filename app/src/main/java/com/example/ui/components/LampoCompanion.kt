@@ -74,17 +74,17 @@ fun LampoRestingLamp(
         Canvas(Modifier.size(size)) {
             val p = puff.value
             if (p > 0f) {
-                val rise = (1f-p)*size.height*0.45f
+                val rise = (1f-p)*this.size.height*0.45f
                 for (i in 0..1) {
-                    val x = size.width*(0.43f+i*0.13f)
-                    val y = size.height*0.25f-rise
+                    val x = this.size.width*(0.43f+i*0.13f)
+                    val y = this.size.height*0.25f-rise
                     val steam = Path().apply {
-                        moveTo(x,y+size.height*0.15f)
-                        cubicTo(x-size.width*0.1f,y+size.height*0.08f,x+size.width*0.1f,y,x,y-size.height*0.08f)
+                        moveTo(x,y+this.size.height*0.15f)
+                        cubicTo(x-this.size.width*0.1f,y+this.size.height*0.08f,x+this.size.width*0.1f,y,x,y-this.size.height*0.08f)
                     }
                     drawPath(steam,Color(0xFFE1EFF5).copy(alpha=p*0.65f),style=Stroke(width=2.dp.toPx()))
                     drawCircle(Color(0xFFFFD78B).copy(alpha=p),1.6.dp.toPx(),
-                        Offset(size.width*(0.36f+i*0.28f),size.height*0.36f-rise*0.65f))
+                        Offset(this.size.width*(0.36f+i*0.28f),this.size.height*0.36f-rise*0.65f))
                 }
             }
         }

@@ -33,7 +33,18 @@ if [ -f ci/STORE_URL ]; then
   echo "STORE-APK $STORE_URL" >> $OUT/tour.log
   curl -sL -o /tmp/store.apk "$STORE_URL"
   ls -l /tmp/store.apk >> $OUT/tour.log
-  $ADB install -r /tmp/store.apk
+  if [ -f ci/OLD_STORE_URL ]; then
+    curl -sSL -o /tmp/old-store.apk "$(head -1 ci/OLD_STORE_URL)"
+    sha256sum /tmp/old-store.apk /tmp/store.apk >> $OUT/tour.log
+    $ADB install /tmp/old-store.apk >> $OUT/tour.log 2>&1 || exit 1
+    $ADB shell am start -n $PKG/com.example.MainActivity >> $OUT/tour.log 2>&1
+    sleep 4
+    $ADB install -r /tmp/store.apk >> $OUT/tour.log 2>&1 || exit 1
+    $ADB shell dumpsys package $PKG | grep -E 'versionCode=|versionName=' >> $OUT/tour.log
+    echo UPDATE-IN-PLACE-PASS >> $OUT/tour.log
+  else
+    $ADB install -r /tmp/store.apk
+  fi
 else
   $ADB install -r app/build/outputs/apk/play/debug/*.apk
 fi
