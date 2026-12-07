@@ -18,6 +18,8 @@ import com.example.data.model.BookChapter
 import com.example.data.model.WritingType
 import java.io.File
 import java.io.FileOutputStream
+import com.example.ui.AppStrings
+import com.example.ui.LocaleManager
 
 object ShareExportHelper {
 
@@ -30,7 +32,7 @@ object ShareExportHelper {
             putExtra(Intent.EXTRA_SUBJECT, title.ifBlank { "Writing" })
             putExtra(Intent.EXTRA_TEXT, "$title\n\n$text")
         }
-        context.startActivity(Intent.createChooser(shareIntent, "Share writing via"))
+        context.startActivity(Intent.createChooser(shareIntent, "Share writing via").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
     /**
@@ -209,9 +211,9 @@ object ShareExportHelper {
                 putExtra(Intent.EXTRA_SUBJECT, title)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
-            context.startActivity(Intent.createChooser(shareIntent, "Share Book Page Image"))
+            context.startActivity(Intent.createChooser(shareIntent, "Share Book Page Image").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (e: Exception) {
-            Toast.makeText(context, "Error generating page image: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, AppStrings.toastImageError(LocaleManager.currentLanguage.value), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -328,9 +330,9 @@ object ShareExportHelper {
                 putExtra(Intent.EXTRA_SUBJECT, title)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
-            context.startActivity(Intent.createChooser(shareIntent, "Share PDF Export"))
+            context.startActivity(Intent.createChooser(shareIntent, "Share PDF Export").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (e: Exception) {
-            Toast.makeText(context, "Error exporting PDF: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, AppStrings.toastPdfError(LocaleManager.currentLanguage.value), Toast.LENGTH_SHORT).show()
         }
     }
 }

@@ -124,6 +124,16 @@ set_font() {
   $ADB shell settings put system font_scale "$1"
   echo "FONT-SCALE $1" >> $OUT/tour.log
 }
+# The app follows the phone's language now, so the phone is what the tour
+# switches. Root is already taken before this runs.
+set_locale() {
+  $ADB shell "setprop persist.sys.locale $1" >/dev/null 2>&1
+  $ADB shell "setprop ctl.restart zygote" >/dev/null 2>&1
+  echo "LOCALE $1" >> $OUT/tour.log
+  sleep 25
+  $ADB wait-for-device
+  sleep 5
+}
 launch() {
   $ADB shell am force-stop $PKG; sleep 2
   $ADB shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER \
@@ -148,59 +158,83 @@ dismiss_tutorial() {
 
 set_font 1.0
 
-# First run, as a new user meets it: the language screen comes before the guide.
+# The first run, as a new user meets it now: the app speaks the phone's
+# language from the first frame, so there is no chooser to cross. The emulator
+# is en-US, so this is the English app.
 launch
 sleep 6
-shot first_run_language
-tapTextWait "العربية" 6 4
-shot tutorial_ar
-dump; cp /tmp/ui.xml $OUT/ui-tutorial_ar.xml 2>/dev/null
+shot first_run_en
+dump; cp /tmp/ui.xml $OUT/ui-first_run_en.xml 2>/dev/null
+dismiss_tutorial
+sleep 3
+shot home_en
+dump; cp /tmp/ui.xml $OUT/ui-home_en.xml 2>/dev/null
 
-# Then the same first run choosing English, so the switch is proven to switch.
+# Then the same install with the phone in Arabic: this is the app he is building
+# it for, and the card in the language it was written in.
+set_locale ar-EG
 $ADB shell pm clear $PKG >/dev/null 2>&1
 $ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
 launch
 sleep 6
-tapTextWait "English" 8 4
-sleep 3
-shot tutorial_en
-dump; cp /tmp/ui.xml $OUT/ui-tutorial_en.xml 2>/dev/null
+shot first_run_ar
 dismiss_tutorial
 sleep 3
-shot home_normal
-dump; cp /tmp/ui.xml $OUT/ui-home_normal.xml 2>/dev/null
+shot home_ar
+dump; cp /tmp/ui.xml $OUT/ui-home_ar.xml 2>/dev/null
 
 # The wisdom card. It is the one thing on the home screen that has to be seen to
 # be believed, so the tour scrolls until its label is on screen and shoots the
 # card, the house behind it, and the share sheet its own button opens.
 for i in 1 2 3 4; do
   dump
-  grep -q 'Today.s line' /tmp/ui.xml && break
+  grep -q 'حكمة النهاردة\|Today.s line' /tmp/ui.xml && break
   $ADB shell input swipe 540 1600 540 900 300
   sleep 2
 done
 shot wisdom_card
 dump; cp /tmp/ui.xml $OUT/ui-wisdom_card.xml 2>/dev/null
-if grep -q 'Today.s line' /tmp/ui.xml; then
-  echo "WISDOM-CARD on screen" >> $OUT/tour.log
+if grep -q 'حكمة النهاردة' /tmp/ui.xml; then
+  echo "WISDOM-CARD on screen in Arabic" >> $OUT/tour.log
+elif grep -q 'Today.s line' /tmp/ui.xml; then
+  echo "WISDOM-CARD on screen in English" >> $OUT/tour.log
 else
   echo "WISDOM-CARD not found after scrolling" >> $OUT/tour.log
 fi
-if tapText "The house" 3; then
+if tapText "بيت الحكم" 3 || tapText "The house" 3; then
   shot wisdom_house
   dump; cp /tmp/ui.xml $OUT/ui-wisdom_house.xml 2>/dev/null
+  echo "WISDOM-HOUSE opened" >> $OUT/tour.log
   $ADB shell input keyevent 4; sleep 2
 else
   echo "MISS wisdom house" >> $OUT/tour.log
 fi
-if tapText "Share" 4; then
-  sleep 3
+if tapText "مشاركة" 4 || tapText "Share" 4; then
+  sleep 4
+  # The shot alone cannot tell a chooser from a crash: the launcher looks like a
+  # picture too. So ask the window manager which window has focus, and keep the
+  # logcat either way.
+  $ADB shell dumpsys window > "$OUT/window-share.txt" 2>/dev/null
+  $ADB logcat -d -v brief > "$OUT/logcat-share.txt" 2>/dev/null
+  if grep -qi 'ResolverActivity' "$OUT/window-share.txt"; then
+    echo "WISDOM-SHARE chooser is on screen" >> $OUT/tour.log
+  else
+    echo "WISDOM-SHARE no chooser; focus was: $(grep -m1 mCurrentFocus "$OUT/window-share.txt")" >> $OUT/tour.log
+  fi
   shot wisdom_share_sheet
-  echo "WISDOM-SHARE sheet opened" >> $OUT/tour.log
   $ADB shell input keyevent 4; sleep 2
 else
   echo "MISS wisdom share" >> $OUT/tour.log
 fi
+
+# Back to English for the rest of the tour, whose matchers are English.
+set_locale en-US
+$ADB shell pm clear $PKG >/dev/null 2>&1
+$ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+launch
+sleep 6
+dismiss_tutorial
+sleep 3
 
 tapText "all ("
 shot filter_sheet_normal

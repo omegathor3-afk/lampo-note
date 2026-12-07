@@ -93,13 +93,27 @@ object WisdomShare {
     fun uriFor(context: Context, file: File): Uri =
         FileProvider.getUriForFile(context, "${context.packageName}.provider", file)
 
+    /**
+     * The chooser. The context handed in from Compose is a configuration
+     * wrapper, not the Activity, and a plain startActivity on it throws
+     * "Calling startActivity() from outside of an Activity context requires the
+     * FLAG_ACTIVITY_NEW_TASK flag", which takes the app down. The flag is
+     * harmless when the caller is an Activity, so it is always set.
+     */
     fun openChooser(context: Context, uri: Uri, arabic: Boolean) {
-        val intent = Intent(Intent.ACTION_SEND).apply {
+        val send = Intent(Intent.ACTION_SEND).apply {
             type = "image/png"
             putExtra(Intent.EXTRA_STREAM, uri)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         val title = if (arabic) "مشاركة السطر" else "Share the line"
-        context.startActivity(Intent.createChooser(intent, title))
+        val chooser = Intent.createChooser(send, title).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        try {
+            context.startActivity(chooser)
+        } catch (e: Exception) {
+            android.util.Log.e("WisdomShare", "the share sheet did not open", e)
+        }
     }
 }

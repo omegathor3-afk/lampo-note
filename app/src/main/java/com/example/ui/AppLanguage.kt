@@ -66,6 +66,16 @@ object LocaleManager {
                 _currentLanguage.value = found
                 applyLocale(context, found)
             }
+        } else {
+            // Nothing chosen yet: follow the phone. An Arabic phone opens an Arabic
+            // app with no screen in between, and the switch in settings is still
+            // there for anyone who wants another language. Not stored, so a later
+            // change of the phone's language still follows.
+            val device = AppLanguage.values()
+                .firstOrNull { it.code == Locale.getDefault().language }
+                ?: AppLanguage.ENGLISH
+            _currentLanguage.value = device
+            applyLocale(context, device)
         }
     }
 
@@ -700,6 +710,24 @@ object AppStrings {
     fun add(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().add()
     fun saveList(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().saveList()
     fun untitledFor(lang: AppLanguage = LocaleManager.currentLanguage.value, name: String) = lang.strings().untitledFor(name)
+    fun toastNoteUpdated(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().toastNoteUpdated()
+    fun toastVoiceCacheCleared(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().toastVoiceCacheCleared()
+    fun toastVoiceCacheFailed(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().toastVoiceCacheFailed()
+    fun toastPronunciationSaved(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().toastPronunciationSaved()
+    fun toastListCreated(lang: AppLanguage = LocaleManager.currentLanguage.value, name: String) = lang.strings().toastListCreated(name)
+    fun toastVaultPinSaved(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().toastVaultPinSaved()
+    fun toastPassageSaved(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().toastPassageSaved()
+    fun toastChapterFinished(lang: AppLanguage = LocaleManager.currentLanguage.value, current: Int, next: Int) = lang.strings().toastChapterFinished(current, next)
+    fun toastStickersCleared(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().toastStickersCleared()
+    fun toastNoteUnlocked(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().toastNoteUnlocked()
+    fun toastAiPassExpired(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().toastAiPassExpired()
+    fun toastImageError(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().toastImageError()
+    fun toastPdfError(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().toastPdfError()
+    fun toastLoadingAd(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().toastLoadingAd()
+    fun chapterHeading(lang: AppLanguage = LocaleManager.currentLanguage.value, number: Int, title: String) = lang.strings().chapterHeading(number, title)
+    fun stickerOutlineLabel(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().stickerOutlineLabel()
+    fun toastMarkdownCopied(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().toastMarkdownCopied()
+    fun toastNoteSecured(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().toastNoteSecured()
 }
 
 @Composable

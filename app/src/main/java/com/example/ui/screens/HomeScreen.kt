@@ -250,17 +250,11 @@ fun HomeScreen(
     // user already skipped.
     var showTutorial by rememberSaveable { mutableStateOf(false) }
 
-    // The language comes before the guide: a tutorial in a language the reader
-    // did not choose is worse than no tutorial. The flag is kept in the same
-    // prefs file the locale itself lives in.
-    val localePrefs = remember {
-        context.getSharedPreferences("space_ocean_locale_prefs", Context.MODE_PRIVATE)
-    }
-    var showFirstRunLanguage by rememberSaveable {
-        mutableStateOf(!localePrefs.getBoolean("first_run_language_chosen", false))
-    }
+    // The app speaks the phone's language from the first frame, so there is no
+    // chooser to sit in front of the guide. The switch in settings is the way to
+    // change it.
     LaunchedEffect(Unit) {
-        if (!showFirstRunLanguage && !TutorialState.isSeen(context)) showTutorial = true
+        if (!TutorialState.isSeen(context)) showTutorial = true
     }
     var showChangePinDialog by remember { mutableStateOf(false) }
     var showTranslatorSheet by remember { mutableStateOf(false) }
@@ -1066,7 +1060,7 @@ fun HomeScreen(
                     )
                     selectedListId = newListId
                     showCreateListDialog = false
-                    Toast.makeText(context, "List '$name' created", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, AppStrings.toastListCreated(currentLang, name), Toast.LENGTH_SHORT).show()
                 }
             }
         )
@@ -1772,24 +1766,6 @@ fun HomeScreen(
     }
 
     // First-launch / reopenable app guide
-    if (showFirstRunLanguage) {
-        androidx.compose.ui.window.Dialog(
-            onDismissRequest = { /* the first choice is not skippable */ },
-            properties = androidx.compose.ui.window.DialogProperties(
-                dismissOnBackPress = false,
-                dismissOnClickOutside = false,
-                usePlatformDefaultWidth = false
-            )
-        ) {
-            com.example.ui.dialogs.FirstRunLanguageSheet { chosen ->
-                LocaleManager.setLanguage(chosen, context)
-                localePrefs.edit().putBoolean("first_run_language_chosen", true).apply()
-                showFirstRunLanguage = false
-                if (!TutorialState.isSeen(context)) showTutorial = true
-            }
-        }
-    }
-
     if (showTutorial) {
         TutorialSheet(
             onFinished = {
@@ -1809,7 +1785,7 @@ fun HomeScreen(
             onDismiss = { showChangePinDialog = false },
             onSuccess = {
                 showChangePinDialog = false
-                Toast.makeText(context, "New vault PIN saved", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, AppStrings.toastVaultPinSaved(currentLang), Toast.LENGTH_SHORT).show()
             }
         )
     }

@@ -122,6 +122,8 @@ fun ReaderScreen(
     val currentTheme = LocalAppTheme.current
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
+    // Read once here: the save toast below fires from a click handler.
+    val lang = LocalAppLanguage.current
 
     val noteState by repository.observeNoteById(noteId).collectAsState(initial = null)
     val highlights by repository.getHighlightsForNote(noteId).collectAsState(initial = emptyList())
@@ -417,7 +419,7 @@ fun ReaderScreen(
                                             border = BorderStroke(1.dp, if (isSel) pageTheme.accentColor else pageTheme.textColor.copy(alpha = 0.2f))
                                         ) {
                                             Text(
-                                                text = "Ch. ${ch.number}: ${ch.title}",
+                                                text = AppStrings.chapterHeading(lang, ch.number, ch.title),
                                                 color = pageTheme.textColor,
                                                 fontSize = 11.5.sp,
                                                 fontWeight = if (isSel) FontWeight.Bold else FontWeight.Medium,
@@ -818,7 +820,7 @@ fun ReaderScreen(
                             )
                             selectedParagraphForAnnotation = null
                             annotationInput = ""
-                            Toast.makeText(context, "Passage saved", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, AppStrings.toastPassageSaved(lang), Toast.LENGTH_SHORT).show()
                         }
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = currentTheme.primaryColor)
