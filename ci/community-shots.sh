@@ -114,47 +114,47 @@ shot 50_community_feed
 need "Search posts" "feed text" || true
 
 # --- 2. post detail ----------------------------------------------------------
-POST=$(coords "community_post_")
-PX=${POST%% *}; PY=${POST##* }
-if [ -z "$PX" ]; then
-  # fall back to the first title text on the feed
-  POST=$(coords "by Lampo writer"); PX=${POST%% *}; PY=${POST##* }
-fi
-if [ -z "$PX" ]; then
-  fail "post card on the feed"
+tap_at() { say "TAP at $1 $2"; $ADB shell input tap "$1" "$2"; sleep 4; }
+opened=0
+for attempt in 1 2 3; do
+  if ! on_screen "Search posts"; then open_community || { say "community unreachable on attempt $attempt"; continue; }; fi
+  case $attempt in
+    1) tap_at 360 700 ;;
+    2) tap_at 300 800 ;;
+    3) tap_at 560 700 ;;
+  esac
+  dump && cp /tmp/ui.xml $OUT/ui-post-attempt-$attempt.xml 2>/dev/null
+  if on_screen "community_comment_input"; then opened=1; say "OK post detail sheet (attempt $attempt)"; break; fi
+  say "post detail not open after attempt $attempt"
+done
+if [ "$opened" = 0 ]; then
+  fail "post detail sheet"
+  shot 51_post_detail_failed
 else
-  say "TAP post card -> $PX $PY"
-  $ADB shell input tap "$PX" "$PY"; sleep 4
-  if need "community_comment_input" "post detail sheet"; then
-    shot 51_post_detail
-    # --- 3. comment ---
-    if tap "community_comment_input" "comment field"; then
-      $ADB shell input text "This%smade%sme%ssmell%sthe%ssea."; sleep 2
-      shot 52_comment_typed
-      if tap "community_comment_send" "comment send"; then
-        sleep 4
-        shot 53_comment_sent
-        need "smell the sea" "comment shows on the post" || true
-      else
-        fail "comment send button"
-      fi
+  shot 51_post_detail
+  if tap "community_comment_input" "comment field"; then
+    $ADB shell input text "This%smade%sme%ssmell%sthe%ssea."; sleep 2
+    shot 52_comment_typed
+    if tap "community_comment_send" "comment send"; then
+      sleep 5
+      shot 53_comment_sent
+      need "smell the sea" "comment visible on the post" || true
     else
-      fail "comment field"
-    fi
-    # --- 4. report ---
-    if tap "community_report_open" "report"; then
-      sleep 2
-      shot 54_report_dialog
-      need "Report" "report dialog" || true
-      $ADB shell input keyevent 4; sleep 2
-      $ADB shell input keyevent 4; sleep 3
-    else
-      fail "report button"
-      $ADB shell input keyevent 4; sleep 2
+      fail "comment send button"
     fi
   else
-    shot 51_post_detail_failed
+    fail "comment field"
   fi
+  if tap "community_report_open" "report"; then
+    sleep 2
+    shot 54_report_dialog
+    need "Report" "report dialog" || true
+    dump && cp /tmp/ui.xml $OUT/ui-report-dialog.xml 2>/dev/null
+    $ADB shell input keyevent 4; sleep 2
+  else
+    fail "report button"
+  fi
+  $ADB shell input keyevent 4; sleep 2
 fi
 
 # --- 5. Arabic ---------------------------------------------------------------
