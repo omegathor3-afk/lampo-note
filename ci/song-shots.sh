@@ -117,8 +117,11 @@ try:
 except Exception:
     print(''); raise SystemExit
 best = None
+prefix = needle[:-1] if needle.endswith('*') else None
 for node in root.iter('node'):
-    if (node.get('resource-id') or '').endswith(needle) or needle in (node.get('content-desc') or ''):
+    rid = node.get('resource-id') or ''
+    hit = rid.startswith(prefix) if prefix else (rid.endswith(needle) or needle in (node.get('content-desc') or ''))
+    if hit:
         b = [int(x) for x in re.findall(r'\d+', node.get('bounds', '[0,0][0,0]'))]
         area = max(0, b[2] - b[0]) * max(0, b[3] - b[1])
         if best is None or area < best[0]:
@@ -207,6 +210,13 @@ if [ -f ci/SIGNED_TEST ]; then
   dump; cp /tmp/ui.xml $OUT/ui-41_signed_home.xml 2>/dev/null
   echo "STEP signed done" >> $OUT/tour.log
   exit 0
+fi
+
+# Assertion-driven community tour, used when ci/COMMUNITY_ONLY is present.
+if [ -f ci/COMMUNITY_ONLY ]; then
+  export ADB OUT PKG
+  bash ci/community-shots.sh
+  exit $?
 fi
 
 echo "STEP first-run" >> $OUT/tour.log
