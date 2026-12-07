@@ -55,7 +55,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -76,19 +75,20 @@ import java.util.Locale
 private val communityKinds = listOf("story", "poem", "note")
 
 /**
+ * A Latin paragraph inside an Arabic screen would have its full stop pushed to
+ * the left edge by bidi mirroring. Wrapping the text in an isolate (FSI/PDI) keeps
+ * English left to right with the period at the end, while the Arabic chrome around
+ * it stays right to left.
+ */
+private fun bidiIsolated(text: String): String =
+    if (text.isBlank()) text else "\u2068$text\u2069"
+
+/**
  * Community tab: what other Lampo writers published from their notebooks.
  * Simple by design: one search field, one row of filters, one row of sort.
  */
 @OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
 
-/**
- * A Latin paragraph inside an Arabic screen would have its full stop pushed to
- * the left edge by bidi mirroring. Wrapping the text in an isolate (FSI/PDI) and
- * letting the paragraph pick its own direction keeps English left to right with
- * the period at the end, while the Arabic chrome around it stays right to left.
- */
-private fun bidiIsolated(text: String): String =
-    if (text.isBlank()) text else "\u2068$text\u2069"
 
 @Composable
 fun CommunityScreen(
@@ -444,7 +444,6 @@ private fun CommunityPostCard(
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
                     text = bidiIsolated(post.title),
-                    textDirection = TextDirection.ContentOrLtr,
                     color = theme.textPrimaryColor,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -456,7 +455,6 @@ private fun CommunityPostCard(
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = bidiIsolated(post.body),
-                textDirection = TextDirection.ContentOrLtr,
                 color = theme.textMutedColor,
                 fontSize = 13.sp,
                 lineHeight = 19.sp,
