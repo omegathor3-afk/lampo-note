@@ -1072,7 +1072,8 @@ fun HomeScreen(
         )
     }
 
-    // Create List Dialog    if (showCreateListDialog) {
+    // Create List Dialog
+    if (showCreateListDialog) {
         CreateListDialog(
             onDismiss = { showCreateListDialog = false },
             onSave = { name, iconName, colorHex ->

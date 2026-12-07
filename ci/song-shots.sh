@@ -296,3 +296,23 @@ shot 24_home_arabic_cards
 dump; cp /tmp/ui.xml $OUT/ui-24_home_arabic_cards.xml 2>/dev/null
 
 echo "STEP done" >> $OUT/tour.log
+
+echo "STEP release" >> $OUT/tour.log
+cd "$GITHUB_WORKSPACE" || exit 0
+./gradlew assemblePlayRelease --stacktrace > $OUT/release-build.log 2>&1
+ls -l app/build/outputs/apk/play/release/ >> $OUT/release-build.log 2>&1
+UNSIGNED=$(ls app/build/outputs/apk/play/release/*.apk 2>/dev/null | head -1)
+if [ -n "$UNSIGNED" ]; then
+  cp "$UNSIGNED" $OUT/release-unsigned.apk
+  BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
+  "$ANDROID_HOME/build-tools/$BT/apksigner" sign \
+    --ks debug.keystore --ks-pass pass:android --key-pass pass:android \
+    --ks-key-alias androiddebugkey --out /tmp/release-test.apk "$UNSIGNED" >> $OUT/release-build.log 2>&1
+  $ADB uninstall $PKG >> $OUT/release-build.log 2>&1
+  $ADB install /tmp/release-test.apk >> $OUT/release-build.log 2>&1
+  $ADB shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n $PKG/com.example.MainActivity >> $OUT/release-build.log 2>&1
+  sleep 14
+  shot 30_release_launches
+  dump; cp /tmp/ui.xml $OUT/ui-30_release_launches.xml 2>/dev/null
+fi
+echo "STEP done" >> $OUT/tour.log
