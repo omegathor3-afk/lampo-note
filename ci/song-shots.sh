@@ -298,9 +298,12 @@ shot 12_after_publish
 sleep 2
 
 echo "STEP community" >> $OUT/tour.log
-$ADB shell input keyevent 4; sleep 2
 $ADB shell input keyevent 4; sleep 3
-tapIdWait "tab_community" 3 || tapText "Community" 4 || tapText "المجتمع" 4
+tapIdWait "tab_community" 2 || tapText "Community" 3 || {
+  $ADB shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n $PKG/com.example.MainActivity >/dev/null 2>&1
+  sleep 10
+  tapIdWait "tab_community" 3 || tapText "Community" 4 || tapText "المجتمع" 4
+}
 shot 13_community_feed
 dump; cp /tmp/ui.xml $OUT/ui-13_community_feed.xml 2>/dev/null
 sleep 2
