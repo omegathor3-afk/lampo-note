@@ -50,16 +50,40 @@ else
 fi
 $ADB root >/dev/null 2>&1; sleep 3
 $ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+# Nothing in the tour touches the screen for minutes at a time, and a display
+# that sleeps gives a black png and a dead uiautomator.
+$ADB shell svc power stayon true >/dev/null 2>&1
+$ADB shell settings put system screen_off_timeout 1800000 >/dev/null 2>&1
+$ADB shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1
+$ADB shell wm dismiss-keyguard >/dev/null 2>&1
 
-shot() { $ADB exec-out screencap -p > $OUT/$1.png; echo "SHOT $1" >> $OUT/tour.log; }
+shot() {
+  $ADB shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1
+  $ADB shell wm dismiss-keyguard >/dev/null 2>&1
+  $ADB exec-out screencap -p > $OUT/$1.png
+  # A blank frame is what a sleeping display looks like, and it passes every
+  # later check silently, so wake once and take it again before believing it.
+  if [ "$(stat -c%s $OUT/$1.png 2>/dev/null || echo 0)" -lt 20000 ]; then
+    echo "SHOT-RETRY $1 blank frame" >> $OUT/tour.log
+    $ADB shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1
+    sleep 4
+    $ADB exec-out screencap -p > $OUT/$1.png
+  fi
+  echo "SHOT $1 $(stat -c%s $OUT/$1.png 2>/dev/null || echo 0)" >> $OUT/tour.log
+}
 dump() {
   rm -f /tmp/ui.xml
+  # The device-side file has to go too: when uiautomator fails, the pull would
+  # quietly hand back the previous screen's dump and every later matcher would
+  # read a screen that is no longer there.
+  $ADB shell rm -f /sdcard/ui.xml >/dev/null 2>&1
   for i in 1 2 3; do
     timeout 25 $ADB shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
     $ADB pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1
     [ -s /tmp/ui.xml ] && break
     sleep 2
   done
+  [ -s /tmp/ui.xml ] || echo "DUMP-FAIL" >> $OUT/tour.log
 }
 tapText() {
   dump
@@ -141,19 +165,25 @@ launch() {
   sleep 14
 }
 dismiss_tutorial() {
-  # The first-run guide is a card with Skip and Next buttons, not a dialog.
+  # The first-run guide is a card with Skip and Next buttons, not a dialog, and
+  # it speaks whatever language the phone does. Miss it and it sits over the
+  # card the whole tour is here to photograph.
   for i in 1 2 3 4 5 6; do
     dump
-    if grep -q 'text="Skip"' /tmp/ui.xml; then
-      tapText "Skip" 2
+    if grep -q 'text="Skip"' /tmp/ui.xml || grep -q 'text="تخطي"' /tmp/ui.xml; then
+      tapText "Skip" 2 || tapText "تخطي" 2
       continue
     fi
-    if grep -q 'text="Next"' /tmp/ui.xml; then
-      tapText "Next" 2
+    if grep -q 'text="Next"' /tmp/ui.xml || grep -q 'text="التالي"' /tmp/ui.xml; then
+      tapText "Next" 2 || tapText "التالي" 2
       continue
     fi
     break
   done
+  dump
+  if grep -q 'text="تخطي"' /tmp/ui.xml || grep -q 'text="Skip"' /tmp/ui.xml; then
+    echo "TUTORIAL-STILL-UP" >> $OUT/tour.log
+  fi
 }
 
 set_font 1.0
@@ -175,8 +205,11 @@ dump; cp /tmp/ui.xml $OUT/ui-home_en.xml 2>/dev/null
 set_locale ar-EG
 $ADB shell pm clear $PKG >/dev/null 2>&1
 $ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+$ADB shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1
+$ADB shell wm dismiss-keyguard >/dev/null 2>&1
+echo "LOCALE-NOW $($ADB shell getprop persist.sys.locale | tr -d '\r')" >> $OUT/tour.log
 launch
-sleep 6
+sleep 10
 shot first_run_ar
 dismiss_tutorial
 sleep 3
@@ -186,6 +219,8 @@ dump; cp /tmp/ui.xml $OUT/ui-home_ar.xml 2>/dev/null
 # The wisdom card. It is the one thing on the home screen that has to be seen to
 # be believed, so the tour scrolls until its label is on screen and shoots the
 # card, the house behind it, and the share sheet its own button opens.
+dismiss_tutorial
+sleep 2
 for i in 1 2 3 4; do
   dump
   grep -q 'حكمة النهاردة\|Today.s line' /tmp/ui.xml && break
@@ -226,6 +261,11 @@ if tapText "مشاركة" 4 || tapText "Share" 4; then
 else
   echo "MISS wisdom share" >> $OUT/tour.log
 fi
+WISDOM_SHOTS=0
+for s in wisdom_card wisdom_house wisdom_share_sheet; do
+  [ -s $OUT/$s.png ] && WISDOM_SHOTS=$((WISDOM_SHOTS+1))
+done
+echo "WISDOM-SHOTS $WISDOM_SHOTS of 3" >> $OUT/tour.log
 
 # Back to English for the rest of the tour, whose matchers are English.
 set_locale en-US
