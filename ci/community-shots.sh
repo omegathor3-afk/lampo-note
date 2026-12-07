@@ -117,6 +117,8 @@ shot 50_community_feed
 need "Search posts" "feed text" || true
 
 # --- 2. post detail ----------------------------------------------------------
+# The detail sheet is a ModalBottomSheet: Compose testTags are not exposed there,
+# so this part is driven by the words on screen.
 tap_at() { say "TAP at $1 $2"; $ADB shell input tap "$1" "$2"; sleep 4; }
 opened=0
 for attempt in 1 2 3; do
@@ -128,8 +130,7 @@ for attempt in 1 2 3; do
   esac
   if [ -z "${xy// /}" ]; then say "no target for attempt $attempt"; continue; fi
   tap_at ${xy%% *} ${xy##* }
-  dump && cp /tmp/ui.xml $OUT/ui-post-attempt-$attempt.xml 2>/dev/null
-  if on_screen "community_comment_input"; then opened=1; say "OK post detail sheet (attempt $attempt)"; break; fi
+  if on_screen "Write a comment"; then opened=1; say "OK post detail sheet (attempt $attempt)"; break; fi
   say "post detail not open after attempt $attempt"
 done
 if [ "$opened" = 0 ]; then
@@ -137,29 +138,28 @@ if [ "$opened" = 0 ]; then
   shot 51_post_detail_failed
 else
   shot 51_post_detail
-  if tap "community_comment_input" "comment field"; then
+  if tap "Write a comment" "comment field"; then
     $ADB shell input text "This%smade%sme%ssmell%sthe%ssea."; sleep 2
     shot 52_comment_typed
-    if tap "community_comment_send" "comment send"; then
+    if tap "Send" "send"; then
       sleep 5
       shot 53_comment_sent
       need "smell the sea" "comment visible on the post" || true
     else
-      fail "comment send button"
+      fail "send button"
     fi
   else
     fail "comment field"
   fi
-  if tap "community_report_open" "report"; then
-    sleep 2
+  if tap "Report" "report"; then
+    sleep 3
     shot 54_report_dialog
-    need "Report" "report dialog" || true
     dump && cp /tmp/ui.xml $OUT/ui-report-dialog.xml 2>/dev/null
+    if on_screen "Report"; then say "OK report dialog"; else fail "report dialog"; fi
     $ADB shell input keyevent 4; sleep 2
   else
     fail "report button"
   fi
-  $ADB shell input keyevent 4; sleep 2
 fi
 
 # --- 5. Arabic ---------------------------------------------------------------
