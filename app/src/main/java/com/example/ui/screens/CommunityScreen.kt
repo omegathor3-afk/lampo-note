@@ -55,6 +55,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -79,6 +80,16 @@ private val communityKinds = listOf("story", "poem", "note")
  * Simple by design: one search field, one row of filters, one row of sort.
  */
 @OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
+
+/**
+ * A Latin paragraph inside an Arabic screen would have its full stop pushed to
+ * the left edge by bidi mirroring. Wrapping the text in an isolate (FSI/PDI) and
+ * letting the paragraph pick its own direction keeps English left to right with
+ * the period at the end, while the Arabic chrome around it stays right to left.
+ */
+private fun bidiIsolated(text: String): String =
+    if (text.isBlank()) text else "\u2068$text\u2069"
+
 @Composable
 fun CommunityScreen(
     api: CommunityApi,
@@ -432,7 +443,8 @@ private fun CommunityPostCard(
             if (post.title.isNotBlank()) {
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
-                    text = post.title,
+                    text = bidiIsolated(post.title),
+                    textDirection = TextDirection.ContentOrLtr,
                     color = theme.textPrimaryColor,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -443,7 +455,8 @@ private fun CommunityPostCard(
 
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = post.body,
+                text = bidiIsolated(post.body),
+                textDirection = TextDirection.ContentOrLtr,
                 color = theme.textMutedColor,
                 fontSize = 13.sp,
                 lineHeight = 19.sp,
@@ -574,7 +587,7 @@ private fun CommunityPostSheet(
         containerColor = theme.surfaceColor,
         title = {
             Text(
-                text = if (post.title.isBlank()) CommunityText.notes(lang) else post.title,
+                text = if (post.title.isBlank()) CommunityText.notes(lang) else bidiIsolated(post.title),
                 color = theme.textPrimaryColor,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold
@@ -593,7 +606,7 @@ private fun CommunityPostSheet(
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = post.body,
+                    text = bidiIsolated(post.body),
                     color = theme.textPrimaryColor,
                     fontSize = 13.5.sp,
                     lineHeight = 20.sp
