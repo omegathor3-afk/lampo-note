@@ -62,28 +62,7 @@ ADB_SERIAL=$($ADB devices | awk '/emulator-/{print $1; exit}')
 if [ -n "$ADB_SERIAL" ]; then ADB="$ADB -s $ADB_SERIAL"; fi
 echo "ADB pinned to ${ADB_SERIAL:-none}" >> $OUT/tour.log
 
-# Signed-build check: install the APK published on the release and shoot its first screen.
-if [ -f ci/SIGNED_TEST ]; then
-  echo "STEP signed-install" >> $OUT/tour.log
-  URL="https://github.com/omegathor3-afk/lampo-note/releases/download/latest-apk/lampo-note.apk"
-  timeout 300 curl -sSL -o /tmp/signed.apk "$URL" >> $OUT/tour.log 2>&1
-  ls -l /tmp/signed.apk >> $OUT/tour.log 2>&1
-  sha256sum /tmp/signed.apk >> $OUT/tour.log 2>&1
-  $ADB install -r /tmp/signed.apk >> $OUT/tour.log 2>&1
-  $ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
-  $ADB shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n $PKG/com.example.MainActivity >> $OUT/tour.log 2>&1
-  sleep 14
-  shot 40_signed_first_run
-  dump; cp /tmp/ui.xml $OUT/ui-40_signed_first_run.xml 2>/dev/null
-  tapText "English" 4 || true
-  sleep 6
-  tapText "Skip" 4 || true
-  sleep 5
-  shot 41_signed_home
-  dump; cp /tmp/ui.xml $OUT/ui-41_signed_home.xml 2>/dev/null
-  echo "STEP signed done" >> $OUT/tour.log
-  exit 0
-fi
+
 
 echo "STEP install" >> $OUT/tour.log
 $ADB install -r app/build/outputs/apk/play/debug/*.apk >> $OUT/tour.log 2>&1
@@ -200,6 +179,30 @@ dismiss_tutorial() {
     break
   done
 }
+
+# Signed-build check: install the APK published on the release and shoot its first screen.
+if [ -f ci/SIGNED_TEST ]; then
+  echo "STEP signed-install" >> $OUT/tour.log
+  URL="https://github.com/omegathor3-afk/lampo-note/releases/download/latest-apk/lampo-note.apk"
+  timeout 300 curl -sSL -o /tmp/signed.apk "$URL" >> $OUT/tour.log 2>&1
+  ls -l /tmp/signed.apk >> $OUT/tour.log 2>&1
+  sha256sum /tmp/signed.apk >> $OUT/tour.log 2>&1
+  $ADB uninstall $PKG >> $OUT/tour.log 2>&1; sleep 3
+  $ADB install -r /tmp/signed.apk >> $OUT/tour.log 2>&1
+  $ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+  $ADB shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n $PKG/com.example.MainActivity >> $OUT/tour.log 2>&1
+  sleep 14
+  shot 40_signed_first_run
+  dump; cp /tmp/ui.xml $OUT/ui-40_signed_first_run.xml 2>/dev/null
+  tapText "English" 4 || true
+  sleep 6
+  tapText "Skip" 4 || true
+  sleep 5
+  shot 41_signed_home
+  dump; cp /tmp/ui.xml $OUT/ui-41_signed_home.xml 2>/dev/null
+  echo "STEP signed done" >> $OUT/tour.log
+  exit 0
+fi
 
 echo "STEP first-run" >> $OUT/tour.log
 launch
