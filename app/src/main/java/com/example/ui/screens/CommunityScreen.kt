@@ -78,7 +78,7 @@ private val communityKinds = listOf("story", "poem", "note")
  * Community tab: what other Lampo writers published from their notebooks.
  * Simple by design: one search field, one row of filters, one row of sort.
  */
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
 @Composable
 fun CommunityScreen(
     api: CommunityApi,
