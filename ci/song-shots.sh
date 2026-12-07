@@ -26,6 +26,24 @@ publish() {
 }
 trap publish EXIT
 
+# Two modes on one workflow: with ci/RELEASE_ONLY present this run only builds the
+# unsigned release APK; without it the run only walks the tour. Keeps each job
+# well under the runner's time cap.
+if [ -f ci/RELEASE_ONLY ]; then
+  echo "release-only run" > $OUT/tour.log
+  cd "$GITHUB_WORKSPACE" || exit 0
+  ./gradlew assemblePlayRelease --stacktrace > $OUT/release-build.log 2>&1
+  ls -l app/build/outputs/apk/play/release/ >> $OUT/release-build.log 2>&1
+  UNSIGNED=$(ls app/build/outputs/apk/play/release/*.apk 2>/dev/null | head -1)
+  if [ -n "$UNSIGNED" ]; then
+    cp "$UNSIGNED" $OUT/release-unsigned.apk
+    sha256sum $OUT/release-unsigned.apk >> $OUT/release-build.log 2>&1
+    stat -c '%s bytes' $OUT/release-unsigned.apk >> $OUT/release-build.log 2>&1
+  fi
+  echo "STEP release-only done" >> $OUT/tour.log
+  exit 0
+fi
+
 sudo apt-get install -y libpulse0 libnss3 libxkbfile1 libgl1 >/dev/null 2>&1
 echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
 sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
@@ -297,6 +315,7 @@ dump; cp /tmp/ui.xml $OUT/ui-24_home_arabic_cards.xml 2>/dev/null
 
 echo "STEP done" >> $OUT/tour.log
 
+if [ -f ci/RELEASE_IN_TOUR ]; then
 echo "STEP release" >> $OUT/tour.log
 cd "$GITHUB_WORKSPACE" || exit 0
 ./gradlew assemblePlayRelease --stacktrace > $OUT/release-build.log 2>&1
@@ -316,3 +335,5 @@ if [ -n "$UNSIGNED" ]; then
   dump; cp /tmp/ui.xml $OUT/ui-30_release_launches.xml 2>/dev/null
 fi
 echo "STEP done" >> $OUT/tour.log
+fi
+echo "STEP all done" >> $OUT/tour.log
