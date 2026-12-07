@@ -137,14 +137,11 @@ class NoteRepository(private val noteDao: NoteDao) {
             "[]"
         }
         val initialMetadata = com.example.data.model.WritingMetadata().toJson().toString()
-        val defaultTitle = when {
-            title.isNotBlank() -> title
-            type == com.example.data.model.WritingType.STORY && hasChapters -> "Untitled Book"
-            else -> "Untitled ${type.displayName}"
-        }
-
+        // The notebook starts a new page with an empty title. The screen shows
+        // "Untitled Story" as a placeholder, so the words never end up glued to
+        // whatever the person types next.
         val note = NoteEntity(
-            title = defaultTitle,
+            title = title,
             content = "",
             listId = initialListId,
             pageThemeId = type.defaultPageThemeId,

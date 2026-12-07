@@ -148,6 +148,7 @@ import com.example.book.PageCustomAppearance
 import com.example.data.model.BookChapter
 import com.example.data.model.NoteEntity
 import com.example.data.model.WritingMetadata
+import com.example.data.model.localizedUntitledTitle
 import com.example.data.model.WritingType
 import com.example.data.model.WritingTypeGuides
 import com.example.data.repository.NoteRepository
@@ -977,9 +978,18 @@ fun NoteEditorScreen(
                         // 1. Title at the top of the page
                         BasicTextField(
                             value = noteTitle,
-                            onValueChange = {
-                                noteTitle = it
-                                saveNote(titleToSave = it)
+                            onValueChange = { typed ->
+                                // A page created before this build may still carry the
+                                // auto label as real text; drop it the moment they type
+                                // so the label never runs into their own words.
+                                val auto = writingType.localizedUntitledTitle(currentLang)
+                                val cleaned = if (noteTitle == auto && typed.startsWith(auto)) {
+                                    typed.removePrefix(auto)
+                                } else {
+                                    typed
+                                }
+                                noteTitle = cleaned
+                                saveNote(titleToSave = cleaned)
                             },
                             textStyle = TextStyle(
                                 color = currentBookTheme.titleColor,
