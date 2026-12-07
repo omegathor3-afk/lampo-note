@@ -48,6 +48,7 @@ import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Help
 import androidx.compose.material.icons.filled.Settings
@@ -176,6 +177,8 @@ import com.example.ui.theme.VibeCategory
 import com.example.ui.theme.titleFor
 import com.example.ui.theme.subtitleFor
 import com.example.ui.theme.descriptionFor
+import com.example.community.CommunityApi
+import com.example.ui.i18n.CommunityText
 import com.example.ui.components.FocusRibbonBar
 import com.example.ui.components.ChromeAction
 import com.example.ui.components.FilterBarButton
@@ -271,6 +274,9 @@ fun HomeScreen(
     var noteToUnlock by remember { mutableStateOf<NoteEntity?>(null) }
     var noteToMove by remember { mutableStateOf<NoteEntity?>(null) }
     var noteToEditTags by remember { mutableStateOf<NoteEntity?>(null) }
+    // Note waiting to be published to the community.
+    var noteToShare by remember { mutableStateOf<NoteEntity?>(null) }
+    val communityApi = remember { CommunityApi(context) }
 
     // Filter notes with multi-criteria: Folder/List, Tag, and Text/Tag Search
     var sortMode by remember { mutableStateOf(0) }
@@ -356,8 +362,7 @@ fun HomeScreen(
                             searchOpen = !searchOpen
                             if (!searchOpen) searchQuery = ""
                         },
-                        onOpenMore = { showMoreSheet = true },
-                        onCreate = { showWritingTypeSelector = true }
+                        onOpenMore = { showMoreSheet = true }
                     )
 
                     if (searchOpen) {
@@ -404,6 +409,7 @@ fun HomeScreen(
                         selectedTab = selectedTab,
                         notesLabel = AppStrings.notesTab(currentLang),
                         musicLabel = AppStrings.musicPlaylistsTab(currentLang),
+                        communityLabel = CommunityText.tab(currentLang),
                         onSelect = { selectedTab = it }
                     )
 
@@ -540,11 +546,36 @@ fun HomeScreen(
                 }
             },
             floatingActionButton = {
-                // The create button lives in the header now: a floating button
-                // sat on top of the note text underneath it.
+                // Writing is what this screen is for, so the create button floats
+                // above the list on the end side where it covers nothing.
+                if (selectedTab == 0) {
+                    FloatingActionButton(
+                        onClick = { showWritingTypeSelector = true },
+                        containerColor = appTheme.primaryColor,
+                        contentColor = Color.White,
+                        shape = RoundedCornerShape(18.dp),
+                        modifier = Modifier.testTag("btn_new_note_fab")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Add,
+                            contentDescription = AppStrings.startWriting(),
+                            modifier = Modifier.size(26.dp)
+                        )
+                    }
+                }
             }
         ) { innerPadding ->
-            if (selectedTab == 1) {
+            if (selectedTab == 2) {
+                CommunityScreen(
+                    api = communityApi,
+                    onToast = { message ->
+                        scope.launch { snackbarHostState.showSnackbar(message) }
+                    },
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(innerPadding)
+                )
+            } else if (selectedTab == 1) {
                 // Dedicated Music Playlists View
                 MusicPlaylistsView(
                     audioEngine = audioEngine,
@@ -791,6 +822,16 @@ fun HomeScreen(
                                             )
                                             if (!note.isLocked) {
                                                 DropdownMenuItem(
+                                                    text = { Text(CommunityText.shareTitle(currentLang), color = appTheme.textPrimaryColor) },
+                                                    leadingIcon = {
+                                                        Icon(Icons.Default.Public, contentDescription = null, tint = appTheme.primaryColor)
+                                                    },
+                                                    onClick = {
+                                                        showCardMenu = false
+                                                        noteToShare = note
+                                                    }
+                                                )
+                                                DropdownMenuItem(
                                                     text = { Text(LocalAppLanguage.current.strings().menuShare(), color = appTheme.textPrimaryColor) },
                                                     leadingIcon = {
                                                         Icon(Icons.Default.Share, contentDescription = null, tint = appTheme.primaryColor)
@@ -897,19 +938,17 @@ fun HomeScreen(
                                     }
                                 }
 
-                                Spacer(modifier = Modifier.height(14.dp))
+                                Spacer(modifier = Modifier.height(12.dp))
 
-                                // Footer: List badge, mood, date (wraps cleanly on 360dp phones)
-                                Row(
+                                // Type, list and mood get a line of their own, and the
+                                // date gets the line under them. Chips can wrap without
+                                // ever sitting on the text above or on each other.
+                                FlowRow(
                                     modifier = Modifier.fillMaxWidth(),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.SpaceBetween
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
-                                    FlowRow(
-                                        modifier = Modifier.weight(1f),
-                                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                                    ) {
+                                    run {
                                         val cardWritingType = remember(note.writingType) {
                                             WritingType.fromId(note.writingType)
                                         }
@@ -976,23 +1015,24 @@ fun HomeScreen(
                                             overflow = TextOverflow.Ellipsis
                                         )
                                     }
-
-                                    Spacer(modifier = Modifier.width(8.dp))
-
-                                    val readMins = remember(note.content, note.isLocked) {
-                                        if (note.isLocked) 0 else {
-                                            val w = note.content.trim().let { if (it.isEmpty()) 0 else it.split(Regex("\\s+")).size }
-                                            if (w == 0) 0 else maxOf(1, (w + 199) / 200)
-                                        }
-                                    }
-                                    Text(
-                                        text = if (readMins > 0) LocalAppLanguage.current.strings().readMinutes(readMins) + " \u2022 " + formattedDate else formattedDate,
-                                        color = appTheme.textMutedColor.copy(alpha = 0.8f),
-                                        fontSize = 11.sp,
-                                        maxLines = 1,
-                                        softWrap = false
-                                    )
                                 }
+
+                                Spacer(modifier = Modifier.height(6.dp))
+
+                                val readMins = remember(note.content, note.isLocked) {
+                                    if (note.isLocked) 0 else {
+                                        val w = note.content.trim().let { if (it.isEmpty()) 0 else it.split(Regex("\\s+")).size }
+                                        if (w == 0) 0 else maxOf(1, (w + 199) / 200)
+                                    }
+                                }
+                                Text(
+                                    text = if (readMins > 0) LocalAppLanguage.current.strings().readMinutes(readMins) + " \u2022 " + formattedDate else formattedDate,
+                                    color = appTheme.textMutedColor.copy(alpha = 0.8f),
+                                    fontSize = 11.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.fillMaxWidth()
+                                )
                             }
                         }
                     }
@@ -1020,8 +1060,19 @@ fun HomeScreen(
         )
     }
 
-    // Create List Dialog
-    if (showCreateListDialog) {
+    noteToShare?.let { shared ->
+        CommunityShareDialog(
+            api = communityApi,
+            noteTitle = shared.title,
+            noteBody = shared.content,
+            onToast = { message ->
+                scope.launch { snackbarHostState.showSnackbar(message) }
+            },
+            onDismiss = { noteToShare = null }
+        )
+    }
+
+    // Create List Dialog    if (showCreateListDialog) {
         CreateListDialog(
             onDismiss = { showCreateListDialog = false },
             onSave = { name, iconName, colorHex ->

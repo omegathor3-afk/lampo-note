@@ -13,6 +13,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
  */
 internal object LegacySeedCleanup {
     private const val MARKER = "legacy_seed_cleanup_v1"
+    private const val MARKER_EXACT = "legacy_seed_cleanup_v2"
     private const val SEED_STICKER =
         """[{"id":"seed-teddy-1","stickerId":"cute_teddy","category":"Cute","xPercent":0.5,"yPercent":0.62,"scale":1.2,"rotation":0.0,"zIndex":0,"hasWhiteOutline":true,"outlineThickness":2.5,"hasShadow":true,"opacity":1.0}]"""
 
@@ -25,6 +26,7 @@ internal object LegacySeedCleanup {
         "Video Demo" to "The robot waves, then dances 3 times"
     )
     fun run(db: SupportSQLiteDatabase) {
+        removeExactSeeds(db)
         if (hasRun(db)) return
         db.beginTransaction()
         try {
@@ -70,6 +72,47 @@ internal object LegacySeedCleanup {
 
     private fun hasRun(db: SupportSQLiteDatabase): Boolean =
         db.query("SELECT 1 FROM app_settings WHERE `key` = ?", arrayOf(MARKER)).use { it.moveToFirst() }
+
+    /**
+     * The app used to install itself with demo writing in the notebook. A row
+     * that still carries a seed title and its seed text character for character
+     * is app content, not something the person wrote, so it goes even when the
+     * notebook has other notes in it. Anything edited, retitled or annotated no
+     * longer matches and is left alone.
+     */
+    private fun removeExactSeeds(db: SupportSQLiteDatabase) {
+        if (hasRun(db, MARKER_EXACT)) return
+        db.beginTransaction()
+        try {
+            val removed = mutableListOf<String>()
+            for ((title, content) in originals) {
+                val ids = mutableListOf<Long>()
+                db.query(
+                    "SELECT id FROM notes WHERE title = ? AND content = ?",
+                    arrayOf(title, content)
+                ).use { c ->
+                    while (c.moveToNext()) ids += c.getLong(0)
+                }
+                for (id in ids) {
+                    db.execSQL("DELETE FROM highlights WHERE noteId = ?", arrayOf(id))
+                    db.execSQL("DELETE FROM notes WHERE id = ?", arrayOf(id))
+                    removed += title
+                }
+            }
+            val report = "removed=" + removed.size + ":" + removed
+            db.execSQL(
+                "INSERT OR REPLACE INTO app_settings (`key`, value, updatedAt) VALUES (?, ?, ?)",
+                arrayOf(MARKER_EXACT, report, System.currentTimeMillis())
+            )
+            Log.i("LegacySeedCleanup", report)
+            db.setTransactionSuccessful()
+        } finally {
+            db.endTransaction()
+        }
+    }
+
+    private fun hasRun(db: SupportSQLiteDatabase, key: String): Boolean =
+        db.query("SELECT 1 FROM app_settings WHERE `key` = ?", arrayOf(key)).use { it.moveToFirst() }
 
     private fun hasHighlight(db: SupportSQLiteDatabase, noteId: Long): Boolean =
         db.query("SELECT 1 FROM highlights WHERE noteId = ? LIMIT 1", arrayOf(noteId)).use { it.moveToFirst() }

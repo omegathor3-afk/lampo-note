@@ -128,6 +128,7 @@ fun HomeTabs(
     selectedTab: Int,
     notesLabel: String,
     musicLabel: String,
+    communityLabel: String,
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -153,6 +154,13 @@ fun HomeTabs(
             testTag = "tab_music_playlists",
             modifier = Modifier.weight(1f),
             onClick = { onSelect(1) }
+        )
+        TabPill(
+            label = communityLabel,
+            selected = selectedTab == 2,
+            testTag = "tab_community",
+            modifier = Modifier.weight(1f),
+            onClick = { onSelect(2) }
         )
     }
 }
