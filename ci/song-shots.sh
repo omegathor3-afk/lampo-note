@@ -127,6 +127,15 @@ PY
   $ADB shell input tap $coords
   sleep ${2:-3}
 }
+tapIdWait() {
+  local needle="$1" tries="${2:-5}"
+  for i in $(seq 1 $tries); do
+    if tapId "$needle" "${3:-3}"; then return 0; fi
+    sleep 3
+  done
+  echo "MISS-ID-AFTER-$tries $needle" >> $OUT/tour.log
+  return 1
+}
 tapTextWait() {
   local needle="$1" tries="${2:-6}"
   for i in $(seq 1 $tries); do
@@ -182,7 +191,7 @@ shot 03_home_empty
 dump; cp /tmp/ui.xml $OUT/ui-03_home_empty.xml 2>/dev/null
 
 echo "STEP fab" >> $OUT/tour.log
-tapId "btn_new_note_fab" 4
+tapIdWait "btn_new_note_fab" 4
 shot 04_write_types
 dump; cp /tmp/ui.xml $OUT/ui-04_write_types.xml 2>/dev/null
 
@@ -218,10 +227,10 @@ dump; grep -q 'input_note_content' /tmp/ui.xml && echo "EDITOR-OPEN" >> $OUT/tou
 shot 05_editor_new
 
 echo "STEP write" >> $OUT/tour.log
-tapId "input_note_title" 3
+tapIdWait "input_note_title" 3
 $ADB shell input text "The%slighthouse%sat%sthe%send%sof%sthe%spier"
 sleep 2
-tapId "input_note_content" 3
+tapIdWait "input_note_content" 3
 $ADB shell input text "The%slamp%skept%sburning%safter%sthe%stide%swent%sout.%sI%scounted%sthe%sboats%suntil%sthe%ssky%sturned%sgrey,%sand%sthen%sI%swrote%severy%sname%sI%scould%sremember."
 sleep 3
 $ADB shell input keyevent 4; sleep 2
@@ -231,10 +240,10 @@ shot 07_home_one_card
 dump; cp /tmp/ui.xml $OUT/ui-07_home_one_card.xml 2>/dev/null
 
 echo "STEP tags" >> $OUT/tour.log
-tapId "Options" 3
+tapIdWait "Options" 3
 shot 08_card_menu
 dump; cp /tmp/ui.xml $OUT/ui-08_card_menu.xml 2>/dev/null
-tapText "Edit tags" 4
+tapText "Edit tags" 4 || tapText "Tags" 4 || tapText "علامات" 4
 sleep 2
 shot 09_tag_dialog
 dump; cp /tmp/ui.xml $OUT/ui-09_tag_dialog.xml 2>/dev/null
@@ -249,16 +258,18 @@ shot 10_home_card_with_tags
 dump; cp /tmp/ui.xml $OUT/ui-10_home_card_with_tags.xml 2>/dev/null
 
 echo "STEP share" >> $OUT/tour.log
-tapId "Options" 3
+tapIdWait "Options" 3
 tapText "Share to community" 4
 shot 11_share_sheet
 dump; cp /tmp/ui.xml $OUT/ui-11_share_sheet.xml 2>/dev/null
-tapId "community_share_publish" 8
+tapIdWait "community_share_publish" 8
 shot 12_after_publish
 sleep 2
 
 echo "STEP community" >> $OUT/tour.log
-tapId "tab_community" 5
+$ADB shell input keyevent 4; sleep 2
+$ADB shell input keyevent 4; sleep 3
+tapIdWait "tab_community" 5
 shot 13_community_feed
 dump; cp /tmp/ui.xml $OUT/ui-13_community_feed.xml 2>/dev/null
 sleep 2
@@ -269,16 +280,16 @@ echo "STEP post-detail" >> $OUT/tour.log
 tapText "The lighthouse" 5
 shot 15_post_sheet
 dump; cp /tmp/ui.xml $OUT/ui-15_post_sheet.xml 2>/dev/null
-tapId "community_comment_input" 3
+tapIdWait "community_comment_input" 3
 $ADB shell input text "This%smade%sme%ssmell%sthe%ssea."
 sleep 2
 shot 16_comment_typed
-tapId "community_comment_send" 6
+tapIdWait "community_comment_send" 6
 shot 17_comment_sent
 dump; cp /tmp/ui.xml $OUT/ui-17_comment_sent.xml 2>/dev/null
 
 echo "STEP report" >> $OUT/tour.log
-tapId "community_report_open" 4
+tapIdWait "community_report_open" 4
 shot 18_report_dialog
 dump; cp /tmp/ui.xml $OUT/ui-18_report_dialog.xml 2>/dev/null
 $ADB shell input keyevent 4; sleep 2
@@ -296,7 +307,7 @@ if [ -n "$xy" ]; then
 fi
 
 echo "STEP arabic" >> $OUT/tour.log
-tapId "btn_more" 4
+tapIdWait "btn_more" 4
 shot 20_more_sheet
 tapText "Language" 4
 shot 21_language_picker
@@ -305,11 +316,11 @@ tapTextWait "العربية" 5 5
 sleep 4
 shot 22_home_arabic
 dump; cp /tmp/ui.xml $OUT/ui-22_home_arabic.xml 2>/dev/null
-tapId "tab_community" 5
+tapIdWait "tab_community" 5
 sleep 3
 shot 23_community_arabic
 dump; cp /tmp/ui.xml $OUT/ui-23_community_arabic.xml 2>/dev/null
-tapId "tab_notes_and_lists" 4
+tapIdWait "tab_notes_and_lists" 4
 shot 24_home_arabic_cards
 dump; cp /tmp/ui.xml $OUT/ui-24_home_arabic_cards.xml 2>/dev/null
 

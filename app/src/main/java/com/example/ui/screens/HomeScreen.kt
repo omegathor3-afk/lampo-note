@@ -546,9 +546,14 @@ fun HomeScreen(
                 }
             },
             // Omega asked for the button on the right of the screen. In an
-            // Arabic (right-to-left) layout Start is the right edge, so the
-            // floating button keeps the side he pointed at.
-            floatingActionButtonPosition = androidx.compose.material3.FabPosition.Start,
+            // He pointed at the bottom-right corner, so the button sits on the
+            // right edge in every language: leading edge in Arabic, trailing in
+            // English and the rest.
+            floatingActionButtonPosition = if (androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl) {
+                androidx.compose.material3.FabPosition.Start
+            } else {
+                androidx.compose.material3.FabPosition.End
+            },
             floatingActionButton = {
                 // Writing is what this screen is for, so the create button floats
                 // above the list where it covers nothing.
