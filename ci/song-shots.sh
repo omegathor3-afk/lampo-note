@@ -116,12 +116,17 @@ try:
     root = ET.parse('/tmp/ui.xml').getroot()
 except Exception:
     print(''); raise SystemExit
+best = None
 for node in root.iter('node'):
     if (node.get('resource-id') or '').endswith(needle) or needle in (node.get('content-desc') or ''):
         b = [int(x) for x in re.findall(r'\d+', node.get('bounds', '[0,0][0,0]'))]
-        print((b[0] + b[2]) // 2, (b[1] + b[3]) // 2)
-        raise SystemExit
-print('')
+        area = max(0, b[2] - b[0]) * max(0, b[3] - b[1])
+        if best is None or area < best[0]:
+            best = (area, (b[0] + b[2]) // 2, (b[1] + b[3]) // 2)
+if best:
+    print(best[1], best[2])
+else:
+    print('')
 PY
 )
   if [ -z "$coords" ]; then echo "MISS $1" >> $OUT/tour.log; return 1; fi
@@ -288,14 +293,14 @@ tapIdWait "Options" 3
 tapText "Share to community" 4
 shot 11_share_sheet
 dump; cp /tmp/ui.xml $OUT/ui-11_share_sheet.xml 2>/dev/null
-tapIdWait "community_share_publish" 8
+tapIdWait "community_share_publish" 4 || tapText "Publish" 4 || tapText "Share" 4
 shot 12_after_publish
 sleep 2
 
 echo "STEP community" >> $OUT/tour.log
 $ADB shell input keyevent 4; sleep 2
 $ADB shell input keyevent 4; sleep 3
-tapIdWait "tab_community" 5
+tapIdWait "tab_community" 3 || tapText "Community" 4 || tapText "المجتمع" 4
 shot 13_community_feed
 dump; cp /tmp/ui.xml $OUT/ui-13_community_feed.xml 2>/dev/null
 sleep 2
@@ -306,7 +311,7 @@ echo "STEP post-detail" >> $OUT/tour.log
 tapText "The lighthouse" 5
 shot 15_post_sheet
 dump; cp /tmp/ui.xml $OUT/ui-15_post_sheet.xml 2>/dev/null
-tapIdWait "community_comment_input" 3
+tapIdWait "community_comment_input" 3 || tapText "comment" 3
 $ADB shell input text "This%smade%sme%ssmell%sthe%ssea."
 sleep 2
 shot 16_comment_typed
@@ -342,7 +347,7 @@ tapTextWait "العربية" 5 5
 sleep 4
 shot 22_home_arabic
 dump; cp /tmp/ui.xml $OUT/ui-22_home_arabic.xml 2>/dev/null
-tapIdWait "tab_community" 5
+tapIdWait "tab_community" 3 || tapText "Community" 4 || tapText "المجتمع" 4
 sleep 3
 shot 23_community_arabic
 dump; cp /tmp/ui.xml $OUT/ui-23_community_arabic.xml 2>/dev/null
