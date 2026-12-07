@@ -729,4 +729,10 @@ object AppStringsAr : AppStringsDefinition {
     override fun stickerOutlineLabel() = "إطار"
     override fun toastMarkdownCopied() = "تم نسخ Markdown إلى الحافظة"
     override fun toastNoteSecured() = "تم تأمين الملاحظة في الخزنة الخاصة"
+
+    override fun wisdomTodayLine() = "حكمة النهاردة"
+    override fun wisdomHouseLabel() = "بيت الحكم"
+    override fun wisdomHouseSubtitle() = "السطور اللي شوفتها في آخر ٣٠ يوم."
+    override fun wisdomHouseEmpty() = "لسه مفيش سطور."
+    override fun wisdomShareTitle() = "مشاركة السطر"
 }

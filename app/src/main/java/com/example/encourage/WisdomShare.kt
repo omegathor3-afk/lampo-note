@@ -1,5 +1,8 @@
 package com.example.encourage
 
+import com.example.ui.AppLanguage
+import com.example.ui.AppStrings
+
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap

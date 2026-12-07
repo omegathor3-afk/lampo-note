@@ -729,4 +729,10 @@ object AppStringsJa : AppStringsDefinition {
     override fun stickerOutlineLabel() = "フチ"
     override fun toastMarkdownCopied() = "Markdownをクリップボードにコピーしました"
     override fun toastNoteSecured() = "ノートを秘密の保管庫に保存しました"
+
+    override fun wisdomTodayLine() = "今日の一行"
+    override fun wisdomHouseLabel() = "知恵の家"
+    override fun wisdomHouseSubtitle() = "この30日間に見た一行。"
+    override fun wisdomHouseEmpty() = "まだ一行もありません。"
+    override fun wisdomShareTitle() = "一行を共有"
 }

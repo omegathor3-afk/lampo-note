@@ -729,4 +729,10 @@ object AppStringsDe : AppStringsDefinition {
     override fun stickerOutlineLabel() = "RAND"
     override fun toastMarkdownCopied() = "Markdown in die Zwischenablage kopiert"
     override fun toastNoteSecured() = "Notiz im privaten Tresor gesichert"
+
+    override fun wisdomTodayLine() = "Die Zeile von heute"
+    override fun wisdomHouseLabel() = "Das Haus"
+    override fun wisdomHouseSubtitle() = "Die Zeilen, die du in den letzten 30 Tagen gesehen hast."
+    override fun wisdomHouseEmpty() = "Noch keine Zeilen."
+    override fun wisdomShareTitle() = "Die Zeile teilen"
 }

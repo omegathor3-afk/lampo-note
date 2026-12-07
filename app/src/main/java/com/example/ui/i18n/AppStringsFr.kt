@@ -729,4 +729,10 @@ object AppStringsFr : AppStringsDefinition {
     override fun stickerOutlineLabel() = "BORD"
     override fun toastMarkdownCopied() = "Markdown copié dans le presse-papiers"
     override fun toastNoteSecured() = "Note sécurisée dans le coffre privé"
+
+    override fun wisdomTodayLine() = "La ligne du jour"
+    override fun wisdomHouseLabel() = "La maison"
+    override fun wisdomHouseSubtitle() = "Les lignes que vous avez vues ces 30 derniers jours."
+    override fun wisdomHouseEmpty() = "Pas encore de lignes."
+    override fun wisdomShareTitle() = "Partager la ligne"
 }

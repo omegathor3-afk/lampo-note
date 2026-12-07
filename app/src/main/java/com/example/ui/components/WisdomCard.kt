@@ -34,6 +34,8 @@ import androidx.compose.ui.window.Dialog
 import com.example.R
 import com.example.encourage.WisdomShare
 import com.example.encourage.WisdomStore
+import com.example.ui.AppLanguage
+import com.example.ui.strings
 import com.example.ui.theme.LocalAppTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -54,6 +56,10 @@ fun WisdomCard(
 ) {
     if (!WisdomStore.supports(languageCode)) return
     val arabic = languageCode.lowercase().startsWith("ar")
+    val lang = remember(languageCode) {
+        AppLanguage.values().firstOrNull { languageCode.lowercase().startsWith(it.code) } ?: AppLanguage.ENGLISH
+    }
+    val S = lang.strings()
     val context = LocalContext.current
     val appTheme = LocalAppTheme.current
     val today = remember { WisdomStore.today() }
@@ -73,14 +79,14 @@ fun WisdomCard(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = if (arabic) "حكمة النهاردة" else "Today's line",
+                text = S.wisdomTodayLine(),
                 color = appTheme.accentColor,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold
             )
             Spacer(modifier = Modifier.weight(1f))
             Text(
-                text = if (arabic) "مشاركة" else "Share",
+                text = S.share(),
                 color = appTheme.accentColor,
                 fontSize = 11.sp,
                 modifier = Modifier.clickable {
@@ -104,7 +110,7 @@ fun WisdomCard(
             )
             Spacer(modifier = Modifier.width(14.dp))
             Text(
-                text = if (arabic) "بيت الحكم" else "The house",
+                text = S.wisdomHouseLabel(),
                 color = appTheme.textMutedColor,
                 fontSize = 11.sp,
                 modifier = Modifier.clickable { onOpenHouse() }
@@ -132,6 +138,10 @@ fun WisdomHouseDialog(
     onDismiss: () -> Unit
 ) {
     val arabic = languageCode.lowercase().startsWith("ar")
+    val lang = remember(languageCode) {
+        AppLanguage.values().firstOrNull { languageCode.lowercase().startsWith(it.code) } ?: AppLanguage.ENGLISH
+    }
+    val S = lang.strings()
     val context = LocalContext.current
     val appTheme = LocalAppTheme.current
     val lines = remember(arabic) { WisdomStore.recentLines(context, arabic) }
@@ -146,25 +156,21 @@ fun WisdomHouseDialog(
                 .padding(18.dp)
         ) {
             Text(
-                text = if (arabic) "بيت الحكم" else "The house",
+                text = S.wisdomHouseLabel(),
                 color = appTheme.textPrimaryColor,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = if (arabic) {
-                    "السطور اللي شوفتها في آخر ٣٠ يوم."
-                } else {
-                    "The lines you have seen in the last 30 days."
-                },
+                text = S.wisdomHouseSubtitle(),
                 color = appTheme.textMutedColor,
                 fontSize = 12.sp
             )
             Spacer(modifier = Modifier.height(12.dp))
             if (lines.isEmpty()) {
                 Text(
-                    text = if (arabic) "لسه مفيش سطور." else "No lines yet.",
+                    text = S.wisdomHouseEmpty(),
                     color = appTheme.textMutedColor,
                     fontSize = 13.sp
                 )

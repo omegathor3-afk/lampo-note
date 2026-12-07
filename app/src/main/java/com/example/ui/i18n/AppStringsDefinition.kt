@@ -743,4 +743,13 @@ interface AppStringsDefinition {
     fun stickerOutlineLabel(): String
     fun toastMarkdownCopied(): String
     fun toastNoteSecured(): String
+
+    // The home card and the house behind it. The card only appears in the
+    // languages the bank ships, but its labels live here with every other line
+    // so no English can survive inside another language.
+    fun wisdomTodayLine(): String
+    fun wisdomHouseLabel(): String
+    fun wisdomHouseSubtitle(): String
+    fun wisdomHouseEmpty(): String
+    fun wisdomShareTitle(): String
 }
