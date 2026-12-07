@@ -1,0 +1,38 @@
+ADB pinned to emulator-5554
+STEP install
+Performing Streamed Install
+Success
+RELAUNCH app
+RELAUNCH app
+TAP english -> 324 785
+TAP skip -> 897 915
+TAP community tab -> 870 344
+OK community screen
+SHOT 50_community_feed
+OK feed text
+OK english feed shows an arabic post and an english post
+TAP at 540 1695
+OK post detail sheet (attempt 1)
+SHOT 51_post_detail
+TAP comment field -> 354 1433
+OK typed 'This made me smell the sea.' (attempt 1)
+SHOT 52_comment_typed
+TAP send -> 821 1223
+SHOT 53_comment_sent
+OK comment visible on the post
+TAP report -> 682 1258
+SHOT 54_report_dialog
+OK report dialog
+RELAUNCH app
+TAP more menu -> 981 208
+OK settings sheet
+TAP language row -> 330 1466
+OK language list
+TAP arabic -> 501 921
+OK home in arabic
+SHOT 55_home_arabic
+TAP community tab ar -> 210 344
+OK community in arabic
+SHOT 56_community_arabic
+OK arabic and english posts in one feed
+ASSERT-RESULT failed=0
