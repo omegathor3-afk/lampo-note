@@ -44,7 +44,10 @@ for node in root.iter('node'):
     rid = node.get('resource-id') or ''
     desc = node.get('content-desc') or ''
     txt = node.get('text') or ''
-    hit = (rid == needle) or rid.endswith(needle) or (needle in desc) or (needle in txt)
+    if needle.endswith('*'):
+        hit = rid.startswith(needle[:-1])
+    else:
+        hit = (rid == needle) or rid.endswith(needle) or (needle in desc) or (needle in txt)
     if hit:
         b = [int(x) for x in re.findall(r'\d+', node.get('bounds', '[0,0][0,0]'))]
         area = max(0, b[2]-b[0]) * max(0, b[3]-b[1])
@@ -119,10 +122,12 @@ opened=0
 for attempt in 1 2 3; do
   if ! on_screen "Search posts"; then open_community || { say "community unreachable on attempt $attempt"; continue; }; fi
   case $attempt in
-    1) tap_at 360 700 ;;
-    2) tap_at 300 800 ;;
-    3) tap_at 560 700 ;;
+    1) xy=$(coords "community_post_*") ;;
+    2) xy=$(coords "community_comment_*") ;;
+    3) xy=$(coords "by Lampo writer") ;;
   esac
+  if [ -z "${xy// /}" ]; then say "no target for attempt $attempt"; continue; fi
+  tap_at ${xy%% *} ${xy##* }
   dump && cp /tmp/ui.xml $OUT/ui-post-attempt-$attempt.xml 2>/dev/null
   if on_screen "community_comment_input"; then opened=1; say "OK post detail sheet (attempt $attempt)"; break; fi
   say "post detail not open after attempt $attempt"
