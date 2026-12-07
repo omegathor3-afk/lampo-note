@@ -311,7 +311,7 @@ shot 14_community_feed_loaded
 dump; cp /tmp/ui.xml $OUT/ui-14_community_feed_loaded.xml 2>/dev/null
 
 echo "STEP post-detail" >> $OUT/tour.log
-tapText "The lighthouse" 5
+$ADB shell input tap 360 655; sleep 5
 shot 15_post_sheet
 dump; cp /tmp/ui.xml $OUT/ui-15_post_sheet.xml 2>/dev/null
 tapIdWait "community_comment_input" 3 || tapText "comment" 3
@@ -341,7 +341,7 @@ if [ -n "$xy" ]; then
 fi
 
 echo "STEP arabic" >> $OUT/tour.log
-tapIdWait "btn_more" 4
+tapIdWait "btn_more" 3 || { $ADB shell input tap 654 140; sleep 3; }
 shot 20_more_sheet
 tapText "Language" 4
 shot 21_language_picker
