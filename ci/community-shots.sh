@@ -80,6 +80,30 @@ need() {
   return 1
 }
 
+# type_text <plain text> : types into the focused field one word at a time so the
+# IME cannot drop characters, then reads the screen back to prove the field really
+# holds the whole text. Retries once the field has been cleared.
+type_text() {
+  local plain="$1" i j w n
+  local -a words; IFS=' ' read -r -a words <<< "$plain"
+  n=${#words[@]}
+  for i in 1 2 3; do
+    for (( j=0; j<n; j++ )); do
+      w="${words[$j]}"
+      $ADB shell input text "$w"
+      sleep 0.35
+      if [ "$j" -lt "$((n-1))" ]; then $ADB shell input text "%s"; sleep 0.35; fi
+    done
+    sleep 2
+    if dump && grep -q -- "$plain" /tmp/ui.xml; then say "OK typed '$plain' (attempt $i)"; return 0; fi
+    say "typed text incomplete (attempt $i)"
+    for (( j=0; j<90; j++ )); do $ADB shell input keyevent 67; done
+    sleep 1
+  done
+  fail "typing '$plain'"
+  return 1
+}
+
 relaunch() {
   say "RELAUNCH app"
   $ADB shell am force-stop $PKG >/dev/null 2>&1; sleep 2
@@ -115,6 +139,11 @@ open_community || { say "STOP: community tab unreachable"; exit 1; }
 sleep 3
 shot 50_community_feed
 need "Search posts" "feed text" || true
+if on_screen "زجاج البحر" && on_screen "The lamp kept burning"; then
+  say "OK english feed shows an arabic post and an english post"
+else
+  fail "arabic and english posts in the same english feed"
+fi
 
 # --- 2. post detail ----------------------------------------------------------
 # The detail sheet is a ModalBottomSheet: Compose testTags are not exposed there,
@@ -139,7 +168,7 @@ if [ "$opened" = 0 ]; then
 else
   shot 51_post_detail
   if tap "Write a comment" "comment field"; then
-    $ADB shell input text "This%smade%sme%ssmell%sthe%ssea."; sleep 2
+    type_text "This made me smell the sea."
     shot 52_comment_typed
     if tap "Send" "send"; then
       sleep 5
@@ -176,6 +205,11 @@ if home; then
             sleep 4
             if need "community_search" "community in arabic"; then
               shot 56_community_arabic
+              if on_screen "زجاج البحر" && on_screen "The lamp kept burning"; then
+                say "OK arabic and english posts in one feed"
+              else
+                fail "arabic and english posts visible in the same arabic feed"
+              fi
             else
               shot 56_community_arabic_failed
             fi

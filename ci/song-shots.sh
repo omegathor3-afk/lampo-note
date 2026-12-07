@@ -79,6 +79,30 @@ dump() {
     sleep 2
   done
 }
+
+# type_text <plain text> : types into the focused field one word at a time so the
+# IME cannot drop characters, then reads the screen back to prove the field really
+# holds the whole text. Retries once the field has been cleared.
+type_text() {
+  local plain="$1" i j w n
+  local -a words; IFS=' ' read -r -a words <<< "$plain"
+  n=${#words[@]}
+  for i in 1 2 3; do
+    for (( j=0; j<n; j++ )); do
+      w="${words[$j]}"
+      $ADB shell input text "$w"
+      sleep 0.35
+      if [ "$j" -lt "$((n-1))" ]; then $ADB shell input text "%s"; sleep 0.35; fi
+    done
+    sleep 2
+    if dump && grep -q -- "$plain" /tmp/ui.xml; then say "OK typed '$plain' (attempt $i)"; return 0; fi
+    say "typed text incomplete (attempt $i)"
+    for (( j=0; j<90; j++ )); do $ADB shell input keyevent 67; done
+    sleep 1
+  done
+  fail "typing '$plain'"
+  return 1
+}
 # Tap the first node whose text or content-desc starts with $1.
 tapText() {
   dump
@@ -269,10 +293,10 @@ shot 05_editor_new
 
 echo "STEP write" >> $OUT/tour.log
 tapIdWait "input_note_title" 3
-$ADB shell input text "The%slighthouse%sat%sthe%send%sof%sthe%spier"
+type_text "The lighthouse at the end of the pier"
 sleep 2
 tapIdWait "input_note_content" 3
-$ADB shell input text "The%slamp%skept%sburning%safter%sthe%stide%swent%sout.%sI%scounted%sthe%sboats%suntil%sthe%ssky%sturned%sgrey,%sand%sthen%sI%swrote%severy%sname%sI%scould%sremember."
+type_text "The lamp kept burning after the tide went out. I counted the boats until the sky turned grey, and then I wrote every name I could remember."
 sleep 3
 $ADB shell input keyevent 4; sleep 2
 shot 06_editor_typed
@@ -325,7 +349,7 @@ $ADB shell input tap 360 655; sleep 5
 shot 15_post_sheet
 dump; cp /tmp/ui.xml $OUT/ui-15_post_sheet.xml 2>/dev/null
 tapIdWait "community_comment_input" 3 || tapText "comment" 3
-$ADB shell input text "This%smade%sme%ssmell%sthe%ssea."
+type_text "This made me smell the sea."
 sleep 2
 shot 16_comment_typed
 tapIdWait "community_comment_send" 6
