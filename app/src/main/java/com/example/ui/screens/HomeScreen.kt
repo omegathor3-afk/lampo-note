@@ -68,7 +68,9 @@ import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material.icons.filled.GTranslate
 import androidx.compose.material.icons.filled.WorkspacePremium
 import com.example.engine.WordSuggestionEngine
+import com.example.BuildConfig
 import com.example.monetization.LampoBannerAd
+import com.example.monetization.Update
 import com.example.monetization.MonetizationHubSheet
 import com.example.ui.dialogs.OfflineTranslatorSheet
 import com.example.ui.dialogs.ManageFoldersDialog
@@ -273,6 +275,24 @@ fun HomeScreen(
     // Filter notes with multi-criteria: Folder/List, Tag, and Text/Tag Search
     var sortMode by remember { mutableStateOf(0) }
     val snackbarHostState = remember { androidx.compose.material3.SnackbarHostState() }
+    // One quiet update check per app open, once the app is usable. Any failure says nothing at all.
+    LaunchedEffect(Unit) {
+        if (Update.snoozed(context)) return@LaunchedEffect
+        val found = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { Update.check(BuildConfig.VERSION_CODE) }.getOrNull() } ?: return@LaunchedEffect
+        val ar = currentLang == AppLanguage.ARABIC
+        val answer = snackbarHostState.showSnackbar(
+            message = if (ar) "فيه نسخة جديدة " + found.versionName else "A new version is here " + found.versionName,
+            actionLabel = if (ar) "حدّث" else "Update",
+            withDismissAction = true,
+            duration = androidx.compose.material3.SnackbarDuration.Indefinite
+        )
+        if (answer == androidx.compose.material3.SnackbarResult.ActionPerformed) {
+            val apk = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { Update.download(context, found) }
+            if (apk != null) Update.install(context, apk)
+        } else {
+            Update.snooze(context)
+        }
+    }
     val filteredNotes = notes.filter { note ->
         val matchesList = if (selectedListId == -1L) true else note.listId == selectedListId
         val noteTagsList = TagHelper.parseTags(note.tagsJson)
