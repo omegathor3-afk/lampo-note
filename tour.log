@@ -1,0 +1,554 @@
+ADB pinned to emulator-5554
+TOUR scene-removal
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity }
+CHECK-ID tutorial-open: PRESENT
+SHOT tutorial-1
+CHECK tutorial-title-en: PRESENT
+TAP-ID btn_tutorial_next -> 845 1550
+CHECK tutorial-page2-en: PRESENT
+TAP-ID btn_tutorial_next -> 845 1578
+TAP-ID btn_tutorial_back -> 206 1578
+CHECK tutorial-back2-en: PRESENT
+TAP-ID btn_tutorial_skip -> 897 888
+CHECK-ID-GONE tutorial-closed-en: GONE
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS-ID btn_writer_tools
+TABROW y=1086 for id 'tab_tools_video'
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+TEXTS video-tab-en: Good morning | Today's line | Share | The house | A mistake you made and only learned about later. | The lamp | Start Writing | LAMPO Note | More | Ambient Music Status | unseen-studios-acid-wash-zip-hoodie%3Fcurrency%3DGBP%26country%3DGB%26variant%3D67801333531015%26utm_source%3Dgoogle%26utm_medium%3Dcpc%26utm_campaign%3DGoogle%2520Shopping%26stkn%3D47c068cf441f%26gad_source%3D5%26gad_campaignid%3D24472612241&ctype=5 | UNSEEN-Studios Acid Wash… | £64.99 | OPEN | Test Ad
+MISS-ID card_tools_video_generator
+TEXTS video-sheet-en: Good morning | Today's line | Share | The house | A mistake you made and only learned about later. | The lamp | Start Writing | LAMPO Note | More | Ambient Music Status | unseen-studios-acid-wash-zip-hoodie%3Fcurrency%3DGBP%26country%3DGB%26variant%3D67801333531015%26utm_source%3Dgoogle%26utm_medium%3Dcpc%26utm_campaign%3DGoogle%2520Shopping%26stkn%3D47c068cf441f%26gad_source%3D5%26gad_campaignid%3D24472612241&ctype=5 | UNSEEN-Studios Acid Wash… | £64.99 | OPEN | Test Ad
+SHOT v-en
+CHECK-ID en-typewriter: ABSENT
+CHECK-ID en-scroll: ABSENT
+CHECK-ID en-cosmic: ABSENT
+CHECK-ID en-no-scene: ABSENT
+CHECK en-typewriter-text: ABSENT
+CHECK en-scroll-text: ABSENT
+CHECK en-cosmic-text: ABSENT
+CHECK en-no-scene-text: ABSENT
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity }
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="seen" value="true" />
+</map>
+MISS Companion Demo
+MISS Companion Demo
+MISS Companion Demo
+MISS Companion Demo
+MISS Companion Demo
+MISS Companion Demo
+MISS-ID btn_writer_tools
+TABROW y=1086 for id 'tab_tools_ai'
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+TEXTS ai-tab-en: Good morning | Today's line | Share | The house | A mistake you made and only learned about later. | The lamp | Start Writing | LAMPO Note | More | Ambient Music Status | Japan Travel A Kansai Trip to Remember OPEN | Japan Travel | A Kansai Trip to Remember | OPEN | Test Ad
+MISS-ID card_tools_ai_expand
+MISS-ID chip_mode_ideas
+MISS-ID btn_ai_generate
+SHOT companion-en
+CHECK en-companion-text: ABSENT
+CHECK en-own-word-latin: PRESENT
+CHECK-GONE en-old-fixed-paragraph: GONE
+CHECK-GONE en-old-fixed-paragraph-ar: GONE
+MISS-ID btn_home_tutorial
+MISS-ID btn_home_tutorial
+MISS-ID btn_home_tutorial
+MISS-ID btn_home_tutorial
+CHECK-ID tutorial-reopen: ABSENT
+SHOT tutorial-reopen
+CHECK-ID tutorial-rotate-overlay: ABSENT
+CHECK tutorial-rotate-en: ABSENT
+SHOT tutorial-rotated
+CHECK-ID tutorial-rotate-back: ABSENT
+MISS-ID btn_tutorial_skip
+MISS-ID btn_tutorial_skip
+MISS-ID btn_tutorial_skip
+MISS-ID btn_tutorial_skip
+CHECK-ID-GONE tutorial-closed-reopen: GONE
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity }
+MISS-ID btn_home_tutorial
+MISS-ID btn_home_tutorial
+MISS-ID btn_home_tutorial
+MISS-ID btn_home_tutorial
+CHECK-ID tutorial-reopen-ar: ABSENT
+CHECK tutorial-title-ar: ABSENT
+SHOT tutorial-ar
+MISS-ID btn_tutorial_skip
+MISS-ID btn_tutorial_skip
+MISS-ID btn_tutorial_skip
+MISS-ID btn_tutorial_skip
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS-ID btn_writer_tools
+TABROW y=1086 for id 'tab_tools_video'
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+TEXTS video-tab-ar: Good morning | Today's line | Share | The house | A mistake you made and only learned about later. | The lamp | Start Writing | LAMPO Note | More | Ambient Music Status | Japan Travel A Kansai Trip to Remember OPEN | Japan Travel | A Kansai Trip to Remember | OPEN | Test Ad
+MISS-ID card_tools_video_generator
+TEXTS video-sheet-ar: Good morning | Today's line | Share | The house | A mistake you made and only learned about later. | The lamp | Start Writing | LAMPO Note | More | Ambient Music Status | Japan Travel A Kansai Trip to Remember OPEN | Japan Travel | A Kansai Trip to Remember | OPEN | Test Ad
+SHOT v-ar
+CHECK-ID ar-typewriter: ABSENT
+CHECK-ID ar-scroll: ABSENT
+CHECK-ID ar-cosmic: ABSENT
+CHECK-ID ar-no-scene: ABSENT
+CHECK ar-typewriter-text: ABSENT
+CHECK ar-scroll-text: ABSENT
+CHECK ar-cosmic-text: ABSENT
+CHECK ar-no-scene-text: ABSENT
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity }
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="seen" value="true" />
+</map>
+MISS Companion Demo
+MISS Companion Demo
+MISS Companion Demo
+MISS Companion Demo
+MISS Companion Demo
+MISS Companion Demo
+MISS-ID btn_writer_tools
+TABROW y=1086 for id 'tab_tools_ai'
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+TEXTS ai-tab-ar: Good morning | Today's line | Share | The house | A mistake you made and only learned about later. | The lamp | Start Writing | LAMPO Note | More | Ambient Music Status | GAOHUA Empty Capsule SEE MORE | GAOHUA | Empty Capsule | SEE MORE | Test Ad
+MISS-ID card_tools_ai_expand
+MISS-ID chip_mode_ideas
+MISS-ID btn_ai_generate
+SHOT companion-ar
+CHECK ar-companion-text: ABSENT
+CHECK ar-own-word-latin: PRESENT
+CHECK-GONE ar-old-fixed-paragraph: GONE
+CHECK-GONE ar-old-fixed-paragraph-ar: GONE
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity }
+ICON-PROOF: before =     com.aistudio.spaceocean.rvmpxq/com.example.IconDefault 
+MISS-ID btn_settings
+MISS-ID card_settings_app_icon
+SHOT icon-picker
+MISS-ID icon_choice_moon
+ICON-PROOF: after moon =     com.aistudio.spaceocean.rvmpxq/com.example.IconDefault
+        be1fb82 com.aistudio.spaceocean.rvmpxq/com.example.IconStar filter 265e293
+          Action: "android.intent.action.MAIN"
+--
+        11c72d0 com.aistudio.spaceocean.rvmpxq/com.example.IconWave filter f872c9
+          Action: "android.intent.action.MAIN"
+--
+        d384dce com.aistudio.spaceocean.rvmpxq/com.example.IconMoon filter 40214ef
+          Action: "android.intent.action.MAIN"
+--
+        71debfc com.aistudio.spaceocean.rvmpxq/com.example.IconDefault filter 68c7285
+          Action: "android.intent.action.MAIN"
+ICON-PROOF: FAIL launchers=1
+MISS-ID btn_settings
+MISS-ID card_settings_app_icon
+MISS-ID icon_choice_default
+ICON-PROOF: after default =     com.aistudio.spaceocean.rvmpxq/com.example.IconDefault
+        be1fb82 com.aistudio.spaceocean.rvmpxq/com.example.IconStar filter 265e293
+          Action: "android.intent.action.MAIN"
+--
+        11c72d0 com.aistudio.spaceocean.rvmpxq/com.example.IconWave filter f872c9
+          Action: "android.intent.action.MAIN"
+--
+        d384dce com.aistudio.spaceocean.rvmpxq/com.example.IconMoon filter 40214ef
+          Action: "android.intent.action.MAIN"
+--
+        71debfc com.aistudio.spaceocean.rvmpxq/com.example.IconDefault filter 68c7285
+          Action: "android.intent.action.MAIN"
+ICON-PROOF: PASS restored to one launcher, IconDefault enabled
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity }
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS-ID btn_writer_tools
+TABROW y=1086 for id 'tab_tools_video'
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+TEXTS video-tab-de: Good morning | Today's line | Share | The house | A mistake you made and only learned about later. | The lamp | Start Writing | LAMPO Note | More | Ambient Music Status | unfollowtracker | Instagram Unfollow Tracker | Use your official Instagram export to check follow-back status privately. | Use your official Instagram export to | check follow-back status privately. | OPEN | Test Ad
+MISS-ID card_tools_video_generator
+TEXTS video-sheet-de: Good morning | Today's line | Share | The house | A mistake you made and only learned about later. | The lamp | Start Writing | LAMPO Note | More | Ambient Music Status | £64.99 | £49.99 | £104.99 | unseen-studios-acid-wash-zip-hoodie%3Fcurrency%3DGBP%26country%3DGB%26variant%3D67801333531015%26utm_source%3Dgoogle%26utm_medium%3Dcpc%26utm_campaign%3DGoogle%2520Shopping%26stkn%3D47c068cf441f%26gad_source%3D5%26gad_campaignid%3D24472612241 | Test Ad
+SHOT v-de
+CHECK-ID de-typewriter: ABSENT
+CHECK-ID de-scroll: ABSENT
+CHECK-ID de-cosmic: ABSENT
+CHECK-ID de-no-scene: ABSENT
+CHECK de-typewriter-text: ABSENT
+CHECK de-scroll-text: ABSENT
+CHECK de-cosmic-text: ABSENT
+CHECK de-no-scene-text: ABSENT
+CHECK de-sheet-title: ABSENT
+CHECK de-export-btn: ABSENT
+SHOT sheet-de
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity }
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS-ID btn_writer_tools
+TABROW y=1086 for id 'tab_tools_video'
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+TEXTS video-tab-es: Good morning | Today's line | Share | The house | A mistake you made and only learned about later. | The lamp | Start Writing | LAMPO Note | More | Ambient Music Status | £64.99 | £49.99 | £104.99 | unseen-studios-acid-wash-zip-hoodie%3Fcurrency%3DGBP%26country%3DGB%26variant%3D67801333531015%26utm_source%3Dgoogle%26utm_medium%3Dcpc%26utm_campaign%3DGoogle%2520Shopping%26stkn%3D47c068cf441f%26gad_source%3D5%26gad_campaignid%3D24472612241 | Test Ad
+MISS-ID card_tools_video_generator
+TEXTS video-sheet-es: Good morning | Today's line | Share | The house | A mistake you made and only learned about later. | The lamp | Start Writing | LAMPO Note | More | Ambient Music Status | £64.99 | £49.99 | £104.99 | unseen-studios-acid-wash-zip-hoodie%3Fcurrency%3DGBP%26country%3DGB%26variant%3D67801333531015%26utm_source%3Dgoogle%26utm_medium%3Dcpc%26utm_campaign%3DGoogle%2520Shopping%26stkn%3D47c068cf441f%26gad_source%3D5%26gad_campaignid%3D24472612241 | Test Ad
+SHOT v-es
+CHECK-ID es-typewriter: ABSENT
+CHECK-ID es-scroll: ABSENT
+CHECK-ID es-cosmic: ABSENT
+CHECK-ID es-no-scene: ABSENT
+CHECK es-typewriter-text: ABSENT
+CHECK es-scroll-text: ABSENT
+CHECK es-cosmic-text: ABSENT
+CHECK es-no-scene-text: ABSENT
+CHECK es-sheet-title: ABSENT
+CHECK es-export-btn: ABSENT
+SHOT sheet-es
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity }
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS-ID btn_writer_tools
+TABROW y=1086 for id 'tab_tools_video'
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+TEXTS video-tab-fr: Good morning | Today's line | Share | The house | A mistake you made and only learned about later. | The lamp | Start Writing | LAMPO Note | More | Ambient Music Status | unseen-studios-acid-wash-zip-hoodie%3Fcurrency%3DGBP%26country%3DGB%26variant%3D67801333531015%26utm_source%3Dgoogle%26utm_medium%3Dcpc%26utm_campaign%3DGoogle%2520Shopping%26stkn%3D47c068cf441f%26gad_source%3D5%26gad_campaignid%3D24472612241 | unseen-studios-phantom-wash-baggy-jeans%3Fcurrency%3DGBP%26country%3DGB%26variant%3D67801378324871%26utm_source%3Dgoogle%26utm_medium%3Dcpc%26utm_campaign%3DGoogle%2520Shopping%26stkn%3D47c068cf441f%26gad_source%3D5%26gad_campaignid%3D24472612241 | unseen-studios-velocity-stripe-denim%3Fcurrency%3DGBP%26country%3DGB%26variant%3D67801352536455%26utm_source%3Dgoogle%26utm_medium%3Dcpc%26utm_campaign%3DGoogle%2520Shopping%26stkn%3D47c068cf441f%26gad_source%3D5%26gad_campaignid%3D24472612241 | unseen-studios-script-waffle-longsleeve%3Fcurrency%3DGBP%26country%3DGB%26variant%3D67801237782919%26utm_source%3Dgoogle%26utm_medium%3Dcpc%26utm_campaign%3DGoogle%2520Shopping%26stkn%3D47c068cf441f%26gad_source%3D5%26gad_campaignid%3D24472612241 | unseen-studios-cropped-bomber-jacket%3Fcurrency%3DGBP%26country%3DGB%26variant%3D67801263341959%26utm_source%3Dgoogle%26utm_medium%3Dcpc%26utm_campaign%3DGoogle%2520Shopping%26stkn%3D47c068cf441f%26gad_source%3D5%26gad_campaignid%3D24472612241 | Test Ad
+MISS-ID card_tools_video_generator
+TEXTS video-sheet-fr: Good morning | Today's line | Share | The house | A mistake you made and only learned about later. | The lamp | Start Writing | LAMPO Note | More | Ambient Music Status | Japan Travel A Kansai Trip to Remember OPEN | Japan Travel | A Kansai Trip to Remember | OPEN | Test Ad
+SHOT v-fr
+CHECK-ID fr-typewriter: ABSENT
+CHECK-ID fr-scroll: ABSENT
+CHECK-ID fr-cosmic: ABSENT
+CHECK-ID fr-no-scene: ABSENT
+CHECK fr-typewriter-text: ABSENT
+CHECK fr-scroll-text: ABSENT
+CHECK fr-cosmic-text: ABSENT
+CHECK fr-no-scene-text: ABSENT
+CHECK fr-sheet-title: ABSENT
+CHECK fr-export-btn: ABSENT
+SHOT sheet-fr
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity }
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS-ID btn_writer_tools
+TABROW y=1086 for id 'tab_tools_video'
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+TEXTS video-tab-ja: Good morning | Today's line | Share | The house | A mistake you made and only learned about later. | The lamp | Start Writing | LAMPO Note | More | Ambient Music Status | %3Futm_source%3Dgoogle-ads%26utm_medium%3Dppc%26utm_campaign%3D%26utm_term%3D%26gad_source%3D5%26gad_campaignid%3D22239555832 | Open | Feelwells | Natural, Healthy Meat Pencils | Natural, Healthy Meat | Pencils | Indulge your dog with soft, delicious venison pencils, ideal… | Indulge your dog with soft, | delicious venison pencils, ideal… | Test Ad
+MISS-ID card_tools_video_generator
+TEXTS video-sheet-ja: Good morning | Today's line | Share | The house | A mistake you made and only learned about later. | The lamp | Start Writing | LAMPO Note | More | Ambient Music Status | £64.99 | £49.99 | £104.99 | unseen-studios-acid-wash-zip-hoodie%3Fcurrency%3DGBP%26country%3DGB%26variant%3D67801333531015%26utm_source%3Dgoogle%26utm_medium%3Dcpc%26utm_campaign%3DGoogle%2520Shopping%26stkn%3D47c068cf441f%26gad_source%3D5%26gad_campaignid%3D24472612241 | Test Ad
+SHOT v-ja
+CHECK-ID ja-typewriter: ABSENT
+CHECK-ID ja-scroll: ABSENT
+CHECK-ID ja-cosmic: ABSENT
+CHECK-ID ja-no-scene: ABSENT
+CHECK ja-typewriter-text: ABSENT
+CHECK ja-scroll-text: ABSENT
+CHECK ja-cosmic-text: ABSENT
+CHECK ja-no-scene-text: ABSENT
+CHECK ja-sheet-title: ABSENT
+CHECK ja-export-btn: ABSENT
+SHOT sheet-ja
+STEP done
+UNIT-TEST-jvm exit=0
+BUILD SUCCESSFUL in 43s
+CASE-jvm the closing notice names the prize and the exact way back
+CASE-jvm seven days opens the assistant and not the ads window
+CASE-jvm the first note earns once and stays earned after the notes are deleted
+CASE-jvm a second look at the same milestone does not stretch the window
+CASE-jvm cosmetic milestones never open a timed window
+CASE-jvm the thirty note milestone opens exactly one day of no ads
+CASE-jvm the gate rule follows the ledger and the ad pass
+UNIT-TEST-jvm FAILURES 0
+CASE-jvm the bank is arabic and english only
+CASE-jvm no frame reuses a slot list or repeats a word inside itself
+CASE-jvm no single opener carries the core
+CASE-jvm every line in the bank is distinct, non-empty and short enough
+CASE-jvm permutation covers every index exactly once
+CASE-jvm generated lines never collide with the curated core
+CASE-jvm two seeds give different orders
+CASE-jvm capacity is the number the kit produces
+UNIT-TEST-jvm FAILURES 0
+CASE-jvm no two curated lines say the same thing in both languages
+CASE-jvm no two curated lines are identical after folding spelling
+UNIT-TEST-jvm FAILURES 0
+WISDOM-OPENER-SHARE ar اكتب 115 of 718 at 16.0%
+WISDOM-OPENER-SHARE en the 133 of 718 at 18.5%
+WISDOM-OPENER-PAIR اكتب عن 0 Write about 2
+WISDOM-CAPACITY 2408
+WISDOM-CORE 718
+WISDOM-CLOSEST-PAIR 0.667
+WISDOM-DUPLICATE-PAIRS 0
+UNIT-TEST-robolectric exit=0
+BUILD SUCCESSFUL in 27s
+CASE-robolectric the closing notice names the prize and the exact way back
+CASE-robolectric the two timed prizes never merge into one long window
+CASE-robolectric seven days of writing opens the assistant for a day
+CASE-robolectric cosmetic milestones leave both windows shut
+CASE-robolectric the thirty note milestone opens a day with no ads and nothing more
+CASE-robolectric asking again with the same counts awards nothing
+CASE-robolectric an achievement is earned once even if the notes go away and come back
+UNIT-TEST-robolectric FAILURES 0
+CASE-robolectric the arabic picture and the english picture are not the same
+CASE-robolectric the shared file is a real png of that size
+CASE-robolectric the picture is one screen with the line drawn on it
+UNIT-TEST-robolectric FAILURES 0
+CASE-robolectric the counter survives a restart
+CASE-robolectric the same day returns the same line
+CASE-robolectric growing the bank never repeats a line
+CASE-robolectric sixty days never repeat and the history keeps thirty
+CASE-robolectric a full shown set rotates the seed instead of repeating
+CASE-robolectric the day boundary is the phone's local date
+CASE-robolectric a second language on the same day does not advance the bank
+CASE-robolectric the line of the day is one line, and the language only changes its text
+CASE-robolectric a new day returns a new line
+UNIT-TEST-robolectric FAILURES 0
+CASE-robolectric a closed window leaves the gate shut
+CASE-robolectric the assistant gate is separate from the ads gate
+CASE-robolectric a monetization pass opens the gate with nothing from the ledger
+CASE-robolectric an achievement pass opens the gate with nothing from monetization
+UNIT-TEST-robolectric FAILURES 0
+WISDOM-SHARE differing samples 371
+WISDOM-SHARE uri content://com.aistudio.spaceocean.rvmpxq.provider/shared_images/wisdom_1.png
+WISDOM-SHARE colors 138 on 1080x1350
+UNIT-TEST-monetization exit=0
+BUILD SUCCESSFUL in 21s
+CASE-monetization an annotated seed row keeps the whole notebook
+CASE-monetization test G - permanent premium purchase never unlocks locally without Play Billing
+CASE-monetization starter pack stays free and each paid sticker has independent permanent ownership
+CASE-monetization test AI cost protection - daily usage allowance capped and decremented
+CASE-monetization test H - expired temporary access automatically returns to normal free state
+CASE-monetization only live AdMob identifiers are available
+CASE-monetization a copied demo note keeps the whole notebook
+CASE-monetization an untouched install loses all four seed notes
+CASE-monetization depth rewards opening and writing without loss after gaps
+CASE-monetization sticker position scale and rotation survive serialization
+CASE-monetization test E - AI access two rewarded ads unlock flow with intermediate progress tracking
+CASE-monetization test A - normal free user state has ads enabled and AI inactive
+CASE-monetization test D - remove ads for 24 hours only granted on completion and restored on reopen
+UNIT-TEST-monetization FAILURES 0
+UNIT-TEST-foss exit=0
+BUILD SUCCESSFUL in 39s
+CASE-foss the closing notice names the prize and the exact way back
+CASE-foss seven days opens the assistant and not the ads window
+CASE-foss the first note earns once and stays earned after the notes are deleted
+CASE-foss a second look at the same milestone does not stretch the window
+CASE-foss cosmetic milestones never open a timed window
+CASE-foss the thirty note milestone opens exactly one day of no ads
+CASE-foss the gate rule follows the ledger and the ad pass
+UNIT-TEST-foss FAILURES 0
+CASE-foss the closing notice names the prize and the exact way back
+CASE-foss the two timed prizes never merge into one long window
+CASE-foss seven days of writing opens the assistant for a day
+CASE-foss cosmetic milestones leave both windows shut
+CASE-foss the thirty note milestone opens a day with no ads and nothing more
+CASE-foss asking again with the same counts awards nothing
+CASE-foss an achievement is earned once even if the notes go away and come back
+UNIT-TEST-foss FAILURES 0
+CASE-foss the bank is arabic and english only
+CASE-foss no frame reuses a slot list or repeats a word inside itself
+CASE-foss no single opener carries the core
+CASE-foss every line in the bank is distinct, non-empty and short enough
+CASE-foss permutation covers every index exactly once
+CASE-foss generated lines never collide with the curated core
+CASE-foss two seeds give different orders
+CASE-foss capacity is the number the kit produces
+UNIT-TEST-foss FAILURES 0
+CASE-foss no two curated lines say the same thing in both languages
+CASE-foss no two curated lines are identical after folding spelling
+UNIT-TEST-foss FAILURES 0
+CASE-foss the arabic picture and the english picture are not the same
+CASE-foss the shared file is a real png of that size
+CASE-foss the picture is one screen with the line drawn on it
+UNIT-TEST-foss FAILURES 0
+CASE-foss the counter survives a restart
+CASE-foss the same day returns the same line
+CASE-foss growing the bank never repeats a line
+CASE-foss sixty days never repeat and the history keeps thirty
+CASE-foss a full shown set rotates the seed instead of repeating
+CASE-foss the day boundary is the phone's local date
+CASE-foss a second language on the same day does not advance the bank
+CASE-foss the line of the day is one line, and the language only changes its text
+CASE-foss a new day returns a new line
+UNIT-TEST-foss FAILURES 0
+CASE-foss a closed window leaves the gate shut
+CASE-foss the assistant gate is separate from the ads gate
+CASE-foss a monetization pass opens the gate with nothing from the ledger
+CASE-foss an achievement pass opens the gate with nothing from monetization
+UNIT-TEST-foss FAILURES 0
+WISDOM-OPENER-SHARE ar اكتب 115 of 718 at 16.0%
+WISDOM-OPENER-SHARE en the 133 of 718 at 18.5%
+WISDOM-OPENER-PAIR اكتب عن 0 Write about 2
+WISDOM-CAPACITY 2408
+WISDOM-CORE 718
+WISDOM-CLOSEST-PAIR 0.667
+WISDOM-DUPLICATE-PAIRS 0
+WISDOM-SHARE differing samples 371
+WISDOM-SHARE uri content://com.aistudio.spaceocean.rvmpxq.provider/shared_images/wisdom_1.png
+WISDOM-SHARE colors 138 on 1080x1350
+ADB pinned to emulator-5554
+STEP install
+FONT-SCALE 1.0
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity }
+SHOT first_run_en 588699
+SHOT home_en 616158
+LOCALE ar-EG
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity }
+SHOT home_ar_same_install 269347
+LOCALE en-US
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity }
+LOCALE ar-EG
+LOCALE-NOW ar-EG
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity }
+SHOT first_run_ar 243898
+MISS-TEXT Skip
+TAP-TEXT تخطي -> 182 913
+SHOT home_ar 797406
+SHOT wisdom_card 809079
+WISDOM-CARD on screen in Arabic
+TAP-TEXT بيت الحكم -> 129 492
+SHOT wisdom_house 272152
+WISDOM-HOUSE opened
+TAP-TEXT مشاركة -> 259 486
+WISDOM-SHARE no chooser; focus was:   mCurrentFocus=Window{cbf0da5 u0 com.android.intentresolver/com.android.intentresolver.ChooserActivity}
+SHOT wisdom_share_sheet 254494
+WISDOM-SHOTS 3 of 3
+LOCALE en-US
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity }
+TAP-TEXT Skip -> 897 915
+SHOT home_simple 739462
+LAMP-MOTION frames=10 lamp_box_max=23680 control_box_max=20248
+LAMP-FRAME lamp_frame_7.png changed_px=23680
+/sdcard/lamp.mp4: 1 file pulled, 0 skipped. 9.3 MB/s (508530 bytes in 0.052s)
+-rw-r--r-- 1 runner runner 508530 Dec  8 15:44 /tmp/shots/lamp.mp4
+TAP-TEXT more -> 981 208
+SHOT more_sheet_normal 374792
+TAP-TEXT notes & -> 294 1466
+SHOT home_notebook 360670
+TAP-TEXT all ( -> 550 542
+SHOT filter_sheet_normal 205943
+TAP btn_home_back -> 540 181
+SHOT home_simple_again 622008
+FONT-SCALE 2.0
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity }
+SHOT home_font20 786711
+FONT-SCALE 1.0
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity }
+TAP btn_new_note_header -> 540 1895
+NEW-NOTE attempt 1 -> 540 1195
+TAP-TEXT no chapters -> 163 1742
+NEW-NOTE editor open
+SHOT editor_new 303313
+SHOT editor_typed 304953
+TAP btn_writer_tools -> 326 350
+MISS tab_tools_stickers
+TAP tab_tools_stickers -> 882 1088
+TAP-TEXT Cute -> 258 2058
+TAP pick_sticker_cute_teddy -> 124 2061
+SHOT sticker_added 293284
+SHOT sticker_dragged 306625
+SHOT sticker_transformed 320927
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity }
+TAP-TEXT more -> 981 208
+TAP-TEXT notes & -> 294 1466
+TAP-TEXT untitled -> 276 1815
+SHOT sticker_restarted 303265
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity }
+BUTTERFLY on screen three seconds after launch
+SHOT butterfly_live 650345
+BUTTERFLY gone by six seconds
+BUTTERFLY gone by ten seconds
+SHOT butterfly_gone 757338
+STEP done

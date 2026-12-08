@@ -1,0 +1,127 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Calculating task graph as no cached configuration is available for tasks: testFossDebugUnitTest --tests com.example.encourage.* --tests com.example.monetization.AdFreeGateTest
+> Task :app:preBuild UP-TO-DATE
+> Task :app:generateFossDebugAssets UP-TO-DATE
+> Task :app:preFossDebugBuild UP-TO-DATE
+> Task :app:preFossDebugUnitTestBuild UP-TO-DATE
+> Task :app:generateFossDebugBuildConfig UP-TO-DATE
+> Task :app:generateFossDebugResources UP-TO-DATE
+> Task :app:javaPreCompileFossDebug UP-TO-DATE
+> Task :app:packageFossDebugResources UP-TO-DATE
+> Task :app:mapFossDebugSourceSetPaths UP-TO-DATE
+> Task :app:checkFossDebugAarMetadata UP-TO-DATE
+> Task :app:processFossDebugNavigationResources UP-TO-DATE
+> Task :app:createFossDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:mergeFossDebugResources UP-TO-DATE
+> Task :app:compileFossDebugNavigationResources UP-TO-DATE
+> Task :app:extractDeepLinksFossDebug UP-TO-DATE
+> Task :app:parseFossDebugLocalResources UP-TO-DATE
+> Task :app:generateFossDebugRFile UP-TO-DATE
+> Task :app:javaPreCompileFossDebugUnitTest FROM-CACHE
+> Task :app:kspFossDebugKotlin UP-TO-DATE
+> Task :app:mergeFossDebugAssets UP-TO-DATE
+> Task :app:processFossDebugMainManifest UP-TO-DATE
+> Task :app:processFossDebugManifest UP-TO-DATE
+> Task :app:processFossDebugManifestForPackage UP-TO-DATE
+> Task :app:processFossDebugResources UP-TO-DATE
+> Task :app:compileFossDebugKotlin UP-TO-DATE
+> Task :app:processFossDebugJavaRes UP-TO-DATE
+> Task :app:compileFossDebugJavaWithJavac UP-TO-DATE
+> Task :app:bundleFossDebugClassesToCompileJar
+> Task :app:bundleFossDebugClassesToRuntimeJar
+> Task :app:packageFossDebugUnitTestForUnitTest
+> Task :app:processFossDebugUnitTestManifest
+> Task :app:generateFossDebugUnitTestConfig
+> Task :app:kspFossDebugUnitTestKotlin
+> Task :app:compileFossDebugUnitTestKotlin
+> Task :app:compileFossDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processFossDebugUnitTestJavaRes
+
+> Task :app:testFossDebugUnitTest
+
+RewardsRuleTest > the closing notice names the prize and the exact way back STARTED
+
+RewardsRuleTest > seven days opens the assistant and not the ads window STARTED
+
+RewardsRuleTest > the first note earns once and stays earned after the notes are deleted STARTED
+
+RewardsRuleTest > a second look at the same milestone does not stretch the window STARTED
+
+RewardsRuleTest > cosmetic milestones never open a timed window STARTED
+
+RewardsRuleTest > the thirty note milestone opens exactly one day of no ads STARTED
+
+RewardsRuleTest > the gate rule follows the ledger and the ad pass STARTED
+
+RewardsTest > the closing notice names the prize and the exact way back STARTED
+
+RewardsTest > the two timed prizes never merge into one long window STARTED
+
+RewardsTest > seven days of writing opens the assistant for a day STARTED
+
+RewardsTest > cosmetic milestones leave both windows shut STARTED
+
+RewardsTest > the thirty note milestone opens a day with no ads and nothing more STARTED
+
+RewardsTest > asking again with the same counts awards nothing STARTED
+
+RewardsTest > an achievement is earned once even if the notes go away and come back STARTED
+
+WisdomBankTest > the bank is arabic and english only STARTED
+
+WisdomBankTest > no frame reuses a slot list or repeats a word inside itself STARTED
+
+WisdomBankTest > no single opener carries the core STARTED
+
+WisdomBankTest > every line in the bank is distinct, non-empty and short enough STARTED
+
+WisdomBankTest > permutation covers every index exactly once STARTED
+
+WisdomBankTest > generated lines never collide with the curated core STARTED
+
+WisdomBankTest > two seeds give different orders STARTED
+
+WisdomBankTest > capacity is the number the kit produces STARTED
+
+WisdomDuplicateTest > no two curated lines say the same thing in both languages STARTED
+
+WisdomDuplicateTest > no two curated lines are identical after folding spelling STARTED
+
+WisdomShareTest > the arabic picture and the english picture are not the same STARTED
+
+WisdomShareTest > the shared file is a real png of that size STARTED
+
+WisdomShareTest > the picture is one screen with the line drawn on it STARTED
+
+WisdomStoreTest > the counter survives a restart STARTED
+
+WisdomStoreTest > the same day returns the same line STARTED
+
+WisdomStoreTest > growing the bank never repeats a line STARTED
+
+WisdomStoreTest > sixty days never repeat and the history keeps thirty STARTED
+
+WisdomStoreTest > a full shown set rotates the seed instead of repeating STARTED
+
+WisdomStoreTest > the day boundary is the phone's local date STARTED
+
+WisdomStoreTest > a second language on the same day does not advance the bank STARTED
+
+WisdomStoreTest > the line of the day is one line, and the language only changes its text STARTED
+
+WisdomStoreTest > a new day returns a new line STARTED
+
+AdFreeGateTest > a closed window leaves the gate shut STARTED
+
+AdFreeGateTest > the assistant gate is separate from the ads gate STARTED
+
+AdFreeGateTest > a monetization pass opens the gate with nothing from the ledger STARTED
+
+AdFreeGateTest > an achievement pass opens the gate with nothing from monetization STARTED
+
+> Task :app:finalizeTestRoborazziFossDebug SKIPPED
+
+BUILD SUCCESSFUL in 39s
+32 actionable tasks: 9 executed, 1 from cache, 22 up-to-date
+Configuration cache entry stored.

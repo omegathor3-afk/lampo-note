@@ -1,0 +1,81 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Calculating task graph as no cached configuration is available for tasks: testPlayDebugUnitTest --tests com.example.encourage.WisdomBankTest --tests com.example.encourage.WisdomDuplicateTest --tests com.example.encourage.RewardsRuleTest
+> Task :app:generatePlayDebugAssets UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :app:prePlayDebugBuild UP-TO-DATE
+> Task :app:prePlayDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompilePlayDebug UP-TO-DATE
+> Task :app:generatePlayDebugResources UP-TO-DATE
+> Task :app:generatePlayDebugBuildConfig UP-TO-DATE
+> Task :app:packagePlayDebugResources UP-TO-DATE
+> Task :app:mapPlayDebugSourceSetPaths UP-TO-DATE
+> Task :app:checkPlayDebugAarMetadata UP-TO-DATE
+> Task :app:mergePlayDebugResources UP-TO-DATE
+> Task :app:createPlayDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksPlayDebug UP-TO-DATE
+> Task :app:processPlayDebugNavigationResources UP-TO-DATE
+> Task :app:parsePlayDebugLocalResources UP-TO-DATE
+> Task :app:generatePlayDebugRFile UP-TO-DATE
+> Task :app:compilePlayDebugNavigationResources UP-TO-DATE
+> Task :app:mergePlayDebugAssets UP-TO-DATE
+> Task :app:kspPlayDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompilePlayDebugUnitTest
+> Task :app:processPlayDebugMainManifest UP-TO-DATE
+> Task :app:processPlayDebugManifest UP-TO-DATE
+> Task :app:processPlayDebugManifestForPackage UP-TO-DATE
+> Task :app:processPlayDebugResources UP-TO-DATE
+> Task :app:compilePlayDebugKotlin UP-TO-DATE
+> Task :app:compilePlayDebugJavaWithJavac UP-TO-DATE
+> Task :app:processPlayDebugJavaRes UP-TO-DATE
+> Task :app:bundlePlayDebugClassesToCompileJar
+> Task :app:bundlePlayDebugClassesToRuntimeJar
+> Task :app:packagePlayDebugUnitTestForUnitTest
+> Task :app:processPlayDebugUnitTestManifest
+> Task :app:generatePlayDebugUnitTestConfig
+> Task :app:kspPlayDebugUnitTestKotlin
+> Task :app:compilePlayDebugUnitTestKotlin
+> Task :app:compilePlayDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processPlayDebugUnitTestJavaRes
+
+> Task :app:testPlayDebugUnitTest
+
+RewardsRuleTest > the closing notice names the prize and the exact way back STARTED
+
+RewardsRuleTest > seven days opens the assistant and not the ads window STARTED
+
+RewardsRuleTest > the first note earns once and stays earned after the notes are deleted STARTED
+
+RewardsRuleTest > a second look at the same milestone does not stretch the window STARTED
+
+RewardsRuleTest > cosmetic milestones never open a timed window STARTED
+
+RewardsRuleTest > the thirty note milestone opens exactly one day of no ads STARTED
+
+RewardsRuleTest > the gate rule follows the ledger and the ad pass STARTED
+
+WisdomBankTest > the bank is arabic and english only STARTED
+
+WisdomBankTest > no frame reuses a slot list or repeats a word inside itself STARTED
+
+WisdomBankTest > no single opener carries the core STARTED
+
+WisdomBankTest > every line in the bank is distinct, non-empty and short enough STARTED
+
+WisdomBankTest > permutation covers every index exactly once STARTED
+
+WisdomBankTest > generated lines never collide with the curated core STARTED
+
+WisdomBankTest > two seeds give different orders STARTED
+
+WisdomBankTest > capacity is the number the kit produces STARTED
+
+WisdomDuplicateTest > no two curated lines say the same thing in both languages STARTED
+
+WisdomDuplicateTest > no two curated lines are identical after folding spelling STARTED
+
+> Task :app:finalizeTestRoborazziPlayDebug SKIPPED
+
+BUILD SUCCESSFUL in 43s
+32 actionable tasks: 10 executed, 22 up-to-date
+Configuration cache entry stored.
