@@ -119,8 +119,14 @@ fun LampoSimpleHome(
         val cue = EncourageEngine.butterfly(event)
         if (cue.state == ButterflyState.NONE) return@LaunchedEffect
         butterfly = cue.state
-        delay(cue.holdMs.coerceAtLeast(1_400L))
-        butterfly = ButterflyState.NONE
+        // If the screen recomposes its way out of this effect mid-flight the
+        // cancellation has to put the butterfly away too, or it stays there
+        // forever with nothing left to dismiss it.
+        try {
+            delay(cue.holdMs.coerceAtLeast(1_400L))
+        } finally {
+            butterfly = ButterflyState.NONE
+        }
     }
 
     Column(
@@ -153,7 +159,7 @@ fun LampoSimpleHome(
                 .weight(1f),
             contentAlignment = Alignment.Center
         ) {
-            LampoLivingLamp(size = 168.dp)
+            LampoLivingLamp(size = 210.dp)
             androidx.compose.animation.AnimatedVisibility(
                 visible = butterfly != ButterflyState.NONE,
                 enter = fadeIn(tween(240)) + scaleIn(initialScale = 0.55f, animationSpec = tween(320, easing = FastOutSlowInEasing)),
@@ -206,7 +212,7 @@ fun LampoSimpleHome(
 @Composable
 fun LampoLivingLamp(
     modifier: Modifier = Modifier,
-    size: Dp = 168.dp
+    size: Dp = 210.dp
 ) {
     val context = LocalContext.current
     val view = LocalView.current

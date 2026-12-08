@@ -285,32 +285,60 @@ dump; cp /tmp/ui.xml $OUT/ui-home_simple.xml 2>/dev/null
 lamp_motion() {
   local i
   rm -f /tmp/lamp_*.raw
-  for i in 1 2 3 4; do
+  for i in $(seq 1 10); do
     $ADB exec-out screencap > /tmp/lamp_$i.raw 2>/dev/null
-    sleep 0.9
+    sleep 0.25
   done
-  python3 - >> $OUT/tour.log <<'PYEOF'
-import struct
+  python3 - "$OUT" >> $OUT/tour.log <<'PYEOF'
+import struct, sys, zlib
+out = sys.argv[1]
+
 def load(p):
     d = open(p, 'rb').read()
     w, h, f = struct.unpack('<III', d[:12])
     return w, h, d[12:]
-frames = [load('/tmp/lamp_%d.raw' % i) for i in (1, 2, 3, 4)]
+
+frames = [load('/tmp/lamp_%d.raw' % i) for i in range(1, 11)]
 w, h, _ = frames[0]
-x0, x1 = int(w * 0.30), int(w * 0.70)
-y0, y1 = int(h * 0.34), int(h * 0.62)
-def box(d):
-    out = bytearray()
+stride = len(frames[0][2]) // h
+
+# The lamp box, and a control box of the same size over empty sky. The star
+# field moves too, so a change in the lamp box only means something if it is
+# far larger than the same change over nothing.
+lx0, lx1 = int(w * 0.33), int(w * 0.67)
+ly0, ly1 = int(h * 0.40), int(h * 0.60)
+cx0, cx1 = int(w * 0.02), int(w * 0.02) + (lx1 - lx0)
+cy0, cy1 = int(h * 0.25), int(h * 0.25) + (ly1 - ly0)
+
+def box(d, x0, x1, y0, y1):
+    o = bytearray()
     for y in range(y0, y1, 2):
-        row = y * w * 4
-        out += d[row + x0 * 4:row + x1 * 4]
-    return out
-base = box(frames[0][2])
-diffs = []
-for f in frames[1:]:
-    cur = box(f[2])
-    diffs.append(sum(1 for a, b in zip(base, cur) if abs(a - b) > 6))
-print('LAMP-MOTION frames=4 box=%dx%d changed_bytes=%s' % (x1 - x0, y1 - y0, diffs))
+        row = y * stride
+        o += d[row + x0 * 4: row + x1 * 4]
+    return o
+
+def diff(a, b):
+    return sum(1 for x, z in zip(a, b) if abs(x - z) > 8)
+
+lamp_d = [diff(box(frames[0][2], lx0, lx1, ly0, ly1), box(f[2], lx0, lx1, ly0, ly1)) for f in frames[1:]]
+ctl_d = [diff(box(frames[0][2], cx0, cx1, cy0, cy1), box(f[2], cx0, cx1, cy0, cy1)) for f in frames[1:]]
+print('LAMP-MOTION frames=%d lamp_box_max=%d control_box_max=%d' % (len(frames), max(lamp_d), max(ctl_d)))
+
+best = max(range(1, len(frames)), key=lambda i: lamp_d[i - 1])
+w2, h2, data = frames[best]
+rows = b''.join(b'\x00' + data[y * stride: y * stride + w2 * 4] for y in range(h2))
+
+def chunk(tag, payload):
+    return (struct.pack('>I', len(payload)) + tag + payload
+            + struct.pack('>I', zlib.crc32(tag + payload) & 0xffffffff))
+
+png = (b'\x89PNG\r\n\x1a\n'
+       + chunk(b'IHDR', struct.pack('>IIBBBBB', w2, h2, 8, 6, 0, 0, 0))
+       + chunk(b'IDAT', zlib.compress(rows, 6))
+       + chunk(b'IEND', b''))
+name = 'lamp_frame_%d.png' % best
+open(out + '/' + name, 'wb').write(png)
+print('LAMP-FRAME %s changed_px=%d' % (name, lamp_d[best - 1]))
 PYEOF
 }
 lamp_motion
@@ -446,8 +474,12 @@ $ADB shell am force-stop $PKG
 sleep 2
 launch
 sleep 3
-# Saved note must be reopened without touching its sticker data.
-tapText "untitled" 4 || tapText "the lamp" 4
+# Saved note must be reopened without touching its sticker data. It lives in
+# the notebook one tap down the menu now, so that is the way in.
+tapText "more" 3 || true
+tapText "notes &" 3 || tapText "الملاحظات" 3 || true
+sleep 3
+tapText "untitled" 4 || tapText "a small line" 4 || tapText "the lamp" 4
 $ADB shell input keyevent 4; sleep 2
 shot sticker_restarted
 dump; cp /tmp/ui.xml $OUT/ui-sticker_restarted.xml
@@ -455,36 +487,73 @@ $ADB shell pkill -INT screenrecord
 wait $RECORD_PID
 $ADB pull /sdcard/stickers.mp4 $OUT/stickers.mp4
 
-# The butterfly is a moment, not a fixture in a corner. A note exists from
-# today now, so a fresh launch is an event: it arrives in the middle, plays,
-# and leaves. Two frames and a pixel count say whether it did.
-$ADB shell am force-stop $PKG; sleep 2
-$ADB shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER \
-  -n $PKG/com.example.MainActivity >> $OUT/tour.log 2>&1
+# The butterfly is not on a timer: it arrives when a note lands. So the app is
+# wiped, a note is written from the reduced home, and the tour looks while it
+# is playing and again after it has gone. The butterfly carries a test tag, so
+# the hierarchy answers whether it is on screen at all.
+$ADB shell pm clear $PKG >/dev/null 2>&1
+$ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+launch
 sleep 4
-$ADB exec-out screencap > /tmp/bf_1.raw 2>/dev/null
-shot butterfly_center
+dismiss_tutorial
+sleep 3
+tapId "btn_new_note_header"
 sleep 4
-$ADB exec-out screencap > /tmp/bf_2.raw 2>/dev/null
-shot butterfly_after
-python3 - >> $OUT/tour.log <<'PYEOF'
-import struct
-def load(p):
-    d = open(p, 'rb').read()
-    w, h, f = struct.unpack('<III', d[:12])
-    return w, h, d[12:]
-a = load('/tmp/bf_1.raw')
-b = load('/tmp/bf_2.raw')
-w, h, _ = a
-x0, x1 = int(w * 0.25), int(w * 0.75)
-y0, y1 = int(h * 0.30), int(h * 0.62)
-changed = 0
-for y in range(y0, y1, 2):
-    row = y * w * 4
-    pa = a[2][row + x0 * 4:row + x1 * 4]
-    pb = b[2][row + x0 * 4:row + x1 * 4]
-    changed += sum(1 for x, z in zip(pa, pb) if abs(x - z) > 6)
-print('BUTTERFLY-MOMENT changed_bytes=%d in the middle box' % changed)
+for attempt in 1 2 3; do
+  dump
+  if grep -q 'input_note_content\|btn_editor_folder_picker' /tmp/ui.xml; then break; fi
+  coords=$(python3 - <<'PYEOF'
+import re, xml.etree.ElementTree as ET
+root = ET.parse('/tmp/ui.xml').getroot()
+parent = {c: p for p in root.iter() for c in p}
+target = None
+for node in root.iter('node'):
+    if (node.get('text') or '').strip().lower() == 'story':
+        target = node
+        break
+if target is None:
+    print(''); raise SystemExit
+best = None
+cur = target
+while cur is not None:
+    if cur.get('clickable') == 'true':
+        best = cur
+        break
+    cur = parent.get(cur)
+node = best if best is not None else target
+b = [int(x) for x in re.findall(r'\d+', node.get('bounds', '[0,0][0,0]'))]
+print((b[0] + b[2]) // 2, (b[1] + b[3]) // 2)
 PYEOF
+)
+  echo "BUTTERFLY-NOTE attempt $attempt -> ${coords:-none}" >> $OUT/tour.log
+  [ -z "$coords" ] && { sleep 2; continue; }
+  $ADB shell input tap $coords
+  sleep 6
+  if grep -qi 'no chapters' /tmp/ui.xml; then tapText "no chapters" 5; fi
+done
+$ADB shell input text "a%ssmall%ssline"
+sleep 3
+for i in 1 2 3 4; do
+  dump
+  if grep -q 'btn_new_note_header' /tmp/ui.xml; then break; fi
+  $ADB shell input keyevent 4
+  sleep 2
+done
+sleep 1
+dump
+if grep -q 'lampo_butterfly' /tmp/ui.xml; then
+  echo "BUTTERFLY on screen after the note landed" >> $OUT/tour.log
+else
+  echo "BUTTERFLY missing after the note landed" >> $OUT/tour.log
+fi
+shot butterfly_live
+sleep 5
+dump
+if grep -q 'lampo_butterfly' /tmp/ui.xml; then
+  echo "BUTTERFLY still up five seconds later" >> $OUT/tour.log
+else
+  echo "BUTTERFLY gone five seconds later" >> $OUT/tour.log
+fi
+shot butterfly_gone
 
 echo "STEP done" >> $OUT/tour.log
