@@ -284,7 +284,7 @@ fun LampoLivingLamp(
         Image(
             painter = painterResource(R.drawable.lampo_lamp_idle),
             contentDescription = if (LocalAppLanguage.current == AppLanguage.ARABIC) {
-                "القنديل"
+                "الفانوس"
             } else {
                 "The lamp"
             },

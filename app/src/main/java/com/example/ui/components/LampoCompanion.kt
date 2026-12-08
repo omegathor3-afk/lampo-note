@@ -65,7 +65,7 @@ fun LampoRestingLamp(
             scope.launch { puff.snapTo(1f); puff.animateTo(0f, tween(850)) }
         }) {
         Image(painterResource(R.drawable.lampo_lamp_idle),
-            contentDescription = if (LocalAppLanguage.current == AppLanguage.ARABIC) "القنديل، لمسة ثم اكمل الكتابة" else "Lamp, tap then keep writing",
+            contentDescription = if (LocalAppLanguage.current == AppLanguage.ARABIC) "الفانوس، لمسة ثم اكمل الكتابة" else "Lamp, tap then keep writing",
             modifier = Modifier.size(size).graphicsLayer {
                 scaleX = breathe + puff.value * 0.025f
                 scaleY = breathe + puff.value * 0.045f
