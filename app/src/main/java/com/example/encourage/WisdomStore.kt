@@ -55,6 +55,23 @@ object WisdomStore {
         require(kits.isNotEmpty()) { "the bank has no version" }
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         if (prefs.getString("last_date", null) == date) {
+            // The day has one line, chosen once. The language only decides which
+            // of its two texts is read, so what is stored is the id and the
+            // version it came from, never the rendered sentence: an English
+            // sentence saved as "the line of the day" would be handed back to a
+            // reader whose phone is in Arabic, and an Arabic one would be handed
+            // to an English reader, for the rest of the day.
+            if (prefs.contains("last_id")) {
+                val savedId = prefs.getLong("last_id", 0L)
+                val savedVersion = prefs.getInt("last_version", kits.last().version)
+                val kitFor = kits.firstOrNull { it.version == savedVersion } ?: kits.last()
+                val text = kitFor.line(savedId, arabic)
+                current.value = text
+                return text
+            }
+            // An install from before the id was stored has only the sentence it
+            // saw. Keeping it for the rest of that day is better than showing a
+            // second line on a day that already had one.
             val saved = prefs.getString("last_text", "").orEmpty()
             if (saved.isNotEmpty()) {
                 current.value = saved
@@ -107,6 +124,8 @@ object WisdomStore {
             .putString("issued", issued.joinToString(","))
             .putLong("shown_total", shownTotal)
             .putString("last_date", date)
+            .putLong("last_id", id)
+            .putInt("last_version", kit.version)
             .putString("last_text", text)
             .putString("history", history.joinToString(","))
             .commit()

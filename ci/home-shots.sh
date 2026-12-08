@@ -200,6 +200,20 @@ sleep 3
 shot home_en
 dump; cp /tmp/ui.xml $OUT/ui-home_en.xml 2>/dev/null
 
+# Same install, same day, the other language. The line of the day has to be the
+# same line read in Arabic, not a second line picked for the same date. The
+# phone's language is what changes; the app's data is left alone.
+set_locale ar-EG
+launch
+sleep 6
+dismiss_tutorial
+sleep 2
+shot home_ar_same_install
+dump; cp /tmp/ui.xml $OUT/ui-home_ar_same_install.xml 2>/dev/null
+set_locale en-US
+launch
+sleep 6
+
 # Then the same install with the phone in Arabic: this is the app he is building
 # it for, and the card in the language it was written in.
 set_locale ar-EG

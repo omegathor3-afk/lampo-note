@@ -112,4 +112,27 @@ class WisdomStoreTest {
         assertEquals("2026-12-07", WisdomStore.today(instant, cairo))
         assertEquals("2026-12-06", WisdomStore.today(instant, utc))
     }
+
+    @Test
+    fun `the line of the day is one line, and the language only changes its text`() {
+        val english = WisdomStore.lineFor(context, "2026-12-08", arabic = false)
+        val arabic = WisdomStore.lineFor(context, "2026-12-08", arabic = true)
+        val prefs = context.getSharedPreferences(WisdomStore.PREFS, Context.MODE_PRIVATE)
+        val id = prefs.getLong("last_id", -1L)
+        assertTrue("the day stores the id of its line, not just the sentence", id >= 0L)
+        val kit = WisdomBank.kits.last()
+        // Both languages are the two texts of the same line, not two lines that
+        // happened to be picked separately for the same date.
+        assertEquals(kit.line(id, false), english)
+        assertEquals(kit.line(id, true), arabic)
+    }
+
+    @Test
+    fun `a second language on the same day does not advance the bank`() {
+        WisdomStore.lineFor(context, "2026-12-09", arabic = false)
+        val prefs = context.getSharedPreferences(WisdomStore.PREFS, Context.MODE_PRIVATE)
+        val afterFirst = prefs.getLong("counter", -1L)
+        WisdomStore.lineFor(context, "2026-12-09", arabic = true)
+        assertEquals(afterFirst, prefs.getLong("counter", -2L))
+    }
 }
