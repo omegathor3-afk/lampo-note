@@ -357,6 +357,16 @@ PYEOF
 }
 lamp_motion
 
+# The blink lasts about a fifth of a second, and a screenshot every second will
+# not catch it. So the home is recorded for twelve seconds and the frames are
+# read afterwards, where the closed eyes can be found and looked at.
+$ADB shell screenrecord --time-limit 12 --bit-rate 4000000 /sdcard/lamp.mp4 > $OUT/lamp-record.log 2>&1 &
+LREC=$!
+sleep 13
+wait $LREC 2>/dev/null
+$ADB pull /sdcard/lamp.mp4 $OUT/lamp.mp4 >> $OUT/tour.log 2>&1
+ls -l $OUT/lamp.mp4 >> $OUT/tour.log 2>/dev/null
+
 # The lists, the filter and the cards moved down the menu, not away. The tour
 # walks in the way a reader now does: menu, the notebook, then the filter.
 tapText "more"
@@ -501,72 +511,34 @@ $ADB shell pkill -INT screenrecord
 wait $RECORD_PID
 $ADB pull /sdcard/stickers.mp4 $OUT/stickers.mp4
 
-# The butterfly is not on a timer: it arrives when a note lands. So the app is
-# wiped, a note is written from the reduced home, and the tour looks while it
-# is playing and again after it has gone. The butterfly carries a test tag, so
-# the hierarchy answers whether it is on screen at all.
-$ADB shell pm clear $PKG >/dev/null 2>&1
-$ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
-launch
-sleep 4
-dismiss_tutorial
+# The butterfly is not on a timer: it arrives when a note lands. The note this
+# tour wrote is already in the notebook, so a fresh launch is that moment again
+# in a new process, at a time the tour controls. The butterfly carries a test
+# tag, so the hierarchy answers whether it is on screen, not the eye.
+$ADB shell am force-stop $PKG; sleep 2
+$ADB shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER \
+  -n $PKG/com.example.MainActivity >> $OUT/tour.log 2>&1
 sleep 3
-tapId "btn_new_note_header"
-sleep 4
-for attempt in 1 2 3; do
-  dump
-  if grep -q 'input_note_content\|btn_editor_folder_picker' /tmp/ui.xml; then break; fi
-  coords=$(python3 - <<'PYEOF'
-import re, xml.etree.ElementTree as ET
-root = ET.parse('/tmp/ui.xml').getroot()
-parent = {c: p for p in root.iter() for c in p}
-target = None
-for node in root.iter('node'):
-    if (node.get('text') or '').strip().lower() == 'story':
-        target = node
-        break
-if target is None:
-    print(''); raise SystemExit
-best = None
-cur = target
-while cur is not None:
-    if cur.get('clickable') == 'true':
-        best = cur
-        break
-    cur = parent.get(cur)
-node = best if best is not None else target
-b = [int(x) for x in re.findall(r'\d+', node.get('bounds', '[0,0][0,0]'))]
-print((b[0] + b[2]) // 2, (b[1] + b[3]) // 2)
-PYEOF
-)
-  echo "BUTTERFLY-NOTE attempt $attempt -> ${coords:-none}" >> $OUT/tour.log
-  [ -z "$coords" ] && { sleep 2; continue; }
-  $ADB shell input tap $coords
-  sleep 6
-  if grep -qi 'no chapters' /tmp/ui.xml; then tapText "no chapters" 5; fi
-done
-$ADB shell input text "a%ssmall%ssline"
-sleep 3
-for i in 1 2 3 4; do
-  dump
-  if grep -q 'btn_new_note_header' /tmp/ui.xml; then break; fi
-  $ADB shell input keyevent 4
-  sleep 2
-done
-sleep 1
 dump
 if grep -q 'lampo_butterfly' /tmp/ui.xml; then
-  echo "BUTTERFLY on screen after the note landed" >> $OUT/tour.log
+  echo "BUTTERFLY on screen three seconds after launch" >> $OUT/tour.log
 else
-  echo "BUTTERFLY missing after the note landed" >> $OUT/tour.log
+  echo "BUTTERFLY not up three seconds after launch" >> $OUT/tour.log
 fi
 shot butterfly_live
-sleep 5
+sleep 3
 dump
 if grep -q 'lampo_butterfly' /tmp/ui.xml; then
-  echo "BUTTERFLY still up five seconds later" >> $OUT/tour.log
+  echo "BUTTERFLY still up six seconds after launch" >> $OUT/tour.log
 else
-  echo "BUTTERFLY gone five seconds later" >> $OUT/tour.log
+  echo "BUTTERFLY gone by six seconds" >> $OUT/tour.log
+fi
+sleep 4
+dump
+if grep -q 'lampo_butterfly' /tmp/ui.xml; then
+  echo "BUTTERFLY still up ten seconds after launch" >> $OUT/tour.log
+else
+  echo "BUTTERFLY gone by ten seconds" >> $OUT/tour.log
 fi
 shot butterfly_gone
 
