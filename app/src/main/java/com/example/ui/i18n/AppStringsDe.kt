@@ -735,4 +735,6 @@ object AppStringsDe : AppStringsDefinition {
     override fun wisdomHouseSubtitle() = "Die Zeilen, die du in den letzten 30 Tagen gesehen hast."
     override fun wisdomHouseEmpty() = "Noch keine Zeilen."
     override fun wisdomShareTitle() = "Die Zeile teilen"
+    override fun homeGreetingMorning() = "Guten Morgen"
+    override fun homeGreetingEvening() = "Guten Abend"
 }

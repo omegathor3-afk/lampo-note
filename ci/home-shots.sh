@@ -276,12 +276,60 @@ sleep 6
 dismiss_tutorial
 sleep 3
 
+shot home_simple
+dump; cp /tmp/ui.xml $OUT/ui-home_simple.xml 2>/dev/null
+
+# The lamp has to be alive, and a still picture cannot prove that. Four raw
+# frames, cropped to where the lamp is, and the pixels that changed between
+# them. A dead lamp gives zeros.
+lamp_motion() {
+  local i
+  rm -f /tmp/lamp_*.raw
+  for i in 1 2 3 4; do
+    $ADB exec-out screencap > /tmp/lamp_$i.raw 2>/dev/null
+    sleep 0.9
+  done
+  python3 - >> $OUT/tour.log <<'PYEOF'
+import struct
+def load(p):
+    d = open(p, 'rb').read()
+    w, h, f = struct.unpack('<III', d[:12])
+    return w, h, d[12:]
+frames = [load('/tmp/lamp_%d.raw' % i) for i in (1, 2, 3, 4)]
+w, h, _ = frames[0]
+x0, x1 = int(w * 0.30), int(w * 0.70)
+y0, y1 = int(h * 0.34), int(h * 0.62)
+def box(d):
+    out = bytearray()
+    for y in range(y0, y1, 2):
+        row = y * w * 4
+        out += d[row + x0 * 4:row + x1 * 4]
+    return out
+base = box(frames[0][2])
+diffs = []
+for f in frames[1:]:
+    cur = box(f[2])
+    diffs.append(sum(1 for a, b in zip(base, cur) if abs(a - b) > 6))
+print('LAMP-MOTION frames=4 box=%dx%d changed_bytes=%s' % (x1 - x0, y1 - y0, diffs))
+PYEOF
+}
+lamp_motion
+
+# The lists, the filter and the cards moved down the menu, not away. The tour
+# walks in the way a reader now does: menu, the notebook, then the filter.
+tapText "more"
+shot more_sheet_normal
+dump; cp /tmp/ui.xml $OUT/ui-more_sheet_normal.xml 2>/dev/null
+tapText "notes &" 3 || tapText "الملاحظات" 3
+sleep 3
+shot home_notebook
+dump; cp /tmp/ui.xml $OUT/ui-home_notebook.xml 2>/dev/null
 tapText "all ("
 shot filter_sheet_normal
 $ADB shell input keyevent 4; sleep 2
-tapText "more"
-shot more_sheet_normal
-$ADB shell input keyevent 4; sleep 2
+tapId "btn_home_back" || tapText "back" 3
+sleep 2
+shot home_simple_again
 
 set_font 2.0
 launch
@@ -406,5 +454,37 @@ dump; cp /tmp/ui.xml $OUT/ui-sticker_restarted.xml
 $ADB shell pkill -INT screenrecord
 wait $RECORD_PID
 $ADB pull /sdcard/stickers.mp4 $OUT/stickers.mp4
+
+# The butterfly is a moment, not a fixture in a corner. A note exists from
+# today now, so a fresh launch is an event: it arrives in the middle, plays,
+# and leaves. Two frames and a pixel count say whether it did.
+$ADB shell am force-stop $PKG; sleep 2
+$ADB shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER \
+  -n $PKG/com.example.MainActivity >> $OUT/tour.log 2>&1
+sleep 4
+$ADB exec-out screencap > /tmp/bf_1.raw 2>/dev/null
+shot butterfly_center
+sleep 4
+$ADB exec-out screencap > /tmp/bf_2.raw 2>/dev/null
+shot butterfly_after
+python3 - >> $OUT/tour.log <<'PYEOF'
+import struct
+def load(p):
+    d = open(p, 'rb').read()
+    w, h, f = struct.unpack('<III', d[:12])
+    return w, h, d[12:]
+a = load('/tmp/bf_1.raw')
+b = load('/tmp/bf_2.raw')
+w, h, _ = a
+x0, x1 = int(w * 0.25), int(w * 0.75)
+y0, y1 = int(h * 0.30), int(h * 0.62)
+changed = 0
+for y in range(y0, y1, 2):
+    row = y * w * 4
+    pa = a[2][row + x0 * 4:row + x1 * 4]
+    pb = b[2][row + x0 * 4:row + x1 * 4]
+    changed += sum(1 for x, z in zip(pa, pb) if abs(x - z) > 6)
+print('BUTTERFLY-MOMENT changed_bytes=%d in the middle box' % changed)
+PYEOF
 
 echo "STEP done" >> $OUT/tour.log

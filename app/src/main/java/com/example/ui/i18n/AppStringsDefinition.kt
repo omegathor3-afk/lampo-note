@@ -752,4 +752,10 @@ interface AppStringsDefinition {
     fun wisdomHouseSubtitle(): String
     fun wisdomHouseEmpty(): String
     fun wisdomShareTitle(): String
+
+    // The first thing the home screen says, before the line of the day. Two
+    // halves of the day: a greeting that is six hours wrong reads like a
+    // machine wrote it.
+    fun homeGreetingMorning(): String
+    fun homeGreetingEvening(): String
 }

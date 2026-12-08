@@ -33,6 +33,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ChevronRight
@@ -195,6 +196,7 @@ import com.example.book.BookSticker
 import com.example.book.StickerLibrary
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
@@ -227,6 +229,10 @@ fun HomeScreen(
     var selectedTagName by remember { mutableStateOf<String?>(null) } // null for All Tags
     var searchQuery by remember { mutableStateOf("") }
     var selectedTab by remember { mutableIntStateOf(0) } // 0: Notes & Lists, 1: Music Playlists
+    // 0 is the reduced home: a greeting, the line of the day, the lamp and one
+    // button. 1 is the full notebook with its lists, filters and cards. The full
+    // one is not gone, it is one tap down the menu, and nothing in it was cut.
+    var homeMode by rememberSaveable { mutableStateOf(0) }
     var searchOpen by remember { mutableStateOf(false) }
     var showFilterSheet by remember { mutableStateOf(false) }
     var showMoreSheet by remember { mutableStateOf(false) }
@@ -267,6 +273,28 @@ fun HomeScreen(
 
     // Filter notes with multi-criteria: Folder/List, Tag, and Text/Tag Search
     var sortMode by remember { mutableStateOf(0) }
+    // The reduced home is the first screen, unless a search or the music tab has
+    // taken over. Everything it hides stays reachable through the menu.
+    val simpleHome = homeMode == 0 && selectedTab == 0 && searchQuery.isBlank() && !searchOpen
+    val todayKey = remember { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date()) }
+    val daysWritten = remember(notes) {
+        notes.map { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(it.createdAt)) }.toSet()
+    }
+    val wroteToday = todayKey in daysWritten
+    // A streak still counts while today is open, so a day that has not been
+    // written yet does not read as a broken one until it is over.
+    val streakDays = remember(daysWritten, todayKey) {
+        var n = 0
+        val cal = Calendar.getInstance()
+        val fmt = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+        if (todayKey !in daysWritten) cal.add(Calendar.DAY_OF_YEAR, -1)
+        while (fmt.format(cal.time) in daysWritten) {
+            n++
+            cal.add(Calendar.DAY_OF_YEAR, -1)
+        }
+        n
+    }
+
     val snackbarHostState = remember { androidx.compose.material3.SnackbarHostState() }
     val filteredNotes = notes.filter { note ->
         val matchesList = if (selectedListId == -1L) true else note.listId == selectedListId
@@ -341,6 +369,37 @@ fun HomeScreen(
                         .statusBarsPadding()
                         .padding(horizontal = 14.dp, vertical = 6.dp)
                 ) {
+                    if (simpleHome) {
+                        SimpleHomeHeader(
+                            title = AppStrings.appName(currentLang),
+                            onOpenMore = { showMoreSheet = true }
+                        )
+                    } else {
+                    if (homeMode == 1) {
+                        // The full notebook is one tap below the reduced home, and
+                        // this is the way back up. Nothing was deleted to get here.
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { homeMode = 0 }
+                                .padding(vertical = 2.dp)
+                                .testTag("btn_home_back"),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = sTop.cdBack(),
+                                tint = appTheme.textMutedColor,
+                                modifier = Modifier.size(17.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = sTop.back(),
+                                color = appTheme.textMutedColor,
+                                fontSize = 12.sp
+                            )
+                        }
+                    }
                     HomeHeaderRow(
                         title = AppStrings.appName(currentLang),
                         subtitle = AppStrings.appSubtitle(currentLang),
@@ -413,16 +472,37 @@ fun HomeScreen(
                         Spacer(modifier = Modifier.height(6.dp))
                         com.example.ui.components.OceanDepthCard()
                     }
+                    }
 
-                    FocusRibbonBar(
-                        audioEngine = audioEngine,
-                        onExpandFocusSheet = { showPomodoroSheet = true }
-                    )
+                    if (!simpleHome) {
+                        FocusRibbonBar(
+                            audioEngine = audioEngine,
+                            onExpandFocusSheet = { showPomodoroSheet = true }
+                        )
+                    }
 
                     if (showMoreSheet) {
                         MoreSheet(
                             title = AppStrings.appName(currentLang),
                             actions = listOf(
+                                // Everything the reduced home no longer shows is
+                                // reached from here, in the order a writer needs it.
+                                ChromeAction(
+                                    label = "${AppStrings.notesTab(currentLang)} (${notes.size})",
+                                    icon = Icons.AutoMirrored.Filled.MenuBook,
+                                    testTag = "btn_more_notes",
+                                    onClick = { homeMode = 1; showMoreSheet = false }
+                                ),
+                                ChromeAction(
+                                    label = AppStrings.musicPlaylistsTab(currentLang),
+                                    icon = Icons.Default.MusicNote,
+                                    testTag = "btn_more_music",
+                                    onClick = {
+                                        homeMode = 1
+                                        selectedTab = 1
+                                        showMoreSheet = false
+                                    }
+                                ),
                                 ChromeAction(
                                     label = AppStrings.languagePickerTitle(currentLang),
                                     icon = Icons.Default.Translate,
@@ -519,14 +599,16 @@ fun HomeScreen(
                             onOpenReader = onOpenReader
                         )
                     }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.Bottom,
-                        horizontalArrangement = Arrangement.Start
-                    ) {
-                        LampoRestingLamp(size = 60.dp)
-                        Spacer(modifier = Modifier.width(6.dp))
-                        LampoButterfly(state = butterfly, size = 44.dp)
+                    if (!simpleHome) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.Bottom,
+                            horizontalArrangement = Arrangement.Start
+                        ) {
+                            LampoRestingLamp(size = 60.dp)
+                            Spacer(modifier = Modifier.width(6.dp))
+                            LampoButterfly(state = butterfly, size = 44.dp)
+                        }
                     }
                     AmbientMusicPlayerBar(audioEngine = audioEngine)
                     LampoBannerAd()
@@ -537,7 +619,17 @@ fun HomeScreen(
                 // sat on top of the note text underneath it.
             }
         ) { innerPadding ->
-            if (selectedTab == 1) {
+            if (simpleHome) {
+                LampoSimpleHome(
+                    languageCode = currentLang.code,
+                    wroteToday = wroteToday,
+                    streakDays = streakDays,
+                    notesCount = notes.size,
+                    onStartWriting = { showWritingTypeSelector = true },
+                    onOpenHouse = { showWisdomHouse = true },
+                    modifier = Modifier.padding(innerPadding)
+                )
+            } else if (selectedTab == 1) {
                 // Dedicated Music Playlists View
                 MusicPlaylistsView(
                     audioEngine = audioEngine,

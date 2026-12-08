@@ -735,4 +735,6 @@ object AppStringsJa : AppStringsDefinition {
     override fun wisdomHouseSubtitle() = "この30日間に見た一行。"
     override fun wisdomHouseEmpty() = "まだ一行もありません。"
     override fun wisdomShareTitle() = "一行を共有"
+    override fun homeGreetingMorning() = "おはよう"
+    override fun homeGreetingEvening() = "こんばんは"
 }

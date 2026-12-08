@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -52,7 +53,10 @@ import kotlinx.coroutines.withContext
 fun WisdomCard(
     languageCode: String,
     onOpenHouse: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    // Compact is the home screen's version: the same line, the same two links,
+    // no card around it. The home shows one line, not a block with a border.
+    compact: Boolean = false
 ) {
     if (!WisdomStore.supports(languageCode)) return
     val arabic = languageCode.lowercase().startsWith("ar")
@@ -73,9 +77,16 @@ fun WisdomCard(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .background(appTheme.cardColor.copy(alpha = 0.92f), RoundedCornerShape(18.dp))
-            .border(1.dp, appTheme.cardBorderColor, RoundedCornerShape(18.dp))
-            .padding(horizontal = 16.dp, vertical = 14.dp)
+            .then(
+                if (compact) {
+                    Modifier.padding(horizontal = 2.dp, vertical = 2.dp)
+                } else {
+                    Modifier
+                        .background(appTheme.cardColor.copy(alpha = 0.92f), RoundedCornerShape(18.dp))
+                        .border(1.dp, appTheme.cardBorderColor, RoundedCornerShape(18.dp))
+                        .padding(horizontal = 16.dp, vertical = 14.dp)
+                }
+            )
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -120,9 +131,11 @@ fun WisdomCard(
         Text(
             text = line,
             color = appTheme.textPrimaryColor,
-            fontSize = 17.sp,
-            lineHeight = 26.sp,
-            fontWeight = FontWeight.Medium
+            fontSize = if (compact) 18.sp else 17.sp,
+            lineHeight = if (compact) 29.sp else 26.sp,
+            fontWeight = FontWeight.Medium,
+            textAlign = if (compact) TextAlign.Center else TextAlign.Start,
+            modifier = if (compact) Modifier.fillMaxWidth() else Modifier
         )
     }
 }
