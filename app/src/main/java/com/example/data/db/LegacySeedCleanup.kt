@@ -85,7 +85,15 @@ internal object LegacySeedCleanup {
         db.beginTransaction()
         try {
             val removed = mutableListOf<String>()
+            // One annotation on any seed row means the person has been using this
+            // notebook, so nothing in it is removed.
+            var annotated = false
             for ((title, content) in originals) {
+                db.query("SELECT id FROM notes WHERE title = ? AND content = ?", arrayOf(title, content)).use { c ->
+                    while (c.moveToNext()) if (hasHighlight(db, c.getLong(0))) annotated = true
+                }
+            }
+            for ((title, content) in if (annotated) emptyList() else originals) {
                 val ids = mutableListOf<Long>()
                 db.query(
                     "SELECT id FROM notes WHERE title = ? AND content = ?",
@@ -94,8 +102,6 @@ internal object LegacySeedCleanup {
                     while (c.moveToNext()) ids += c.getLong(0)
                 }
                 for (id in ids) {
-                    // An annotated row is the person's own work now, whatever its text.
-                    if (hasHighlight(db, id)) continue
                     db.execSQL("DELETE FROM highlights WHERE noteId = ?", arrayOf(id))
                     db.execSQL("DELETE FROM notes WHERE id = ?", arrayOf(id))
                     removed += title
