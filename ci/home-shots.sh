@@ -38,8 +38,15 @@ if [ -f ci/STORE_URL ]; then
     sha256sum /tmp/old-store.apk /tmp/store.apk >> $OUT/tour.log
     $ADB install /tmp/old-store.apk >> $OUT/tour.log 2>&1 || exit 1
     $ADB shell am start -n $PKG/com.example.MainActivity >> $OUT/tour.log 2>&1
-    sleep 4
+    sleep 8
+    $ADB root >/dev/null 2>&1; sleep 3
+    DBP=/data/data/$PKG/databases/space_ocean_notes.db
+    $ADB shell "sqlite3 $DBP \"INSERT OR REPLACE INTO app_settings (\\\`key\\\`, value, updatedAt) VALUES ('proof_marker','kept-across-update',1)\"" >> $OUT/tour.log 2>&1
+    echo "DATA-BEFORE $($ADB shell "sqlite3 $DBP 'select count(*) from app_settings; select count(*) from notes; select value from app_settings where key=\"proof_marker\"'" | tr '\r\n' ' ')" >> $OUT/tour.log
+    $ADB shell dumpsys package $PKG | grep -E 'versionCode=|versionName=' | sed 's/^/BEFORE /' >> $OUT/tour.log
+    $ADB shell am force-stop $PKG
     $ADB install -r /tmp/store.apk >> $OUT/tour.log 2>&1 || exit 1
+    echo "DATA-AFTER $($ADB shell "sqlite3 $DBP 'select count(*) from app_settings; select count(*) from notes; select value from app_settings where key=\"proof_marker\"'" | tr '\r\n' ' ')" >> $OUT/tour.log
     $ADB shell dumpsys package $PKG | grep -E 'versionCode=|versionName=' >> $OUT/tour.log
     echo UPDATE-IN-PLACE-PASS >> $OUT/tour.log
   else
