@@ -240,10 +240,15 @@ fun LampoSimpleHome(
                 )
             }
 
+            // The character and its butterfly are one pair on a stage of their
+            // own, with the leftover height split above and below, so the air
+            // is shared instead of piling up in one place.
+            Spacer(Modifier.weight(1f))
+
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .weight(1f),
+                    .height(340.dp),
                 contentAlignment = Alignment.Center
             ) {
                 // A pool of light under the character so it stands on the page
@@ -267,21 +272,44 @@ fun LampoSimpleHome(
                 // Pulled up and a size larger: the gap above the character was
                 // reading as a hole rather than as air.
                 LampoLivingLamp(
-                    size = 286.dp,
+                    size = 330.dp,
                     lit = wroteToday,
-                    modifier = Modifier.offset(y = (-24).dp)
+                    modifier = Modifier.offset(y = 10.dp)
                 )
-                androidx.compose.animation.AnimatedVisibility(
-                    visible = butterfly != ButterflyState.NONE,
-                    enter = fadeIn(tween(240)) + scaleIn(initialScale = 0.55f, animationSpec = tween(320, easing = FastOutSlowInEasing)),
-                    exit = fadeOut(tween(320)),
-                    // Clear of the lamp, not on top of it: the reward should not
-                    // cover the face that is giving it.
-                    modifier = Modifier.offset(x = 54.dp, y = (-132).dp)
+                // The butterfly lives on the lamp handle, not behind an unlock:
+                // it is the character that carries the card below, so it is on
+                // screen at rest. A cue makes it flare and play its moment,
+                // then it settles back where it belongs.
+                val flare by androidx.compose.animation.core.animateFloatAsState(
+                    targetValue = if (butterfly == ButterflyState.NONE) 1f else 1.12f,
+                    animationSpec = tween(320),
+                    label = "butterflyFlare"
+                )
+                // Clear of the lamp, not on top of it: the reward should not
+                // cover the face that is giving it.
+                Box(
+                    modifier = Modifier
+                        .offset(x = 58.dp, y = (-118).dp)
+                        .graphicsLayer {
+                            scaleX = flare
+                            scaleY = flare
+                        }
                 ) {
-                    LampoButterfly(state = butterfly, size = 92.dp)
+                    if (butterfly == ButterflyState.NONE) {
+                        Image(
+                            painter = painterResource(id = R.drawable.lampo_butterfly_idle),
+                            contentDescription = null,
+                            modifier = Modifier
+                                .size(92.dp)
+                                .testTag("lampo_butterfly")
+                        )
+                    } else {
+                        LampoButterfly(state = butterfly, size = 92.dp)
+                    }
                 }
             }
+
+            Spacer(Modifier.weight(1f))
 
             // The character's own mission, with what it is for and what it
             // hands over. It sits where the page was empty before, so the
