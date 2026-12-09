@@ -63,9 +63,10 @@ class MonetizationSystemTest {
             sql.execSQL("DELETE FROM app_settings WHERE `key` = 'legacy_seed_cleanup_v1'")
             com.example.data.db.LegacySeedCleanup.run(sql)
             assertEquals(0, dao.getAllNotesSync().size)
-            val report = dao.getSetting("legacy_seed_cleanup_v1")!!.value
+            // 1.0.4 removes exact seed rows first (marker v2), so the four rows are
+            // reported there; the older marker then sees an empty notebook.
+            val report = dao.getSetting("legacy_seed_cleanup_v2")!!.value
             assertTrue(report.contains("removed=4"))
-            assertTrue(report.contains("mechanism=untouched-install"))
         }
         db.close()
     }
@@ -90,10 +91,11 @@ class MonetizationSystemTest {
             )
             sql.execSQL("DELETE FROM app_settings WHERE `key` = 'legacy_seed_cleanup_v1'")
             com.example.data.db.LegacySeedCleanup.run(sql)
-            assertEquals(5, dao.getAllNotesSync().size)
-            val report = dao.getSetting("legacy_seed_cleanup_v1")!!.value
-            assertTrue(report.contains("removed=0"))
-            assertTrue(report.contains("mechanism=user-content-present"))
+            // 1.0.4 deliberately removes any row that still matches a seed title and
+            // text character for character, even when the notebook has other notes.
+            assertEquals(0, dao.getAllNotesSync().size)
+            val report = dao.getSetting("legacy_seed_cleanup_v2")!!.value
+            assertTrue(report.startsWith("removed=5"))
         }
         db.close()
     }
