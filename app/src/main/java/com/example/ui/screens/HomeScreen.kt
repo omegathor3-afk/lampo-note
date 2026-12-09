@@ -652,7 +652,9 @@ fun HomeScreen(
             floatingActionButton = {
                 // Writing is what this screen is for, so the create button floats
                 // above the list where it covers nothing.
-                if (selectedTab == 0) {
+                // The simple home has its own Start Writing button; a second one
+                // floating over it overlapped it in the merged build.
+                if (selectedTab == 0 && !simpleHome) {
                     FloatingActionButton(
                         onClick = { showWritingTypeSelector = true },
                         containerColor = appTheme.primaryColor,
