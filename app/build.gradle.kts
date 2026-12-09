@@ -1,3 +1,4 @@
+import java.time.Duration
 import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
 
 plugins {
@@ -17,8 +18,8 @@ android {
     applicationId = "com.aistudio.spaceocean.rvmpxq"
     minSdk = 24
     targetSdk = 36
-    versionCode = 5
-    versionName = "1.0.4"
+    versionCode = 6
+    versionName = "1.0.5"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -193,4 +194,17 @@ if (rootProject.file("ci/PUBLISH_FOSS").exists()) {
   afterEvaluate {
     tasks.named("assembleDebug") { finalizedBy(publishFoss) }
   }
+}
+
+// What the unit tests did, printed as they do it. A group that hangs used to be
+// a blank tail: the task sat in testPlayDebugUnitTest and nothing said which
+// test it was inside. With "started" events the log names the test that began
+// and never finished, and the task timeout turns a hang into a failure with a
+// message instead of a shell ceiling that kills it silently.
+tasks.withType<Test>().configureEach {
+  testLogging {
+    events("started", "failed")
+    exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+  }
+  timeout.set(Duration.ofMinutes(8))
 }

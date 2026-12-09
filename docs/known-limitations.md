@@ -2,9 +2,9 @@
 
 ## AdMob banner can show a labelled test ad
 
-Our code never requests a test ad in a shipped build: `AdMobConstants.testAds`
-defaults to false, is set only by the `lampo_test_ads` launch extra, and is not
-persisted. The play flavor manifest carries the real app id
+The app has no test-ad switch at all: `AdMobConstants` holds production
+identifiers only and no intent extra or runtime override can replace them, and
+the play flavor manifest carries the real app id
 `ca-app-pub-9364958832360252~7356580871`.
 
 Google AdMob itself, however, serves creative labelled "Test Ad" while the app

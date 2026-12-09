@@ -90,6 +90,7 @@ import com.example.reader.SupportedLanguage
 import com.example.reader.VoiceGender
 import com.example.reader.VoiceItem
 import com.example.ui.theme.LocalAppTheme
+import com.example.ui.AppStrings
 
 enum class VoiceSheetTab(val title: String) {
     VOICES("Voices"),
@@ -108,6 +109,9 @@ fun VoiceSettingsSheet(
 ) {
     val currentTheme = LocalAppTheme.current
     val context = LocalContext.current
+    // Read once here: the toasts below fire from click handlers, where a
+    // composition-local read is not allowed.
+    val lang = LocalAppLanguage.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     var currentTab by remember { mutableStateOf(initialTab) }
@@ -255,7 +259,7 @@ fun VoiceSettingsSheet(
                         onSetCloudVoice = { readerSpeaker.setCloudVoiceEnabled(it) },
                         onClearCache = {
                             val ok = readerSpeaker.clearAudioCache()
-                            Toast.makeText(context, if (ok) "Voice cache cleared" else "Failed to clear cache", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, if (ok) AppStrings.toastVoiceCacheCleared(lang) else AppStrings.toastVoiceCacheFailed(lang), Toast.LENGTH_SHORT).show()
                         }
                     )
                 }
@@ -321,7 +325,7 @@ fun VoiceSettingsSheet(
                             newWordInput = ""
                             newPronounceInput = ""
                             showAddPronunciationDialog = false
-                            Toast.makeText(context, "Pronunciation saved", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, AppStrings.toastPronunciationSaved(lang), Toast.LENGTH_SHORT).show()
                         }
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = currentTheme.primaryColor)

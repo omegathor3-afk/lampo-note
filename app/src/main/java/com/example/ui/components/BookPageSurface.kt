@@ -74,6 +74,7 @@ import com.example.book.PageCustomAppearance
 import com.example.book.StickerLibrary
 import java.util.UUID
 import kotlin.math.roundToInt
+import com.example.ui.LocalAppLanguage
 
 @Composable
 fun BookPageSurface(
@@ -486,7 +487,7 @@ fun BookPageSurface(
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Text(
-                                        text = "OUT",
+                                        text = AppStrings.stickerOutlineLabel(LocalAppLanguage.current),
                                         color = if (sticker.hasWhiteOutline) Color.White else Color.Gray,
                                         fontSize = 8.5.sp,
                                         fontWeight = FontWeight.Bold

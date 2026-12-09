@@ -128,8 +128,8 @@ fun AiNoteSuggestionBottomSheet(
         // so it must not ask for ads or a daily allowance in exchange for them.
         if (com.example.ai.AiAvailability.hasModel) {
             val state = MonetizationManager.state.value
-            if (!state.isAiAccessActive) {
-                Toast.makeText(context, "AI pass expired. Watch 2 ads to unlock for 24 hours.", Toast.LENGTH_LONG).show()
+            if (!com.example.monetization.AdFreeGate.isAiOpen(context, state.isAiAccessActive)) {
+                Toast.makeText(context, AppStrings.toastAiPassExpired(currentLang), Toast.LENGTH_LONG).show()
                 return
             }
             if (!MonetizationManager.consumeAiUsage()) {
@@ -681,7 +681,7 @@ fun AiNoteSuggestionBottomSheet(
                             OutlinedButton(
                                 onClick = {
                                     onReplaceText(generatedSuggestion)
-                                    Toast.makeText(context, "Note content updated", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, AppStrings.toastNoteUpdated(currentLang), Toast.LENGTH_SHORT).show()
                                     onDismiss()
                                 },
                                 colors = ButtonDefaults.outlinedButtonColors(contentColor = StarWhite),

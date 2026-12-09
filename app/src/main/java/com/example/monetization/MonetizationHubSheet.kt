@@ -767,7 +767,7 @@ fun MonetizationHubSheet(
                                 color = appTheme.accentColor
                             )
                             Text(
-                                text = "Loading rewarded video ad...",
+                                text = AppStrings.toastLoadingAd(currentLang),
                                 fontSize = 11.sp,
                                 color = appTheme.textMutedColor
                             )

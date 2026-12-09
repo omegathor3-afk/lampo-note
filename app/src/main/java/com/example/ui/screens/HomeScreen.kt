@@ -33,6 +33,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ChevronRight
@@ -200,6 +201,7 @@ import com.example.book.BookSticker
 import com.example.book.StickerLibrary
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
@@ -232,6 +234,10 @@ fun HomeScreen(
     var selectedTagName by remember { mutableStateOf<String?>(null) } // null for All Tags
     var searchQuery by remember { mutableStateOf("") }
     var selectedTab by remember { mutableIntStateOf(0) } // 0: Notes & Lists, 1: Music Playlists
+    // 0 is the reduced home: a greeting, the line of the day, the lamp and one
+    // button. 1 is the full notebook with its lists, filters and cards. The full
+    // one is not gone, it is one tap down the menu, and nothing in it was cut.
+    var homeMode by rememberSaveable { mutableStateOf(0) }
     var searchOpen by remember { mutableStateOf(false) }
     var showFilterSheet by remember { mutableStateOf(false) }
     var showMoreSheet by remember { mutableStateOf(false) }
@@ -255,22 +261,17 @@ fun HomeScreen(
     // user already skipped.
     var showTutorial by rememberSaveable { mutableStateOf(false) }
 
-    // The language comes before the guide: a tutorial in a language the reader
-    // did not choose is worse than no tutorial. The flag is kept in the same
-    // prefs file the locale itself lives in.
-    val localePrefs = remember {
-        context.getSharedPreferences("space_ocean_locale_prefs", Context.MODE_PRIVATE)
-    }
-    var showFirstRunLanguage by rememberSaveable {
-        mutableStateOf(!localePrefs.getBoolean("first_run_language_chosen", false))
-    }
+    // The app speaks the phone's language from the first frame, so there is no
+    // chooser to sit in front of the guide. The switch in settings is the way to
+    // change it.
     LaunchedEffect(Unit) {
-        if (!showFirstRunLanguage && !TutorialState.isSeen(context)) showTutorial = true
+        if (!TutorialState.isSeen(context)) showTutorial = true
     }
     var showChangePinDialog by remember { mutableStateOf(false) }
     var showTranslatorSheet by remember { mutableStateOf(false) }
     var showMonetizationSheet by remember { mutableStateOf(false) }
     var showPomodoroSheet by remember { mutableStateOf(false) }
+    var showWisdomHouse by remember { mutableStateOf(false) }
     var noteToUnlock by remember { mutableStateOf<NoteEntity?>(null) }
     var noteToMove by remember { mutableStateOf<NoteEntity?>(null) }
     var noteToEditTags by remember { mutableStateOf<NoteEntity?>(null) }
@@ -280,6 +281,28 @@ fun HomeScreen(
 
     // Filter notes with multi-criteria: Folder/List, Tag, and Text/Tag Search
     var sortMode by remember { mutableStateOf(0) }
+    // The reduced home is the first screen, unless a search or the music tab has
+    // taken over. Everything it hides stays reachable through the menu.
+    val simpleHome = homeMode == 0 && selectedTab == 0 && searchQuery.isBlank() && !searchOpen
+    val todayKey = remember { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date()) }
+    val daysWritten = remember(notes) {
+        notes.map { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(it.createdAt)) }.toSet()
+    }
+    val wroteToday = todayKey in daysWritten
+    // A streak still counts while today is open, so a day that has not been
+    // written yet does not read as a broken one until it is over.
+    val streakDays = remember(daysWritten, todayKey) {
+        var n = 0
+        val cal = Calendar.getInstance()
+        val fmt = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+        if (todayKey !in daysWritten) cal.add(Calendar.DAY_OF_YEAR, -1)
+        while (fmt.format(cal.time) in daysWritten) {
+            n++
+            cal.add(Calendar.DAY_OF_YEAR, -1)
+        }
+        n
+    }
+
     val snackbarHostState = remember { androidx.compose.material3.SnackbarHostState() }
     // One quiet update check per app open, once the app is usable. Any failure says nothing at all.
     LaunchedEffect(Unit) {
@@ -321,6 +344,24 @@ fun HomeScreen(
         }
     }
 
+    // What the achievements are earned from: facts the app already has.
+    val rewardCounts = remember(notes.size, focusSessions.size) {
+        val stickerCount = notes.count { note ->
+            val raw = note.stickersJson.trim()
+            raw.isNotEmpty() && raw != "[]"
+        }
+        val daysWritten = notes
+            .map { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(it.createdAt)) }
+            .toSet()
+            .size
+        com.example.encourage.Rewards.Counts(
+            notes = notes.size,
+            stickers = stickerCount,
+            focusSessions = focusSessions.size,
+            daysWritten = daysWritten
+        )
+    }
+
     DeepSpaceOceanBackground(lowPowerMode = lowPowerMode) {
         Scaffold(
             containerColor = Color.Transparent,
@@ -354,6 +395,37 @@ fun HomeScreen(
                         .statusBarsPadding()
                         .padding(horizontal = 14.dp, vertical = 6.dp)
                 ) {
+                    if (simpleHome) {
+                        SimpleHomeHeader(
+                            title = AppStrings.appName(currentLang),
+                            onOpenMore = { showMoreSheet = true }
+                        )
+                    } else {
+                    if (homeMode == 1) {
+                        // The full notebook is one tap below the reduced home, and
+                        // this is the way back up. Nothing was deleted to get here.
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { homeMode = 0 }
+                                .padding(vertical = 2.dp)
+                                .testTag("btn_home_back"),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = sTop.cdBack(),
+                                tint = appTheme.textMutedColor,
+                                modifier = Modifier.size(17.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = sTop.back(),
+                                color = appTheme.textMutedColor,
+                                fontSize = 12.sp
+                            )
+                        }
+                    }
                     HomeHeaderRow(
                         title = AppStrings.appName(currentLang),
                         subtitle = AppStrings.appSubtitle(currentLang),
@@ -426,16 +498,37 @@ fun HomeScreen(
                         Spacer(modifier = Modifier.height(6.dp))
                         com.example.ui.components.OceanDepthCard()
                     }
+                    }
 
-                    FocusRibbonBar(
-                        audioEngine = audioEngine,
-                        onExpandFocusSheet = { showPomodoroSheet = true }
-                    )
+                    if (!simpleHome) {
+                        FocusRibbonBar(
+                            audioEngine = audioEngine,
+                            onExpandFocusSheet = { showPomodoroSheet = true }
+                        )
+                    }
 
                     if (showMoreSheet) {
                         MoreSheet(
                             title = AppStrings.appName(currentLang),
                             actions = listOf(
+                                // Everything the reduced home no longer shows is
+                                // reached from here, in the order a writer needs it.
+                                ChromeAction(
+                                    label = "${AppStrings.notesTab(currentLang)} (${notes.size})",
+                                    icon = Icons.AutoMirrored.Filled.MenuBook,
+                                    testTag = "btn_more_notes",
+                                    onClick = { homeMode = 1; showMoreSheet = false }
+                                ),
+                                ChromeAction(
+                                    label = AppStrings.musicPlaylistsTab(currentLang),
+                                    icon = Icons.Default.MusicNote,
+                                    testTag = "btn_more_music",
+                                    onClick = {
+                                        homeMode = 1
+                                        selectedTab = 1
+                                        showMoreSheet = false
+                                    }
+                                ),
                                 ChromeAction(
                                     label = AppStrings.languagePickerTitle(currentLang),
                                     icon = Icons.Default.Translate,
@@ -532,14 +625,16 @@ fun HomeScreen(
                             onOpenReader = onOpenReader
                         )
                     }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.Bottom,
-                        horizontalArrangement = Arrangement.Start
-                    ) {
-                        LampoRestingLamp(size = 60.dp)
-                        Spacer(modifier = Modifier.width(6.dp))
-                        LampoButterfly(state = butterfly, size = 44.dp)
+                    if (!simpleHome) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.Bottom,
+                            horizontalArrangement = Arrangement.Start
+                        ) {
+                            LampoRestingLamp(size = 60.dp)
+                            Spacer(modifier = Modifier.width(6.dp))
+                            LampoButterfly(state = butterfly, size = 44.dp)
+                        }
                     }
                     AmbientMusicPlayerBar(audioEngine = audioEngine)
                     LampoBannerAd()
@@ -574,7 +669,17 @@ fun HomeScreen(
                 }
             }
         ) { innerPadding ->
-            if (selectedTab == 2) {
+            if (simpleHome) {
+                LampoSimpleHome(
+                    languageCode = currentLang.code,
+                    wroteToday = wroteToday,
+                    streakDays = streakDays,
+                    notesCount = notes.size,
+                    onStartWriting = { showWritingTypeSelector = true },
+                    onOpenHouse = { showWisdomHouse = true },
+                    modifier = Modifier.padding(innerPadding)
+                )
+            } else if (selectedTab == 2) {
                 CommunityScreen(
                     api = communityApi,
                     onToast = { message ->
@@ -593,13 +698,34 @@ fun HomeScreen(
                         .padding(innerPadding)
                 )
             } else if (filteredNotes.isEmpty()) {
-                Box(
+                Column(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(innerPadding)
-                        .padding(horizontal = 32.dp),
-                    contentAlignment = Alignment.Center
                 ) {
+                    // A brand new notebook still gets the line of the day. The card
+                    // used to exist only in the list branch, so the one reader it was
+                    // written for, someone with nothing written yet, never saw it.
+                    if (searchQuery.isBlank()) {
+                        Column(modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp)) {
+                            com.example.ui.components.RewardHost(
+                                languageCode = currentLang.code,
+                                counts = rewardCounts
+                            )
+                            Spacer(modifier = Modifier.height(10.dp))
+                            com.example.ui.components.WisdomCard(
+                                languageCode = currentLang.code,
+                                onOpenHouse = { showWisdomHouse = true }
+                            )
+                        }
+                    }
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f)
+                            .padding(horizontal = 32.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Icon(
                             imageVector = Icons.Default.AutoStories,
@@ -634,6 +760,7 @@ fun HomeScreen(
                             }
                         }
                     }
+                    }
                 }
             } else {
                 LazyColumn(
@@ -645,6 +772,20 @@ fun HomeScreen(
                 ) {
                     item(key = "home_header_cards") {
                         Column {
+                            if (searchQuery.isBlank()) {
+                                com.example.ui.components.RewardHost(
+                                    languageCode = currentLang.code,
+                                    counts = rewardCounts
+                                )
+                                Spacer(modifier = Modifier.height(10.dp))
+                            }
+                            // One line a day, above everything else on the home screen.
+                            if (searchQuery.isBlank()) {
+                                com.example.ui.components.WisdomCard(
+                                    languageCode = currentLang.code,
+                                    onOpenHouse = { showWisdomHouse = true }
+                                )
+                            }
                         if (notes.isNotEmpty() && searchQuery.isBlank()) {
                                 Spacer(modifier = Modifier.height(10.dp))
 
@@ -1092,7 +1233,7 @@ fun HomeScreen(
                     )
                     selectedListId = newListId
                     showCreateListDialog = false
-                    Toast.makeText(context, "List '$name' created", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, AppStrings.toastListCreated(currentLang, name), Toast.LENGTH_SHORT).show()
                 }
             }
         )
@@ -1798,24 +1939,6 @@ fun HomeScreen(
     }
 
     // First-launch / reopenable app guide
-    if (showFirstRunLanguage) {
-        androidx.compose.ui.window.Dialog(
-            onDismissRequest = { /* the first choice is not skippable */ },
-            properties = androidx.compose.ui.window.DialogProperties(
-                dismissOnBackPress = false,
-                dismissOnClickOutside = false,
-                usePlatformDefaultWidth = false
-            )
-        ) {
-            com.example.ui.dialogs.FirstRunLanguageSheet { chosen ->
-                LocaleManager.setLanguage(chosen, context)
-                localePrefs.edit().putBoolean("first_run_language_chosen", true).apply()
-                showFirstRunLanguage = false
-                if (!TutorialState.isSeen(context)) showTutorial = true
-            }
-        }
-    }
-
     if (showTutorial) {
         TutorialSheet(
             onFinished = {
@@ -1835,7 +1958,7 @@ fun HomeScreen(
             onDismiss = { showChangePinDialog = false },
             onSuccess = {
                 showChangePinDialog = false
-                Toast.makeText(context, "New vault PIN saved", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, AppStrings.toastVaultPinSaved(currentLang), Toast.LENGTH_SHORT).show()
             }
         )
     }
@@ -2024,7 +2147,7 @@ fun HomeScreen(
 
                     val lampVisible by com.example.encourage.LampPreferences.isVisible.collectAsState()
                     Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(if (currentLang == AppLanguage.ARABIC) "إظهار القنديل" else "Show the lamp",
+                        Text(if (currentLang == AppLanguage.ARABIC) "إظهار الفانوس" else "Show the lamp",
                             color = appTheme.textPrimaryColor, modifier = Modifier.weight(1f))
                         Switch(checked = lampVisible,
                             onCheckedChange = { com.example.encourage.LampPreferences.setVisible(context, it) },
@@ -2189,6 +2312,13 @@ fun HomeScreen(
             audioEngine = audioEngine,
             repository = repository,
             onDismiss = { showPomodoroSheet = false }
+        )
+    }
+
+    if (showWisdomHouse) {
+        com.example.ui.components.WisdomHouseDialog(
+            languageCode = currentLang.code,
+            onDismiss = { showWisdomHouse = false }
         )
     }
 }

@@ -721,4 +721,41 @@ interface AppStringsDefinition {
     fun videoExportFailedPrefix(): String
     fun exportShareStoryVideo(): String
     fun untitledFor(name: String): String
+
+    // The moments where the app talks back: a toast or a label. Each one is a
+    // string like every other, so a language that forgets one fails to compile
+    // instead of showing English in a reader's hands.
+    fun toastNoteUpdated(): String
+    fun toastVoiceCacheCleared(): String
+    fun toastVoiceCacheFailed(): String
+    fun toastPronunciationSaved(): String
+    fun toastListCreated(name: String): String
+    fun toastVaultPinSaved(): String
+    fun toastPassageSaved(): String
+    fun toastChapterFinished(current: Int, next: Int): String
+    fun toastStickersCleared(): String
+    fun toastNoteUnlocked(): String
+    fun toastAiPassExpired(): String
+    fun toastImageError(): String
+    fun toastPdfError(): String
+    fun toastLoadingAd(): String
+    fun chapterHeading(number: Int, title: String): String
+    fun stickerOutlineLabel(): String
+    fun toastMarkdownCopied(): String
+    fun toastNoteSecured(): String
+
+    // The home card and the house behind it. The card only appears in the
+    // languages the bank ships, but its labels live here with every other line
+    // so no English can survive inside another language.
+    fun wisdomTodayLine(): String
+    fun wisdomHouseLabel(): String
+    fun wisdomHouseSubtitle(): String
+    fun wisdomHouseEmpty(): String
+    fun wisdomShareTitle(): String
+
+    // The first thing the home screen says, before the line of the day. Two
+    // halves of the day: a greeting that is six hours wrong reads like a
+    // machine wrote it.
+    fun homeGreetingMorning(): String
+    fun homeGreetingEvening(): String
 }

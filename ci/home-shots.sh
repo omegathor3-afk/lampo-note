@@ -50,16 +50,40 @@ else
 fi
 $ADB root >/dev/null 2>&1; sleep 3
 $ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+# Nothing in the tour touches the screen for minutes at a time, and a display
+# that sleeps gives a black png and a dead uiautomator.
+$ADB shell svc power stayon true >/dev/null 2>&1
+$ADB shell settings put system screen_off_timeout 1800000 >/dev/null 2>&1
+$ADB shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1
+$ADB shell wm dismiss-keyguard >/dev/null 2>&1
 
-shot() { $ADB exec-out screencap -p > $OUT/$1.png; echo "SHOT $1" >> $OUT/tour.log; }
+shot() {
+  $ADB shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1
+  $ADB shell wm dismiss-keyguard >/dev/null 2>&1
+  $ADB exec-out screencap -p > $OUT/$1.png
+  # A blank frame is what a sleeping display looks like, and it passes every
+  # later check silently, so wake once and take it again before believing it.
+  if [ "$(stat -c%s $OUT/$1.png 2>/dev/null || echo 0)" -lt 20000 ]; then
+    echo "SHOT-RETRY $1 blank frame" >> $OUT/tour.log
+    $ADB shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1
+    sleep 4
+    $ADB exec-out screencap -p > $OUT/$1.png
+  fi
+  echo "SHOT $1 $(stat -c%s $OUT/$1.png 2>/dev/null || echo 0)" >> $OUT/tour.log
+}
 dump() {
   rm -f /tmp/ui.xml
+  # The device-side file has to go too: when uiautomator fails, the pull would
+  # quietly hand back the previous screen's dump and every later matcher would
+  # read a screen that is no longer there.
+  $ADB shell rm -f /sdcard/ui.xml >/dev/null 2>&1
   for i in 1 2 3; do
     timeout 25 $ADB shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
     $ADB pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1
     [ -s /tmp/ui.xml ] && break
     sleep 2
   done
+  [ -s /tmp/ui.xml ] || echo "DUMP-FAIL" >> $OUT/tour.log
 }
 tapText() {
   dump
@@ -124,6 +148,16 @@ set_font() {
   $ADB shell settings put system font_scale "$1"
   echo "FONT-SCALE $1" >> $OUT/tour.log
 }
+# The app follows the phone's language now, so the phone is what the tour
+# switches. Root is already taken before this runs.
+set_locale() {
+  $ADB shell "setprop persist.sys.locale $1" >/dev/null 2>&1
+  $ADB shell "setprop ctl.restart zygote" >/dev/null 2>&1
+  echo "LOCALE $1" >> $OUT/tour.log
+  sleep 25
+  $ADB wait-for-device
+  sleep 5
+}
 launch() {
   $ADB shell am force-stop $PKG; sleep 2
   $ADB shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER \
@@ -131,51 +165,223 @@ launch() {
   sleep 14
 }
 dismiss_tutorial() {
-  # The first-run guide is a card with Skip and Next buttons, not a dialog.
+  # The first-run guide is a card with Skip and Next buttons, not a dialog, and
+  # it speaks whatever language the phone does. Miss it and it sits over the
+  # card the whole tour is here to photograph.
   for i in 1 2 3 4 5 6; do
     dump
-    if grep -q 'text="Skip"' /tmp/ui.xml; then
-      tapText "Skip" 2
+    if grep -q 'text="Skip"' /tmp/ui.xml || grep -q 'text="تخطي"' /tmp/ui.xml; then
+      tapText "Skip" 2 || tapText "تخطي" 2
       continue
     fi
-    if grep -q 'text="Next"' /tmp/ui.xml; then
-      tapText "Next" 2
+    if grep -q 'text="Next"' /tmp/ui.xml || grep -q 'text="التالي"' /tmp/ui.xml; then
+      tapText "Next" 2 || tapText "التالي" 2
       continue
     fi
     break
   done
+  dump
+  if grep -q 'text="تخطي"' /tmp/ui.xml || grep -q 'text="Skip"' /tmp/ui.xml; then
+    echo "TUTORIAL-STILL-UP" >> $OUT/tour.log
+  fi
 }
 
 set_font 1.0
 
-# First run, as a new user meets it: the language screen comes before the guide.
+# The first run, as a new user meets it now: the app speaks the phone's
+# language from the first frame, so there is no chooser to cross. The emulator
+# is en-US, so this is the English app.
 launch
 sleep 6
-shot first_run_language
-tapTextWait "العربية" 6 4
-shot tutorial_ar
-dump; cp /tmp/ui.xml $OUT/ui-tutorial_ar.xml 2>/dev/null
+shot first_run_en
+dump; cp /tmp/ui.xml $OUT/ui-first_run_en.xml 2>/dev/null
+dismiss_tutorial
+sleep 3
+shot home_en
+dump; cp /tmp/ui.xml $OUT/ui-home_en.xml 2>/dev/null
 
-# Then the same first run choosing English, so the switch is proven to switch.
+# Same install, same day, the other language. The line of the day has to be the
+# same line read in Arabic, not a second line picked for the same date. The
+# phone's language is what changes; the app's data is left alone.
+set_locale ar-EG
+launch
+sleep 6
+dismiss_tutorial
+sleep 2
+shot home_ar_same_install
+dump; cp /tmp/ui.xml $OUT/ui-home_ar_same_install.xml 2>/dev/null
+set_locale en-US
+launch
+sleep 6
+
+# Then the same install with the phone in Arabic: this is the app he is building
+# it for, and the card in the language it was written in.
+set_locale ar-EG
+$ADB shell pm clear $PKG >/dev/null 2>&1
+$ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+$ADB shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1
+$ADB shell wm dismiss-keyguard >/dev/null 2>&1
+echo "LOCALE-NOW $($ADB shell getprop persist.sys.locale | tr -d '\r')" >> $OUT/tour.log
+launch
+sleep 10
+shot first_run_ar
+dismiss_tutorial
+sleep 3
+shot home_ar
+dump; cp /tmp/ui.xml $OUT/ui-home_ar.xml 2>/dev/null
+
+# The wisdom card. It is the one thing on the home screen that has to be seen to
+# be believed, so the tour scrolls until its label is on screen and shoots the
+# card, the house behind it, and the share sheet its own button opens.
+dismiss_tutorial
+sleep 2
+for i in 1 2 3 4; do
+  dump
+  grep -q 'حكمة النهاردة\|Today.s line' /tmp/ui.xml && break
+  $ADB shell input swipe 540 1600 540 900 300
+  sleep 2
+done
+shot wisdom_card
+dump; cp /tmp/ui.xml $OUT/ui-wisdom_card.xml 2>/dev/null
+if grep -q 'حكمة النهاردة' /tmp/ui.xml; then
+  echo "WISDOM-CARD on screen in Arabic" >> $OUT/tour.log
+elif grep -q 'Today.s line' /tmp/ui.xml; then
+  echo "WISDOM-CARD on screen in English" >> $OUT/tour.log
+else
+  echo "WISDOM-CARD not found after scrolling" >> $OUT/tour.log
+fi
+if tapText "بيت الحكم" 3 || tapText "The house" 3; then
+  shot wisdom_house
+  dump; cp /tmp/ui.xml $OUT/ui-wisdom_house.xml 2>/dev/null
+  echo "WISDOM-HOUSE opened" >> $OUT/tour.log
+  $ADB shell input keyevent 4; sleep 2
+else
+  echo "MISS wisdom house" >> $OUT/tour.log
+fi
+if tapText "مشاركة" 4 || tapText "Share" 4; then
+  sleep 4
+  # The shot alone cannot tell a chooser from a crash: the launcher looks like a
+  # picture too. So ask the window manager which window has focus, and keep the
+  # logcat either way.
+  $ADB shell dumpsys window > "$OUT/window-share.txt" 2>/dev/null
+  $ADB logcat -d -v brief > "$OUT/logcat-share.txt" 2>/dev/null
+  if grep -qi 'ResolverActivity' "$OUT/window-share.txt"; then
+    echo "WISDOM-SHARE chooser is on screen" >> $OUT/tour.log
+  else
+    echo "WISDOM-SHARE no chooser; focus was: $(grep -m1 mCurrentFocus "$OUT/window-share.txt")" >> $OUT/tour.log
+  fi
+  shot wisdom_share_sheet
+  $ADB shell input keyevent 4; sleep 2
+else
+  echo "MISS wisdom share" >> $OUT/tour.log
+fi
+WISDOM_SHOTS=0
+for s in wisdom_card wisdom_house wisdom_share_sheet; do
+  [ -s $OUT/$s.png ] && WISDOM_SHOTS=$((WISDOM_SHOTS+1))
+done
+echo "WISDOM-SHOTS $WISDOM_SHOTS of 3" >> $OUT/tour.log
+
+# Back to English for the rest of the tour, whose matchers are English.
+set_locale en-US
 $ADB shell pm clear $PKG >/dev/null 2>&1
 $ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
 launch
 sleep 6
-tapTextWait "English" 8 4
-sleep 3
-shot tutorial_en
-dump; cp /tmp/ui.xml $OUT/ui-tutorial_en.xml 2>/dev/null
 dismiss_tutorial
 sleep 3
-shot home_normal
-dump; cp /tmp/ui.xml $OUT/ui-home_normal.xml 2>/dev/null
 
+shot home_simple
+dump; cp /tmp/ui.xml $OUT/ui-home_simple.xml 2>/dev/null
+
+# The lamp has to be alive, and a still picture cannot prove that. Four raw
+# frames, cropped to where the lamp is, and the pixels that changed between
+# them. A dead lamp gives zeros.
+lamp_motion() {
+  local i
+  rm -f /tmp/lamp_*.raw
+  for i in $(seq 1 10); do
+    $ADB exec-out screencap > /tmp/lamp_$i.raw 2>/dev/null
+    sleep 0.25
+  done
+  python3 - "$OUT" >> $OUT/tour.log <<'PYEOF'
+import struct, sys, zlib
+out = sys.argv[1]
+
+def load(p):
+    d = open(p, 'rb').read()
+    w, h, f = struct.unpack('<III', d[:12])
+    return w, h, d[12:]
+
+frames = [load('/tmp/lamp_%d.raw' % i) for i in range(1, 11)]
+w, h, _ = frames[0]
+stride = len(frames[0][2]) // h
+
+# The lamp box, and a control box of the same size over empty sky. The star
+# field moves too, so a change in the lamp box only means something if it is
+# far larger than the same change over nothing.
+lx0, lx1 = int(w * 0.33), int(w * 0.67)
+ly0, ly1 = int(h * 0.40), int(h * 0.60)
+cx0, cx1 = int(w * 0.02), int(w * 0.02) + (lx1 - lx0)
+cy0, cy1 = int(h * 0.25), int(h * 0.25) + (ly1 - ly0)
+
+def box(d, x0, x1, y0, y1):
+    o = bytearray()
+    for y in range(y0, y1, 2):
+        row = y * stride
+        o += d[row + x0 * 4: row + x1 * 4]
+    return o
+
+def diff(a, b):
+    return sum(1 for x, z in zip(a, b) if abs(x - z) > 8)
+
+lamp_d = [diff(box(frames[0][2], lx0, lx1, ly0, ly1), box(f[2], lx0, lx1, ly0, ly1)) for f in frames[1:]]
+ctl_d = [diff(box(frames[0][2], cx0, cx1, cy0, cy1), box(f[2], cx0, cx1, cy0, cy1)) for f in frames[1:]]
+print('LAMP-MOTION frames=%d lamp_box_max=%d control_box_max=%d' % (len(frames), max(lamp_d), max(ctl_d)))
+
+best = max(range(1, len(frames)), key=lambda i: lamp_d[i - 1])
+w2, h2, data = frames[best]
+rows = b''.join(b'\x00' + data[y * stride: y * stride + w2 * 4] for y in range(h2))
+
+def chunk(tag, payload):
+    return (struct.pack('>I', len(payload)) + tag + payload
+            + struct.pack('>I', zlib.crc32(tag + payload) & 0xffffffff))
+
+png = (b'\x89PNG\r\n\x1a\n'
+       + chunk(b'IHDR', struct.pack('>IIBBBBB', w2, h2, 8, 6, 0, 0, 0))
+       + chunk(b'IDAT', zlib.compress(rows, 6))
+       + chunk(b'IEND', b''))
+name = 'lamp_frame_%d.png' % best
+open(out + '/' + name, 'wb').write(png)
+print('LAMP-FRAME %s changed_px=%d' % (name, lamp_d[best - 1]))
+PYEOF
+}
+lamp_motion
+
+# The blink lasts about a fifth of a second, and a screenshot every second will
+# not catch it. So the home is recorded for twelve seconds and the frames are
+# read afterwards, where the closed eyes can be found and looked at.
+$ADB shell screenrecord --time-limit 12 --bit-rate 4000000 /sdcard/lamp.mp4 > $OUT/lamp-record.log 2>&1 &
+LREC=$!
+sleep 13
+wait $LREC 2>/dev/null
+$ADB pull /sdcard/lamp.mp4 $OUT/lamp.mp4 >> $OUT/tour.log 2>&1
+ls -l $OUT/lamp.mp4 >> $OUT/tour.log 2>/dev/null
+
+# The lists, the filter and the cards moved down the menu, not away. The tour
+# walks in the way a reader now does: menu, the notebook, then the filter.
+tapText "more"
+shot more_sheet_normal
+dump; cp /tmp/ui.xml $OUT/ui-more_sheet_normal.xml 2>/dev/null
+tapText "notes &" 3 || tapText "الملاحظات" 3
+sleep 3
+shot home_notebook
+dump; cp /tmp/ui.xml $OUT/ui-home_notebook.xml 2>/dev/null
 tapText "all ("
 shot filter_sheet_normal
 $ADB shell input keyevent 4; sleep 2
-tapText "more"
-shot more_sheet_normal
-$ADB shell input keyevent 4; sleep 2
+tapId "btn_home_back" || tapText "back" 3
+sleep 2
+shot home_simple_again
 
 set_font 2.0
 launch
@@ -292,13 +498,48 @@ $ADB shell am force-stop $PKG
 sleep 2
 launch
 sleep 3
-# Saved note must be reopened without touching its sticker data.
-tapText "untitled" 4 || tapText "the lamp" 4
+# Saved note must be reopened without touching its sticker data. It lives in
+# the notebook one tap down the menu now, so that is the way in.
+tapText "more" 3 || true
+tapText "notes &" 3 || tapText "الملاحظات" 3 || true
+sleep 3
+tapText "untitled" 4 || tapText "a small line" 4 || tapText "the lamp" 4
 $ADB shell input keyevent 4; sleep 2
 shot sticker_restarted
 dump; cp /tmp/ui.xml $OUT/ui-sticker_restarted.xml
 $ADB shell pkill -INT screenrecord
 wait $RECORD_PID
 $ADB pull /sdcard/stickers.mp4 $OUT/stickers.mp4
+
+# The butterfly is not on a timer: it arrives when a note lands. The note this
+# tour wrote is already in the notebook, so a fresh launch is that moment again
+# in a new process, at a time the tour controls. The butterfly carries a test
+# tag, so the hierarchy answers whether it is on screen, not the eye.
+$ADB shell am force-stop $PKG; sleep 2
+$ADB shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER \
+  -n $PKG/com.example.MainActivity >> $OUT/tour.log 2>&1
+sleep 3
+dump
+if grep -q 'lampo_butterfly' /tmp/ui.xml; then
+  echo "BUTTERFLY on screen three seconds after launch" >> $OUT/tour.log
+else
+  echo "BUTTERFLY not up three seconds after launch" >> $OUT/tour.log
+fi
+shot butterfly_live
+sleep 3
+dump
+if grep -q 'lampo_butterfly' /tmp/ui.xml; then
+  echo "BUTTERFLY still up six seconds after launch" >> $OUT/tour.log
+else
+  echo "BUTTERFLY gone by six seconds" >> $OUT/tour.log
+fi
+sleep 4
+dump
+if grep -q 'lampo_butterfly' /tmp/ui.xml; then
+  echo "BUTTERFLY still up ten seconds after launch" >> $OUT/tour.log
+else
+  echo "BUTTERFLY gone by ten seconds" >> $OUT/tour.log
+fi
+shot butterfly_gone
 
 echo "STEP done" >> $OUT/tour.log

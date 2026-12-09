@@ -591,7 +591,7 @@ fun NoteEditorScreen(
         val aggregated = updated.joinToString("\n\n") { "## ${it.title}\n${it.content}" }
         noteContent = aggregated
         saveNote(contentToSave = aggregated, chaptersToSave = updated)
-        Toast.makeText(context, "Chapter $currentNumber finished! Chapter $nextNumber started.", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, AppStrings.toastChapterFinished(currentLang, currentNumber, nextNumber), Toast.LENGTH_SHORT).show()
     }
 
     val wordCount = remember(currentContentToDisplay, hasChapters, chapters) {
@@ -1769,7 +1769,7 @@ fun NoteEditorScreen(
                 stickers = emptyList()
                 selectedStickerId = null
                 saveNote(stickersToSave = emptyList())
-                Toast.makeText(context, "Cleared stickers from page", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, AppStrings.toastStickersCleared(currentLang), Toast.LENGTH_SHORT).show()
             },
             onTriggerAiExpand = {
                 val state = MonetizationManager.state.value
@@ -1792,7 +1792,7 @@ fun NoteEditorScreen(
                 if (isLocked) {
                     isLocked = false
                     saveNote(lockedToSave = false)
-                    Toast.makeText(context, "Note unlocked", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, AppStrings.toastNoteUnlocked(currentLang), Toast.LENGTH_SHORT).show()
                 } else {
                     showSecurityDialog = true
                 }
@@ -1929,7 +1929,7 @@ fun NoteEditorScreen(
                 )
                 val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                 clipboard.setPrimaryClip(ClipData.newPlainText("Markdown Book Note", markdown))
-                Toast.makeText(context, "Markdown copied to clipboard!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, AppStrings.toastMarkdownCopied(currentLang), Toast.LENGTH_SHORT).show()
             },
             onOpenPomodoro = {
                 showToolsSheet = false
@@ -2035,7 +2035,7 @@ fun NoteEditorScreen(
                 isLocked = true
                 saveNote(lockedToSave = true)
                 showSecurityDialog = false
-                Toast.makeText(context, "Note secured in private vault", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, AppStrings.toastNoteSecured(currentLang), Toast.LENGTH_SHORT).show()
             }
         )
     }
