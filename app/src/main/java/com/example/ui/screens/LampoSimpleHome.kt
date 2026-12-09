@@ -289,7 +289,7 @@ fun LampoSimpleHome(
                 // cover the face that is giving it.
                 Box(
                     modifier = Modifier
-                        .offset(x = 58.dp, y = (-118).dp)
+                        .offset(x = 58.dp, y = (-58).dp)
                         .graphicsLayer {
                             scaleX = flare
                             scaleY = flare
@@ -327,7 +327,10 @@ fun LampoSimpleHome(
                 roleText = if (arabicUi) "تفتح لك أول نوتة في اليوم"
                 else "Opens the first note of your day",
                 rewardLabel = if (arabicUi) "المكافأة" else "Reward",
-                rewardText = next.reward.name(arabicUi),
+                rewardText = next.reward.name(arabicUi) + if (next.reward.timed)
+                    " " + Digits.of(next.reward.hours.toInt(), lang) +
+                        (if (arabicUi) " ساعة" else " hours")
+                else "",
                 progressText = Digits.of(notesCount.coerceAtMost(next.target), lang) +
                     " / " + Digits.of(next.target, lang),
                 fraction = notesCount.toFloat() / next.target.toFloat()
