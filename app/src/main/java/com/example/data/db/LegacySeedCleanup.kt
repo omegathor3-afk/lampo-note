@@ -94,6 +94,8 @@ internal object LegacySeedCleanup {
                     while (c.moveToNext()) ids += c.getLong(0)
                 }
                 for (id in ids) {
+                    // An annotated row is the person's own work now, whatever its text.
+                    if (hasHighlight(db, id)) continue
                     db.execSQL("DELETE FROM highlights WHERE noteId = ?", arrayOf(id))
                     db.execSQL("DELETE FROM notes WHERE id = ?", arrayOf(id))
                     removed += title
