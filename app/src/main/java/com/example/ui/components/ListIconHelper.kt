@@ -55,6 +55,15 @@ object ListIconHelper {
         val trimmed = name.trim()
         return when {
             trimmed.equals("Stories List", ignoreCase = true) -> "قائمة القصص"
+            trimmed.equals("Stories", ignoreCase = true) -> "قصص"
+            trimmed.equals("Notes", ignoreCase = true) -> "ملاحظات"
+            trimmed.equals("Work", ignoreCase = true) -> "عمل"
+            trimmed.equals("Ideas", ignoreCase = true) -> "أفكار"
+            trimmed.equals("Personal", ignoreCase = true) -> "شخصي"
+            trimmed.equals("Journal", ignoreCase = true) -> "يوميات"
+            trimmed.equals("Books", ignoreCase = true) -> "كتب"
+            trimmed.equals("Thoughts", ignoreCase = true) -> "خواطر"
+            trimmed.equals("Reading", ignoreCase = true) -> "قراءة"
             trimmed.equals("Work List", ignoreCase = true) -> "قائمة العمل"
             trimmed.equals("Ideas List", ignoreCase = true) -> "قائمة الأفكار"
             trimmed.equals("Ocean Musings", ignoreCase = true) -> "تأملات المحيط"

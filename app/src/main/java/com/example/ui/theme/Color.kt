@@ -2,22 +2,33 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Deep Space Ocean Palette
-val DeepAbyssDark = Color(0xFF060A17)
-val OceanTrenchSurface = Color(0xFF0B132B)
-val CosmicCardSurface = Color(0xFF131F3F)
-val CosmicCardBorder = Color(0xFF1F315E)
+// Deep Space Ocean Palette.
+//
+// The first version of this palette was built on saturated neon on near-black.
+// On a phone, at night, that reads as a demo rather than a product: the cyan
+// vibrates against the background and every surface looks the same weight.
+// These are the same family, pulled down into ink: deep navy surfaces a step
+// apart from each other, one calm teal for action, gold kept for the few places
+// that deserve it.
+val DeepAbyssDark = Color(0xFF070B14)
+val OceanTrenchSurface = Color(0xFF0C1322)
+val CosmicCardSurface = Color(0xFF111A2B)
+val CosmicCardBorder = Color(0xFF223049)
 
-val BioluminescentCyan = Color(0xFF00F2FE)
-val NebulaViolet = Color(0xFF9D4EDD)
-val StarlightAzure = Color(0xFF4CC9F0)
-val SolarGold = Color(0xFFFFD166)
-val OceanTeal = Color(0xFF06D6A0)
-val DeepCoral = Color(0xFFFF758F)
+val BioluminescentCyan = Color(0xFF35D6C8)
+val NebulaViolet = Color(0xFF9D7BEA)
+val StarlightAzure = Color(0xFF6FB6E8)
+val SolarGold = Color(0xFFEFC25B)
+val OceanTeal = Color(0xFF3FD3A6)
+val DeepCoral = Color(0xFFF0708A)
 
-val StarWhite = Color(0xFFF0F4FC)
-val StardustMuted = Color(0xFF9BB0D3)
-val DeepVoidBlack = Color(0xFF03060E)
+val StarWhite = Color(0xFFF2F6FC)
+val StardustMuted = Color(0xFF9BA9C2)
+val DeepVoidBlack = Color(0xFF04070E)
+
+// Ink used for text that sits on top of the teal, so the button is readable
+// instead of white-on-cyan.
+val InkOnAccent = Color(0xFF05231F)
 
 // High contrast palette
 val HighContrastBg = Color(0xFF000000)

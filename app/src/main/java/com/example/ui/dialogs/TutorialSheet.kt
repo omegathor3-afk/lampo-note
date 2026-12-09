@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -41,6 +42,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.platform.testTag
@@ -233,19 +235,6 @@ fun TutorialSheet(
     onFinished: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    val lang = LocalAppLanguage.current
-    val appTheme = LocalAppTheme.current
-    val strings = tutorialStrings(lang)
-    val icons: List<ImageVector> = listOf(
-        Icons.Default.AutoAwesome,
-        Icons.Default.Create,
-        Icons.AutoMirrored.Filled.MenuBook,
-        Icons.Default.MusicNote,
-        Icons.Default.Palette
-    )
-    var page by rememberSaveable { mutableIntStateOf(0) }
-    val lastPage = strings.titles.size - 1
-
     Dialog(
         // Rotation tears down the dialog window and fires a dismiss that is not
         // the user skipping; only the Skip/Done buttons may close the guide, so
@@ -258,123 +247,158 @@ fun TutorialSheet(
             dismissOnClickOutside = false
         )
     ) {
-        Card(
-            colors = CardDefaults.cardColors(containerColor = appTheme.cardColor),
-            shape = RoundedCornerShape(20.dp),
+        TutorialCard(onFinished = onFinished)
+    }
+}
+
+/**
+ * The guide itself, separate from the window it is shown in so it can be
+ * rendered and looked at without a device.
+ */
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+fun TutorialCard(
+    onFinished: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val lang = LocalAppLanguage.current
+    val appTheme = LocalAppTheme.current
+    val strings = tutorialStrings(lang)
+    val icons: List<ImageVector> = listOf(
+        Icons.Default.AutoAwesome,
+        Icons.Default.Create,
+        Icons.AutoMirrored.Filled.MenuBook,
+        Icons.Default.MusicNote,
+        Icons.Default.Palette
+    )
+    var page by rememberSaveable { mutableIntStateOf(0) }
+    val lastPage = strings.titles.size - 1
+    val index = page.coerceIn(0, lastPage)
+
+    Card(
+        colors = CardDefaults.cardColors(containerColor = appTheme.cardColor),
+        shape = RoundedCornerShape(24.dp),
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 20.dp)
+            .border(1.dp, appTheme.cardBorderColor, RoundedCornerShape(24.dp))
+            // Dialog content lives in its own window, so the resource-id
+            // mapping from MainActivity does not reach it; opt in again here
+            // or uiautomator cannot see any testTag inside the tutorial.
+            .semantics { testTagsAsResourceId = true }
+            .testTag("tutorial_overlay")
+    ) {
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp)
-                .border(1.dp, appTheme.primaryColor.copy(alpha = 0.5f), RoundedCornerShape(20.dp))
-                // Dialog content lives in its own window, so the resource-id
-                // mapping from MainActivity does not reach it; opt in again here
-                // or uiautomator cannot see any testTag inside the tutorial.
-                .semantics { testTagsAsResourceId = true }
-                .testTag("tutorial_overlay")
+                .padding(start = 24.dp, end = 24.dp, top = 12.dp, bottom = 22.dp)
+                .verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Column(
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End
+            ) {
+                TextButton(
+                    onClick = onFinished,
+                    modifier = Modifier.testTag("btn_tutorial_skip")
+                ) {
+                    Text(
+                        strings.skip,
+                        color = appTheme.textMutedColor,
+                        style = androidx.compose.material3.MaterialTheme.typography.labelMedium
+                    )
+                }
+            }
+
+            // The mark of the page, held in a disc of its own colour instead of
+            // a bare line icon floating on the card.
+            Box(
+                modifier = Modifier
+                    .size(76.dp)
+                    .background(appTheme.primaryColor.copy(alpha = 0.12f), CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = icons[index.coerceAtMost(icons.size - 1)],
+                    contentDescription = null,
+                    tint = appTheme.primaryColor,
+                    modifier = Modifier.size(34.dp)
+                )
+            }
+            Spacer(modifier = Modifier.height(20.dp))
+
+            Text(
+                text = strings.titles[index],
+                color = appTheme.textPrimaryColor,
+                style = androidx.compose.material3.MaterialTheme.typography.headlineSmall,
+                textAlign = TextAlign.Center
+            )
+            Spacer(modifier = Modifier.height(10.dp))
+            Text(
+                text = strings.bodies[index],
+                color = appTheme.textMutedColor,
+                style = androidx.compose.material3.MaterialTheme.typography.bodyMedium,
+                textAlign = TextAlign.Center
+            )
+            Spacer(modifier = Modifier.height(22.dp))
+
+            // Five pages read as a length, so the length is shown: one bar that
+            // fills from the edge the reader starts at, not five dots that blink.
+            Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(20.dp)
-                    .verticalScroll(rememberScrollState()),
-                horizontalAlignment = Alignment.CenterHorizontally
+                    .height(4.dp)
+                    .clip(RoundedCornerShape(2.dp))
+                    .background(appTheme.textMutedColor.copy(alpha = 0.22f))
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.End
-                ) {
-                    TextButton(
-                        onClick = onFinished,
-                        modifier = Modifier.testTag("btn_tutorial_skip")
-                    ) {
-                        Text(strings.skip, color = appTheme.textMutedColor, fontSize = 13.sp)
-                    }
-                }
-
-                Icon(
-                    imageVector = icons[page.coerceAtMost(icons.size - 1)],
-                    contentDescription = null,
-                    tint = appTheme.accentColor,
-                    modifier = Modifier.size(56.dp)
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth((index + 1).toFloat() / strings.titles.size)
+                        .fillMaxHeight()
+                        .background(appTheme.primaryColor)
                 )
-                Spacer(modifier = Modifier.height(16.dp))
+            }
+            Spacer(modifier = Modifier.height(22.dp))
 
+            Button(
+                onClick = { if (page < lastPage) page += 1 else onFinished() },
+                shape = RoundedCornerShape(16.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = appTheme.primaryColor),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp)
+                    .testTag("btn_tutorial_next")
+            ) {
                 Text(
-                    text = strings.titles[page.coerceAtMost(lastPage)],
-                    color = appTheme.textPrimaryColor,
-                    fontSize = 19.sp,
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center
+                    text = if (page < lastPage) strings.next else strings.done,
+                    color = appTheme.backgroundColor,
+                    style = androidx.compose.material3.MaterialTheme.typography.labelLarge
                 )
-                Spacer(modifier = Modifier.height(10.dp))
-                Text(
-                    text = strings.bodies[page.coerceAtMost(lastPage)],
-                    color = appTheme.textMutedColor,
-                    fontSize = 14.sp,
-                    lineHeight = 21.sp,
-                    textAlign = TextAlign.Center
-                )
-                Spacer(modifier = Modifier.height(18.dp))
-
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    repeat(strings.titles.size) { index ->
-                        Box(
-                            modifier = Modifier
-                                .size(if (index == page) 9.dp else 7.dp)
-                                .background(
-                                    if (index == page) appTheme.primaryColor
-                                    else appTheme.textMutedColor.copy(alpha = 0.4f),
-                                    CircleShape
-                                )
-                        )
-                    }
+                if (page < lastPage) {
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                        contentDescription = null,
+                        tint = appTheme.backgroundColor,
+                        modifier = Modifier.size(18.dp)
+                    )
                 }
-                Spacer(modifier = Modifier.height(18.dp))
+            }
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+            if (page > 0) {
+                TextButton(
+                    onClick = { page -= 1 },
+                    modifier = Modifier.testTag("btn_tutorial_back")
                 ) {
-                    if (page > 0) {
-                        TextButton(
-                            onClick = { page -= 1 },
-                            modifier = Modifier.testTag("btn_tutorial_back")
-                        ) {
-                            Icon(
-                                Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = null,
-                                tint = appTheme.primaryColor,
-                                modifier = Modifier.size(16.dp)
-                            )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text(strings.back, color = appTheme.primaryColor, fontSize = 14.sp)
-                        }
-                    } else {
-                        Spacer(modifier = Modifier.width(1.dp))
-                    }
-
-                    Button(
-                        onClick = { if (page < lastPage) page += 1 else onFinished() },
-                        colors = ButtonDefaults.buttonColors(containerColor = appTheme.primaryColor),
-                        modifier = Modifier.testTag("btn_tutorial_next")
-                    ) {
-                        Text(
-                            text = if (page < lastPage) strings.next else strings.done,
-                            color = appTheme.backgroundColor,
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                        if (page < lastPage) {
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Icon(
-                                Icons.AutoMirrored.Filled.ArrowForward,
-                                contentDescription = null,
-                                tint = appTheme.backgroundColor,
-                                modifier = Modifier.size(16.dp)
-                            )
-                        }
-                    }
+                    Text(
+                        strings.back,
+                        color = appTheme.textMutedColor,
+                        style = androidx.compose.material3.MaterialTheme.typography.labelMedium
+                    )
                 }
+            } else {
+                Spacer(modifier = Modifier.height(8.dp))
             }
         }
     }

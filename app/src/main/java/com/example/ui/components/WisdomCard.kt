@@ -6,11 +6,13 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -79,7 +81,10 @@ fun WisdomCard(
             .fillMaxWidth()
             .then(
                 if (compact) {
-                    Modifier.padding(horizontal = 2.dp, vertical = 2.dp)
+                    Modifier
+                        .background(appTheme.cardColor.copy(alpha = 0.55f), RoundedCornerShape(16.dp))
+                        .border(1.dp, appTheme.cardBorderColor.copy(alpha = 0.7f), RoundedCornerShape(16.dp))
+                        .padding(horizontal = 14.dp, vertical = 12.dp)
                 } else {
                     Modifier
                         .background(appTheme.cardColor.copy(alpha = 0.92f), RoundedCornerShape(18.dp))
@@ -89,11 +94,18 @@ fun WisdomCard(
             )
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                modifier = Modifier
+                    .size(5.dp)
+                    .background(appTheme.accentColor, androidx.compose.foundation.shape.CircleShape)
+            )
+            Spacer(modifier = Modifier.width(6.dp))
             Text(
                 text = S.wisdomTodayLine(),
                 color = appTheme.accentColor,
                 fontSize = 11.sp,
-                fontWeight = FontWeight.SemiBold
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = 0.3.sp
             )
             Spacer(modifier = Modifier.weight(1f))
             Text(
@@ -131,10 +143,11 @@ fun WisdomCard(
         Text(
             text = line,
             color = appTheme.textPrimaryColor,
-            fontSize = if (compact) 18.sp else 17.sp,
+            fontSize = if (compact) 17.sp else 17.sp,
             lineHeight = if (compact) 29.sp else 26.sp,
             fontWeight = FontWeight.Medium,
-            textAlign = if (compact) TextAlign.Center else TextAlign.Start,
+            letterSpacing = 0.sp,
+            textAlign = TextAlign.Start,
             modifier = if (compact) Modifier.fillMaxWidth() else Modifier
         )
     }

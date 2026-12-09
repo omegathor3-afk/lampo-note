@@ -76,7 +76,12 @@ android {
     abortOnError = false
     checkReleaseBuilds = false
   }
-  testOptions { unitTests { isIncludeAndroidResources = true } }
+  testOptions {
+    unitTests {
+      isIncludeAndroidResources = true
+      all { it.maxHeapSize = "700m" }
+    }
+  }
   dependenciesInfo {
     includeInApk = false
     includeInBundle = true

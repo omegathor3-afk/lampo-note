@@ -3,6 +3,9 @@ package com.example.ui.screens
 import android.content.ClipData
 import com.example.ui.strings
 import android.content.ClipboardManager
+import com.example.encourage.TypingLedger
+import com.example.encourage.TypingRules
+import com.example.encourage.TypingStore
 import android.content.Context
 import android.content.Intent
 import android.widget.Toast
@@ -78,6 +81,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import com.example.data.model.TagEntity
 import com.example.data.model.TagHelper
+import com.example.ui.components.EditorInsertRow
 import com.example.ui.components.ListIconHelper
 import com.example.ui.components.LampoRestingLamp
 import com.example.ui.components.FocusRibbonBar
@@ -155,6 +159,7 @@ import com.example.security.SecurityManager
 import com.example.ui.AppLanguage
 import com.example.ui.AppStrings
 import com.example.ui.LocalAppLanguage
+import com.example.ui.i18n.Digits
 import com.example.ui.components.BookPageSurface
 import com.example.ui.components.DeepSpaceOceanBackground
 import com.example.ui.dialogs.AiNoteSuggestionBottomSheet
@@ -212,6 +217,12 @@ fun NoteEditorScreen(
     var noteTitle by remember { mutableStateOf("") }
     var noteContent by remember { mutableStateOf("") }
     var contentTextFieldValue by remember { mutableStateOf(TextFieldValue("")) }
+    // What the writer typed by hand in this note. Rewards are paid from this,
+    // never from what arrived by paste.
+    var typingCounters by remember(noteId) {
+        mutableStateOf(TypingStore.read(context, noteId))
+    }
+    var notePaid by remember(noteId) { mutableStateOf(false) }
     var selectedListId by remember { mutableLongStateOf(initialListId) }
     var isLocked by remember { mutableStateOf(false) }
     var noteMood by remember { mutableStateOf("Deep Calm") }
@@ -678,7 +689,7 @@ fun NoteEditorScreen(
                                         modifier = Modifier.weight(1f, fill = false)
                                     )
                                     Text(
-                                        text = AppStrings.wordCountSuffix(wordCount = "$wordCount"),
+                                        text = AppStrings.wordCountSuffix(wordCount = Digits.of(wordCount, currentLang)),
                                         color = appTheme.textMutedColor,
                                         fontSize = 10.5.sp,
                                         maxLines = 1,
@@ -798,7 +809,7 @@ fun NoteEditorScreen(
                                         modifier = Modifier.weight(1f, fill = false)
                                     )
                                     Text(
-                                        text = AppStrings.wordCountSuffix(wordCount = "$wordCount"),
+                                        text = AppStrings.wordCountSuffix(wordCount = Digits.of(wordCount, currentLang)),
                                         color = appTheme.textMutedColor,
                                         fontSize = 11.sp,
                                         maxLines = 1,
@@ -1492,61 +1503,33 @@ fun NoteEditorScreen(
                                     saveNote(contentToSave = newContent)
                                 }
                             }
-                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                FlowRow(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                                ) {
-                                    Box(
-                                        modifier = Modifier
-                                            .clip(RoundedCornerShape(50))
-                                            .background(currentBookTheme.accentColor.copy(alpha = 0.22f))
-                                                .clickable {
-                                                    val snippet = if (isAr) guide.templateAr else guide.templateEn
-                                                    if (snippet.isNotEmpty()) {
-                                                        val tfv = contentTextFieldValue
-                                                        val base = if (tfv.text.isBlank()) "" else tfv.text
-                                                        commitContent(base + snippet, (base + snippet).length)
-                                                    }
-                                                }
-                                                .padding(horizontal = 12.dp, vertical = 6.dp)
-                                        ) {
-                                            Text(
-                                                text = if (isAr) "قالب" else "Template",
-                                                color = currentBookTheme.accentColor,
-                                                fontSize = 11.5.sp,
-                                                fontWeight = FontWeight.SemiBold
-                                            )
-                                    }
-                                    for (index in guide.inserts.indices) {
-                                        val ins = guide.inserts[index]
-                                        Box(
-                                            modifier = Modifier
-                                                .clip(RoundedCornerShape(50))
-                                                .background(currentBookTheme.textColor.copy(alpha = 0.08f))
-                                                .clickable {
-                                                    val tfv = contentTextFieldValue
-                                                    val start = tfv.selection.start.coerceIn(0, tfv.text.length)
-                                                    val end = tfv.selection.end.coerceIn(0, tfv.text.length)
-                                                    val from = minOf(start, end)
-                                                    val to = maxOf(start, end)
-                                                    val newText = tfv.text.substring(0, from) + ins.snippet + tfv.text.substring(to)
-                                                    val cursor = (from + ins.snippet.length - ins.cursorBack)
-                                                        .coerceIn(0, newText.length)
-                                                    commitContent(newText, cursor)
-                                                }
-                                                .padding(horizontal = 12.dp, vertical = 6.dp)
-                                        ) {
-                                            Text(
-                                                text = if (isAr) ins.labelAr else ins.labelEn,
-                                                color = currentBookTheme.textColor.copy(alpha = 0.85f),
-                                                fontSize = 11.5.sp
-                                            )
-                                        }
-                                    }
+                        EditorInsertRow(
+                            isArabic = isAr,
+                            textColor = currentBookTheme.textColor,
+                            accentColor = currentBookTheme.accentColor,
+                            templateLabel = if (isAr) "قالب" else "Template",
+                            insertLabels = guide.inserts.map { if (isAr) it.labelAr else it.labelEn },
+                            onTemplate = {
+                                val snippet = if (isAr) guide.templateAr else guide.templateEn
+                                if (snippet.isNotEmpty()) {
+                                    val tfv = contentTextFieldValue
+                                    val base = if (tfv.text.isBlank()) "" else tfv.text
+                                    commitContent(base + snippet, (base + snippet).length)
                                 }
+                            },
+                            onInsert = { index ->
+                                val ins = guide.inserts[index]
+                                val tfv = contentTextFieldValue
+                                val start = tfv.selection.start.coerceIn(0, tfv.text.length)
+                                val end = tfv.selection.end.coerceIn(0, tfv.text.length)
+                                val from = minOf(start, end)
+                                val to = maxOf(start, end)
+                                val newText = tfv.text.substring(0, from) + ins.snippet + tfv.text.substring(to)
+                                val cursor = (from + ins.snippet.length - ins.cursorBack)
+                                    .coerceIn(0, newText.length)
+                                commitContent(newText, cursor)
                             }
+                        )
                         }
 
                         Spacer(modifier = Modifier.height(18.dp))
@@ -1555,6 +1538,28 @@ fun NoteEditorScreen(
                         BasicTextField(
                             value = contentTextFieldValue,
                             onValueChange = { newTfv ->
+                                val typedBefore = contentTextFieldValue
+                                val clip = runCatching {
+                                    val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                                    cm.primaryClip?.getItemAt(0)?.coerceToText(context)?.toString()
+                                }.getOrNull()
+                                val change = TypingLedger.record(
+                                    old = typedBefore.text,
+                                    new = newTfv.text,
+                                    counters = typingCounters,
+                                    composing = newTfv.composition != null,
+                                    clipboard = clip
+                                )
+                                typingCounters = change.counters
+                                TypingStore.save(context, currentNoteId, change.counters)
+                                if (!notePaid && TypingRules.earnsReward(change.counters, newTfv.text)) {
+                                    val dayKey = System.currentTimeMillis() / 86_400_000L
+                                    val day = TypingStore.readDay(context, dayKey)
+                                    if (TypingRules.allowReward(day)) {
+                                        notePaid = true
+                                        TypingStore.saveDay(context, day.copy(rewardedNotes = day.rewardedNotes + 1))
+                                    }
+                                }
                                 contentTextFieldValue = newTfv
                                 val newContent = newTfv.text
                                 if (hasChapters && activeChapter != null) {

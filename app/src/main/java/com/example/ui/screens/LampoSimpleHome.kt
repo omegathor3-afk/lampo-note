@@ -14,6 +14,8 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -28,6 +30,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -68,11 +71,35 @@ import com.example.ui.AppLanguage
 import com.example.ui.LocalAppLanguage
 import com.example.ui.components.LampoButterfly
 import com.example.ui.components.WisdomCard
+import com.example.ui.i18n.Digits
 import com.example.ui.strings
 import com.example.ui.theme.LocalAppTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import kotlin.random.Random
+
+/**
+ * The words the home screen says that no other screen says. Kept here rather
+ * than in the seven-file string table because they are this screen's own copy.
+ */
+private data class HomeCopy(
+    val notesLabel: String,
+    val writtenToday: String,
+    val notYetToday: String,
+    val caption: String
+)
+
+private fun homeCopy(lang: AppLanguage): HomeCopy = when (lang) {
+    AppLanguage.ARABIC -> HomeCopy("نوتة", "كتبت النهاردة", "لسه مكتبتش", "صفحة واحدة في اليوم")
+    AppLanguage.JAPANESE -> HomeCopy("ノート", "今日は書いた", "今日はまだ", "1日1ページ")
+    AppLanguage.GERMAN -> HomeCopy("Notizen", "Heute geschrieben", "Heute noch nicht", "Eine Seite am Tag")
+    AppLanguage.SPANISH -> HomeCopy("notas", "Escrito hoy", "Aún no hoy", "Una página al día")
+    AppLanguage.FRENCH -> HomeCopy("notes", "Écrit aujourd'hui", "Pas encore", "Une page par jour")
+    else -> HomeCopy("notes", "Written today", "Not yet today", "One page a day")
+}
 
 /**
  * The home screen, reduced to the thing it is for.
@@ -95,14 +122,18 @@ fun LampoSimpleHome(
     onOpenHouse: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val context = LocalContext.current
     val lang = remember(languageCode) {
         AppLanguage.values().firstOrNull { languageCode.lowercase().startsWith(it.code) } ?: AppLanguage.ENGLISH
     }
     val S = lang.strings()
+    val C = homeCopy(lang)
     val appTheme = LocalAppTheme.current
     val hour = remember { java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY) }
     val greeting = if (hour in 5..16) S.homeGreetingMorning() else S.homeGreetingEvening()
+    val today = remember(lang) {
+        val locale = Locale.forLanguageTag(if (lang == AppLanguage.ARABIC) "ar-EG-u-nu-latn" else lang.code)
+        SimpleDateFormat("EEEE d MMMM", locale).format(Date())
+    }
 
     // The butterfly is not a fixture in a corner: it arrives for a moment when
     // something happened, plays, and leaves. One event per session, so the
@@ -129,78 +160,319 @@ fun LampoSimpleHome(
         }
     }
 
-    Column(
+    Box(
         modifier = modifier
             .fillMaxSize()
-            .padding(horizontal = 26.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+            .background(
+                Brush.verticalGradient(
+                    0f to appTheme.backgroundColor,
+                    0.55f to appTheme.surfaceColor,
+                    1f to appTheme.backgroundColor
+                )
+            )
     ) {
-        Spacer(Modifier.height(18.dp))
-        Text(
-            text = greeting,
-            color = appTheme.textPrimaryColor,
-            fontSize = 24.sp,
-            fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().testTag("txt_home_greeting")
-        )
-        Spacer(Modifier.height(14.dp))
-        if (com.example.encourage.WisdomStore.supports(languageCode)) {
-            WisdomCard(
-                languageCode = languageCode,
-                onOpenHouse = onOpenHouse,
-                compact = true
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 22.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Spacer(Modifier.height(16.dp))
+
+            // Where the reader is: the day, then the greeting, and the way out
+            // to everything else kept quiet at the edge of the row.
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.Top
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = today,
+                        style = androidx.compose.material3.MaterialTheme.typography.labelSmall,
+                        color = appTheme.textMutedColor,
+                        maxLines = 1
+                    )
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        text = greeting,
+                        style = androidx.compose.material3.MaterialTheme.typography.displaySmall,
+                        color = appTheme.textPrimaryColor,
+                        modifier = Modifier.testTag("txt_home_greeting")
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(18.dp))
+
+            // What the app already knows, in the open: a home screen that shows
+            // nothing about the writer's own work reads as an empty shell.
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                HomeStat(
+                    value = Digits.of(streakDays, lang),
+                    label = S.pulseStreak(),
+                    tint = appTheme.accentColor,
+                    modifier = Modifier.weight(1f)
+                )
+                HomeStat(
+                    value = Digits.of(notesCount, lang),
+                    label = C.notesLabel,
+                    tint = appTheme.textPrimaryColor,
+                    modifier = Modifier.weight(1f)
+                )
+                HomeStat(
+                    value = if (wroteToday) "✓" else "—",
+                    label = if (wroteToday) C.writtenToday else C.notYetToday,
+                    tint = if (wroteToday) appTheme.primaryColor else appTheme.textMutedColor,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+
+            Spacer(Modifier.height(16.dp))
+
+            if (com.example.encourage.WisdomStore.supports(languageCode)) {
+                WisdomCard(
+                    languageCode = languageCode,
+                    onOpenHouse = onOpenHouse,
+                    compact = true
+                )
+            }
+
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f),
+                contentAlignment = Alignment.Center
+            ) {
+                // A pool of light under the character so it stands on the page
+                // instead of floating in the middle of it.
+                Canvas(Modifier.fillMaxSize()) {
+                    val c = Offset(size.width * 0.5f, size.height * 0.46f)
+                    val r = size.minDimension * 0.52f
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            colors = listOf(
+                                appTheme.primaryColor.copy(alpha = 0.10f),
+                                Color.Transparent
+                            ),
+                            center = c,
+                            radius = r
+                        ),
+                        radius = r,
+                        center = c
+                    )
+                }
+                // Pulled up and a size larger: the gap above the character was
+                // reading as a hole rather than as air.
+                LampoLivingLamp(
+                    size = 286.dp,
+                    lit = wroteToday,
+                    modifier = Modifier.offset(y = (-24).dp)
+                )
+                androidx.compose.animation.AnimatedVisibility(
+                    visible = butterfly != ButterflyState.NONE,
+                    enter = fadeIn(tween(240)) + scaleIn(initialScale = 0.55f, animationSpec = tween(320, easing = FastOutSlowInEasing)),
+                    exit = fadeOut(tween(320)),
+                    // Clear of the lamp, not on top of it: the reward should not
+                    // cover the face that is giving it.
+                    modifier = Modifier.offset(x = 54.dp, y = (-132).dp)
+                ) {
+                    LampoButterfly(state = butterfly, size = 92.dp)
+                }
+            }
+
+            // The character's own mission, with what it is for and what it
+            // hands over. It sits where the page was empty before, so the
+            // space under the character carries something the writer can act on.
+            val milestones = listOf(
+                com.example.encourage.Achievement.FIRST_NOTE,
+                com.example.encourage.Achievement.FIVE_NOTES,
+                com.example.encourage.Achievement.THIRTY_NOTES
+            )
+            val next = milestones.firstOrNull { notesCount < it.target } ?: milestones.last()
+            val arabicUi = lang.code.startsWith("ar")
+            MissionCard(
+                title = if (arabicUi) "مهمة الفراشة" else "The butterfly's mission",
+                roleLabel = if (arabicUi) "الدور" else "Role",
+                roleText = if (arabicUi) "تفتح لك أول نوتة في اليوم"
+                else "Opens the first note of your day",
+                rewardLabel = if (arabicUi) "المكافأة" else "Reward",
+                rewardText = next.reward.name(arabicUi),
+                progressText = Digits.of(notesCount.coerceAtMost(next.target), lang) +
+                    " / " + Digits.of(next.target, lang),
+                fraction = notesCount.toFloat() / next.target.toFloat()
+            )
+
+            Spacer(Modifier.height(14.dp))
+
+            Surface(
+                onClick = onStartWriting,
+                shape = RoundedCornerShape(18.dp),
+                color = appTheme.primaryColor,
+                shadowElevation = 0.dp,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("btn_new_note_header")
+            ) {
+                Row(
+                    modifier = Modifier.padding(vertical = 15.dp),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(24.dp)
+                            .background(com.example.ui.theme.InkOnAccent.copy(alpha = 0.14f), CircleShape),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Add,
+                            contentDescription = null,
+                            tint = com.example.ui.theme.InkOnAccent,
+                            modifier = Modifier.size(16.dp)
+                        )
+                    }
+                    Spacer(Modifier.width(10.dp))
+                    Text(
+                        text = S.startWriting(),
+                        style = androidx.compose.material3.MaterialTheme.typography.labelLarge,
+                        color = com.example.ui.theme.InkOnAccent
+                    )
+                }
+            }
+            Spacer(Modifier.height(10.dp))
+            Text(
+                text = C.caption,
+                style = androidx.compose.material3.MaterialTheme.typography.labelSmall,
+                color = appTheme.textMutedColor.copy(alpha = 0.85f),
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
+            )
+            Spacer(Modifier.height(18.dp))
+        }
+    }
+}
+
+/**
+ * The mission of the character on screen: what it does for the writer and what
+ * reaching the next milestone hands over. Two labelled lines and a bar, no
+ * second screen to open.
+ */
+@Composable
+private fun MissionCard(
+    title: String,
+    roleLabel: String,
+    roleText: String,
+    rewardLabel: String,
+    rewardText: String,
+    progressText: String,
+    fraction: Float,
+    modifier: Modifier = Modifier
+) {
+    val appTheme = LocalAppTheme.current
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(appTheme.cardColor, RoundedCornerShape(18.dp))
+            .border(1.dp, appTheme.cardBorderColor, RoundedCornerShape(18.dp))
+            .padding(horizontal = 16.dp, vertical = 13.dp)
+            .testTag("card_mission")
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(7.dp)
+                    .background(appTheme.accentColor, CircleShape)
+            )
+            Spacer(Modifier.width(8.dp))
+            Text(
+                text = title,
+                style = androidx.compose.material3.MaterialTheme.typography.titleSmall,
+                color = appTheme.textPrimaryColor
+            )
+            Spacer(Modifier.weight(1f))
+            Text(
+                text = progressText,
+                style = androidx.compose.material3.MaterialTheme.typography.labelSmall,
+                color = appTheme.accentColor
             )
         }
-
+        Spacer(Modifier.height(7.dp))
+        MissionLine(label = roleLabel, value = roleText)
+        Spacer(Modifier.height(4.dp))
+        MissionLine(label = rewardLabel, value = rewardText)
+        Spacer(Modifier.height(9.dp))
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f),
-            contentAlignment = Alignment.Center
+                .height(4.dp)
+                .background(appTheme.cardBorderColor.copy(alpha = 0.45f), RoundedCornerShape(2.dp))
         ) {
-            LampoLivingLamp(size = 210.dp)
-            androidx.compose.animation.AnimatedVisibility(
-                visible = butterfly != ButterflyState.NONE,
-                enter = fadeIn(tween(240)) + scaleIn(initialScale = 0.55f, animationSpec = tween(320, easing = FastOutSlowInEasing)),
-                exit = fadeOut(tween(320)),
-                modifier = Modifier.offset(y = (-58).dp)
-            ) {
-                LampoButterfly(state = butterfly, size = 96.dp)
-            }
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth(fraction.coerceIn(0f, 1f))
+                    .height(4.dp)
+                    .background(appTheme.primaryColor, RoundedCornerShape(2.dp))
+            )
         }
+    }
+}
 
-        Surface(
-            onClick = onStartWriting,
-            shape = RoundedCornerShape(20.dp),
-            color = appTheme.primaryColor,
-            modifier = Modifier
-                .fillMaxWidth()
-                // The tour addresses the create action by this tag, and this is
-                // now the only create action on the screen.
-                .testTag("btn_new_note_header")
-        ) {
-            Row(
-                modifier = Modifier.padding(vertical = 15.dp),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Add,
-                    contentDescription = null,
-                    tint = Color.White,
-                    modifier = Modifier.size(20.dp)
-                )
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    text = S.startWriting(),
-                    color = Color.White,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.SemiBold
-                )
-            }
-        }
-        Spacer(Modifier.height(20.dp))
+@Composable
+private fun MissionLine(label: String, value: String) {
+    val appTheme = LocalAppTheme.current
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = label,
+            style = androidx.compose.material3.MaterialTheme.typography.labelSmall,
+            color = appTheme.textMutedColor
+        )
+        Spacer(Modifier.width(8.dp))
+        Text(
+            text = value,
+            style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
+            color = appTheme.textPrimaryColor,
+            maxLines = 1
+        )
+    }
+}
+
+/** One fact about the writer's own work, held in its own quiet box. */
+@Composable
+private fun HomeStat(
+    value: String,
+    label: String,
+    tint: Color,
+    modifier: Modifier = Modifier
+) {
+    val appTheme = LocalAppTheme.current
+    Column(
+        modifier = modifier
+            .background(appTheme.cardColor.copy(alpha = 0.55f), RoundedCornerShape(14.dp))
+            .border(1.dp, appTheme.cardBorderColor.copy(alpha = 0.7f), RoundedCornerShape(14.dp))
+            .padding(horizontal = 12.dp, vertical = 10.dp)
+    ) {
+        Text(
+            text = value,
+            style = androidx.compose.material3.MaterialTheme.typography.titleLarge,
+            color = tint,
+            maxLines = 1
+        )
+        Spacer(Modifier.height(1.dp))
+        Text(
+            text = label,
+            style = androidx.compose.material3.MaterialTheme.typography.labelSmall,
+            color = appTheme.textMutedColor,
+            maxLines = 1
+        )
     }
 }
 
@@ -212,7 +484,8 @@ fun LampoSimpleHome(
 @Composable
 fun LampoLivingLamp(
     modifier: Modifier = Modifier,
-    size: Dp = 210.dp
+    size: Dp = 210.dp,
+    lit: Boolean = true
 ) {
     val context = LocalContext.current
     val view = LocalView.current
@@ -263,8 +536,9 @@ fun LampoLivingLamp(
             },
         contentAlignment = Alignment.Center
     ) {
-        // The flame's own light, moving with the flame.
-        Canvas(Modifier.size(size)) {
+        // The flame's own light, moving with the flame. An unlit lamp has none:
+        // the light is the reward, so it cannot be there before the writing is.
+        if (lit) Canvas(Modifier.size(size)) {
             val cx = this.size.width * 0.5f
             val cy = this.size.height * (0.40f + 0.012f * flame)
             val radius = this.size.width * (0.15f + 0.02f * flame)
@@ -282,7 +556,7 @@ fun LampoLivingLamp(
             )
         }
         Image(
-            painter = painterResource(R.drawable.lampo_lamp_idle),
+            painter = painterResource(if (lit) R.drawable.lampo_lamp_idle else R.drawable.lampo_lamp_unlit),
             contentDescription = if (LocalAppLanguage.current == AppLanguage.ARABIC) {
                 "الفانوس"
             } else {
@@ -296,7 +570,7 @@ fun LampoLivingLamp(
                     rotationZ = kotlin.math.sin(touch.value * 9f) * touch.value * 3f
                 }
         )
-        Image(
+        if (lit) Image(
             painter = painterResource(R.drawable.lampo_lamp_blink),
             contentDescription = null,
             modifier = Modifier
@@ -326,8 +600,7 @@ fun SimpleHomeHeader(
         Text(
             text = title,
             color = theme.textPrimaryColor,
-            fontSize = 19.sp,
-            fontWeight = FontWeight.Bold,
+            style = androidx.compose.material3.MaterialTheme.typography.titleLarge,
             maxLines = 1,
             modifier = Modifier.weight(1f)
         )
