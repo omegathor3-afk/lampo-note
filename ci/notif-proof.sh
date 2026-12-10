@@ -64,6 +64,8 @@ PY
 }
 
 APK=/tmp/lampo107.apk
+curl -fsSL -o "$APK" "https://github.com/omegathor3-afk/lampo-note/releases/download/play-1.0.6-preview-2026-12-09/lampo-note-1.0.7-play.apk" || { echo "::error::apk download failed"; exit 1; }
+[[ "$(sha256sum $APK | cut -d' ' -f1)" == "6405e1c59b0289e4a1fceb9e8342f61a7c4f936a311186291c9137695fcccbee" ]] || { echo "::error::apk hash mismatch"; exit 1; }
 echo "APK-SHA256 $(sha256sum $APK | cut -d' ' -f1) $(stat -c%s $APK)"
 echo "APK-BADGING $(/usr/local/lib/android/sdk/build-tools/*/aapt dump badging $APK 2>/dev/null | head -1)"
 echo "STEP install"
