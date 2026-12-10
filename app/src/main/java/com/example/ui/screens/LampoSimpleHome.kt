@@ -240,15 +240,13 @@ fun LampoSimpleHome(
                 )
             }
 
-            // The character and its butterfly are one pair on a stage of their
-            // own, with the leftover height split above and below, so the air
-            // is shared instead of piling up in one place.
-            Spacer(Modifier.weight(1f))
-
+            // The character and its butterfly are one group, centred in the
+            // space the page has left, so the air above and below it is the
+            // same and the eye lands on the pair, not on a hole.
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(340.dp),
+                    .weight(1f),
                 contentAlignment = Alignment.Center
             ) {
                 // A pool of light under the character so it stands on the page
@@ -271,11 +269,12 @@ fun LampoSimpleHome(
                 }
                 // Pulled up and a size larger: the gap above the character was
                 // reading as a hole rather than as air.
-                LampoLivingLamp(
-                    size = 330.dp,
-                    lit = wroteToday,
-                    modifier = Modifier.offset(y = 10.dp)
-                )
+                // The art carries its own empty margins (the flame's air), so
+                // the group is lifted to sit centred on what the eye sees.
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier.offset(y = (-42).dp)
+                ) {
                 // The butterfly lives on the lamp handle, not behind an unlock:
                 // it is the character that carries the card below, so it is on
                 // screen at rest. A cue makes it flare and play its moment,
@@ -285,11 +284,9 @@ fun LampoSimpleHome(
                     animationSpec = tween(320),
                     label = "butterflyFlare"
                 )
-                // Clear of the lamp, not on top of it: the reward should not
-                // cover the face that is giving it.
                 Box(
                     modifier = Modifier
-                        .offset(x = 58.dp, y = (-58).dp)
+                        .offset(y = 55.dp)
                         .graphicsLayer {
                             scaleX = flare
                             scaleY = flare
@@ -307,9 +304,15 @@ fun LampoSimpleHome(
                         LampoButterfly(state = butterfly, size = 92.dp)
                     }
                 }
-            }
 
-            Spacer(Modifier.weight(1f))
+                    // The lamp is the app's own name and its light: it is lit at
+                    // rest, and writing is what the numbers above report.
+                    LampoLivingLamp(
+                        size = 250.dp,
+                        lit = true
+                    )
+                }
+            }
 
             // The character's own mission, with what it is for and what it
             // hands over. It sits where the page was empty before, so the
@@ -587,7 +590,7 @@ fun LampoLivingLamp(
             )
         }
         Image(
-            painter = painterResource(if (lit) R.drawable.lampo_lamp_idle else R.drawable.lampo_lamp_unlit),
+            painter = painterResource(if (lit) R.drawable.lampo_lamp_happy else R.drawable.lampo_lamp_unlit),
             contentDescription = if (LocalAppLanguage.current == AppLanguage.ARABIC) {
                 "الفانوس"
             } else {
