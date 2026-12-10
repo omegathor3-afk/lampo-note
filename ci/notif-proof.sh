@@ -18,7 +18,7 @@ SDKM=$ANDROID_HOME/cmdline-tools/latest/bin
 yes | $SDKM/sdkmanager --licenses >/dev/null 2>&1
 timeout 900 $SDKM/sdkmanager "emulator" "platform-tools" "system-images;android-34;google_apis;x86_64" 2>&1 | tail -2
 echo no | $SDKM/avdmanager create avd -n t -k "system-images;android-34;google_apis;x86_64" -d pixel_6 --force
-nohup $ANDROID_HOME/emulator/emulator -avd t -no-window -no-audio -gpu swiftshader_indirect -no-snapshot -no-boot-anim > $OUT/emu.log 2>&1 &
+nohup $ANDROID_HOME/emulator/emulator -avd t -no-window -no-audio -gpu swiftshader_indirect -no-snapshot -no-boot-anim -memory 4096 -cores 4 > $OUT/emu.log 2>&1 &
 ADB=$ANDROID_HOME/platform-tools/adb
 timeout 180 $ADB wait-for-device
 for i in $(seq 1 90); do [ "$($ADB shell getprop sys.boot_completed | tr -d '\r')" = "1" ] && break; sleep 4; done
@@ -34,13 +34,46 @@ timeout 240 $ADB wait-for-device
 for i in $(seq 1 90); do [ "$($ADB shell getprop sys.boot_completed | tr -d '\r')" = "1" ] && break; sleep 4; done
 sleep 8
 echo "LOCALE $($ADB shell getprop persist.sys.locale | tr -d '\r')"
+$ADB shell settings put global window_animation_scale 0 >/dev/null 2>&1
+$ADB shell settings put global transition_animation_scale 0 >/dev/null 2>&1
+$ADB shell settings put global animator_duration_scale 0 >/dev/null 2>&1
+sleep 25
 $ADB shell wm dismiss-keyguard >/dev/null 2>&1
 $ADB shell settings put secure immersive_mode_confirmations confirmed >/dev/null 2>&1
 $ADB shell svc power stayon true >/dev/null 2>&1
 $ADB shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1
 
 shot(){ $ADB exec-out screencap -p > "$OUT/$1.png" 2>/dev/null; echo "shot $1 $(stat -c%s "$OUT/$1.png" 2>/dev/null)"; }
-dump(){ rm -f /tmp/ui.xml; for i in 1 2 3; do timeout 30 $ADB shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; $ADB pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1; [ -s /tmp/ui.xml ] && break; sleep 2; done; cp /tmp/ui.xml "$OUT/$1.xml" 2>/dev/null; echo "dump $1 $(stat -c%s "$OUT/$1.xml" 2>/dev/null)"; }
+dump(){ dismissAnr; rm -f /tmp/ui.xml; for i in 1 2 3; do timeout 30 $ADB shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; $ADB pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1; [ -s /tmp/ui.xml ] && break; sleep 2; done; cp /tmp/ui.xml "$OUT/$1.xml" 2>/dev/null; echo "dump $1 $(stat -c%s "$OUT/$1.xml" 2>/dev/null)"; }
+# A "system isn't responding" dialog (android:id/aerr_wait) covers every other
+# window and makes every later tap miss. Press "Wait" before reading the screen.
+dismissAnr(){
+  for i in 1 2 3 4; do
+    rm -f /tmp/anr.xml
+    timeout 30 $ADB shell uiautomator dump /sdcard/anr.xml >/dev/null 2>&1
+    $ADB pull /sdcard/anr.xml /tmp/anr.xml >/dev/null 2>&1
+    [ -s /tmp/anr.xml ] || { sleep 3; continue; }
+    read -r tag x y < <(python3 -c '
+import xml.etree.ElementTree as ET, re, sys
+try: root=ET.parse("/tmp/anr.xml").getroot()
+except Exception: print("NONE"); sys.exit(0)
+best=None
+for n in root.iter("node"):
+    if "aerr_wait" not in (n.get("resource-id") or ""): continue
+    m=re.match(r"\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]", n.get("bounds") or "")
+    if not m: continue
+    x1,y1,x2,y2=map(int,m.groups()); best=((x1+x2)//2,(y1+y2)//2)
+print("TAP %d %d"%best if best else "NONE")
+' 2>/dev/null)
+    if [ "$tag" = "TAP" ]; then
+      echo "ANR-DIALOG dismissed at $x $y" >> $OUT/proof.log
+      $ADB shell input tap "$x" "$y"; sleep 4
+    else
+      return 0
+    fi
+  done
+  return 0
+}
 tapText(){ python3 - "$1" <<'PY' > /tmp/tap.txt 2>/dev/null
 import sys,re,xml.etree.ElementTree as ET
 pat=re.compile(sys.argv[1])
