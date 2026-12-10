@@ -75,30 +75,67 @@ echo "INSTALL exit=$?"
 $ADB shell dumpsys package $PKG | grep -i -E 'versionCode|versionName' | head -3
 $ADB shell pm revoke $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
 launch(){ $ADB shell am force-stop $PKG >/dev/null 2>&1; sleep 2; $ADB shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n $ACT >/dev/null 2>&1; sleep 18; }
+tapId(){ python3 - "$1" <<'PY' > /tmp/tapid.txt 2>/dev/null
+import sys,re,xml.etree.ElementTree as ET
+needle=sys.argv[1]
+try: root=ET.parse('/tmp/ui.xml').getroot()
+except Exception: print('NONE'); raise SystemExit
+best=None
+for n in root.iter('node'):
+    if needle not in (n.get('resource-id') or ''): continue
+    m=re.match(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', n.get('bounds') or '')
+    if not m: continue
+    x1,y1,x2,y2=map(int,m.groups()); best=((x1+x2)//2,(y1+y2)//2)
+print('TAP %d %d'%best if best else 'NONE')
+PY
+  read -r tag x y < /tmp/tapid.txt
+  echo "tapId /$1/ -> $tag ${x:-} ${y:-}" >> $OUT/proof.log
+  if [ "$tag" = "TAP" ]; then $ADB shell input tap "$x" "$y"; return 0; fi
+  return 1
+}
+hasId(){ python3 - "$1" <<'PY' 2>/dev/null
+import sys,xml.etree.ElementTree as ET
+needle=sys.argv[1]
+try: root=ET.parse('/tmp/ui.xml').getroot()
+except Exception: sys.exit(1)
+sys.exit(0 if any(needle in (n.get('resource-id') or '') for n in root.iter('node')) else 1)
+PY
+}
+
 launch
 dump ui01-home; shot 01-home
-for i in 1 2 3; do tapText 'تخطي|Skip|إغلاق|×' 3; dump ui01b; done
-shot 02-after-onboard
-echo "STEP settings"
-tapText 'الإعدادات|إعداد|Settings|setting' 5
-dump ui02-settings; shot 03-settings
-echo "STEP reminder toggle"
-tapText 'تذكير يومي|تذكير|Daily reminder|reminder' 4
-dump ui03-reminder; shot 04-reminder
-echo "STEP permission"
-for i in 1 2 3; do tapText 'السماح|Allow|موافق|أثناء|While' 3; done
-dump ui04-perm; shot 05-permission
-$ADB shell dumpsys package $PKG | grep -i -E 'POST_NOTIFICATIONS' | head -3
-echo "STEP test notification"
-tapText 'جرّب الإشعار|جرّب|Try' 4
-dump ui05-try; shot 06-try-tapped
-echo "STEP wait"
-sleep 75
-shot 07-after-75s
-$ADB shell cmd statusbar expand-notifications >/dev/null 2>&1; sleep 5
-shot 08-shade; dump ui06-shade
+# 1. The onboarding card goes first. The earlier run left it open, so every later
+# tap landed on the guide instead of on the app.
+for i in 1 2 3 4; do
+  if hasId tutorial_overlay; then
+    tapId btn_tutorial_skip || tapText 'تخطي|Skip|إغلاق|×' 3
+    sleep 3; dump "ui01-skip$i"
+  else break; fi
+done
+dump ui01c; shot 02-after-onboard
+if hasId tutorial_overlay; then echo "ONBOARD still-open"; else echo "ONBOARD closed"; fi
+
+# 2. Then the permission, granted from the shell and read back. Nothing is tested
+# until the readback says granted=true.
+G=none
+for i in 1 2 3 4 5; do
+  $ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS
+  sleep 2
+  G=$($ADB shell dumpsys package $PKG | grep -m1 'POST_NOTIFICATIONS' | grep -o 'granted=[a-z]*')
+  echo "GRANT try=$i $G"
+  [ "$G" = "granted=true" ] && break
+done
+echo "GRANT-FINAL $G"
+
+# 3. The app's only notification path is playback: channel lampo_music_channel,
+# id 2001, posted while isPlaying is true. There is no daily-reminder feature in
+# the source (no WorkManager, no reminder string), so that is what is tested.
+tapId ambient_music_compact; sleep 3; dump ui02-bar; shot 03-bar
+tapId btn_toggle_play_ambient; sleep 10; dump ui03-playing; shot 04-playing
 $ADB shell dumpsys notification --noredact > $OUT/notifications.txt 2>&1
 echo "NOTIF-HITS $(grep -c "$PKG" $OUT/notifications.txt)"
-grep -n -E "$PKG|android.title|android.text" $OUT/notifications.txt | head -20
+grep -n -E "$PKG|android.title|id=2001" $OUT/notifications.txt | head -20
+$ADB shell cmd statusbar expand-notifications >/dev/null 2>&1; sleep 5
+shot 05-shade; dump ui04-shade
 $ADB shell dumpsys activity activities 2>/dev/null | grep -E 'topResumedActivity|mResumedActivity' | head -2
 echo "STEP done $(date -u +%FT%TZ)"
