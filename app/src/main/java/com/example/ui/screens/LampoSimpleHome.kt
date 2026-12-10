@@ -331,8 +331,13 @@ fun LampoSimpleHome(
                 else "Write today's note and open the butterfly",
                 rewardLabel = if (arabicUi) "المكافأة" else "Reward",
                 rewardText = if (arabicUi) "من غير إعلانات ٢٤ ساعة" else "24 hours ad-free",
-                progressText = Digits.of(if (wroteToday) 1 else 0, lang) +
-                    " / " + Digits.of(1, lang),
+                // A lone Arabic zero reads as a dot, so the state is a word.
+                progressText = if (wroteToday) {
+                    if (arabicUi) "النهاردة: ✓" else "Today: ✓"
+                } else {
+                    if (arabicUi) "النهاردة: لسه" else "Today: not yet"
+                },
+                statusColor = if (wroteToday) appTheme.primaryColor else appTheme.textMutedColor,
                 fraction = if (wroteToday) 1f else 0f
             )
 
@@ -400,6 +405,7 @@ private fun MissionCard(
     rewardText: String,
     progressText: String,
     fraction: Float,
+    statusColor: Color = Color.Unspecified,
     modifier: Modifier = Modifier
 ) {
     val appTheme = LocalAppTheme.current
@@ -430,7 +436,7 @@ private fun MissionCard(
             Text(
                 text = progressText,
                 style = androidx.compose.material3.MaterialTheme.typography.labelSmall,
-                color = appTheme.accentColor
+                color = if (statusColor == Color.Unspecified) appTheme.accentColor else statusColor
             )
         }
         Spacer(Modifier.height(7.dp))
