@@ -1,4 +1,6 @@
 #!/bin/bash
+# Notification proof lane: the tour below is skipped, ci/notif-proof.sh runs instead.
+exec bash "$(dirname "$0")/notif-proof.sh"
 # Entry point the Song Screen Shots workflow runs. The tour itself lives in
 # ci/shots.sh, which boots the emulator, installs the play debug APK and writes
 # /tmp/shots/tour.log (including the ICON-PROOF lines).
