@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -286,7 +287,11 @@ fun LampoSimpleHome(
                 )
                 Box(
                     modifier = Modifier
-                        .offset(y = 55.dp)
+                        // Over the handle on the right, close to the lamp and
+                        // clear of the spout flame on the left. absoluteOffset
+                        // because the lamp art is not mirrored in Arabic: the
+                        // handle stays physically on the right either way.
+                        .absoluteOffset(x = 45.dp, y = 34.dp)
                         .graphicsLayer {
                             scaleX = flare
                             scaleY = flare
@@ -573,9 +578,11 @@ fun LampoLivingLamp(
         // The flame's own light, moving with the flame. An unlit lamp has none:
         // the light is the reward, so it cannot be there before the writing is.
         if (lit) Canvas(Modifier.size(size)) {
-            val cx = this.size.width * 0.5f
-            val cy = this.size.height * (0.40f + 0.012f * flame)
-            val radius = this.size.width * (0.15f + 0.02f * flame)
+            // The flame burns at the spout on the left of the art, so its
+            // light belongs there too, not in the middle of the lid.
+            val cx = this.size.width * (0.10f + 0.004f * flame)
+            val cy = this.size.height * (0.52f - 0.010f * flame)
+            val radius = this.size.width * (0.20f + 0.02f * flame)
             drawCircle(
                 brush = Brush.radialGradient(
                     colors = listOf(
