@@ -175,7 +175,20 @@ for i in 1 2 3; do
   fi
 done
 launch
+# The relaunch after the grant brings the first-run overlay back: HOME-IDS showed
+# tutorial_overlay / btn_tutorial_skip / btn_tutorial_next on top of the home screen,
+# which is why the music taps came back NONE. Clear it before reading the screen.
+for i in 1 2 3 4 5; do
+  dump "ui02-tut$i"
+  if hasId tutorial_overlay; then
+    echo "TUTORIAL present, dismissing"
+    tapId btn_tutorial_skip || tapId btn_tutorial_next || tapText '\u062a\u062e\u0637\u064a|Skip|\u0625\u063a\u0644\u0627\u0642' 3
+    sleep 3
+  else break; fi
+done
+if hasId tutorial_overlay; then echo "TUTORIAL-AFTER-GRANT open"; else echo "TUTORIAL-AFTER-GRANT closed"; fi
 dump ui02-home2; shot 02b-home
+echo "IDS $(grep -o 'resource-id=\"[^\"]*\"' /tmp/ui.xml | sed 's/.*=\"//;s/\"//' | sort -u | tr '\n' ' ')"
 python3 - <<'PY'
 import re
 s=open('/tmp/ui.xml',encoding='utf-8').read()
