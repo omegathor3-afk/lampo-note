@@ -51,6 +51,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         com.example.encourage.LampPreferences.init(applicationContext)
+        com.example.reminder.DailyReminder.init(applicationContext)
         com.example.encourage.OceanDepthStore.visit(applicationContext)
         LocaleManager.init(applicationContext)
         com.example.ui.theme.ThemeManager.init(applicationContext)

@@ -679,6 +679,7 @@ fun HomeScreen(
                     notesCount = notes.size,
                     onStartWriting = { showWritingTypeSelector = true },
                     onOpenHouse = { showWisdomHouse = true },
+                    onEnableReminder = { showBasicSettingsDialog = true },
                     modifier = Modifier.padding(innerPadding)
                 )
             } else if (selectedTab == 2) {
@@ -2154,6 +2155,109 @@ fun HomeScreen(
                         Switch(checked = lampVisible,
                             onCheckedChange = { com.example.encourage.LampPreferences.setVisible(context, it) },
                             modifier = Modifier.testTag("switch_show_lamp"))
+                    }
+
+                    // Daily reminder: off until the writer asks for it. One local
+                    // notification a day, no server and no internet.
+                    val reminderOn by com.example.reminder.DailyReminder.enabled.collectAsState()
+                    val notifPermission = androidx.activity.compose.rememberLauncherForActivityResult(
+                        androidx.activity.result.contract.ActivityResultContracts.RequestPermission()
+                    ) { granted ->
+                        if (granted) com.example.reminder.DailyReminder.setEnabled(context, true)
+                    }
+                    Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                if (currentLang == AppLanguage.ARABIC) "تذكير يومي" else "Daily reminder",
+                                color = appTheme.textPrimaryColor,
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            Text(
+                                if (currentLang == AppLanguage.ARABIC)
+                                    "إشعار واحد في اليوم، في الساعة اللي تختارها"
+                                else "One nudge a day, at the time you choose",
+                                color = appTheme.textMutedColor,
+                                fontSize = 11.sp
+                            )
+                        }
+                        Switch(
+                            checked = reminderOn,
+                            onCheckedChange = { on ->
+                                val needsPermission = android.os.Build.VERSION.SDK_INT >= 33 &&
+                                    androidx.core.content.ContextCompat.checkSelfPermission(
+                                        context, android.Manifest.permission.POST_NOTIFICATIONS
+                                    ) != android.content.pm.PackageManager.PERMISSION_GRANTED
+                                if (on && needsPermission) {
+                                    notifPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                                } else {
+                                    com.example.reminder.DailyReminder.setEnabled(context, on)
+                                }
+                            },
+                            modifier = Modifier.testTag("switch_daily_reminder")
+                        )
+                    }
+                    if (reminderOn) {
+                        val reminderHour = com.example.reminder.DailyReminder.hour(context)
+                        val reminderMinute = com.example.reminder.DailyReminder.minute(context)
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 6.dp)
+                                .clickable {
+                                    android.app.TimePickerDialog(
+                                        context,
+                                        { _, hh, mm -> com.example.reminder.DailyReminder.setTime(context, hh, mm) },
+                                        reminderHour,
+                                        reminderMinute,
+                                        true
+                                    ).show()
+                                }
+                                .testTag("row_reminder_time"),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                if (currentLang == AppLanguage.ARABIC) "وقت التذكير" else "Reminder time",
+                                color = appTheme.textPrimaryColor,
+                                modifier = Modifier.weight(1f)
+                            )
+                            Text(
+                                java.lang.String.format(java.util.Locale.US, "%02d:%02d", reminderHour, reminderMinute),
+                                color = appTheme.primaryColor,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 6.dp)
+                                .clickable {
+                                    // The real alarm path, one minute out: proof the
+                                    // notification arrives instead of trust in a switch.
+                                    val granted = android.os.Build.VERSION.SDK_INT < 33 ||
+                                        androidx.core.content.ContextCompat.checkSelfPermission(
+                                            context, android.Manifest.permission.POST_NOTIFICATIONS
+                                        ) == android.content.pm.PackageManager.PERMISSION_GRANTED
+                                    if (granted) {
+                                        com.example.reminder.DailyReminder.scheduleTest(context)
+                                    } else {
+                                        notifPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                                    }
+                                }
+                                .testTag("row_reminder_try"),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                if (currentLang == AppLanguage.ARABIC) "جرّب الإشعار دلوقتي" else "Try the reminder now",
+                                color = appTheme.primaryColor,
+                                modifier = Modifier.weight(1f)
+                            )
+                            Text(
+                                if (currentLang == AppLanguage.ARABIC) "بعد دقيقة" else "in a minute",
+                                color = appTheme.textMutedColor,
+                                fontSize = 11.sp
+                            )
+                        }
                     }
 
                     // Word Suggestions Option in Settings

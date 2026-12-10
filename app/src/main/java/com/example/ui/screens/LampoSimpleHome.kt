@@ -121,6 +121,7 @@ fun LampoSimpleHome(
     notesCount: Int,
     onStartWriting: () -> Unit,
     onOpenHouse: () -> Unit,
+    onEnableReminder: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val lang = remember(languageCode) {
@@ -386,6 +387,22 @@ fun LampoSimpleHome(
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
+            // A quiet way in for the one thing that brings anyone back
+            // tomorrow: gone the moment it is switched on.
+            val reminderOn by com.example.reminder.DailyReminder.enabled.collectAsState()
+            if (!reminderOn) {
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = if (lang == AppLanguage.ARABIC) "فعّل تذكير يومي" else "Turn on a daily reminder",
+                    style = androidx.compose.material3.MaterialTheme.typography.labelSmall,
+                    color = appTheme.primaryColor.copy(alpha = 0.9f),
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable(onClick = onEnableReminder)
+                        .testTag("btn_enable_reminder")
+                )
+            }
             Spacer(Modifier.height(18.dp))
         }
     }
