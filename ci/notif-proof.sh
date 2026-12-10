@@ -89,7 +89,7 @@ for n in root.iter('node'):
 print('TAP %d %d'%best if best else 'NONE')
 PY
   read -r tag x y < /tmp/tapid.txt
-  echo "tapId /$1/ -> $tag ${x:-} ${y:-}" >> $OUT/proof.log
+  echo "tapId /$1/ -> $tag ${x:-} ${y:-}"
   if [ "$tag" = "TAP" ]; then $ADB shell input tap "$x" "$y"; return 0; fi
   return 1
 }
@@ -115,26 +115,44 @@ done
 dump ui01c; shot 02-after-onboard
 if hasId tutorial_overlay; then echo "ONBOARD still-open"; else echo "ONBOARD closed"; fi
 
-# 2. Then the permission, granted from the shell and read back. Nothing is tested
-# until the readback says granted=true.
+# 2. Then the permission, granted from the shell and read back. `pm grant` prints nothing
+# on success, so its exit code is the only signal; and the readback must look at the
+# granted= line, because the first POST_NOTIFICATIONS line in dumpsys is the requested
+# permission list, which carries no granted= and made every earlier try read as empty.
 G=none
 for i in 1 2 3 4 5; do
-  $ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS
+  $ADB shell pm grant $PKG android.permission.POST_NOTIFICATIONS; rc=$?
   sleep 2
-  G=$($ADB shell dumpsys package $PKG | grep -m1 'POST_NOTIFICATIONS' | grep -o 'granted=[a-z]*')
-  echo "GRANT try=$i $G"
+  G=$($ADB shell dumpsys package $PKG | grep 'POST_NOTIFICATIONS' | grep -o 'granted=[a-z]*' | head -1)
+  echo "GRANT try=$i rc=$rc readback=${G:-none}"
   [ "$G" = "granted=true" ] && break
 done
-echo "GRANT-FINAL $G"
+echo "GRANT-FINAL ${G:-none}"
 
-# 3. The app's only notification path is playback: channel lampo_music_channel,
-# id 2001, posted while isPlaying is true. There is no daily-reminder feature in
-# the source (no WorkManager, no reminder string), so that is what is tested.
+# 3. The app's only notification path is playback: channel lampo_music_channel, id 2001,
+# posted while isPlaying is true. There is no daily-reminder feature in the source, so
+# playback is what is proven here.
 tapId ambient_music_compact; sleep 3; dump ui02-bar; shot 03-bar
-tapId btn_toggle_play_ambient; sleep 10; dump ui03-playing; shot 04-playing
+tapId btn_toggle_play_ambient; sleep 12; dump ui03-playing; shot 04-playing
+echo "PLAY-PAUSE-BUTTON-IN-DUMP $(grep -c 'btn_toggle_pause_ambient' /tmp/ui.xml 2>/dev/null)"
 $ADB shell dumpsys notification --noredact > $OUT/notifications.txt 2>&1
-echo "NOTIF-HITS $(grep -c "$PKG" $OUT/notifications.txt)"
-grep -n -E "$PKG|android.title|id=2001" $OUT/notifications.txt | head -20
+# Count only real notification records for this package. Matching the package name anywhere
+# in the dump counted system records and zen-mode config lines as hits.
+echo "NOTIF-RECORDS $(grep -c "NotificationRecord(.*pkg=$PKG" $OUT/notifications.txt)"
+grep -n "NotificationRecord(.*pkg=$PKG" $OUT/notifications.txt | head -3
+echo "--- the record's own text ---"
+python3 - "$OUT/notifications.txt" "$PKG" <<'PY'
+import sys,re
+lines=open(sys.argv[1],encoding='utf-8',errors='replace').read().splitlines()
+pkg=sys.argv[2]
+idx=[i for i,l in enumerate(lines) if 'NotificationRecord(' in l and 'pkg='+pkg in l]
+print('records',len(idx))
+for i in idx[:2]:
+    blk=lines[i:i+120]
+    for l in blk:
+        if re.search(r'android\.(title|text)=|channel=|id=2001',l):
+            print(l.strip()[:200])
+PY
 $ADB shell cmd statusbar expand-notifications >/dev/null 2>&1; sleep 5
 shot 05-shade; dump ui04-shade
 $ADB shell dumpsys activity activities 2>/dev/null | grep -E 'topResumedActivity|mResumedActivity' | head -2
