@@ -320,26 +320,20 @@ fun LampoSimpleHome(
             // The character's own mission, with what it is for and what it
             // hands over. It sits where the page was empty before, so the
             // space under the character carries something the writer can act on.
-            val milestones = listOf(
-                com.example.encourage.Achievement.FIRST_NOTE,
-                com.example.encourage.Achievement.FIVE_NOTES,
-                com.example.encourage.Achievement.THIRTY_NOTES
-            )
-            val next = milestones.firstOrNull { notesCount < it.target } ?: milestones.last()
+            // The mission is the day, not a lifetime counter: the butterfly
+            // opens one note a day, so the bar closes today or not at all.
+            // The lifetime total is already reported in the stat row above.
             val arabicUi = lang.code.startsWith("ar")
             MissionCard(
                 title = if (arabicUi) "مهمة الفراشة" else "The butterfly's mission",
                 roleLabel = if (arabicUi) "الدور" else "Role",
-                roleText = if (arabicUi) "تفتح لك أول نوتة في اليوم"
-                else "Opens the first note of your day",
+                roleText = if (arabicUi) "اكتب نوتة النهاردة وافتح الفراشة"
+                else "Write today's note and open the butterfly",
                 rewardLabel = if (arabicUi) "المكافأة" else "Reward",
-                rewardText = next.reward.name(arabicUi) + if (next.reward.timed)
-                    " " + Digits.of(next.reward.hours.toInt(), lang) +
-                        (if (arabicUi) " ساعة" else " hours")
-                else "",
-                progressText = Digits.of(notesCount.coerceAtMost(next.target), lang) +
-                    " / " + Digits.of(next.target, lang),
-                fraction = notesCount.toFloat() / next.target.toFloat()
+                rewardText = if (arabicUi) "من غير إعلانات ٢٤ ساعة" else "24 hours ad-free",
+                progressText = Digits.of(if (wroteToday) 1 else 0, lang) +
+                    " / " + Digits.of(1, lang),
+                fraction = if (wroteToday) 1f else 0f
             )
 
             Spacer(Modifier.height(14.dp))
