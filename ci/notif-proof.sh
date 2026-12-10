@@ -129,6 +129,27 @@ for i in 1 2 3 4 5; do
 done
 echo "GRANT-FINAL ${G:-none}"
 
+# The system permission dialog is still on screen after the grant and swallows every tap after
+# it: the last run's taps for the music controls all came back NONE while that dialog sat on top.
+for i in 1 2 3; do
+  dump "ui-grant$i"
+  if hasId permission_allow_button; then
+    echo "PERMISSION-DIALOG present, pressing allow"
+    tapId permission_allow_button; sleep 4
+  else
+    echo "PERMISSION-DIALOG gone"
+    break
+  fi
+done
+launch
+dump ui02-home2; shot 02b-home
+python3 - <<'PY'
+import re
+s=open('/tmp/ui.xml',encoding='utf-8').read()
+ids=sorted({i for i in re.findall(r'resource-id="([^"]+)"',s) if i and 'android:id' not in i})
+print('HOME-IDS', len(ids), ids[:30])
+PY
+
 # 3. The app's only notification path is playback: channel lampo_music_channel, id 2001,
 # posted while isPlaying is true. There is no daily-reminder feature in the source, so
 # playback is what is proven here.
