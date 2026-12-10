@@ -444,17 +444,18 @@ private fun MissionCard(
         Spacer(Modifier.height(4.dp))
         MissionLine(label = rewardLabel, value = rewardText)
         Spacer(Modifier.height(9.dp))
+        // Thick enough to read as a progress track, not as a divider line.
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(4.dp)
-                .background(appTheme.cardBorderColor.copy(alpha = 0.45f), RoundedCornerShape(2.dp))
+                .height(6.dp)
+                .background(appTheme.cardBorderColor.copy(alpha = 0.30f), RoundedCornerShape(3.dp))
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth(fraction.coerceIn(0f, 1f))
-                    .height(4.dp)
-                    .background(appTheme.primaryColor, RoundedCornerShape(2.dp))
+                    .height(6.dp)
+                    .background(appTheme.primaryColor, RoundedCornerShape(3.dp))
             )
         }
     }
