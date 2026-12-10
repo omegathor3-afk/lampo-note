@@ -272,50 +272,48 @@ fun LampoSimpleHome(
                 // reading as a hole rather than as air.
                 // The art carries its own empty margins (the flame's air), so
                 // the group is lifted to sit centred on what the eye sees.
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier.offset(y = (-42).dp)
-                ) {
-                // The butterfly lives on the lamp handle, not behind an unlock:
-                // it is the character that carries the card below, so it is on
-                // screen at rest. A cue makes it flare and play its moment,
-                // then it settles back where it belongs.
-                val flare by androidx.compose.animation.core.animateFloatAsState(
-                    targetValue = if (butterfly == ButterflyState.NONE) 1f else 1.12f,
-                    animationSpec = tween(320),
-                    label = "butterflyFlare"
-                )
+                // The lamp and its butterfly are one scene: the butterfly
+                // sits over the handle corner, not stacked above the art with
+                // empty air between them.
                 Box(
-                    modifier = Modifier
-                        // Over the handle on the right, close to the lamp and
-                        // clear of the spout flame on the left. absoluteOffset
-                        // because the lamp art is not mirrored in Arabic: the
-                        // handle stays physically on the right either way.
-                        .absoluteOffset(x = 45.dp, y = 34.dp)
-                        .graphicsLayer {
-                            scaleX = flare
-                            scaleY = flare
-                        }
+                    modifier = Modifier.offset(y = (-4).dp),
+                    contentAlignment = Alignment.Center
                 ) {
-                    if (butterfly == ButterflyState.NONE) {
-                        Image(
-                            painter = painterResource(id = R.drawable.lampo_butterfly_idle),
-                            contentDescription = null,
-                            modifier = Modifier
-                                .size(92.dp)
-                                .testTag("lampo_butterfly")
-                        )
-                    } else {
-                        LampoButterfly(state = butterfly, size = 92.dp)
-                    }
-                }
-
-                    // The lamp is the app's own name and its light: it is lit at
-                    // rest, and writing is what the numbers above report.
                     LampoLivingLamp(
-                        size = 250.dp,
+                        size = 300.dp,
                         lit = true
                     )
+                    val flare by androidx.compose.animation.core.animateFloatAsState(
+                        targetValue = if (butterfly == ButterflyState.NONE) 1f else 1.12f,
+                        animationSpec = tween(320),
+                        label = "butterflyFlare"
+                    )
+                    // graphicsLayer translation is physical in both languages,
+                    // so the butterfly stays over the handle (right) in Arabic
+                    // and English alike. Alignment/offset would mirror in RTL
+                    // while the lamp art itself does not.
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.Center)
+                            .graphicsLayer {
+                                translationX = 86.dp.toPx()
+                                translationY = (-58).dp.toPx()
+                                scaleX = flare
+                                scaleY = flare
+                            }
+                    ) {
+                        if (butterfly == ButterflyState.NONE) {
+                            Image(
+                                painter = painterResource(id = R.drawable.lampo_butterfly_idle),
+                                contentDescription = null,
+                                modifier = Modifier
+                                    .size(76.dp)
+                                    .testTag("lampo_butterfly")
+                            )
+                        } else {
+                            LampoButterfly(state = butterfly, size = 76.dp)
+                        }
+                    }
                 }
             }
 
@@ -580,13 +578,13 @@ fun LampoLivingLamp(
         if (lit) Canvas(Modifier.size(size)) {
             // The flame burns at the spout on the left of the art, so its
             // light belongs there too, not in the middle of the lid.
-            val cx = this.size.width * (0.10f + 0.004f * flame)
-            val cy = this.size.height * (0.52f - 0.010f * flame)
-            val radius = this.size.width * (0.20f + 0.02f * flame)
+            val cx = this.size.width * (0.105f + 0.003f * flame)
+            val cy = this.size.height * (0.55f - 0.008f * flame)
+            val radius = this.size.width * (0.085f + 0.008f * flame)
             drawCircle(
                 brush = Brush.radialGradient(
                     colors = listOf(
-                        Color(0xFFFFC973).copy(alpha = 0.26f + 0.16f * flame),
+                        Color(0xFFFFC973).copy(alpha = 0.20f + 0.12f * flame),
                         Color(0x00FFC973)
                     ),
                     center = Offset(cx, cy),
