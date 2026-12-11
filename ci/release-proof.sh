@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# The release proof: the exact APK that will be published is installed on a
-# fresh emulator, and the home screen is photographed. Nothing here is built;
-# the file is downloaded from the branch it was pushed to, so what is
-# photographed is byte for byte what a person will download.
+# The release proof: the exact APK that was published is installed on a fresh
+# emulator and photographed. Nothing here is built. The file is downloaded from
+# the published release asset URL, its sha256 is checked against the value we
+# signed, and it is installed over the previous release (1.0.9) so the upgrade
+# path is proven too.
 set -x
 
 SHOTS=/tmp/shots
@@ -12,7 +13,9 @@ ADB="$ANDROID_HOME/platform-tools/adb"
 SDKM="$ANDROID_HOME/cmdline-tools/latest/bin"
 PKG=com.aistudio.spaceocean.rvmpxq
 ACT=$PKG/com.example.MainActivity
-APK_URL="https://raw.githubusercontent.com/omegathor3-afk/lampo-note/lampo-release-apk/lampo-note-release.apk"
+APK_URL="https://github.com/omegathor3-afk/lampo-note/releases/download/v1.0.11-2026-12-11/lampo-note-release.apk"
+OLD_URL="https://github.com/omegathor3-afk/lampo-note/releases/download/v1.0.9-2026-12-11/lampo-note-release.apk"
+EXPECT=56434650334f11b6ce356f020e76460cd49b36351c8efc44934bd57b0e878563
 
 yes | "$SDKM/sdkmanager" --licenses >/dev/null 2>&1 || true
 "$SDKM/sdkmanager" "emulator" "platform-tools" "system-images;android-34;google_apis;x86_64" 2>&1 | tail -3 || echo "SDKMANAGER INSTALL FAILED"
@@ -30,28 +33,22 @@ for i in $(seq 1 90); do
 done
 sleep 12
 
-echo "== the file that will be published"
+echo "== the published file, downloaded from its release asset URL"
 curl -sSL "$APK_URL" -o /tmp/release.apk || { echo "DOWNLOAD FAILED"; exit 1; }
 ls -l /tmp/release.apk
-sha256sum /tmp/release.apk
+GOT=$(sha256sum /tmp/release.apk | cut -d' ' -f1)
+echo "sha256 downloaded: $GOT"
+echo "sha256 expected:   $EXPECT"
+[ "$GOT" = "$EXPECT" ] || { echo "SHA256 MISMATCH"; exit 1; }
 echo "== what the APK itself says it is"
 "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging /tmp/release.apk 2>/dev/null | head -3 \
-  || "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging /tmp/release.apk 2>/dev/null | head -3 \
   || echo "no aapt in this image"
 
-"$ADB" install -r /tmp/release.apk || exit 1
-echo "== the package the device now has"
-"$ADB" shell dumpsys package "$PKG" | grep -E 'versionName|versionCode|lastUpdateTime' | head -4
-
 "$ADB" root >/dev/null 2>&1 || true
-sleep 3
 "$ADB" shell "setprop persist.sys.locale ar-EG"
 "$ADB" shell "setprop ctl.restart zygote"
 sleep 25
 "$ADB" wait-for-device
-"$ADB" shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
-"$ADB" shell am start -n "$ACT"
-sleep 20
 
 tap_text() {
   "$ADB" shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1
@@ -63,6 +60,34 @@ tap_text() {
   "$ADB" shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 ))
 }
 
+# ---- the release that is already out, so the upgrade path is real
+echo "== installing the previous release first"
+curl -sSL "$OLD_URL" -o /tmp/old.apk || { echo "OLD DOWNLOAD FAILED"; exit 1; }
+ls -l /tmp/old.apk
+sha256sum /tmp/old.apk
+"$ADB" install -r /tmp/old.apk || exit 1
+"$ADB" shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
+"$ADB" shell am start -n "$ACT"
+sleep 20
+for attempt in 1 2 3 4; do
+  if tap_text 'تخطي|Skip'; then echo "skipped the tour on the old build (attempt $attempt)"; sleep 5; break; fi
+  echo "skip not on screen yet (attempt $attempt)"
+  sleep 6
+done
+sleep 6
+"$ADB" exec-out screencap -p > "$SHOTS/old-home.png"
+echo "== install state before the update"
+"$ADB" shell dumpsys package "$PKG" | grep -E 'versionName|versionCode|firstInstallTime|lastUpdateTime' | head -6
+
+# ---- the published build, over the old one
+echo "== installing the published build over it"
+"$ADB" install -r /tmp/release.apk || exit 1
+echo "== the package the device now has"
+"$ADB" shell dumpsys package "$PKG" | grep -E 'versionName|versionCode|firstInstallTime|lastUpdateTime' | head -6
+"$ADB" shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
+"$ADB" shell am start -n "$ACT"
+sleep 20
+
 for attempt in 1 2 3 4; do
   if tap_text 'تخطي|Skip'; then echo "skipped the tour on attempt $attempt"; sleep 5; break; fi
   echo "skip not on screen yet (attempt $attempt)"
@@ -73,7 +98,7 @@ sleep 6
 "$ADB" shell uiautomator dump /sdcard/ur.xml >/dev/null 2>&1
 "$ADB" pull /sdcard/ur.xml /tmp/ur.xml >/dev/null 2>&1
 echo "== the published build's home says:"
-grep -o 'text="[^"]*"' /tmp/ur.xml 2>/dev/null | grep -v 'text=""' | head -24
+grep -o 'text="[^"]*"' /tmp/ur.xml 2>/dev/null | grep -v 'text=""' | head -30
 echo "== is this build debuggable (it must not be)?"
 "$ADB" shell dumpsys package "$PKG" | grep -i 'flags=' | head -2
 "$ADB" logcat -d > "$SHOTS/logcat.txt" 2>/dev/null || true
