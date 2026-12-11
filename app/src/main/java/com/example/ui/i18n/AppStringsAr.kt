@@ -1,7 +1,7 @@
 package com.example.ui.i18n
 
 object AppStringsAr : AppStringsDefinition {
-    override fun appName() = "LAMPO Note"
+    override fun appName() = "لامبو نوت"
     override fun appSubtitle() = "دفتر ملاحظات كوني وموسيقى الفضاء الهادئة"
     override fun searchPlaceholder() = "ابحث في مذكراتك الكونية..."
     override fun allNotes() = "الكل"
