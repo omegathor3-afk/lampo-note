@@ -99,7 +99,7 @@ private fun tutorialStrings(lang: AppLanguage): TutorialStrings = when (lang) {
         ),
         bodies = listOf(
             "دفترك الخاص بأسلوب عربي أصيل: ملاحظات، ملصقات، ثيمات ورقية، وفيديوهات قصصية من كلماتك.",
-            "بتكتب نوتة كل يوم بإيدك، وكل شخصية بتيجي لما توصل لعدد نوتات مكتوبة بإيدك: مراسل من أول يوم، لمعة عند ١، قبضة ٣، حكيم ٥، سهران ٧، سكون ١٠. اضغط على أي واحدة تشوف دورها وهي فاتحة ليه واللي بعدها.",
+            "بتكتب نوتة كل يوم بإيدك، وكل شخصية بتيجي لما توصل لعدد نوتات مكتوبة بإيدك: مراسل معاك من أول ما تفتح، لمعة عند ١، قبضة ٣، حكيم ٥، سهران ٧، سكون ١٠. اضغط على أي واحدة تعرف دورها وإمتى تفتح، واللي بعدها.",
             "اضغط زر الإضافة لبدء ملاحظة جديدة. تُحفظ تلقائيًا أثناء الكتابة، ويمكنك إضافة وسوم وملصقات واختيار ثيم ورقي لكل صفحة.",
             "من داخل الملاحظة افتح أدوات الكاتب: حوّل كلماتك إلى فيديو قصصي بأنماط الكاتبة والتمرير السينمائي والتوهج الكوني، وجرّب رفيق الكتابة الذي يقترح أفكارًا من كلماتك أنت.",
             "شغّل موسيقى هادئة من شريط التشغيل، واستخدم مؤقت بومودورو لتنظيم جلسات الكتابة والراحة.",
@@ -209,7 +209,7 @@ private fun tutorialStrings(lang: AppLanguage): TutorialStrings = when (lang) {
         ),
         bodies = listOf(
             "Your personal notebook: notes, stickers, paper themes, and story videos made from your words.",
-            "You write a note by hand, and a companion arrives each time you reach a number of hand-typed notes: Messenger from day one, Sparkle at 1, Grip at 3, Wise at 5, Night owl at 7, Stillness at 10. Tap any of them to see its role, when it opened, and what comes next.",
+            "You write a note by hand, and a companion arrives each time you reach a number of hand-typed notes: Messenger is with you from the first time you open the app, Sparkle at 1, Grip at 3, Wise at 5, Night owl at 7, Stillness at 10. Tap any of them to learn its role, when it opens, and what comes next.",
             "Tap the add button to start a new note. It saves automatically as you write; add tags and stickers and pick a paper theme for each page.",
             "Open the writer tools inside a note: turn your words into a story video with the Typewriter, Cinematic Scroll and Cosmic Glow styles, and try the writing companion that suggests ideas from your own words.",
             "Play calm music from the player bar and use the Pomodoro timer to pace your writing and breaks.",
