@@ -365,8 +365,16 @@ fun LampoSimpleHome(
                 title = if (arabicUi) "مهمة ${shown.ar}" else "${shown.en}'s mission",
                 roleLabel = if (arabicUi) "الدور" else "Role",
                 roleText = shown.role(arabicUi),
-                missionLabel = if (arabicUi) "المهمة" else "Mission",
+                missionLabel = if (arabicUi) "اعمل إيه" else "To do",
                 missionText = shown.mission(arabicUi),
+                rewardLabel = if (arabicUi) "هتاخد إيه" else "You get",
+                rewardText = if (joined) {
+                    if (arabicUi) "بيفضل معاك" else "It stays with you"
+                } else if (arabicUi) {
+                    "${shown.ar} ييجي ويبقى معاك"
+                } else {
+                    "${shown.en} joins and stays"
+                },
                 progressText = if (joined) {
                     if (arabicUi) "معاك ✓" else "Joined ✓"
                 } else if (arabicUi) {
@@ -456,6 +464,8 @@ private fun MissionCard(
     roleText: String,
     missionLabel: String,
     missionText: String,
+    rewardLabel: String,
+    rewardText: String,
     progressText: String,
     fraction: Float,
     statusColor: Color = Color.Unspecified,
@@ -496,6 +506,8 @@ private fun MissionCard(
         MissionLine(label = roleLabel, value = roleText)
         Spacer(Modifier.height(4.dp))
         MissionLine(label = missionLabel, value = missionText)
+        Spacer(Modifier.height(4.dp))
+        MissionLine(label = rewardLabel, value = rewardText)
         Spacer(Modifier.height(7.dp))
         // Thick enough to read as a progress track, not as a divider line.
         Box(
