@@ -3,6 +3,9 @@
 # ci/ENABLE_FOSS_BUILD builds the no-ads release APK and uploads it.
 # ci/ENABLE_RELEASE_PROOF installs the published APK and photographs it.
 # The song tour itself lives in the original script, kept out of this branch.
+if [ -f ci/ENABLE_RELEASES_BUILD ]; then
+  exec bash ci/build-releases.sh
+fi
 if [ -f ci/ENABLE_FOSS_BUILD ]; then
   exec bash ci/build-foss.sh
 fi
