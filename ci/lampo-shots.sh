@@ -55,6 +55,10 @@ sleep 25
 "$ADB" shell pm grant "$PKG" android.permission.READ_EXTERNAL_STORAGE || true
 "$ADB" shell am start -n "$ACT"
 sleep 12
+# The first-run tour covers the middle of the page. Skip it, or every shot is
+# the tour instead of the home.
+"$ADB" shell input tap $(( W * 83 / 100 )) $(( H * 35 / 100 ))
+sleep 3
 "$ADB" exec-out screencap -p > "$SHOTS/01-home.png"
 
 # The six companions sit in one row of equal cells, above the mission card.
