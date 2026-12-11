@@ -80,7 +80,7 @@ object BannerAdDisplayManager {
             // defaults, which is the only part of this the app can guarantee.
             val requestConfig = RequestConfiguration.Builder()
                 .setTagForChildDirectedTreatment(RequestConfiguration.TAG_FOR_CHILD_DIRECTED_TREATMENT_FALSE)
-                .setMaxAdContentRating(RequestConfiguration.RATING_G)
+                .setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_G)
                 .build()
             MobileAds.setRequestConfiguration(requestConfig)
 
