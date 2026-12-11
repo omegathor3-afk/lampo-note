@@ -74,9 +74,13 @@ object BannerAdDisplayManager {
         }
 
         try {
-            // Set tag for child-directed treatment if appropriate (General audience by default)
+            // Nothing above a general audience. The app has no age gate and no
+            // adult content, so an ad that needs one has no business here: the
+            // rating cap is set in code rather than left to the account's
+            // defaults, which is the only part of this the app can guarantee.
             val requestConfig = RequestConfiguration.Builder()
                 .setTagForChildDirectedTreatment(RequestConfiguration.TAG_FOR_CHILD_DIRECTED_TREATMENT_FALSE)
+                .setMaxAdContentRating(RequestConfiguration.RATING_G)
                 .build()
             MobileAds.setRequestConfiguration(requestConfig)
 
