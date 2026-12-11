@@ -427,6 +427,11 @@ fun LampoSimpleHome(
                         "\u200E${Digits.of(handTypedNotes, lang)} / ${Digits.of(target, lang)}"
                     }
                 },
+                countingNote = if (arabicUi) {
+                    "العدّاد بيحسب النوتات اللي كتبتها بإيدك بس"
+                } else {
+                    "The count is hand-typed notes only"
+                },
                 statusColor = if (joined) appTheme.primaryColor else appTheme.textMutedColor,
                 fraction = when {
                     !joined -> companionProgress(shown, handTypedNotes)
@@ -517,6 +522,8 @@ private fun MissionCard(
     rewardLabel: String,
     rewardText: String,
     progressText: String,
+    /** What the progress counts, said in the card so the number cannot be misread. */
+    countingNote: String,
     fraction: Float,
     statusColor: Color = Color.Unspecified,
     modifier: Modifier = Modifier
@@ -573,6 +580,13 @@ private fun MissionCard(
                     .background(appTheme.primaryColor, RoundedCornerShape(3.dp))
             )
         }
+        Spacer(Modifier.height(5.dp))
+        Text(
+            text = countingNote,
+            color = appTheme.textMutedColor,
+            fontSize = 10.sp,
+            modifier = Modifier.testTag("txt_mission_counts")
+        )
     }
 }
 
