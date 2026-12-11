@@ -187,6 +187,21 @@ echo "== after typing the screen says:"
 grep -o 'text="[^"]*"' /tmp/u5.xml 2>/dev/null | grep -v 'text=""' | head -16
 
 # ---- The paste half: the same kind of note, arriving in one insertion -------
+# A real paste, done the way a person does it: the note that was just typed by
+# hand is selected and copied while it is still open, and pasted into a new
+# note afterwards. The clipboard is filled by the app itself, so nothing here
+# is a simulation of a paste.
+echo "== copying the typed text with the keyboard's own shortcuts"
+"$ADB" shell input keyevent 113 29
+sleep 1
+"$ADB" shell input keyevent 113 31
+sleep 2
+"$ADB" exec-out screencap -p > "$SHOTS/43b-copied.png"
+"$ADB" shell uiautomator dump /sdcard/ut.xml >/dev/null 2>&1
+"$ADB" pull /sdcard/ut.xml /tmp/ut.xml >/dev/null 2>&1
+echo "== after select-all and copy the screen says:"
+grep -o 'text="[^"]*"' /tmp/ut.xml 2>/dev/null | grep -v 'text=""' | head -14
+
 echo "== back to the home screen"
 for i in 1 2 3; do
   "$ADB" shell input keyevent 4; sleep 2
@@ -204,56 +219,34 @@ open_note
 "$ADB" exec-out screencap -p > "$SHOTS/41-paste-note-open.png"
 tap_edit && echo "tapped the text field" || { echo "no EditText on the page, tapping the page itself"; "$ADB" shell input tap $(( W / 2 )) $(( H * 40 / 100 )); }
 sleep 2
-# A real paste, done the way a person does it: the note that was just typed by
-# hand is selected and copied, then pasted into a new note. The clipboard is
-# filled by the app itself, so nothing here is a simulation.
-echo "== selecting the typed text to copy it"
-"$ADB" shell input swipe $(( W / 2 )) $(( H * 40 / 100 )) $(( W / 2 )) $(( H * 40 / 100 )) 900
-sleep 3
-"$ADB" exec-out screencap -p > "$SHOTS/43-select-toolbar.png"
-"$ADB" shell uiautomator dump /sdcard/ut.xml >/dev/null 2>&1
-"$ADB" pull /sdcard/ut.xml /tmp/ut.xml >/dev/null 2>&1
-echo "== the selection toolbar says:"
-grep -o 'text="[^"]*"' /tmp/ut.xml 2>/dev/null | grep -v 'text=""' | head -14
-tap_until 'text="تحديد الكل"|text="Select all"' || echo "no select-all action"
-sleep 2
-tap_until 'text="نسخ"|text="Copy"' || echo "no copy action"
-sleep 2
-"$ADB" exec-out screencap -p > "$SHOTS/43b-copied.png"
-"$ADB" shell input keyevent 4
-sleep 2
-
-echo "== back to the home screen"
-for i in 1 2 3; do
-  "$ADB" shell uiautomator dump /sdcard/uh.xml >/dev/null 2>&1
-  "$ADB" pull /sdcard/uh.xml /tmp/uh.xml >/dev/null 2>&1
-  if grep -q 'ابدأ الكتابة' /tmp/uh.xml 2>/dev/null; then echo "home again after $i back press"; break; fi
-  "$ADB" shell input keyevent 4; sleep 3
-done
-"$ADB" exec-out screencap -p > "$SHOTS/40-home-again.png"
-echo "== ledger before the paste"
-read_ledger > "$SHOTS/ledger-2-before-paste.txt"; cat "$SHOTS/ledger-2-before-paste.txt"
-echo "== opening the second note"
-open_note
-"$ADB" exec-out screencap -p > "$SHOTS/41-paste-note-open.png"
-tap_edit && echo "tapped the text field" || { echo "no EditText on the page, tapping the page itself"; "$ADB" shell input tap $(( W / 2 )) $(( H * 40 / 100 )); }
-sleep 2
-# The keyboard keeps its own clipboard panel; the copied text is one tap away
-# there, and tapping it is an ordinary paste into the page.
-"$ADB" shell input tap 539 1570
-sleep 3
-"$ADB" exec-out screencap -p > "$SHOTS/44-clipboard-panel.png"
-"$ADB" shell uiautomator dump /sdcard/ucp.xml >/dev/null 2>&1
-"$ADB" pull /sdcard/ucp.xml /tmp/ucp.xml >/dev/null 2>&1
-echo "== the keyboard's clipboard panel says:"
-grep -o 'text="[^"]*"' /tmp/ucp.xml 2>/dev/null | grep -v 'text=""' | head -14
-tap_until 'text="ana baktib"|text="haga tanya"' || echo "no clipboard entry to tap"
+# A paste is one insertion of the whole clipboard, which is what the keyboard's
+# paste shortcut does. If it does not land, the keyboard's own clipboard panel
+# is tried next; both are ordinary user actions, not simulated text.
+echo "== pasting with the keyboard shortcut"
+"$ADB" shell input keyevent 113 50
 sleep 3
 "$ADB" exec-out screencap -p > "$SHOTS/42-pasted-note.png"
 "$ADB" shell uiautomator dump /sdcard/up.xml >/dev/null 2>&1
 "$ADB" pull /sdcard/up.xml /tmp/up.xml >/dev/null 2>&1
 echo "== after the paste the screen says:"
 grep -o 'text="[^"]*"' /tmp/up.xml 2>/dev/null | grep -v 'text=""' | head -16
+if ! grep -q 'ana baktib' /tmp/up.xml 2>/dev/null; then
+  echo "the shortcut paste did not land; trying the keyboard's clipboard panel"
+  "$ADB" shell input tap 539 1570
+  sleep 3
+  "$ADB" exec-out screencap -p > "$SHOTS/44-clipboard-panel.png"
+  "$ADB" shell uiautomator dump /sdcard/ucp.xml >/dev/null 2>&1
+  "$ADB" pull /sdcard/ucp.xml /tmp/ucp.xml >/dev/null 2>&1
+  echo "== the keyboard's clipboard panel says:"
+  grep -o 'text="[^"]*"' /tmp/ucp.xml 2>/dev/null | grep -v 'text=""' | head -14
+  tap_until 'text="ana baktib"' || echo "no clipboard entry to tap"
+  sleep 3
+  "$ADB" exec-out screencap -p > "$SHOTS/42-pasted-note.png"
+  "$ADB" shell uiautomator dump /sdcard/up.xml >/dev/null 2>&1
+  "$ADB" pull /sdcard/up.xml /tmp/up.xml >/dev/null 2>&1
+  echo "== after the panel paste the screen says:"
+  grep -o 'text="[^"]*"' /tmp/up.xml 2>/dev/null | grep -v 'text=""' | head -16
+fi
 echo "== ledger after the paste"
 read_ledger > "$SHOTS/ledger-3-pasted.txt"; cat "$SHOTS/ledger-3-pasted.txt"
 
