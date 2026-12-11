@@ -97,6 +97,12 @@ for attempt in 1 2 3 4; do
 done
 sleep 6
 "$ADB" exec-out screencap -p > "$SHOTS/release-home.png"
+sleep 10
+"$ADB" exec-out screencap -p > "$SHOTS/release-home-13s.png"
+sleep 15
+"$ADB" exec-out screencap -p > "$SHOTS/release-home-28s.png"
+echo "== lottie / companion log lines"
+"$ADB" logcat -d 2>/dev/null | grep -iE "lottie|companion|jar" | tail -20 || echo "none"
 "$ADB" shell uiautomator dump /sdcard/ur.xml >/dev/null 2>&1
 "$ADB" pull /sdcard/ur.xml /tmp/ur.xml >/dev/null 2>&1
 echo "== the published build's home says:"
