@@ -250,6 +250,32 @@ fi
 echo "== ledger after the paste"
 read_ledger > "$SHOTS/ledger-3-pasted.txt"; cat "$SHOTS/ledger-3-pasted.txt"
 
+# ---- A repeat of a note that already paid ----------------------------------
+# Typing the same words by hand a second time must not pay again: isDuplicate
+# is the rule that stops it, and this is where it is seen working.
+echo "== a third note with the same words, typed by hand"
+for i in 1 2 3; do
+  "$ADB" shell uiautomator dump /sdcard/ur.xml >/dev/null 2>&1
+  "$ADB" pull /sdcard/ur.xml /tmp/ur.xml >/dev/null 2>&1
+  if grep -q 'ابدأ الكتابة' /tmp/ur.xml 2>/dev/null; then echo "home before the repeat note"; break; fi
+  "$ADB" shell input keyevent 4; sleep 3
+done
+open_note
+tap_edit && echo "tapped the text field of the repeat note" || echo "no text field in the repeat note"
+sleep 2
+for w in ana baktib el naharda; do
+  "$ADB" shell input text "$w"; sleep 1
+  "$ADB" shell input keyevent 62; sleep 1
+done
+sleep 3
+"$ADB" exec-out screencap -p > "$SHOTS/60-repeat-note.png"
+"$ADB" shell uiautomator dump /sdcard/urep.xml >/dev/null 2>&1
+"$ADB" pull /sdcard/urep.xml /tmp/urep.xml >/dev/null 2>&1
+echo "== after typing the same words again the screen says:"
+grep -o 'text="[^"]*"' /tmp/urep.xml 2>/dev/null | grep -v 'text=""' | head -16
+echo "== ledger after the repeat"
+read_ledger > "$SHOTS/ledger-4-repeat.txt"; cat "$SHOTS/ledger-4-repeat.txt"
+
 # ---- The sticker capsule, photographed on the page -------------------------
 # A sticker lands in the middle of the page and is not selected, so the capsule
 # only appears after the sticker itself is tapped.
