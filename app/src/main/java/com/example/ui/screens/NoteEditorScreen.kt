@@ -159,7 +159,6 @@ import com.example.security.SecurityManager
 import com.example.ui.AppLanguage
 import com.example.ui.AppStrings
 import com.example.ui.LocalAppLanguage
-import com.example.ui.i18n.Digits
 import com.example.ui.components.BookPageSurface
 import com.example.ui.components.DeepSpaceOceanBackground
 import com.example.ui.dialogs.AiNoteSuggestionBottomSheet
@@ -689,7 +688,7 @@ fun NoteEditorScreen(
                                         modifier = Modifier.weight(1f, fill = false)
                                     )
                                     Text(
-                                        text = AppStrings.wordCountSuffix(wordCount = Digits.of(wordCount, currentLang)),
+                                        text = AppStrings.wordCountSuffix(wordCount = wordCount.toString()),
                                         color = appTheme.textMutedColor,
                                         fontSize = 10.5.sp,
                                         maxLines = 1,
@@ -809,7 +808,7 @@ fun NoteEditorScreen(
                                         modifier = Modifier.weight(1f, fill = false)
                                     )
                                     Text(
-                                        text = AppStrings.wordCountSuffix(wordCount = Digits.of(wordCount, currentLang)),
+                                        text = AppStrings.wordCountSuffix(wordCount = wordCount.toString()),
                                         color = appTheme.textMutedColor,
                                         fontSize = 11.sp,
                                         maxLines = 1,
