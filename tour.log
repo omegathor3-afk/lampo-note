@@ -1,0 +1,352 @@
+ADB pinned to emulator-5554
+TOUR scene-removal
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity }
+CHECK-ID tutorial-open: ABSENT
+SHOT tutorial-1
+CHECK tutorial-title-en: ABSENT
+MISS-ID btn_tutorial_next
+MISS-ID btn_tutorial_next
+MISS-ID btn_tutorial_next
+MISS-ID btn_tutorial_next
+CHECK tutorial-page2-en: ABSENT
+MISS-ID btn_tutorial_next
+MISS-ID btn_tutorial_next
+MISS-ID btn_tutorial_next
+MISS-ID btn_tutorial_next
+MISS-ID btn_tutorial_back
+MISS-ID btn_tutorial_back
+MISS-ID btn_tutorial_back
+MISS-ID btn_tutorial_back
+CHECK tutorial-back2-en: ABSENT
+MISS-ID btn_tutorial_skip
+MISS-ID btn_tutorial_skip
+MISS-ID btn_tutorial_skip
+MISS-ID btn_tutorial_skip
+CHECK-ID-GONE tutorial-closed-en: GONE
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS-ID btn_writer_tools
+TABROW y=1086 for id 'tab_tools_video'
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+TEXTS video-tab-en: اختر لغتك | Choose your language | 🇸🇦 | العربية | 🇺🇸 | English | 🇩🇪 | Deutsch | 🇪🇸 | Español | 🇫🇷 | Français | 🇯🇵 | 日本語 | يمكنك تغيير اللغة في أي وقت من الإعدادات | You can change this any time in settings
+MISS-ID card_tools_video_generator
+TEXTS video-sheet-en: اختر لغتك | Choose your language | 🇸🇦 | العربية | 🇺🇸 | English | 🇩🇪 | Deutsch | 🇪🇸 | Español | 🇫🇷 | Français | 🇯🇵 | 日本語 | يمكنك تغيير اللغة في أي وقت من الإعدادات | You can change this any time in settings
+SHOT v-en
+CHECK-ID en-typewriter: ABSENT
+CHECK-ID en-scroll: ABSENT
+CHECK-ID en-cosmic: ABSENT
+CHECK-ID en-no-scene: ABSENT
+CHECK en-typewriter-text: ABSENT
+CHECK en-scroll-text: ABSENT
+CHECK en-cosmic-text: ABSENT
+CHECK en-no-scene-text: ABSENT
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity }
+cat: shared_prefs/lampo_tutorial_prefs.xml: No such file or directory
+prefs unreadable
+MISS Companion Demo
+MISS Companion Demo
+MISS Companion Demo
+MISS Companion Demo
+MISS Companion Demo
+MISS Companion Demo
+MISS-ID btn_writer_tools
+TABROW y=1086 for id 'tab_tools_ai'
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+TEXTS ai-tab-en: اختر لغتك | Choose your language | 🇸🇦 | العربية | 🇺🇸 | English | 🇩🇪 | Deutsch | 🇪🇸 | Español | 🇫🇷 | Français | 🇯🇵 | 日本語 | يمكنك تغيير اللغة في أي وقت من الإعدادات | You can change this any time in settings
+MISS-ID card_tools_ai_expand
+MISS-ID chip_mode_ideas
+MISS-ID btn_ai_generate
+SHOT companion-en
+CHECK en-companion-text: ABSENT
+CHECK en-own-word-latin: ABSENT
+CHECK-GONE en-old-fixed-paragraph: GONE
+CHECK-GONE en-old-fixed-paragraph-ar: GONE
+MISS-ID btn_home_tutorial
+MISS-ID btn_home_tutorial
+MISS-ID btn_home_tutorial
+MISS-ID btn_home_tutorial
+CHECK-ID tutorial-reopen: ABSENT
+SHOT tutorial-reopen
+CHECK-ID tutorial-rotate-overlay: ABSENT
+CHECK tutorial-rotate-en: ABSENT
+SHOT tutorial-rotated
+CHECK-ID tutorial-rotate-back: ABSENT
+MISS-ID btn_tutorial_skip
+MISS-ID btn_tutorial_skip
+MISS-ID btn_tutorial_skip
+MISS-ID btn_tutorial_skip
+CHECK-ID-GONE tutorial-closed-reopen: GONE
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity }
+MISS-ID btn_home_tutorial
+MISS-ID btn_home_tutorial
+MISS-ID btn_home_tutorial
+MISS-ID btn_home_tutorial
+CHECK-ID tutorial-reopen-ar: ABSENT
+CHECK tutorial-title-ar: ABSENT
+SHOT tutorial-ar
+MISS-ID btn_tutorial_skip
+MISS-ID btn_tutorial_skip
+MISS-ID btn_tutorial_skip
+MISS-ID btn_tutorial_skip
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS-ID btn_writer_tools
+TABROW y=1086 for id 'tab_tools_video'
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+TEXTS video-tab-ar: اختر لغتك | Choose your language | 🇸🇦 | العربية | 🇺🇸 | English | 🇩🇪 | Deutsch | 🇪🇸 | Español | 🇫🇷 | Français | 🇯🇵 | 日本語 | يمكنك تغيير اللغة في أي وقت من الإعدادات | You can change this any time in settings
+MISS-ID card_tools_video_generator
+TEXTS video-sheet-ar: اختر لغتك | Choose your language | 🇸🇦 | العربية | 🇺🇸 | English | 🇩🇪 | Deutsch | 🇪🇸 | Español | 🇫🇷 | Français | 🇯🇵 | 日本語 | يمكنك تغيير اللغة في أي وقت من الإعدادات | You can change this any time in settings
+SHOT v-ar
+CHECK-ID ar-typewriter: ABSENT
+CHECK-ID ar-scroll: ABSENT
+CHECK-ID ar-cosmic: ABSENT
+CHECK-ID ar-no-scene: ABSENT
+CHECK ar-typewriter-text: ABSENT
+CHECK ar-scroll-text: ABSENT
+CHECK ar-cosmic-text: ABSENT
+CHECK ar-no-scene-text: ABSENT
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity }
+cat: shared_prefs/lampo_tutorial_prefs.xml: No such file or directory
+prefs unreadable
+MISS Companion Demo
+MISS Companion Demo
+MISS Companion Demo
+MISS Companion Demo
+MISS Companion Demo
+MISS Companion Demo
+MISS-ID btn_writer_tools
+TABROW y=1086 for id 'tab_tools_ai'
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+MISS-ID tab_tools_ai
+TEXTS ai-tab-ar: اختر لغتك | Choose your language | 🇸🇦 | العربية | 🇺🇸 | English | 🇩🇪 | Deutsch | 🇪🇸 | Español | 🇫🇷 | Français | 🇯🇵 | 日本語 | يمكنك تغيير اللغة في أي وقت من الإعدادات | You can change this any time in settings
+MISS-ID card_tools_ai_expand
+MISS-ID chip_mode_ideas
+MISS-ID btn_ai_generate
+SHOT companion-ar
+CHECK ar-companion-text: ABSENT
+CHECK ar-own-word-latin: ABSENT
+CHECK-GONE ar-old-fixed-paragraph: GONE
+CHECK-GONE ar-old-fixed-paragraph-ar: GONE
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity }
+ICON-PROOF: before =     com.aistudio.spaceocean.rvmpxq/com.example.IconDefault 
+MISS-ID btn_settings
+MISS-ID card_settings_app_icon
+SHOT icon-picker
+MISS-ID icon_choice_moon
+ICON-PROOF: after moon =     com.aistudio.spaceocean.rvmpxq/com.example.IconDefault
+        82e0b6c com.aistudio.spaceocean.rvmpxq/com.example.IconStar filter 49df535
+          Action: "android.intent.action.MAIN"
+--
+        3f5bdca com.aistudio.spaceocean.rvmpxq/com.example.IconWave filter 3b18b3b
+          Action: "android.intent.action.MAIN"
+--
+        5a67258 com.aistudio.spaceocean.rvmpxq/com.example.IconMoon filter 6c5afb1
+          Action: "android.intent.action.MAIN"
+--
+        199ec96 com.aistudio.spaceocean.rvmpxq/com.example.IconDefault filter 6a3a017
+          Action: "android.intent.action.MAIN"
+ICON-PROOF: FAIL launchers=1
+MISS-ID btn_settings
+MISS-ID card_settings_app_icon
+MISS-ID icon_choice_default
+ICON-PROOF: after default =     com.aistudio.spaceocean.rvmpxq/com.example.IconDefault
+        82e0b6c com.aistudio.spaceocean.rvmpxq/com.example.IconStar filter 49df535
+          Action: "android.intent.action.MAIN"
+--
+        3f5bdca com.aistudio.spaceocean.rvmpxq/com.example.IconWave filter 3b18b3b
+          Action: "android.intent.action.MAIN"
+--
+        5a67258 com.aistudio.spaceocean.rvmpxq/com.example.IconMoon filter 6c5afb1
+          Action: "android.intent.action.MAIN"
+--
+        199ec96 com.aistudio.spaceocean.rvmpxq/com.example.IconDefault filter 6a3a017
+          Action: "android.intent.action.MAIN"
+ICON-PROOF: PASS restored to one launcher, IconDefault enabled
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity }
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS-ID btn_writer_tools
+TABROW y=1086 for id 'tab_tools_video'
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+TEXTS video-tab-de: اختر لغتك | Choose your language | 🇸🇦 | العربية | 🇺🇸 | English | 🇩🇪 | Deutsch | 🇪🇸 | Español | 🇫🇷 | Français | 🇯🇵 | 日本語 | يمكنك تغيير اللغة في أي وقت من الإعدادات | You can change this any time in settings
+MISS-ID card_tools_video_generator
+TEXTS video-sheet-de: اختر لغتك | Choose your language | 🇸🇦 | العربية | 🇺🇸 | English | 🇩🇪 | Deutsch | 🇪🇸 | Español | 🇫🇷 | Français | 🇯🇵 | 日本語 | يمكنك تغيير اللغة في أي وقت من الإعدادات | You can change this any time in settings
+SHOT v-de
+CHECK-ID de-typewriter: ABSENT
+CHECK-ID de-scroll: ABSENT
+CHECK-ID de-cosmic: ABSENT
+CHECK-ID de-no-scene: ABSENT
+CHECK de-typewriter-text: ABSENT
+CHECK de-scroll-text: ABSENT
+CHECK de-cosmic-text: ABSENT
+CHECK de-no-scene-text: ABSENT
+CHECK de-sheet-title: ABSENT
+CHECK de-export-btn: ABSENT
+SHOT sheet-de
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity }
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS-ID btn_writer_tools
+TABROW y=1086 for id 'tab_tools_video'
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+TEXTS video-tab-es: اختر لغتك | Choose your language | 🇸🇦 | العربية | 🇺🇸 | English | 🇩🇪 | Deutsch | 🇪🇸 | Español | 🇫🇷 | Français | 🇯🇵 | 日本語 | يمكنك تغيير اللغة في أي وقت من الإعدادات | You can change this any time in settings
+MISS-ID card_tools_video_generator
+TEXTS video-sheet-es: اختر لغتك | Choose your language | 🇸🇦 | العربية | 🇺🇸 | English | 🇩🇪 | Deutsch | 🇪🇸 | Español | 🇫🇷 | Français | 🇯🇵 | 日本語 | يمكنك تغيير اللغة في أي وقت من الإعدادات | You can change this any time in settings
+SHOT v-es
+CHECK-ID es-typewriter: ABSENT
+CHECK-ID es-scroll: ABSENT
+CHECK-ID es-cosmic: ABSENT
+CHECK-ID es-no-scene: ABSENT
+CHECK es-typewriter-text: ABSENT
+CHECK es-scroll-text: ABSENT
+CHECK es-cosmic-text: ABSENT
+CHECK es-no-scene-text: ABSENT
+CHECK es-sheet-title: ABSENT
+CHECK es-export-btn: ABSENT
+SHOT sheet-es
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity }
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS-ID btn_writer_tools
+TABROW y=1086 for id 'tab_tools_video'
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+TEXTS video-tab-fr: اختر لغتك | Choose your language | 🇸🇦 | العربية | 🇺🇸 | English | 🇩🇪 | Deutsch | 🇪🇸 | Español | 🇫🇷 | Français | 🇯🇵 | 日本語 | يمكنك تغيير اللغة في أي وقت من الإعدادات | You can change this any time in settings
+MISS-ID card_tools_video_generator
+TEXTS video-sheet-fr: اختر لغتك | Choose your language | 🇸🇦 | العربية | 🇺🇸 | English | 🇩🇪 | Deutsch | 🇪🇸 | Español | 🇫🇷 | Français | 🇯🇵 | 日本語 | يمكنك تغيير اللغة في أي وقت من الإعدادات | You can change this any time in settings
+SHOT v-fr
+CHECK-ID fr-typewriter: ABSENT
+CHECK-ID fr-scroll: ABSENT
+CHECK-ID fr-cosmic: ABSENT
+CHECK-ID fr-no-scene: ABSENT
+CHECK fr-typewriter-text: ABSENT
+CHECK fr-scroll-text: ABSENT
+CHECK fr-cosmic-text: ABSENT
+CHECK fr-no-scene-text: ABSENT
+CHECK fr-sheet-title: ABSENT
+CHECK fr-export-btn: ABSENT
+SHOT sheet-fr
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.aistudio.spaceocean.rvmpxq/com.example.MainActivity }
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS Video Demo
+MISS-ID btn_writer_tools
+TABROW y=1086 for id 'tab_tools_video'
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+MISS-ID tab_tools_video
+TEXTS video-tab-ja: اختر لغتك | Choose your language | 🇸🇦 | العربية | 🇺🇸 | English | 🇩🇪 | Deutsch | 🇪🇸 | Español | 🇫🇷 | Français | 🇯🇵 | 日本語 | يمكنك تغيير اللغة في أي وقت من الإعدادات | You can change this any time in settings
+MISS-ID card_tools_video_generator
+TEXTS video-sheet-ja: اختر لغتك | Choose your language | 🇸🇦 | العربية | 🇺🇸 | English | 🇩🇪 | Deutsch | 🇪🇸 | Español | 🇫🇷 | Français | 🇯🇵 | 日本語 | يمكنك تغيير اللغة في أي وقت من الإعدادات | You can change this any time in settings
+SHOT v-ja
+CHECK-ID ja-typewriter: ABSENT
+CHECK-ID ja-scroll: ABSENT
+CHECK-ID ja-cosmic: ABSENT
+CHECK-ID ja-no-scene: ABSENT
+CHECK ja-typewriter-text: ABSENT
+CHECK ja-scroll-text: ABSENT
+CHECK ja-cosmic-text: ABSENT
+CHECK ja-no-scene-text: ABSENT
+CHECK ja-sheet-title: ABSENT
+CHECK ja-export-btn: ABSENT
+SHOT sheet-ja
+STEP done
