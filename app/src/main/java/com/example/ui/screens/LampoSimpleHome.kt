@@ -471,7 +471,7 @@ private fun MissionCard(
             .fillMaxWidth()
             .background(appTheme.cardColor, RoundedCornerShape(18.dp))
             .border(1.dp, appTheme.cardBorderColor, RoundedCornerShape(18.dp))
-            .padding(horizontal = 16.dp, vertical = 13.dp)
+            .padding(horizontal = 16.dp, vertical = 11.dp)
             .testTag("card_mission")
     ) {
         Row(
@@ -500,7 +500,7 @@ private fun MissionCard(
         MissionLine(label = roleLabel, value = roleText)
         Spacer(Modifier.height(4.dp))
         MissionLine(label = missionLabel, value = missionText)
-        Spacer(Modifier.height(9.dp))
+        Spacer(Modifier.height(7.dp))
         // Thick enough to read as a progress track, not as a divider line.
         Box(
             modifier = Modifier
@@ -568,7 +568,7 @@ private fun CompanionRow(
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .height(50.dp)
+                    .height(46.dp)
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null
