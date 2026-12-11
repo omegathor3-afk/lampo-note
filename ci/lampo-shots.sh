@@ -115,8 +115,11 @@ read_ledger > "$SHOTS/ledger-0-before.txt"; cat "$SHOTS/ledger-0-before.txt"
 # one insertion of twenty or more is what the ledger calls a paste.
 tap_text 'ابدأ الكتابة|Start Writing' || echo "no start-writing button"
 sleep 4
-tap_text '^نوتة$|^Note$|نوتة جديدة|New note' || echo "no note type"
-sleep 5
+# The sheet offers story / poem / dialogue / script, not "note".
+tap_text '^قصة$|^Story$|^نوتة$|^Note$' || echo "no writing type"
+sleep 6
+"$ADB" shell input tap $(( W / 2 )) $(( H * 45 / 100 ))
+sleep 2
 for chunk in "ana" " baktib" " el" " naharda"; do
   "$ADB" shell input text "$chunk"; sleep 1
 done
