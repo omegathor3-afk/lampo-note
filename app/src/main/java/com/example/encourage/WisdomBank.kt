@@ -331,7 +331,7 @@ object WisdomBank {
         WisdomLine("الكلمة اللي مسكت نفسك عنها، لسه في زورك.", "The word you held back is still in your throat."),
         WisdomLine("الكتابة مساحة بتتكلم فيها من غير ما حد يقاطعك.", "Writing is a space where nobody interrupts you."),
         WisdomLine("آخر حاجة عملتها بإيدك، مش هتطلع في أي مكان تاني.", "The last thing you made with your hands will not show up anywhere else."),
-        WisdomLine("لو حسّيت إنك مش ملاحق، اكتب اللي قدامك بس.", "If it feels like too much, write only what is in front of you."),
+        WisdomLine("لو حسيت إنك مش ملاحق، اكتب اللي قدامك بس.", "If it feels like too much, write only what is in front of you."),
         WisdomLine("خوف صغير ومفيش له سبب، وموجود برضه.", "A small fear with no reason, and it is there anyway."),
         WisdomLine("اكتب الجملة اللي بتحس إنها هتتقال في يوم.", "Write the sentence you feel will be said one day."),
         WisdomLine("لو مش عارف تفتكر حاجة حلوة، اكتب حاجة عادية.", "If you cannot remember anything good, write something ordinary."),
