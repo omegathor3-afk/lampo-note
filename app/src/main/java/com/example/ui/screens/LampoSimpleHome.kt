@@ -321,12 +321,14 @@ fun LampoSimpleHome(
                     // so the butterfly stays over the handle (right) in Arabic
                     // and English alike. Alignment/offset would mirror in RTL
                     // while the lamp art itself does not.
+                    // Pinned to the character's own corner rather than moved by
+                    // a fixed offset: the offset was measured for the old lamp
+                    // and landed on the wisdom card once the companion changed.
                     Box(
                         modifier = Modifier
-                            .align(Alignment.Center)
+                            .align(Alignment.TopEnd)
+                            .padding(top = 6.dp, end = 6.dp)
                             .graphicsLayer {
-                                translationX = 62.dp.toPx()
-                                translationY = (-64).dp.toPx()
                                 scaleX = flare
                                 scaleY = flare
                             }
