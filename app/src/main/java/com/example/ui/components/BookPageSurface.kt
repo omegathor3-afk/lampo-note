@@ -451,20 +451,34 @@ fun BookPageSurface(
 
                 // If selected, display a neat floating action capsule right above/below it
                 if (isSelected && isEditable) {
+                    // The capsule is placed from its OWN measured size. The old
+                    // numbers (132 / 120 / 260) were guesses at that size, so it
+                    // sat a different distance from the sticker on every device
+                    // and jumped once it had been measured.
                     val capsuleHalf = stickerBoxSizePx / 2f
-                    val capsuleYOffset = if (yPos > capsuleHalf + 150f) (yPos - capsuleHalf - 132f) else (yPos + capsuleHalf + 18f)
+                    val gap = with(androidx.compose.ui.platform.LocalDensity.current) { 8.dp.toPx() }
                     var capsuleWidthPx by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(0) }
-                    val capsuleXOffset = if (capsuleWidthPx > 0) {
-                        (xPos - capsuleWidthPx / 2f).coerceIn(8f, (pageWidthPx - capsuleWidthPx - 8f).coerceAtLeast(8f))
+                    var capsuleHeightPx by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(0) }
+                    val measured = capsuleWidthPx > 0 && capsuleHeightPx > 0
+                    val capsuleYOffset = if (!measured) {
+                        -10_000f
+                    } else if (yPos - capsuleHalf - gap - capsuleHeightPx >= 8f) {
+                        yPos - capsuleHalf - gap - capsuleHeightPx
                     } else {
-                        (xPos - 120f).coerceIn(12f, (pageWidthPx - 260f).coerceAtLeast(12f))
+                        yPos + capsuleHalf + gap
+                    }
+                    val capsuleXOffset = if (measured) {
+                        (xPos - capsuleWidthPx / 2f)
+                            .coerceIn(8f, (pageWidthPx - capsuleWidthPx - 8f).coerceAtLeast(8f))
+                    } else {
+                        0f
                     }
 
                     Surface(
                         modifier = Modifier
                             .offset { IntOffset(capsuleXOffset.roundToInt(), capsuleYOffset.roundToInt()) }
                             .shadow(8.dp, RoundedCornerShape(20.dp))
-                            .onSizeChanged { capsuleWidthPx = it.width }
+                            .onSizeChanged { capsuleWidthPx = it.width; capsuleHeightPx = it.height }
                             .testTag("sticker_action_capsule"),
                         shape = RoundedCornerShape(20.dp),
                         color = Color(0xFF1E2124),
