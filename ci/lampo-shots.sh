@@ -124,26 +124,88 @@ read_ledger > "$SHOTS/ledger-0-before.txt"; cat "$SHOTS/ledger-0-before.txt"
 
 # A note typed by hand. Every insertion stays under twenty characters, because
 # one insertion of twenty or more is what the ledger calls a paste.
-tap_text 'ابدأ الكتابة|Start Writing' || echo "no start-writing button"
-sleep 4
-# The sheet offers story / poem / dialogue / script, not "note".
-tap_text 'text="قصة"|text="Story"' || echo "no writing type"
-sleep 6
-"$ADB" exec-out screencap -p > "$SHOTS/21-after-type-tap.png"
-"$ADB" shell uiautomator dump /sdcard/u3.xml >/dev/null 2>&1
-"$ADB" pull /sdcard/u3.xml /tmp/u3.xml >/dev/null 2>&1
-echo "== after the writing-type tap the screen says:"
-grep -o 'text="[^"]*"' /tmp/u3.xml 2>/dev/null | grep -v 'text=""' | head -12
-"$ADB" shell input tap $(( W / 2 )) $(( H * 45 / 100 ))
+# A note opens in three steps, each its own screen: the writing type, then how
+# the story is structured, then the page. Every step is tapped by its own label.
+open_note() {
+  tap_text 'ابدأ الكتابة|Start Writing' || { echo "no start-writing button"; return 1; }
+  sleep 4
+  tap_text 'text="قصة"|text="Story"' || { echo "no writing type"; return 1; }
+  sleep 4
+  tap_text 'text="بدون فصول"|text="No chapters"' || { echo "no structure option"; return 1; }
+  sleep 6
+}
+# The page itself is a text field; tap the field, not a guessed fraction of the
+# screen, so the keyboard goes to the note and not to whatever sits behind it.
+tap_edit() {
+  "$ADB" shell uiautomator dump /sdcard/ue.xml >/dev/null 2>&1
+  "$ADB" pull /sdcard/ue.xml /tmp/ue.xml >/dev/null 2>&1
+  local node b
+  node=$(grep -o '<node[^>]*EditText[^>]*>' /tmp/ue.xml 2>/dev/null | head -1)
+  [ -z "$node" ] && return 1
+  b=$(echo "$node" | sed 's/.*bounds="\[\([0-9]*\),\([0-9]*\)\]\[\([0-9]*\),\([0-9]*\)\]".*/\1 \2 \3 \4/')
+  set -- $b
+  "$ADB" shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 ))
+}
+
+echo "== ledger before any writing"
+read_ledger > "$SHOTS/ledger-0-before.txt"; cat "$SHOTS/ledger-0-before.txt"
+
+echo "== opening a note by hand"
+open_note
+"$ADB" exec-out screencap -p > "$SHOTS/21-note-open.png"
+"$ADB" shell uiautomator dump /sdcard/u4.xml >/dev/null 2>&1
+"$ADB" pull /sdcard/u4.xml /tmp/u4.xml >/dev/null 2>&1
+echo "== the screen after choosing the structure says:"
+grep -o 'text="[^"]*"' /tmp/u4.xml 2>/dev/null | grep -v 'text=""' | head -14
+tap_edit && echo "tapped the text field" || { echo "no EditText on the page, tapping the page itself"; "$ADB" shell input tap $(( W / 2 )) $(( H * 40 / 100 )); }
 sleep 2
-"$ADB" exec-out screencap -p > "$SHOTS/22-after-focus-tap.png"
-for chunk in "ana" " baktib" " el" " naharda"; do
-  "$ADB" shell input text "$chunk"; sleep 1
+# Word by word, one short insertion at a time: nothing here is long enough to
+# read as a paste, so this is a note written by hand.
+for w in ana baktib el naharda; do
+  "$ADB" shell input text "$w"; sleep 1
+  "$ADB" shell input keyevent 62; sleep 1
 done
 sleep 3
 "$ADB" exec-out screencap -p > "$SHOTS/20-typed-note.png"
 echo "== ledger after typing by hand"
 read_ledger > "$SHOTS/ledger-1-typed.txt"; cat "$SHOTS/ledger-1-typed.txt"
+"$ADB" shell uiautomator dump /sdcard/u5.xml >/dev/null 2>&1
+"$ADB" pull /sdcard/u5.xml /tmp/u5.xml >/dev/null 2>&1
+echo "== after typing the screen says:"
+grep -o 'text="[^"]*"' /tmp/u5.xml 2>/dev/null | grep -v 'text=""' | head -16
+
+# ---- The paste half: the same kind of note, arriving in one insertion -------
+echo "== back to the home screen"
+for i in 1 2 3; do
+  "$ADB" shell input keyevent 4; sleep 2
+  "$ADB" shell uiautomator dump /sdcard/uh.xml >/dev/null 2>&1
+  "$ADB" pull /sdcard/uh.xml /tmp/uh.xml >/dev/null 2>&1
+  if grep -q 'ابدأ الكتابة' /tmp/uh.xml 2>/dev/null; then echo "home again after $i back press"; break; fi
+  echo "not home yet (attempt $i), screen says:"
+  grep -o 'text="[^"]*"' /tmp/uh.xml 2>/dev/null | grep -v 'text=""' | head -8
+done
+"$ADB" exec-out screencap -p > "$SHOTS/40-home-again.png"
+echo "== ledger before the paste"
+read_ledger > "$SHOTS/ledger-2-before-paste.txt"; cat "$SHOTS/ledger-2-before-paste.txt"
+echo "== opening the second note"
+open_note
+"$ADB" exec-out screencap -p > "$SHOTS/41-paste-note-open.png"
+tap_edit && echo "tapped the text field" || { echo "no EditText on the page, tapping the page itself"; "$ADB" shell input tap $(( W / 2 )) $(( H * 40 / 100 )); }
+sleep 2
+# A real paste: forty characters on the clipboard, then one paste action.
+# `input text` types key by key, which is not a paste and would prove nothing.
+PASTE="haga tanya men el clipboard khales"
+"$ADB" shell "cmd clipboard set '$PASTE'" >/dev/null 2>&1 && echo "clipboard set through cmd" || echo "cmd clipboard not available"
+sleep 2
+"$ADB" shell input keyevent 279
+sleep 3
+"$ADB" exec-out screencap -p > "$SHOTS/42-pasted-note.png"
+"$ADB" shell uiautomator dump /sdcard/up.xml >/dev/null 2>&1
+"$ADB" pull /sdcard/up.xml /tmp/up.xml >/dev/null 2>&1
+echo "== after the paste the screen says:"
+grep -o 'text="[^"]*"' /tmp/up.xml 2>/dev/null | grep -v 'text=""' | head -16
+echo "== ledger after the paste"
+read_ledger > "$SHOTS/ledger-3-pasted.txt"; cat "$SHOTS/ledger-3-pasted.txt"
 
 # Everything the device can tell us about what is on screen.
 "$ADB" shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && "$ADB" pull /sdcard/ui.xml "$SHOTS/ui.xml" >/dev/null 2>&1
