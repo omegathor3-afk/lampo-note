@@ -288,7 +288,15 @@ for i in 1 2 3; do
 done
 echo "== the banner before the ad:"
 grep -o 'text="إعلان[^"]*"' /tmp/um.xml 2>/dev/null | head -3
+# A banner is not on screen the instant the home appears: give it time to fill,
+# or "the banner is gone afterwards" proves nothing.
+sleep 14
 "$ADB" exec-out screencap -p > "$SHOTS/69-home-before-ad.png"
+"$ADB" shell uiautomator dump /sdcard/ub.xml >/dev/null 2>&1
+"$ADB" pull /sdcard/ub.xml /tmp/ub.xml >/dev/null 2>&1
+echo "== ad views on the home before the ad:"
+grep -o 'class="android.webkit.WebView"\|class="[^"]*Ad[^"]*"' /tmp/ub.xml 2>/dev/null | head -5
+echo "(nothing above means no ad view was on the home)"
 tap_until 'content-desc="More"' || echo "no more button"
 sleep 4
 "$ADB" exec-out screencap -p > "$SHOTS/70-more-sheet.png"
