@@ -348,6 +348,34 @@ echo "== the banner after the ad:"
 grep -o 'text="إعلان[^"]*"' /tmp/uh2.xml 2>/dev/null | head -3 || true
 echo "(an empty line above means no ad banner is on the home screen)"
 
+# ---- The daily ceiling ------------------------------------------------------
+# Five notes a day pay, and the sixth does not: allowGrant is the rule that
+# stops it, and this is where it is seen working. Each note says something
+# different, so none of them is refused as a repeat.
+echo "== the daily ceiling: five paid notes, then a sixth that must not pay"
+CEILING=0
+for text in "el shams telaaet badri" "shorbet ahwa bel laban" "mashit fi el sharea" "smaat agmal mazika" "ketabt haga gedeeda" "el seta we el talata"; do
+  CEILING=$(( CEILING + 1 ))
+  echo "== ceiling note $CEILING: $text"
+  for k in 1 2 3 4; do
+    "$ADB" shell uiautomator dump /sdcard/uc.xml >/dev/null 2>&1
+    "$ADB" pull /sdcard/uc.xml /tmp/uc.xml >/dev/null 2>&1
+    if grep -q 'ابدأ الكتابة' /tmp/uc.xml 2>/dev/null; then break; fi
+    "$ADB" shell input keyevent 4; sleep 3
+  done
+  open_note
+  tap_edit || echo "no text field on ceiling note $CEILING"
+  sleep 2
+  for w in $text; do
+    "$ADB" shell input text "$w"; sleep 1
+    "$ADB" shell input keyevent 62; sleep 1
+  done
+  sleep 3
+  "$ADB" exec-out screencap -p > "$SHOTS/80-ceiling-$CEILING.png"
+  echo "== ledger after ceiling note $CEILING"
+  read_ledger > "$SHOTS/ledger-ceiling-$CEILING.txt"; cat "$SHOTS/ledger-ceiling-$CEILING.txt"
+done
+
 # ---- The sticker capsule, photographed on the page -------------------------
 # A sticker lands in the middle of the page and is not selected, so the capsule
 # only appears after the sticker itself is tapped.
