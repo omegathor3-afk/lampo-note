@@ -333,15 +333,11 @@ fun LampoSimpleHome(
                                 scaleY = flare
                             }
                     ) {
-                        if (butterfly == ButterflyState.NONE) {
-                            Image(
-                                painter = painterResource(id = R.drawable.lampo_butterfly_idle),
-                                contentDescription = null,
-                                modifier = Modifier
-                                    .size(76.dp)
-                                    .testTag("lampo_butterfly")
-                            )
-                        } else {
+                        // The butterfly is not decoration. It has one job: it
+                        // arrives when something happened (the first note of the
+                        // day, a streak) and leaves again. An idle butterfly
+                        // standing there all day is a picture nobody can name.
+                        if (butterfly != ButterflyState.NONE) {
                             LampoButterfly(state = butterfly, size = 76.dp)
                         }
                     }
