@@ -10,6 +10,8 @@ set -x
 SHOTS=/tmp/shots
 mkdir -p "$SHOTS"
 SDKM="$ANDROID_HOME/cmdline-tools/latest/bin"
+export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+ADB="$ANDROID_HOME/platform-tools/adb"
 PKG=com.aistudio.spaceocean.rvmpxq
 ACT=$PKG/com.example.MainActivity
 
@@ -21,7 +23,7 @@ echo no | "$SDKM/avdmanager" create avd -n lampo -k "system-images;android-34;go
 "$ANDROID_HOME/emulator/emulator" -avd lampo -no-window -no-audio -no-boot-anim \
   -gpu swiftshader_indirect -no-snapshot -no-metrics >/tmp/emulator.log 2>&1 &
 
-adb wait-for-device
+"$ADB" wait-for-device
 for i in $(seq 1 90); do
   [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && break
   sleep 4
@@ -30,11 +32,11 @@ sleep 12
 
 APK=$(ls app/build/outputs/apk/debug/*.apk 2>/dev/null | head -1)
 echo "installing $APK"
-adb install -r -d "$APK" || exit 1
+"$ADB" install -r -d "$APK" || exit 1
 
-adb shell am start -n "$ACT"
+"$ADB" shell am start -n "$ACT"
 sleep 12
-adb exec-out screencap -p > "$SHOTS/01-home.png"
+"$ADB" exec-out screencap -p > "$SHOTS/01-home.png"
 
 # The six companions sit in one row of equal cells, above the mission card.
 # Six taps, one per cell, each followed by a shot of the card it shows.
@@ -52,7 +54,8 @@ for i in 0 1 2 3 4 5; do
 done
 
 # Everything the device can tell us about what is on screen.
-adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && adb pull /sdcard/ui.xml "$SHOTS/ui.xml" >/dev/null 2>&1
-adb logcat -d > "$SHOTS/logcat.txt" 2>/dev/null || true
+"$ADB" shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && "$ADB" pull /sdcard/ui.xml "$SHOTS/ui.xml" >/dev/null 2>&1
+"$ADB" logcat -d > "$SHOTS/logcat.txt" 2>/dev/null || true
 cp /tmp/emulator.log "$SHOTS/emulator.log" 2>/dev/null || true
 ls -l "$SHOTS"
+for f in "$SHOTS"/*.png; do echo "$f $(stat -c%s "$f") bytes"; done
