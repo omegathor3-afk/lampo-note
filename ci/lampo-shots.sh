@@ -116,7 +116,8 @@ done
 # debug build: TypingStore writes the paid notes to shared_prefs/typing.xml.
 read_ledger() {
   "$ADB" shell run-as "$PKG" cat /data/data/"$PKG"/shared_prefs/typing.xml 2>/dev/null \
-    | tr -d '\r' | tr '>' '\n' | grep -E 'paid_ids|paid_days|recent_paid' || echo "ledger: (no paid entries yet)"
+    | tr -d '\r' | sed 's/></>\n</g' | grep -E 'paid_ids|paid_days|recent_paid' \
+    || echo "ledger: (no paid entries yet)"
 }
 
 echo "== ledger before any writing"
@@ -203,12 +204,21 @@ open_note
 "$ADB" exec-out screencap -p > "$SHOTS/41-paste-note-open.png"
 tap_edit && echo "tapped the text field" || { echo "no EditText on the page, tapping the page itself"; "$ADB" shell input tap $(( W / 2 )) $(( H * 40 / 100 )); }
 sleep 2
-# A real paste: forty characters on the clipboard, then one paste action.
-# `input text` types key by key, which is not a paste and would prove nothing.
+# A real paste: forty characters on the clipboard, then the text toolbar's own
+# paste action. KEYCODE_PASTE is not handled by a Compose text field, and
+# `input text` types key by key, which is not a paste at all.
 PASTE="haga tanya men el clipboard khales"
 "$ADB" shell "cmd clipboard set '$PASTE'" >/dev/null 2>&1 && echo "clipboard set through cmd" || echo "cmd clipboard not available"
 sleep 2
-"$ADB" shell input keyevent 279
+PAGE_X=$(( W / 2 )); PAGE_Y=$(( H * 40 / 100 ))
+"$ADB" shell input swipe $PAGE_X $PAGE_Y $PAGE_X $PAGE_Y 900
+sleep 3
+"$ADB" exec-out screencap -p > "$SHOTS/42-paste-toolbar.png"
+"$ADB" shell uiautomator dump /sdcard/ut.xml >/dev/null 2>&1
+"$ADB" pull /sdcard/ut.xml /tmp/ut.xml >/dev/null 2>&1
+echo "== the paste toolbar says:"
+grep -o 'text="[^"]*"' /tmp/ut.xml 2>/dev/null | grep -v 'text=""' | head -12
+tap_until 'text="لصق"|text="Paste"' || echo "no paste action in the toolbar"
 sleep 3
 "$ADB" exec-out screencap -p > "$SHOTS/42-pasted-note.png"
 "$ADB" shell uiautomator dump /sdcard/up.xml >/dev/null 2>&1
@@ -227,6 +237,10 @@ sleep 4
 "$ADB" exec-out screencap -p > "$SHOTS/50-tools-sheet.png"
 tap_until 'text="الملصقات"|text="Stickers"' || echo "no stickers tab"
 sleep 3
+# The tab opens on "my stickers", which is empty on a fresh device. A built-in
+# category has to be chosen before there is anything to place.
+tap_until 'text="لطيف"|text="Cute"' || echo "no cute category"
+sleep 3
 "$ADB" exec-out screencap -p > "$SHOTS/51-sticker-picker.png"
 "$ADB" shell uiautomator dump /sdcard/us.xml >/dev/null 2>&1
 "$ADB" pull /sdcard/us.xml /tmp/us.xml >/dev/null 2>&1
@@ -243,7 +257,8 @@ for m in re.finditer(r'<node[^>]*>', x):
         continue
     x1, y1, x2, y2 = map(int, b.groups())
     w, h = x2 - x1, y2 - y1
-    if 120 <= w <= 175 and 120 <= h <= 175:
+    # A sticker tile is square; the category chips above it are wider than tall.
+    if 130 <= w <= 165 and 130 <= h <= 165 and abs(w - h) <= 12:
         if best is None or (y1, x1) < best[0]:
             best = ((y1, x1), (x1 + x2) // 2, (y1 + y2) // 2)
 if best:
