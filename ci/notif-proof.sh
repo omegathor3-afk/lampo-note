@@ -116,6 +116,41 @@ echo "INSTALL exit=$?"
 $ADB shell dumpsys package $PKG | grep -i -E 'versionCode|versionName' | head -3
 $ADB shell pm revoke $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
 launch(){ $ADB shell am force-stop $PKG >/dev/null 2>&1; sleep 2; $ADB shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n $ACT >/dev/null 2>&1; sleep 18; }
+
+# A dump that carries only the system ANR dialog says nothing about the app. These
+# two helpers make that visible in the log instead of letting an empty tree read as
+# a state change: "gone-after-tap" was printed by the 09:05 run while the toggle had
+# never been on screen at all.
+appIds(){ python3 - <<'PYIDS'
+import re
+try: s=open('/tmp/ui.xml',encoding='utf-8').read()
+except Exception: print('APP-IDS 0 none'); raise SystemExit
+ids=sorted({i for i in re.findall(r'resource-id="([^"]+)"',s) if i and not i.startswith('android:id')})
+print('APP-IDS', len(ids), ' '.join(ids[:12]))
+PYIDS
+}
+treeUsable(){ python3 - <<'PYUSE'
+import re,sys
+try: s=open('/tmp/ui.xml',encoding='utf-8').read()
+except Exception: sys.exit(1)
+ids=[i for i in re.findall(r'resource-id="([^"]+)"',s) if i and not i.startswith('android:id')]
+sys.exit(0 if ids else 1)
+PYUSE
+}
+# Measured toggle state, never inferred from the absence of a tap target.
+toggleState(){ python3 - "$1" <<'PYTOG' > /tmp/togstate.txt 2>/dev/null
+import sys,xml.etree.ElementTree as ET
+needle=sys.argv[1]
+try: root=ET.parse('/tmp/ui.xml').getroot()
+except Exception: print('no-tree'); raise SystemExit
+for n in root.iter('node'):
+    if needle in (n.get('resource-id') or ''):
+        print('checked=%s text=%s' % (n.get('checked'), (n.get('text') or '')[:24])); raise SystemExit
+print('absent')
+PYTOG
+  echo "TOGGLE-STATE $1 $(cat /tmp/togstate.txt 2>/dev/null)"
+}
+
 tapId(){ python3 - "$1" <<'PY' > /tmp/tapid.txt 2>/dev/null
 import sys,re,xml.etree.ElementTree as ET
 needle=sys.argv[1]
@@ -154,7 +189,10 @@ for i in 1 2 3 4; do
   else break; fi
 done
 dump ui01c; shot 02-after-onboard
-if hasId tutorial_overlay; then echo "ONBOARD still-open"; else echo "ONBOARD closed"; fi
+appIds
+if ! treeUsable; then echo "ONBOARD state=UNKNOWN reason=no-app-ids-in-tree"
+elif hasId tutorial_overlay; then echo "ONBOARD state=present"
+else echo "ONBOARD state=absent"; fi
 
 # 2. Then the permission, granted from the shell and read back. `pm grant` prints nothing
 # on success, so its exit code is the only signal; and the readback must look at the
@@ -194,7 +232,10 @@ for i in 1 2 3 4 5; do
     sleep 3
   else break; fi
 done
-if hasId tutorial_overlay; then echo "TUTORIAL-AFTER-GRANT open"; else echo "TUTORIAL-AFTER-GRANT closed"; fi
+appIds
+if ! treeUsable; then echo "TUTORIAL-AFTER-GRANT state=UNKNOWN reason=no-app-ids-in-tree"
+elif hasId tutorial_overlay; then echo "TUTORIAL-AFTER-GRANT state=present"
+else echo "TUTORIAL-AFTER-GRANT state=absent"; fi
 dump ui02-home2; shot 02b-home
 echo "IDS $(grep -o 'resource-id=\"[^\"]*\"' /tmp/ui.xml | sed 's/.*=\"//;s/\"//' | sort -u | tr '\n' ' ')"
 python3 - <<'PY'
@@ -210,9 +251,14 @@ PY
 # playback one (channel lampo_music_channel, id 2001, posted while isPlaying), so a zero
 # here is a real answer about the reminder, not a harness failure.
 dump ui02-rem0; shot 03-before-reminder
+appIds; toggleState btn_enable_reminder; PRE=$(cat /tmp/togstate.txt 2>/dev/null)
 tapId btn_enable_reminder; sleep 8
 dump ui02-rem1; shot 03-after-reminder
-if hasId btn_enable_reminder; then echo "REMINDER-TOGGLE still-present"; else echo "REMINDER-TOGGLE gone-after-tap"; fi
+appIds; toggleState btn_enable_reminder; POST=$(cat /tmp/togstate.txt 2>/dev/null)
+echo "REMINDER-STATE before=${PRE:-none} after=${POST:-none}"
+if [ "${PRE:-none}" = "none" ] || [ "${PRE:-none}" = "no-tree" ] || [ "${PRE:-none}" = "absent" ]; then
+  echo "REMINDER-CLAIM none: the toggle was not measurable before the tap, so this run says nothing about it"
+fi
 echo "REMINDER-TEXT $(grep -o 'text="[^"]*"' /tmp/ui.xml | sed 's/text="//;s/"$//' | grep -v '^$' | head -8 | tr '\n' '|')"
 $ADB shell dumpsys notification --noredact > $OUT/notifications.txt 2>&1
 echo "NOTIF-RECORDS $(grep -c "NotificationRecord(.*pkg=$PKG" $OUT/notifications.txt)"
