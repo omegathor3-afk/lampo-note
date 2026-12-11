@@ -1396,7 +1396,12 @@ fun NoteEditorScreen(
 
                             WritingType.DIARY -> {
                                 Spacer(modifier = Modifier.height(6.dp))
-                                val dateFormat = SimpleDateFormat("EEEE, MMMM d, yyyy", Locale.getDefault())
+                                val dateFormat = SimpleDateFormat(
+                                    "EEEE, MMMM d, yyyy",
+                                    Locale.forLanguageTag(
+                                        if (currentLang == AppLanguage.ARABIC) "ar-EG-u-nu-latn" else currentLang.code
+                                    )
+                                )
                                 Text(
                                     text = dateFormat.format(Date()),
                                     color = currentBookTheme.textColor.copy(alpha = 0.55f),

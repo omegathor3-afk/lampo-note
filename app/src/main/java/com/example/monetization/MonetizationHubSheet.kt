@@ -253,7 +253,7 @@ fun MonetizationHubSheet(
                         Text(
                             text = when {
                                 monetizationState.isPermanentPremium -> AppStrings.permanentAdFreeActive(currentLang)
-                                monetizationState.isAdFree -> AppStrings.timeLeft(currentLang, monetizationState.formatRemainingTime(monetizationState.remainingAdFreeMillis))
+                                monetizationState.isAdFree -> AppStrings.timeLeft(currentLang, monetizationState.formatRemainingTime(monetizationState.remainingAdFreeMillis, currentLang == AppLanguage.ARABIC))
                                 else -> AppStrings.standardFree(currentLang)
                             },
                             fontSize = 12.5.sp,
@@ -306,7 +306,7 @@ fun MonetizationHubSheet(
                         )
                         if (monetizationState.isAiAccessActive) {
                             Text(
-                                text = AppStrings.timeLeft(currentLang, monetizationState.formatRemainingTime(monetizationState.remainingAiAccessMillis)),
+                                text = AppStrings.timeLeft(currentLang, monetizationState.formatRemainingTime(monetizationState.remainingAiAccessMillis, currentLang == AppLanguage.ARABIC)),
                                 fontSize = 10.sp,
                                 color = appTheme.textMutedColor
                             )
@@ -398,7 +398,7 @@ fun MonetizationHubSheet(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = if (monetizationState.isAdFree) "Extend 24-Hour Pass" else AppStrings.watchAdBtn(currentLang),
+                                text = if (monetizationState.isAdFree) AppStrings.extendAdFreePass(currentLang) else AppStrings.watchAdBtn(currentLang),
                                 fontSize = 12.5.sp,
                                 fontWeight = FontWeight.Bold
                             )

@@ -127,6 +127,7 @@ object AppStringsAr : AppStringsDefinition {
     override fun watchOneAd24h() = "شاهد إعلاناً واحداً ← إزالة الإعلانات لمدة 24 ساعة"
     override fun watchOneAdDesc() = "شاهد إعلان مكافأة اختياري لإخفاء إعلانات الشاشة الرئيسية لمدة 24 ساعة كاملة."
     override fun watchAdBtn() = "مشاهدة إعلان المكافأة"
+    override fun extendAdFreePass() = "مدّ الـ24 ساعة"
     override fun buyPermanentHeader() = "إزالة الإعلانات بشكل دائم"
     override fun buyPermanentDesc() = "ادعم تطوير LAMPO بطلب الشراء الدائم لمرة واحدة عبر Google Play. يلغي الإعلانات العادية للأبد."
     override fun buyPermanentBtn(price: String) = "شراء النسخة الدائمة ($price)"

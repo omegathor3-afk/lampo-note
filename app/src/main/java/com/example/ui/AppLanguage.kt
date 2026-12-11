@@ -234,6 +234,7 @@ object AppStrings {
     fun watchOneAd24h(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().watchOneAd24h()
     fun watchOneAdDesc(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().watchOneAdDesc()
     fun watchAdBtn(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().watchAdBtn()
+    fun extendAdFreePass(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().extendAdFreePass()
     fun buyPermanentHeader(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().buyPermanentHeader()
     fun buyPermanentDesc(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().buyPermanentDesc()
     fun buyPermanentBtn(lang: AppLanguage = LocaleManager.currentLanguage.value, price: String) = lang.strings().buyPermanentBtn(price)
