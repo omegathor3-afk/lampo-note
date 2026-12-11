@@ -377,8 +377,13 @@ fun LampoSimpleHome(
                         else -> "next ${next.en} at ${next.unlockAt}"
                     }
                     if (joined) {
-                        if (arabicUi) "معاك من ${Digits.of(shown.unlockAt, lang)} · $after"
-                        else "here since ${shown.unlockAt} · $after"
+                        // A companion with no threshold is not "here since 0",
+                        // it was there before the first note.
+                        val since = when {
+                            shown.unlockAt > 0 -> if (arabicUi) "معاك من ${Digits.of(shown.unlockAt, lang)}" else "here since ${shown.unlockAt}"
+                            else -> if (arabicUi) "معاك من الأول" else "here from the start"
+                        }
+                        "$since · $after"
                     } else if (arabicUi) {
                         "${shown.ar} ييجي عند ${Digits.of(shown.unlockAt, lang)}"
                     } else {
