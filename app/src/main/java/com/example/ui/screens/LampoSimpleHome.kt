@@ -151,7 +151,7 @@ fun LampoSimpleHome(
     val hour = remember { java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY) }
     val greeting = if (hour in 5..16) S.homeGreetingMorning() else S.homeGreetingEvening()
     val today = remember(lang) {
-        val locale = Locale.forLanguageTag(if (lang == AppLanguage.ARABIC) "ar-EG-u-nu-latn" else lang.code)
+        val locale = Locale.forLanguageTag(if (lang == AppLanguage.ARABIC) "ar-EG" else lang.code)
         SimpleDateFormat("EEEE d MMMM", locale).format(Date())
     }
 
@@ -230,17 +230,16 @@ fun LampoSimpleHome(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                // Latin digits, like the date line right above it. The Arabic
-                // zero ٠ is a single dot, and a lone dot in a box reads as a
-                // broken glyph rather than as "none yet".
+                // One set of digits on the whole page: Arabic in Arabic, Latin
+                // elsewhere, the same rule the date and the mission card use.
                 HomeStat(
-                    value = streakDays.toString(),
+                    value = Digits.of(streakDays, lang),
                     label = S.pulseStreak(),
                     tint = appTheme.accentColor,
                     modifier = Modifier.weight(1f)
                 )
                 HomeStat(
-                    value = notesCount.toString(),
+                    value = Digits.of(notesCount, lang),
                     label = C.notesLabel,
                     tint = appTheme.textPrimaryColor,
                     modifier = Modifier.weight(1f)
