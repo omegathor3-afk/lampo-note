@@ -13,9 +13,9 @@ ADB="$ANDROID_HOME/platform-tools/adb"
 SDKM="$ANDROID_HOME/cmdline-tools/latest/bin"
 PKG=com.aistudio.spaceocean.rvmpxq
 ACT=$PKG/com.example.MainActivity
-APK_URL="https://github.com/omegathor3-afk/lampo-note/releases/download/v1.0.11-2026-12-11/lampo-note-release.apk"
+APK_URL="https://github.com/omegathor3-afk/lampo-note/releases/download/v1.0.12-2026-12-12/lampo-note-release.apk"
 OLD_URL="https://github.com/omegathor3-afk/lampo-note/releases/download/v1.0.9-2026-12-11/lampo-note-1.0.9-play.apk"
-EXPECT=56434650334f11b6ce356f020e76460cd49b36351c8efc44934bd57b0e878563
+EXPECT=6057c2e4eef97544ff7567c7af6922704c95f7ec19b757961faf66276271ca93
 
 yes | "$SDKM/sdkmanager" --licenses >/dev/null 2>&1 || true
 "$SDKM/sdkmanager" "emulator" "platform-tools" "system-images;android-34;google_apis;x86_64" 2>&1 | tail -3 || echo "SDKMANAGER INSTALL FAILED"
