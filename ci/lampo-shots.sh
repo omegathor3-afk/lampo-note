@@ -127,7 +127,7 @@ read_ledger > "$SHOTS/ledger-0-before.txt"; cat "$SHOTS/ledger-0-before.txt"
 tap_text 'ابدأ الكتابة|Start Writing' || echo "no start-writing button"
 sleep 4
 # The sheet offers story / poem / dialogue / script, not "note".
-tap_text '^قصة$|^Story$|^نوتة$|^Note$' || echo "no writing type"
+tap_text 'text="قصة"|text="Story"' || echo "no writing type"
 sleep 6
 "$ADB" shell input tap $(( W / 2 )) $(( H * 45 / 100 ))
 sleep 2
