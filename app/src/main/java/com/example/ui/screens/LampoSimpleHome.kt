@@ -360,6 +360,7 @@ fun LampoSimpleHome(
             // brings it, and how far that is. Every number here is read from the
             // typing ledger, so the bar only moves for writing done by hand.
             val joined = shown.joined(handTypedNotes)
+            val next = com.example.ui.components.companionNext(handTypedNotes)
             MissionCard(
                 title = if (arabicUi) "مهمة ${shown.ar}" else "${shown.en}'s mission",
                 roleLabel = if (arabicUi) "الدور" else "Role",
@@ -370,7 +371,6 @@ fun LampoSimpleHome(
                 // Why this one is here, and who is next: the two questions a
                 // row of faces raises and never answers on its own.
                 rewardText = run {
-                    val next = com.example.ui.components.companionNext(handTypedNotes)
                     val after = when {
                         next == null -> if (arabicUi) "كل الستة معاك" else "all six are home"
                         arabicUi -> "بعده ${next.ar} عند ${Digits.of(next.unlockAt, lang)}"
@@ -390,15 +390,27 @@ fun LampoSimpleHome(
                         "${shown.en} joins at ${shown.unlockAt}"
                     }
                 },
-                progressText = if (joined) {
-                    if (arabicUi) "معاك ✓" else "Joined ✓"
-                } else if (arabicUi) {
-                    "${Digits.of(handTypedNotes, lang)} / ${Digits.of(shown.unlockAt, lang)}"
-                } else {
-                    "$handTypedNotes / ${shown.unlockAt}"
+                // The bar always points at something not reached yet. For a
+                // companion that is already here, that is the next one, not its
+                // own finished threshold: a full bar next to a mission nobody
+                // has started reads as "done" and says nothing.
+                progressText = run {
+                    val target = if (joined) next?.unlockAt ?: 0 else shown.unlockAt
+                    if (target <= 0) {
+                        if (arabicUi) "معاك" else "Joined"
+                    } else if (arabicUi) {
+                        "${Digits.of(handTypedNotes, lang)} / ${Digits.of(target, lang)}"
+                    } else {
+                        "$handTypedNotes / $target"
+                    }
                 },
                 statusColor = if (joined) appTheme.primaryColor else appTheme.textMutedColor,
-                fraction = companionProgress(shown, handTypedNotes)
+                fraction = when {
+                    !joined -> companionProgress(shown, handTypedNotes)
+                    next != null && next.unlockAt > 0 ->
+                        (handTypedNotes.toFloat() / next.unlockAt.toFloat()).coerceIn(0f, 1f)
+                    else -> 1f
+                }
             )
 
             Spacer(Modifier.height(14.dp))
