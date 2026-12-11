@@ -204,21 +204,50 @@ open_note
 "$ADB" exec-out screencap -p > "$SHOTS/41-paste-note-open.png"
 tap_edit && echo "tapped the text field" || { echo "no EditText on the page, tapping the page itself"; "$ADB" shell input tap $(( W / 2 )) $(( H * 40 / 100 )); }
 sleep 2
-# A real paste: forty characters on the clipboard, then the text toolbar's own
-# paste action. KEYCODE_PASTE is not handled by a Compose text field, and
-# `input text` types key by key, which is not a paste at all.
-PASTE="haga tanya men el clipboard khales"
-"$ADB" shell "cmd clipboard set '$PASTE'" >/dev/null 2>&1 && echo "clipboard set through cmd" || echo "cmd clipboard not available"
-sleep 2
-PAGE_X=$(( W / 2 )); PAGE_Y=$(( H * 40 / 100 ))
-"$ADB" shell input swipe $PAGE_X $PAGE_Y $PAGE_X $PAGE_Y 900
+# A real paste, done the way a person does it: the note that was just typed by
+# hand is selected and copied, then pasted into a new note. The clipboard is
+# filled by the app itself, so nothing here is a simulation.
+echo "== selecting the typed text to copy it"
+"$ADB" shell input swipe $(( W / 2 )) $(( H * 40 / 100 )) $(( W / 2 )) $(( H * 40 / 100 )) 900
 sleep 3
-"$ADB" exec-out screencap -p > "$SHOTS/42-paste-toolbar.png"
+"$ADB" exec-out screencap -p > "$SHOTS/43-select-toolbar.png"
 "$ADB" shell uiautomator dump /sdcard/ut.xml >/dev/null 2>&1
 "$ADB" pull /sdcard/ut.xml /tmp/ut.xml >/dev/null 2>&1
-echo "== the paste toolbar says:"
-grep -o 'text="[^"]*"' /tmp/ut.xml 2>/dev/null | grep -v 'text=""' | head -12
-tap_until 'text="لصق"|text="Paste"' || echo "no paste action in the toolbar"
+echo "== the selection toolbar says:"
+grep -o 'text="[^"]*"' /tmp/ut.xml 2>/dev/null | grep -v 'text=""' | head -14
+tap_until 'text="تحديد الكل"|text="Select all"' || echo "no select-all action"
+sleep 2
+tap_until 'text="نسخ"|text="Copy"' || echo "no copy action"
+sleep 2
+"$ADB" exec-out screencap -p > "$SHOTS/43b-copied.png"
+"$ADB" shell input keyevent 4
+sleep 2
+
+echo "== back to the home screen"
+for i in 1 2 3; do
+  "$ADB" shell uiautomator dump /sdcard/uh.xml >/dev/null 2>&1
+  "$ADB" pull /sdcard/uh.xml /tmp/uh.xml >/dev/null 2>&1
+  if grep -q 'ابدأ الكتابة' /tmp/uh.xml 2>/dev/null; then echo "home again after $i back press"; break; fi
+  "$ADB" shell input keyevent 4; sleep 3
+done
+"$ADB" exec-out screencap -p > "$SHOTS/40-home-again.png"
+echo "== ledger before the paste"
+read_ledger > "$SHOTS/ledger-2-before-paste.txt"; cat "$SHOTS/ledger-2-before-paste.txt"
+echo "== opening the second note"
+open_note
+"$ADB" exec-out screencap -p > "$SHOTS/41-paste-note-open.png"
+tap_edit && echo "tapped the text field" || { echo "no EditText on the page, tapping the page itself"; "$ADB" shell input tap $(( W / 2 )) $(( H * 40 / 100 )); }
+sleep 2
+# The keyboard keeps its own clipboard panel; the copied text is one tap away
+# there, and tapping it is an ordinary paste into the page.
+"$ADB" shell input tap 539 1570
+sleep 3
+"$ADB" exec-out screencap -p > "$SHOTS/44-clipboard-panel.png"
+"$ADB" shell uiautomator dump /sdcard/ucp.xml >/dev/null 2>&1
+"$ADB" pull /sdcard/ucp.xml /tmp/ucp.xml >/dev/null 2>&1
+echo "== the keyboard's clipboard panel says:"
+grep -o 'text="[^"]*"' /tmp/ucp.xml 2>/dev/null | grep -v 'text=""' | head -14
+tap_until 'text="ana baktib"|text="haga tanya"' || echo "no clipboard entry to tap"
 sleep 3
 "$ADB" exec-out screencap -p > "$SHOTS/42-pasted-note.png"
 "$ADB" shell uiautomator dump /sdcard/up.xml >/dev/null 2>&1
@@ -272,7 +301,20 @@ sleep 3
 "$ADB" shell input keyevent 4
 sleep 3
 "$ADB" exec-out screencap -p > "$SHOTS/53-sticker-placed.png"
-tap_edit && echo "tapped the page under the sticker" || echo "no page found"
+# The sticker sits in the middle of the page. Its own node carries the id, so it
+# is tapped there; the measured page centre is the fallback.
+"$ADB" shell uiautomator dump /sdcard/ust.xml >/dev/null 2>&1
+"$ADB" pull /sdcard/ust.xml /tmp/ust.xml >/dev/null 2>&1
+SB=$(grep -o '<node[^>]*resource-id="sticker_[^"]*"[^>]*>' /tmp/ust.xml 2>/dev/null | head -1 \
+  | sed 's/.*bounds="\[\([0-9]*\),\([0-9]*\)\]\[\([0-9]*\),\([0-9]*\)\]".*/\1 \2 \3 \4/')
+if [ -n "$SB" ]; then
+  set -- $SB
+  echo "sticker at $SB"
+  "$ADB" shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 ))
+else
+  echo "no sticker node, tapping the page centre"
+  "$ADB" shell input tap $(( W / 2 )) $(( H * 385 / 1000 ))
+fi
 sleep 3
 "$ADB" exec-out screencap -p > "$SHOTS/54-capsule.png"
 "$ADB" shell uiautomator dump /sdcard/uc.xml >/dev/null 2>&1
