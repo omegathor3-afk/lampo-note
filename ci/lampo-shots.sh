@@ -129,8 +129,14 @@ sleep 4
 # The sheet offers story / poem / dialogue / script, not "note".
 tap_text 'text="قصة"|text="Story"' || echo "no writing type"
 sleep 6
+"$ADB" exec-out screencap -p > "$SHOTS/21-after-type-tap.png"
+"$ADB" shell uiautomator dump /sdcard/u3.xml >/dev/null 2>&1
+"$ADB" pull /sdcard/u3.xml /tmp/u3.xml >/dev/null 2>&1
+echo "== after the writing-type tap the screen says:"
+grep -o 'text="[^"]*"' /tmp/u3.xml 2>/dev/null | grep -v 'text=""' | head -12
 "$ADB" shell input tap $(( W / 2 )) $(( H * 45 / 100 ))
 sleep 2
+"$ADB" exec-out screencap -p > "$SHOTS/22-after-focus-tap.png"
 for chunk in "ana" " baktib" " el" " naharda"; do
   "$ADB" shell input text "$chunk"; sleep 1
 done
