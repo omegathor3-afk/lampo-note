@@ -70,6 +70,18 @@ class TypingRulesTest {
     }
 
     @Test
+    fun `the same opening written again is a duplicate`() {
+        // The ledger keeps the words a note had when it paid, and a note keeps
+        // growing after that, so the stored text is only an opening. Writing
+        // that opening again must not pay a second time.
+        val stored = "ana baktib el n"
+        assertTrue(TypingRules.isDuplicate("ana baktib el na", listOf(stored)))
+        assertTrue(TypingRules.isDuplicate("ana baktib el naharda", listOf(stored)))
+        assertTrue(TypingRules.isDuplicate("ana baktib el naharda tani", listOf(stored)))
+        assertFalse(TypingRules.isDuplicate("gher kalam khales", listOf(stored)))
+    }
+
+    @Test
     fun `a different note is not a duplicate`() {
         val a = "النهارده كتبت عن البحر والصيف"
         val b = "جربت اطبخ مكرونه بالبشاميل اول مره وكانت حلوه"
