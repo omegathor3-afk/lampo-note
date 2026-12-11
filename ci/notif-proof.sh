@@ -45,33 +45,41 @@ $ADB shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1
 
 shot(){ $ADB exec-out screencap -p > "$OUT/$1.png" 2>/dev/null; echo "shot $1 $(stat -c%s "$OUT/$1.png" 2>/dev/null)"; }
 dump(){ dismissAnr; rm -f /tmp/ui.xml; for i in 1 2 3; do timeout 30 $ADB shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; $ADB pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1; [ -s /tmp/ui.xml ] && break; sleep 2; done; cp /tmp/ui.xml "$OUT/$1.xml" 2>/dev/null; echo "dump $1 $(stat -c%s "$OUT/$1.xml" 2>/dev/null)"; }
-# A "system isn't responding" dialog (android:id/aerr_wait) covers every other
-# window and makes every later tap miss. Press "Wait" before reading the screen.
+# A "system isn't responding" dialog (android:id/aerr_wait / aerr_close) covers every
+# other window and makes every later tap miss. Press "Wait" before reading the screen.
+# Bounds are parsed by hand: a regex here has to survive two levels of quoting and the
+# escaped version silently never matched, which is why the dialog survived a whole run.
 dismissAnr(){
-  for i in 1 2 3 4; do
+  for i in 1 2 3 4 5; do
     rm -f /tmp/anr.xml
     timeout 30 $ADB shell uiautomator dump /sdcard/anr.xml >/dev/null 2>&1
     $ADB pull /sdcard/anr.xml /tmp/anr.xml >/dev/null 2>&1
     [ -s /tmp/anr.xml ] || { sleep 3; continue; }
     read -r tag x y < <(python3 -c '
-import xml.etree.ElementTree as ET, re, sys
+import xml.etree.ElementTree as ET, sys
 try: root=ET.parse("/tmp/anr.xml").getroot()
 except Exception: print("NONE"); sys.exit(0)
 best=None
 for n in root.iter("node"):
-    if "aerr_wait" not in (n.get("resource-id") or ""): continue
-    m=re.match(r"\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]", n.get("bounds") or "")
-    if not m: continue
-    x1,y1,x2,y2=map(int,m.groups()); best=((x1+x2)//2,(y1+y2)//2)
+    rid=n.get("resource-id") or ""
+    txt=n.get("text") or ""
+    if ("aerr_wait" not in rid) and (txt not in ("\u0627\u0646\u062a\u0638\u0627\u0631","Wait")): continue
+    b=n.get("bounds") or ""
+    parts=b.replace("][", ",").strip("[]").split(",")
+    if len(parts)!=4: continue
+    try: x1,y1,x2,y2=[int(v) for v in parts]
+    except Exception: continue
+    best=((x1+x2)//2,(y1+y2)//2)
 print("TAP %d %d"%best if best else "NONE")
 ' 2>/dev/null)
     if [ "$tag" = "TAP" ]; then
       echo "ANR-DIALOG dismissed at $x $y" >> $OUT/proof.log
-      $ADB shell input tap "$x" "$y"; sleep 4
+      $ADB shell input tap "$x" "$y"; sleep 5
     else
       return 0
     fi
   done
+  echo "ANR-DIALOG still present after 5 tries" >> $OUT/proof.log
   return 0
 }
 tapText(){ python3 - "$1" <<'PY' > /tmp/tap.txt 2>/dev/null
