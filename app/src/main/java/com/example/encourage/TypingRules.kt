@@ -52,11 +52,23 @@ object TypingRules {
         return both / (x.size + y.size - both)
     }
 
-    /** A repeat of anything recent, exact or near enough, earns nothing. */
+    /**
+     * A repeat of anything recent, exact or near enough, earns nothing.
+     *
+     * The ledger remembers the words a note had when it paid, which is not
+     * always the whole note: a note keeps growing after it pays. So a note that
+     * begins with words already paid for is that note being written again, and
+     * a note whose opening was already paid for is refused the same way.
+     */
     fun isDuplicate(text: String, recent: List<String>): Boolean {
         val n = normalize(text)
         if (n.isEmpty()) return true
-        return recent.any { other -> normalize(other) == n || similarity(text, other) >= DUPLICATE_SIMILARITY }
+        return recent.any { other ->
+            val o = normalize(other)
+            o == n ||
+                similarity(text, other) >= DUPLICATE_SIMILARITY ||
+                (o.isNotEmpty() && n.length >= MIN_HAND_TYPED && (o.startsWith(n) || n.startsWith(o)))
+        }
     }
 
     /** How much of the day has been paid out already. */
