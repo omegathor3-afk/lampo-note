@@ -44,6 +44,12 @@ class SimpleHomeScreenshotTest {
                         wroteToday = wroteToday,
                         streakDays = 3,
                         notesCount = 12,
+                        handTypedNotes = 4,
+                        rewardCounts = com.example.encourage.Rewards.Counts(
+                            notes = 4,
+                            daysWritten = 2,
+                            grantsToday = 0
+                        ),
                         onStartWriting = {},
                         onOpenHouse = {}
                     )
