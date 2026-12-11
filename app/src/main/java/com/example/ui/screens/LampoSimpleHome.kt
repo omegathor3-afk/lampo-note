@@ -258,7 +258,7 @@ fun LampoSimpleHome(
                 HomeStat(
                     value = if (streakDays == 0) "\u2014" else Digits.of(streakDays, lang),
                     label = C.streakLabel(streakDays),
-                    tint = appTheme.accentColor,
+                    tint = appTheme.textPrimaryColor,
                     modifier = Modifier.weight(1f)
                 )
                 HomeStat(
@@ -270,7 +270,7 @@ fun LampoSimpleHome(
                 HomeStat(
                     value = if (notesToday == 0) "\u2014" else Digits.of(notesToday, lang),
                     label = C.todayLabel(notesToday),
-                    tint = if (wroteToday) appTheme.primaryColor else appTheme.textMutedColor,
+                    tint = appTheme.textPrimaryColor,
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -394,23 +394,28 @@ fun LampoSimpleHome(
                 // Why this one is here, and who is next: the two questions a
                 // row of faces raises and never answers on its own.
                 rewardText = run {
-                    val after = when {
-                        next == null -> if (arabicUi) "كل الستة معاك" else "all six are home"
-                        arabicUi -> "بعده ${next.ar} عند ${Digits.of(next.unlockAt, lang)}"
-                        else -> "next ${next.en} at ${next.unlockAt}"
+                    // Written as a sentence, not a number and a dot. A lone zero
+                    // or a "·" between two Arabic phrases reads as a full stop in
+                    // the middle of the line, so the words carry the meaning and
+                    // the numbers only appear where they are part of a phrase.
+                    val nextAt = when {
+                        next == null -> null
+                        next.unlockAt <= 1 -> "أول نوتة"
+                        else -> "${Digits.of(next.unlockAt, lang)} نوتات"
                     }
                     if (joined) {
-                        // A companion with no threshold is not "here since 0",
-                        // it was there before the first note.
-                        val since = when {
-                            shown.unlockAt > 0 -> "معاك من ${Digits.of(shown.unlockAt, lang)}"
-                            else -> if (arabicUi) "معاك من الأول" else "here from the start"
+                        when {
+                            next == null -> if (arabicUi) "كل الستة معاك" else "all six are home"
+                            arabicUi && shown.unlockAt <= 0 ->
+                                "معاك من أول ما فتحت التطبيق، وتاخد ${next!!.ar} عند $nextAt"
+                            arabicUi ->
+                                "معاك من ${Digits.of(shown.unlockAt, lang)} نوتات، وتاخد ${next!!.ar} عند $nextAt"
+                            else -> "here, and ${next!!.en} at $nextAt"
                         }
-                        "$since · $after"
                     } else if (arabicUi) {
-                        "${shown.ar} ييجي عند ${shown.unlockAt}"
+                        "${shown.ar} ييجي عند $nextAt"
                     } else {
-                        "${shown.en} joins at ${shown.unlockAt}"
+                        "${shown.en} joins at $nextAt"
                     }
                 },
                 // The bar always points at something not reached yet. For a
