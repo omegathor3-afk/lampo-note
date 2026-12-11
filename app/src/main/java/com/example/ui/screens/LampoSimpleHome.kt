@@ -230,14 +230,17 @@ fun LampoSimpleHome(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
+                // Latin digits, like the date line right above it. The Arabic
+                // zero ٠ is a single dot, and a lone dot in a box reads as a
+                // broken glyph rather than as "none yet".
                 HomeStat(
-                    value = Digits.of(streakDays, lang),
+                    value = streakDays.toString(),
                     label = S.pulseStreak(),
                     tint = appTheme.accentColor,
                     modifier = Modifier.weight(1f)
                 )
                 HomeStat(
-                    value = Digits.of(notesCount, lang),
+                    value = notesCount.toString(),
                     label = C.notesLabel,
                     tint = appTheme.textPrimaryColor,
                     modifier = Modifier.weight(1f)
