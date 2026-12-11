@@ -259,13 +259,10 @@ fun LampoSimpleHome(
             // It draws nothing at all when there is nothing new.
             RewardHost(languageCode = languageCode, counts = rewardCounts)
 
-            if (com.example.encourage.WisdomStore.supports(languageCode)) {
-                WisdomCard(
-                    languageCode = languageCode,
-                    onOpenHouse = onOpenHouse,
-                    compact = true
-                )
-            }
+            // The line of the day lives in the menu's home, not here: on this
+            // page it took the height the companion needs to be seen. The
+            // companion and its missions are what this screen is for.
+
 
             // The character and its butterfly are one group, centred in the
             // space the page has left, so the air above and below it is the
@@ -307,7 +304,7 @@ fun LampoSimpleHome(
                 ) {
                     if (companionVisible) {
                         LampoHomeMascot(
-                            size = 232.dp,
+                            size = 236.dp,
                             kind = shown.kind,
                             description = shown.name(arabicUi)
                         )
