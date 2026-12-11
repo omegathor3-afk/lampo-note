@@ -16,9 +16,12 @@ PKG=com.aistudio.spaceocean.rvmpxq
 ACT=$PKG/com.example.MainActivity
 
 yes | "$SDKM/sdkmanager" --licenses >/dev/null 2>&1 || true
-"$SDKM/sdkmanager" "emulator" "platform-tools" "system-images;android-34;google_apis;x86_64" >/dev/null 2>&1 || true
+"$SDKM/sdkmanager" "emulator" "platform-tools" "system-images;android-34;google_apis;x86_64" 2>&1 | tail -3 || echo "SDKMANAGER INSTALL FAILED"
 
-echo no | "$SDKM/avdmanager" create avd -n lampo -k "system-images;android-34;google_apis;x86_64" -d pixel_5 --force
+export ANDROID_AVD_HOME="$HOME/.android/avd"
+mkdir -p "$ANDROID_AVD_HOME"
+echo no | "$SDKM/avdmanager" create avd -n lampo -k "system-images;android-34;google_apis;x86_64" -d pixel_6 --force || echo "AVD CREATE FAILED"
+echo "== avds:"; "$SDKM/avdmanager" list avd 2>&1 | head -12; ls -la "$ANDROID_AVD_HOME" || true
 
 "$ANDROID_HOME/emulator/emulator" -avd lampo -no-window -no-audio -no-boot-anim \
   -gpu swiftshader_indirect -no-snapshot -no-metrics >/tmp/emulator.log 2>&1 &
