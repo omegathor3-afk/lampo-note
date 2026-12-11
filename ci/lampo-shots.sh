@@ -192,9 +192,9 @@ grep -o 'text="[^"]*"' /tmp/u5.xml 2>/dev/null | grep -v 'text=""' | head -16
 # note afterwards. The clipboard is filled by the app itself, so nothing here
 # is a simulation of a paste.
 echo "== copying the typed text with the keyboard's own shortcuts"
-"$ADB" shell input keyevent 113 29
+"$ADB" shell input keycombination 113 29
 sleep 1
-"$ADB" shell input keyevent 113 31
+"$ADB" shell input keycombination 113 31
 sleep 2
 "$ADB" exec-out screencap -p > "$SHOTS/43b-copied.png"
 "$ADB" shell uiautomator dump /sdcard/ut.xml >/dev/null 2>&1
@@ -223,7 +223,7 @@ sleep 2
 # paste shortcut does. If it does not land, the keyboard's own clipboard panel
 # is tried next; both are ordinary user actions, not simulated text.
 echo "== pasting with the keyboard shortcut"
-"$ADB" shell input keyevent 113 50
+"$ADB" shell input keycombination 113 50
 sleep 3
 "$ADB" exec-out screencap -p > "$SHOTS/42-pasted-note.png"
 "$ADB" shell uiautomator dump /sdcard/up.xml >/dev/null 2>&1
