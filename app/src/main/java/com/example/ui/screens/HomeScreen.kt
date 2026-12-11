@@ -344,21 +344,26 @@ fun HomeScreen(
         }
     }
 
-    // What the achievements are earned from: facts the app already has.
-    val rewardCounts = remember(notes.size, focusSessions.size) {
+    // What the achievements are earned from. Notes and days are read from the
+    // typing ledger, not from the notebook: a note that arrived by paste is a
+    // note in the list, but it is not writing, and it must not move a milestone.
+    val handTypedNotes = com.example.encourage.TypingStore.paidNotes(context)
+    val handTypedDays = com.example.encourage.TypingStore.paidDays(context)
+    val grantsToday = com.example.encourage.TypingStore.readDay(
+        context,
+        System.currentTimeMillis() / 86_400_000L
+    ).grants
+    val rewardCounts = remember(notes.size, focusSessions.size, handTypedNotes, handTypedDays, grantsToday) {
         val stickerCount = notes.count { note ->
             val raw = note.stickersJson.trim()
             raw.isNotEmpty() && raw != "[]"
         }
-        val daysWritten = notes
-            .map { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(it.createdAt)) }
-            .toSet()
-            .size
         com.example.encourage.Rewards.Counts(
-            notes = notes.size,
+            notes = handTypedNotes,
             stickers = stickerCount,
             focusSessions = focusSessions.size,
-            daysWritten = daysWritten
+            daysWritten = handTypedDays,
+            grantsToday = grantsToday
         )
     }
 
@@ -677,6 +682,8 @@ fun HomeScreen(
                     wroteToday = wroteToday,
                     streakDays = streakDays,
                     notesCount = notes.size,
+                    handTypedNotes = handTypedNotes,
+                    rewardCounts = rewardCounts,
                     onStartWriting = { showWritingTypeSelector = true },
                     onOpenHouse = { showWisdomHouse = true },
                     onEnableReminder = { showBasicSettingsDialog = true },

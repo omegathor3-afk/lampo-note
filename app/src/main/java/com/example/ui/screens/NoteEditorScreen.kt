@@ -1555,8 +1555,17 @@ fun NoteEditorScreen(
                                 if (!notePaid && TypingRules.earnsReward(change.counters, newTfv.text)) {
                                     val dayKey = System.currentTimeMillis() / 86_400_000L
                                     val day = TypingStore.readDay(context, dayKey)
-                                    if (TypingRules.allowReward(day)) {
+                                    // A note pays once, and only if it is not a repeat of
+                                    // something already paid for. The record of what was
+                                    // paid is the ledger the achievements count from.
+                                    val repeat = TypingRules.isDuplicate(
+                                        newTfv.text,
+                                        TypingStore.recentPaidTexts(context)
+                                    )
+                                    if (!repeat && TypingRules.allowReward(day)) {
                                         notePaid = true
+                                        val noteKey = if (currentNoteId > 0L) currentNoteId else -noteCreatedAt
+                                        TypingStore.markPaid(context, noteKey, dayKey, newTfv.text)
                                         TypingStore.saveDay(context, day.copy(rewardedNotes = day.rewardedNotes + 1))
                                     }
                                 }

@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.sp
 import com.example.encourage.Achievement
 import com.example.encourage.Reward
 import com.example.encourage.Rewards
+import com.example.encourage.TypingStore
 import com.example.ui.theme.LocalAppTheme
 import kotlinx.coroutines.delay
 
@@ -58,6 +59,11 @@ fun RewardHost(
     LaunchedEffect(counts) {
         val fresh = Rewards.evaluate(context, counts)
         if (fresh.isNotEmpty()) announced = fresh.last()
+        // A timed prize was just handed over, so it is spent from today's budget.
+        val timedPaid = fresh.count { it.reward.timed }
+        if (timedPaid > 0) {
+            TypingStore.addGrants(context, System.currentTimeMillis() / 86_400_000L, timedPaid)
+        }
         val state = Rewards.read(context)
         closedText = Rewards.closingNotice(state, arabic)
         adFreeLeft = Rewards.remaining(state.adFreeUntil)

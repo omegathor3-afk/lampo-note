@@ -81,6 +81,8 @@ fun LampoMascot(
     kind: MascotKind = mascotForNow(),
     mood: MascotMood = MascotMood.IDLE,
     description: String = "Lampo",
+    /** False draws the first frame and holds it: a portrait, not an animation. */
+    playing: Boolean = true,
     onTap: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
@@ -91,7 +93,7 @@ fun LampoMascot(
     val still = remember { animationsOff(context) }
     val progress = animateLottieCompositionAsState(
         composition = composition,
-        isPlaying = !still,
+        isPlaying = playing && !still,
         iterations = LottieConstants.IterateForever
     )
     Box(
@@ -118,7 +120,12 @@ fun LampoMascot(
 
 /** The home's companion: follows the preference, answers a tap with a happy moment. */
 @Composable
-fun LampoHomeMascot(modifier: Modifier = Modifier, size: Dp = 260.dp, description: String = "Lampo") {
+fun LampoHomeMascot(
+    modifier: Modifier = Modifier,
+    size: Dp = 260.dp,
+    kind: MascotKind = mascotForNow(),
+    description: String = "Lampo"
+) {
     val view = LocalView.current
     var mood by remember { mutableStateOf(MascotMood.IDLE) }
     var taps by remember { mutableStateOf(0) }
@@ -132,6 +139,7 @@ fun LampoHomeMascot(modifier: Modifier = Modifier, size: Dp = 260.dp, descriptio
     LampoMascot(
         modifier = modifier,
         size = size,
+        kind = kind,
         mood = mood,
         description = description,
         onTap = {

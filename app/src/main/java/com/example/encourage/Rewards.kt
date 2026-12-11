@@ -75,7 +75,9 @@ object Rewards {
         val notes: Int = 0,
         val stickers: Int = 0,
         val focusSessions: Int = 0,
-        val daysWritten: Int = 0
+        val daysWritten: Int = 0,
+        /** Timed prizes already handed out today. TypingRules.allowGrant reads it. */
+        val grantsToday: Int = 0
     )
 
     data class State(
@@ -124,14 +126,21 @@ object Rewards {
         var aiUntil = state.aiUntil
         var closed = state.closedPending
         val fresh = ArrayList<Achievement>()
+        var grantsToday = counts.grantsToday
 
         for (achievement in Achievement.values()) {
-            if (achievement.id in earned) continue
             if (countFor(achievement, counts) < achievement.target) continue
             earned.add(achievement.id)
-            fresh.add(achievement)
             if (achievement.id in granted) continue
+            // The two timed prizes cost real money, so the day's grant budget is
+            // asked before one is handed over. Out of budget, the prize is not
+            // lost: it stays earned and ungranted, and pays on a later day.
+            if (achievement.reward.timed) {
+                if (!TypingRules.allowGrant(TypingRules.Day(grants = grantsToday))) continue
+                grantsToday++
+            }
             granted.add(achievement.id)
+            fresh.add(achievement)
             when (achievement.reward) {
                 Reward.AD_FREE -> if (now >= adFreeUntil) adFreeUntil = now + DAY_MILLIS
                 Reward.AI -> if (now >= aiUntil) aiUntil = now + DAY_MILLIS

@@ -50,6 +50,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -68,10 +69,17 @@ import com.example.encourage.ButterflyState
 import com.example.encourage.EncourageEngine
 import com.example.encourage.EncourageEvent
 import com.example.encourage.LampPreferences
+import com.example.encourage.Rewards
 import com.example.ui.AppLanguage
 import com.example.ui.LocalAppLanguage
+import com.example.ui.components.Companion
 import com.example.ui.components.LampoButterfly
+import com.example.ui.components.LampoHomeMascot
+import com.example.ui.components.LampoMascot
+import com.example.ui.components.RewardHost
 import com.example.ui.components.WisdomCard
+import com.example.ui.components.companionCurrent
+import com.example.ui.components.companionProgress
 import com.example.ui.i18n.Digits
 import com.example.ui.strings
 import com.example.ui.theme.LocalAppTheme
@@ -119,6 +127,8 @@ fun LampoSimpleHome(
     wroteToday: Boolean,
     streakDays: Int,
     notesCount: Int,
+    handTypedNotes: Int,
+    rewardCounts: Rewards.Counts,
     onStartWriting: () -> Unit,
     onOpenHouse: () -> Unit,
     onEnableReminder: () -> Unit = {},
@@ -130,6 +140,14 @@ fun LampoSimpleHome(
     val S = lang.strings()
     val C = homeCopy(lang)
     val appTheme = LocalAppTheme.current
+    val arabicUi = lang.code.startsWith("ar")
+    val context = LocalContext.current
+    LaunchedEffect(Unit) { LampPreferences.init(context) }
+    val companionVisible by LampPreferences.isVisible.collectAsState()
+    // The companion on the page: the newest arrival, unless the writer picked
+    // one of the six from the row underneath.
+    var chosen by remember { mutableStateOf<Companion?>(null) }
+    val shown = chosen ?: companionCurrent(handTypedNotes)
     val hour = remember { java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY) }
     val greeting = if (hour in 5..16) S.homeGreetingMorning() else S.homeGreetingEvening()
     val today = remember(lang) {
@@ -234,6 +252,10 @@ fun LampoSimpleHome(
 
             Spacer(Modifier.height(16.dp))
 
+            // Whatever just opened is said on the screen the writer lands on.
+            // It draws nothing at all when there is nothing new.
+            RewardHost(languageCode = languageCode, counts = rewardCounts)
+
             if (com.example.encourage.WisdomStore.supports(languageCode)) {
                 WisdomCard(
                     languageCode = languageCode,
@@ -280,10 +302,13 @@ fun LampoSimpleHome(
                     modifier = Modifier.offset(y = (-4).dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    LampoLivingLamp(
-                        size = 300.dp,
-                        lit = true
-                    )
+                    if (companionVisible) {
+                        LampoHomeMascot(
+                            size = 232.dp,
+                            kind = shown.kind,
+                            description = shown.name(arabicUi)
+                        )
+                    }
                     val flare by androidx.compose.animation.core.animateFloatAsState(
                         targetValue = if (butterfly == ButterflyState.NONE) 1f else 1.12f,
                         animationSpec = tween(320),
@@ -297,8 +322,8 @@ fun LampoSimpleHome(
                         modifier = Modifier
                             .align(Alignment.Center)
                             .graphicsLayer {
-                                translationX = 86.dp.toPx()
-                                translationY = (-58).dp.toPx()
+                                translationX = 62.dp.toPx()
+                                translationY = (-64).dp.toPx()
                                 scaleX = flare
                                 scaleY = flare
                             }
@@ -318,28 +343,38 @@ fun LampoSimpleHome(
                 }
             }
 
-            // The character's own mission, with what it is for and what it
-            // hands over. It sits where the page was empty before, so the
-            // space under the character carries something the writer can act on.
-            // The mission is the day, not a lifetime counter: the butterfly
-            // opens one note a day, so the bar closes today or not at all.
-            // The lifetime total is already reported in the stat row above.
-            val arabicUi = lang.code.startsWith("ar")
+            // The six companions, all of them on the page: who is here, who is
+            // still to come, and whose mission the card below is describing.
+            if (companionVisible) {
+                CompanionRow(
+                    handTypedNotes = handTypedNotes,
+                    selected = shown,
+                    arabic = arabicUi,
+                    onSelect = { chosen = it },
+                    modifier = Modifier.padding(top = 8.dp)
+                )
+                Spacer(Modifier.height(12.dp))
+            }
+
+            // The companion's own mission: what it does for the writer, what
+            // brings it, and how far that is. Every number here is read from the
+            // typing ledger, so the bar only moves for writing done by hand.
+            val joined = shown.joined(handTypedNotes)
             MissionCard(
-                title = if (arabicUi) "مهمة الفراشة" else "The butterfly's mission",
+                title = if (arabicUi) "مهمة ${shown.ar}" else "${shown.en}'s mission",
                 roleLabel = if (arabicUi) "الدور" else "Role",
-                roleText = if (arabicUi) "اكتب نوتة النهاردة وافتح الفراشة"
-                else "Write today's note and open the butterfly",
-                rewardLabel = if (arabicUi) "المكافأة" else "Reward",
-                rewardText = if (arabicUi) "من غير إعلانات ٢٤ ساعة" else "24 hours ad-free",
-                // A lone Arabic zero reads as a dot, so the state is a word.
-                progressText = if (wroteToday) {
-                    if (arabicUi) "النهاردة: ✓" else "Today: ✓"
+                roleText = shown.role(arabicUi),
+                missionLabel = if (arabicUi) "المهمة" else "Mission",
+                missionText = shown.mission(arabicUi),
+                progressText = if (joined) {
+                    if (arabicUi) "معاك ✓" else "Joined ✓"
+                } else if (arabicUi) {
+                    "${Digits.of(handTypedNotes, lang)} / ${Digits.of(shown.unlockAt, lang)}"
                 } else {
-                    if (arabicUi) "النهاردة: لسه" else "Today: not yet"
+                    "$handTypedNotes / ${shown.unlockAt}"
                 },
-                statusColor = if (wroteToday) appTheme.primaryColor else appTheme.textMutedColor,
-                fraction = if (wroteToday) 1f else 0f
+                statusColor = if (joined) appTheme.primaryColor else appTheme.textMutedColor,
+                fraction = companionProgress(shown, handTypedNotes)
             )
 
             Spacer(Modifier.height(14.dp))
@@ -418,8 +453,8 @@ private fun MissionCard(
     title: String,
     roleLabel: String,
     roleText: String,
-    rewardLabel: String,
-    rewardText: String,
+    missionLabel: String,
+    missionText: String,
     progressText: String,
     fraction: Float,
     statusColor: Color = Color.Unspecified,
@@ -459,7 +494,7 @@ private fun MissionCard(
         Spacer(Modifier.height(7.dp))
         MissionLine(label = roleLabel, value = roleText)
         Spacer(Modifier.height(4.dp))
-        MissionLine(label = rewardLabel, value = rewardText)
+        MissionLine(label = missionLabel, value = missionText)
         Spacer(Modifier.height(9.dp))
         // Thick enough to read as a progress track, not as a divider line.
         Box(
@@ -495,8 +530,71 @@ private fun MissionLine(label: String, value: String) {
             text = value,
             style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
             color = appTheme.textPrimaryColor,
-            maxLines = 1
+            maxLines = 2
         )
+    }
+}
+
+/**
+ * The six, side by side. Whoever has arrived is drawn in full; whoever is still
+ * to come is a shadow of itself, so the row shows the collection and the gap in
+ * it at the same time. A tap puts that one on the page and its mission in the
+ * card below, so every one of the six can be seen and read.
+ */
+@Composable
+private fun CompanionRow(
+    handTypedNotes: Int,
+    selected: Companion,
+    arabic: Boolean,
+    onSelect: (Companion) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val appTheme = LocalAppTheme.current
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("row_companions"),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Companion.values().forEach { companion ->
+            val joined = companion.joined(handTypedNotes)
+            val isSelected = companion == selected
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .height(50.dp)
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null
+                    ) { onSelect(companion) }
+                    .testTag("companion_${companion.name.lowercase()}"),
+                contentAlignment = Alignment.Center
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(44.dp)
+                        .background(
+                            if (isSelected) appTheme.primaryColor.copy(alpha = 0.18f) else Color.Transparent,
+                            CircleShape
+                        )
+                        .border(
+                            1.dp,
+                            if (isSelected) appTheme.primaryColor.copy(alpha = 0.70f) else Color.Transparent,
+                            CircleShape
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    LampoMascot(
+                        size = 36.dp,
+                        kind = companion.kind,
+                        playing = false,
+                        description = companion.name(arabic),
+                        modifier = Modifier.alpha(if (joined) 1f else 0.30f)
+                    )
+                }
+            }
+        }
     }
 }
 

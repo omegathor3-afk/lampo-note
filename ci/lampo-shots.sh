@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# The Lampo Note device proof.
+#
+# Boots an Android emulator on the runner (KVM is enabled by the workflow step
+# before this one), installs the debug APK that was just built, and photographs
+# what the home screen really shows: the six companions, and the mission card
+# that names each one. No mocks, no re-rendering: these are pixels from a device.
+set -x
+
+SHOTS=/tmp/shots
+mkdir -p "$SHOTS"
+SDKM="$ANDROID_HOME/cmdline-tools/latest/bin"
+PKG=com.aistudio.spaceocean.rvmpxq
+ACT=$PKG/com.example.MainActivity
+
+yes | "$SDKM/sdkmanager" --licenses >/dev/null 2>&1 || true
+"$SDKM/sdkmanager" "emulator" "platform-tools" "system-images;android-34;google_apis;x86_64" >/dev/null 2>&1 || true
+
+echo no | "$SDKM/avdmanager" create avd -n lampo -k "system-images;android-34;google_apis;x86_64" -d pixel_5 --force
+
+"$ANDROID_HOME/emulator/emulator" -avd lampo -no-window -no-audio -no-boot-anim \
+  -gpu swiftshader_indirect -no-snapshot -no-metrics >/tmp/emulator.log 2>&1 &
+
+adb wait-for-device
+for i in $(seq 1 90); do
+  [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && break
+  sleep 4
+done
+sleep 12
+
+APK=$(ls app/build/outputs/apk/debug/*.apk 2>/dev/null | head -1)
+echo "installing $APK"
+adb install -r -d "$APK" || exit 1
+
+adb shell am start -n "$ACT"
+sleep 12
+adb exec-out screencap -p > "$SHOTS/01-home.png"
+
+# The six companions sit in one row of equal cells, above the mission card.
+# Six taps, one per cell, each followed by a shot of the card it shows.
+SIZE=$(adb shell wm size | tr -d '\r' | sed 's/.*: //')
+W=$(echo "$SIZE" | cut -dx -f1)
+H=$(echo "$SIZE" | cut -dx -f2)
+echo "screen $W x $H"
+
+Y=$(( H * 67 / 100 ))
+for i in 0 1 2 3 4 5; do
+  X=$(( W * (2 * i + 1) / 12 ))
+  adb shell input tap "$X" "$Y"
+  sleep 3
+  adb exec-out screencap -p > "$SHOTS/1$i-companion.png"
+done
+
+# Everything the device can tell us about what is on screen.
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && adb pull /sdcard/ui.xml "$SHOTS/ui.xml" >/dev/null 2>&1
+adb logcat -d > "$SHOTS/logcat.txt" 2>/dev/null || true
+cp /tmp/emulator.log "$SHOTS/emulator.log" 2>/dev/null || true
+ls -l "$SHOTS"
