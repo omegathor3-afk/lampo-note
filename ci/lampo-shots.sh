@@ -276,6 +276,61 @@ grep -o 'text="[^"]*"' /tmp/urep.xml 2>/dev/null | grep -v 'text=""' | head -16
 echo "== ledger after the repeat"
 read_ledger > "$SHOTS/ledger-4-repeat.txt"; cat "$SHOTS/ledger-4-repeat.txt"
 
+# ---- The 24-hour ad-free promise, on the device ----------------------------
+# The promise is only real if the home banner goes away after one rewarded ad.
+# The test ad inventory serves without a store listing, so this can be seen.
+echo "== the ads hub"
+for i in 1 2 3; do
+  "$ADB" shell uiautomator dump /sdcard/um.xml >/dev/null 2>&1
+  "$ADB" pull /sdcard/um.xml /tmp/um.xml >/dev/null 2>&1
+  if grep -q 'ابدأ الكتابة' /tmp/um.xml 2>/dev/null; then break; fi
+  "$ADB" shell input keyevent 4; sleep 3
+done
+echo "== the banner before the ad:"
+grep -o 'text="إعلان[^"]*"' /tmp/um.xml 2>/dev/null | head -3
+tap_until 'content-desc="More"' || echo "no more button"
+sleep 4
+"$ADB" exec-out screencap -p > "$SHOTS/70-more-sheet.png"
+tap_until 'لامبو بريميوم|Premium' || echo "no premium entry in the more sheet"
+sleep 4
+"$ADB" exec-out screencap -p > "$SHOTS/71-ads-hub.png"
+"$ADB" shell uiautomator dump /sdcard/uhub.xml >/dev/null 2>&1
+"$ADB" pull /sdcard/uhub.xml /tmp/uhub.xml >/dev/null 2>&1
+echo "== the ads hub says:"
+grep -o 'text="[^"]*"' /tmp/uhub.xml 2>/dev/null | grep -v 'text=""' | head -20
+tap_until 'مشاهدة إعلان المكافأة|Watch rewarded ad' || echo "no watch-ad button"
+sleep 8
+"$ADB" exec-out screencap -p > "$SHOTS/72-ad-loading.png"
+sleep 25
+"$ADB" exec-out screencap -p > "$SHOTS/73-ad-playing.png"
+"$ADB" shell uiautomator dump /sdcard/uad.xml >/dev/null 2>&1
+"$ADB" pull /sdcard/uad.xml /tmp/uad.xml >/dev/null 2>&1
+echo "== while the ad is up, the screen says:"
+grep -o 'text="[^"]*"\|content-desc="[^"]*"' /tmp/uad.xml 2>/dev/null | grep -v '=""' | head -12
+# A rewarded ad has its own close control; it only appears once the reward is earned.
+for attempt in 1 2 3 4 5 6; do
+  if tap_text 'content-desc="Close"|content-desc="إغلاق"|text="إغلاق"|text="Close"|text="تخطي"|text="Skip"'; then
+    echo "closed the ad on attempt $attempt"; break
+  fi
+  echo "no close control yet (attempt $attempt)"; sleep 10
+done
+sleep 4
+"$ADB" exec-out screencap -p > "$SHOTS/74-after-ad.png"
+"$ADB" shell uiautomator dump /sdcard/uafter.xml >/dev/null 2>&1
+"$ADB" pull /sdcard/uafter.xml /tmp/uafter.xml >/dev/null 2>&1
+echo "== after the ad the screen says:"
+grep -o 'text="[^"]*"' /tmp/uafter.xml 2>/dev/null | grep -v 'text=""' | head -14
+for i in 1 2 3; do
+  "$ADB" shell uiautomator dump /sdcard/uh2.xml >/dev/null 2>&1
+  "$ADB" pull /sdcard/uh2.xml /tmp/uh2.xml >/dev/null 2>&1
+  if grep -q 'ابدأ الكتابة' /tmp/uh2.xml 2>/dev/null; then echo "home again"; break; fi
+  "$ADB" shell input keyevent 4; sleep 3
+done
+"$ADB" exec-out screencap -p > "$SHOTS/75-home-after-ad.png"
+echo "== the banner after the ad:"
+grep -o 'text="إعلان[^"]*"' /tmp/uh2.xml 2>/dev/null | head -3 || true
+echo "(an empty line above means no ad banner is on the home screen)"
+
 # ---- The sticker capsule, photographed on the page -------------------------
 # A sticker lands in the middle of the page and is not selected, so the capsule
 # only appears after the sticker itself is tapped.
