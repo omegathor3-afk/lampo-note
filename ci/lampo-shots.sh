@@ -23,11 +23,16 @@ echo no | "$SDKM/avdmanager" create avd -n lampo -k "system-images;android-34;go
 "$ANDROID_HOME/emulator/emulator" -avd lampo -no-window -no-audio -no-boot-anim \
   -gpu swiftshader_indirect -no-snapshot -no-metrics >/tmp/emulator.log 2>&1 &
 
-"$ADB" wait-for-device
+echo "== waiting for a device (bounded)"
+timeout 600 "$ADB" wait-for-device || { echo "NO DEVICE AFTER 600s"; "$ADB" devices; tail -40 /tmp/emulator.log; exit 1; }
+echo "== device is up"
 for i in $(seq 1 90); do
   [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && break
   sleep 4
 done
+echo "== boot_completed=$( "$ADB" shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")"
+"$ADB" devices
+tail -20 /tmp/emulator.log
 sleep 12
 
 APK=$(ls app/build/outputs/apk/debug/*.apk 2>/dev/null | head -1)
