@@ -133,6 +133,9 @@ interface AppStringsDefinition {
     fun watchOneAd24h(): String
     fun watchOneAdDesc(): String
     fun watchAdBtn(): String
+
+    /** The button that adds another twenty-four hours of no ads. */
+    fun extendAdFreePass(): String = "Extend 24-Hour Pass"
     fun buyPermanentHeader(): String
     fun buyPermanentDesc(): String
     fun buyPermanentBtn(price: String): String

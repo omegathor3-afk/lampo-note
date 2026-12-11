@@ -22,4 +22,10 @@ object Digits {
     }
 
     fun of(value: Int, language: AppLanguage): String = of(value.toString(), language)
+
+    /** The same text with any Latin digits written in Arabic. */
+    fun arText(value: String): String = of(value, AppLanguage.ARABIC)
+
+    /** The Arabic form, for the Arabic string table, where the language is fixed. */
+    fun ar(value: Int): String = of(value.toString(), AppLanguage.ARABIC)
 }

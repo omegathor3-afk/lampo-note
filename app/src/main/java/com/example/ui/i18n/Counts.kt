@@ -1,30 +1,30 @@
 package com.example.ui.i18n
 
 /**
- * A count and the word that follows it, worded the way Arabic words numbers.
+ * The word after a count, in the form that count takes in Arabic.
  *
- * Arabic does not put a number next to a fixed noun. Zero takes the plural with
- * a negation, one the singular, two the dual form, three to ten the plural, and
- * eleven and above the singular again. "3 نوتة" and "1 أيام متتالية" are the
- * kind of thing that tells a reader the app was not written for them.
+ * The number itself is shown separately, in Arabic digits, so these are the
+ * words only: zero takes the singular, one the singular with its own word, two
+ * the dual form, three to ten the plural, and eleven and above the singular
+ * again.
  */
 object Counts {
 
-    /** How many notes are in the notebook. */
+    /** The word under a count of notes. */
     fun notes(count: Int): String = when {
-        count == 0 -> "مفيش ملاحظات"
+        count == 0 -> "ملاحظة"
         count == 1 -> "ملاحظة واحدة"
-        count == 2 -> "ملاحظتين"
-        count in 3..10 -> "$count ملاحظات"
-        else -> "$count ملاحظة"
+        count == 2 -> "ملاحظتان"
+        count in 3..10 -> "ملاحظات"
+        else -> "ملاحظة"
     }
 
-    /** How many days in a row the writer has written. */
+    /** The word under a count of days in a row. */
     fun streakDays(days: Int): String = when {
-        days == 0 -> "مفيش أيام"
+        days == 0 -> "يوم"
         days == 1 -> "يوم واحد"
-        days == 2 -> "يومين"
-        days in 3..10 -> "$days أيام متتالية"
-        else -> "$days يومًا متتاليًا"
+        days == 2 -> "يومان"
+        days in 3..10 -> "أيام متتالية"
+        else -> "يوم متتالي"
     }
 }
