@@ -495,7 +495,7 @@ fun WriterToolsSheet(
                                             Row(verticalAlignment = Alignment.CenterVertically) {
                                                 val chPrefix = AppStrings.chapterPrefix()
                                                 Text(
-                                                    text = "$chPrefix ${chapter.number}: ${chapter.title}",
+                                                    text = "$chPrefix ${com.example.ui.i18n.Digits.of(chapter.number, currentLang)}: ${chapter.title}",
                                                     color = appTheme.textPrimaryColor,
                                                     fontSize = 13.5.sp,
                                                     fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.Medium,

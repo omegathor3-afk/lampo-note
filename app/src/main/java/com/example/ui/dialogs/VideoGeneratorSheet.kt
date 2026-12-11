@@ -310,7 +310,7 @@ fun VideoGeneratorSheet(
                                 text = String.format(
                                     Locale.US, "\u200E%02d:%02d / %02d:%02d\u200E",
                                     currentSec / 60, currentSec % 60, totalSec / 60, totalSec % 60
-                                ),
+                                ).let { com.example.ui.i18n.Digits.of(it, currentLang) },
                                 color = Color.White.copy(alpha = 0.75f),
                                 fontSize = 11.5.sp,
                                 fontFamily = FontFamily.Monospace

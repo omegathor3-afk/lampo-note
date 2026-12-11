@@ -415,7 +415,7 @@ fun MusicPlaylistsSection(
                 fontWeight = FontWeight.Bold
             )
             Text(
-                text = "${playlists.size}",
+                text = com.example.ui.i18n.Digits.of(playlists.size, lang),
                 color = appTheme.textMutedColor,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold

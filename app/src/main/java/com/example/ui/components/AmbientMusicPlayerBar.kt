@@ -566,7 +566,7 @@ fun AmbientMusicPlayerBar(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = "$catTitle ($trackCount)",
+                                text = "$catTitle (${com.example.ui.i18n.Digits.arText(trackCount.toString())})",
                                 color = if (isSelected) appTheme.textPrimaryColor else appTheme.textMutedColor,
                                 fontSize = 12.sp,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal

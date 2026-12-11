@@ -4,6 +4,7 @@ import com.example.ui.AppStrings
 import android.widget.Toast
 import com.example.ui.strings
 import com.example.ui.LocalAppLanguage
+import com.example.ui.i18n.Digits
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -481,7 +482,7 @@ fun ReaderScreen(
                                                 )
                                                 Spacer(modifier = Modifier.width(4.dp))
                                                 Text(
-                                                    text = "\u200E¶ ${index + 1}/${paragraphs.size}\u200E",
+                                                    text = "\u200E¶ ${Digits.of(index + 1, lang)}/${Digits.of(paragraphs.size, lang)}\u200E",
                                                     color = pageTheme.accentColor,
                                                     fontSize = 10.sp,
                                                     fontWeight = FontWeight.Bold
@@ -536,7 +537,7 @@ fun ReaderScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Text(
-                                    text = if (currentChapterTitle.isNotBlank()) currentChapterTitle else "\u200E¶ ${activeSegmentIndex + 1}/${totalSegments.coerceAtLeast(1)}\u200E",
+                                    text = if (currentChapterTitle.isNotBlank()) currentChapterTitle else "\u200E¶ ${Digits.of(activeSegmentIndex + 1, lang)}/${Digits.of(totalSegments.coerceAtLeast(1), lang)}\u200E",
                                     color = currentTheme.textMutedColor,
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Medium,

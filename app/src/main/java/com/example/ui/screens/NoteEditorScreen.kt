@@ -805,7 +805,7 @@ fun NoteEditorScreen(
                                     Text(
                                         text = if (hasChapters && activeChapter != null) {
                                             val chLabel = AppStrings.chapterPrefix()
-                                            "$chLabel \u200E${activeChapter.number}/${chapters.size}\u200E"
+                                            "$chLabel \u200E${Digits.of(activeChapter.number, currentLang)}/${Digits.of(chapters.size, currentLang)}\u200E"
                                         } else {
                                             writingType.getLocalizedDisplayName(currentLang)
                                         },
@@ -1456,7 +1456,7 @@ fun NoteEditorScreen(
                                             .padding(horizontal = 6.dp)
                                     ) {
                                         Text(
-                                            text = "${AppStrings.chapterLabel()} ${activeChapter.number}: ${activeChapter.title}",
+                                            text = "${AppStrings.chapterLabel()} ${Digits.of(activeChapter.number, currentLang)}: ${activeChapter.title}",
                                             color = currentBookTheme.titleColor,
                                             fontSize = 12.5.sp,
                                             fontWeight = FontWeight.Bold,
@@ -1719,7 +1719,7 @@ fun NoteEditorScreen(
                                     .padding(horizontal = 7.dp, vertical = 3.dp)
                             ) {
                                 Text(
-                                    text = "${currentSuggestions.size}",
+                                    text = Digits.of(currentSuggestions.size, currentLang),
                                     color = appTheme.primaryColor,
                                     fontSize = 10.5.sp,
                                     fontWeight = FontWeight.Bold

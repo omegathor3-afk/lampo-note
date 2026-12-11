@@ -2230,7 +2230,7 @@ fun HomeScreen(
                                 modifier = Modifier.weight(1f)
                             )
                             Text(
-                                java.lang.String.format(java.util.Locale.US, "%02d:%02d", reminderHour, reminderMinute),
+                                java.lang.String.format(java.util.Locale.US, "%02d:%02d", reminderHour, reminderMinute).let { Digits.arText(it) },
                                 color = appTheme.primaryColor,
                                 fontWeight = FontWeight.SemiBold
                             )
@@ -2905,7 +2905,7 @@ fun MusicCategoryCard(
                                         overflow = TextOverflow.Ellipsis
                                     )
                                     Text(
-                                        text = "$categoryName • #${index + 1}",
+                                        text = "$categoryName • #${Digits.of(index + 1, currentLang)}",
                                         color = appTheme.textMutedColor.copy(alpha = 0.8f),
                                         fontSize = 10.5.sp,
                                         maxLines = 1,
