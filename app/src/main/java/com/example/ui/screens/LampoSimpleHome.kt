@@ -151,7 +151,7 @@ fun LampoSimpleHome(
     val hour = remember { java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY) }
     val greeting = if (hour in 5..16) S.homeGreetingMorning() else S.homeGreetingEvening()
     val today = remember(lang) {
-        val locale = Locale.forLanguageTag(if (lang == AppLanguage.ARABIC) "ar-EG" else lang.code)
+        val locale = Locale.forLanguageTag(if (lang == AppLanguage.ARABIC) "ar-EG-u-nu-latn" else lang.code)
         SimpleDateFormat("EEEE d MMMM", locale).format(Date())
     }
 
@@ -230,16 +230,18 @@ fun LampoSimpleHome(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                // One set of digits on the whole page: Arabic in Arabic, Latin
-                // elsewhere, the same rule the date and the mission card use.
+                // Latin digits everywhere on this page. The Arabic zero ٠ is a
+                // single dot: in a large card it reads as an empty box, and a
+                // number nobody can see is worse than a number in the "wrong"
+                // script. The date line uses the same Latin digits.
                 HomeStat(
-                    value = Digits.of(streakDays, lang),
+                    value = streakDays.toString(),
                     label = S.pulseStreak(),
                     tint = appTheme.accentColor,
                     modifier = Modifier.weight(1f)
                 )
                 HomeStat(
-                    value = Digits.of(notesCount, lang),
+                    value = notesCount.toString(),
                     label = C.notesLabel,
                     tint = appTheme.textPrimaryColor,
                     modifier = Modifier.weight(1f)
@@ -398,10 +400,10 @@ fun LampoSimpleHome(
                     val target = if (joined) next?.unlockAt ?: 0 else shown.unlockAt
                     if (target <= 0) {
                         if (arabicUi) "معاك" else "Joined"
-                    } else if (arabicUi) {
-                        "${Digits.of(handTypedNotes, lang)} / ${Digits.of(target, lang)}"
                     } else {
-                        "$handTypedNotes / $target"
+                        // Left-to-right, or an RTL line reorders "0 / 1" into
+                        // "1 / 0" and the counter lies about the progress.
+                        "\u200E$handTypedNotes / $target"
                     }
                 },
                 statusColor = if (joined) appTheme.primaryColor else appTheme.textMutedColor,
