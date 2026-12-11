@@ -140,12 +140,13 @@ fun WisdomCard(
                 modifier = Modifier.clickable { onOpenHouse() }
             )
         }
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(if (compact) 6.dp else 8.dp))
         Text(
             text = line,
             color = appTheme.textPrimaryColor,
-            fontSize = if (compact) 17.sp else 17.sp,
-            lineHeight = if (compact) 29.sp else 26.sp,
+            fontSize = if (compact) 15.sp else 17.sp,
+            lineHeight = if (compact) 22.sp else 26.sp,
+            maxLines = if (compact) 2 else Int.MAX_VALUE,
             fontWeight = FontWeight.Medium,
             letterSpacing = 0.sp,
             textAlign = TextAlign.Start,
