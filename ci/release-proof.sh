@@ -14,7 +14,7 @@ SDKM="$ANDROID_HOME/cmdline-tools/latest/bin"
 PKG=com.aistudio.spaceocean.rvmpxq
 ACT=$PKG/com.example.MainActivity
 APK_URL="https://github.com/omegathor3-afk/lampo-note/releases/download/v1.0.11-2026-12-11/lampo-note-release.apk"
-OLD_URL="https://github.com/omegathor3-afk/lampo-note/releases/download/v1.0.9-2026-12-11/lampo-note-release.apk"
+OLD_URL="https://github.com/omegathor3-afk/lampo-note/releases/download/v1.0.9-2026-12-11/lampo-note-1.0.9-play.apk"
 EXPECT=56434650334f11b6ce356f020e76460cd49b36351c8efc44934bd57b0e878563
 
 yes | "$SDKM/sdkmanager" --licenses >/dev/null 2>&1 || true
@@ -65,6 +65,8 @@ echo "== installing the previous release first"
 curl -sSL "$OLD_URL" -o /tmp/old.apk || { echo "OLD DOWNLOAD FAILED"; exit 1; }
 ls -l /tmp/old.apk
 sha256sum /tmp/old.apk
+OLDSHA=$(sha256sum /tmp/old.apk | cut -d' ' -f1)
+[ "$OLDSHA" = "d1a8e16e1a956a7d118e567d00b4c9577fa9ff63948b05e53d902124eeb43801" ] || { echo "OLD SHA256 MISMATCH"; exit 1; }
 "$ADB" install -r /tmp/old.apk || exit 1
 "$ADB" shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
 "$ADB" shell am start -n "$ACT"
