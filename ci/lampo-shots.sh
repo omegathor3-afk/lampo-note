@@ -42,6 +42,8 @@ APK=$(ls app/build/outputs/apk/debug/*.apk 2>/dev/null | head -1)
 echo "installing $APK"
 "$ADB" install -r -d "$APK" || exit 1
 
+"$ADB" shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
+"$ADB" shell pm grant "$PKG" android.permission.READ_EXTERNAL_STORAGE || true
 "$ADB" shell am start -n "$ACT"
 sleep 12
 "$ADB" exec-out screencap -p > "$SHOTS/01-home.png"
@@ -53,7 +55,14 @@ W=$(echo "$SIZE" | cut -dx -f1)
 H=$(echo "$SIZE" | cut -dx -f2)
 echo "screen $W x $H"
 
-Y=$(( H * 67 / 100 ))
+# The row of companions sits just above the mission card. Read the card's own
+# text off the screen and step up from it, instead of guessing a percentage.
+"$ADB" shell uiautomator dump /sdcard/ui0.xml >/dev/null 2>&1
+"$ADB" pull /sdcard/ui0.xml /tmp/ui0.xml >/dev/null 2>&1
+CARD_Y=$(grep -o 'text="[^"]*"[^>]*bounds="\[[0-9]*,[0-9]*\]' /tmp/ui0.xml 2>/dev/null | grep -E 'مهمة|mission' | head -1 | sed 's/.*,\([0-9]*\)\].*/\1/')
+if [ -n "$CARD_Y" ]; then Y=$(( CARD_Y - 70 )); else Y=$(( H * 53 / 100 )); fi
+echo "card_y=$CARD_Y tap_y=$Y"
+grep -o 'text="[^"]*"' /tmp/ui0.xml 2>/dev/null | head -20
 for i in 0 1 2 3 4 5; do
   X=$(( W * (2 * i + 1) / 12 ))
   adb shell input tap "$X" "$Y"
