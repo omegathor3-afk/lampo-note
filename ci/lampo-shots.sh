@@ -126,12 +126,20 @@ read_ledger > "$SHOTS/ledger-0-before.txt"; cat "$SHOTS/ledger-0-before.txt"
 # one insertion of twenty or more is what the ledger calls a paste.
 # A note opens in three steps, each its own screen: the writing type, then how
 # the story is structured, then the page. Every step is tapped by its own label.
+tap_until() {
+  local pat="$1" n=0
+  while [ "$n" -lt 4 ]; do
+    if tap_text "$pat"; then return 0; fi
+    n=$(( n + 1 )); echo "waiting for $pat (attempt $n)"; sleep 5
+  done
+  return 1
+}
 open_note() {
-  tap_text 'ابدأ الكتابة|Start Writing' || { echo "no start-writing button"; return 1; }
-  sleep 4
-  tap_text 'text="قصة"|text="Story"' || { echo "no writing type"; return 1; }
-  sleep 4
-  tap_text 'text="بدون فصول"|text="No chapters"' || { echo "no structure option"; return 1; }
+  tap_until 'ابدأ الكتابة|Start Writing' || { echo "no start-writing button"; return 1; }
+  sleep 3
+  tap_until 'text="قصة"|text="Story"' || { echo "no writing type"; return 1; }
+  sleep 3
+  tap_until 'text="بدون فصول"|text="No chapters"' || { echo "no structure option"; return 1; }
   sleep 6
 }
 # The page itself is a text field; tap the field, not a guessed fraction of the
@@ -140,7 +148,10 @@ tap_edit() {
   "$ADB" shell uiautomator dump /sdcard/ue.xml >/dev/null 2>&1
   "$ADB" pull /sdcard/ue.xml /tmp/ue.xml >/dev/null 2>&1
   local node b
-  node=$(grep -o '<node[^>]*EditText[^>]*>' /tmp/ue.xml 2>/dev/null | head -1)
+  # The page has two text fields: the note's title at the top and the page
+  # itself below it. Only the page counts, so it is picked by its own id.
+  node=$(grep -o '<node[^>]*resource-id="input_note_content"[^>]*>' /tmp/ue.xml 2>/dev/null | head -1)
+  if [ -z "$node" ]; then node=$(grep -o '<node[^>]*EditText[^>]*>' /tmp/ue.xml 2>/dev/null | tail -1); fi
   [ -z "$node" ] && return 1
   b=$(echo "$node" | sed 's/.*bounds="\[\([0-9]*\),\([0-9]*\)\]\[\([0-9]*\),\([0-9]*\)\]".*/\1 \2 \3 \4/')
   set -- $b
@@ -206,6 +217,53 @@ echo "== after the paste the screen says:"
 grep -o 'text="[^"]*"' /tmp/up.xml 2>/dev/null | grep -v 'text=""' | head -16
 echo "== ledger after the paste"
 read_ledger > "$SHOTS/ledger-3-pasted.txt"; cat "$SHOTS/ledger-3-pasted.txt"
+
+# ---- The sticker capsule, photographed on the page -------------------------
+# A sticker lands in the middle of the page and is not selected, so the capsule
+# only appears after the sticker itself is tapped.
+echo "== placing a sticker"
+tap_until 'text="أدوات"|text="Tools"' || echo "no tools button"
+sleep 4
+"$ADB" exec-out screencap -p > "$SHOTS/50-tools-sheet.png"
+tap_until 'text="الملصقات"|text="Stickers"' || echo "no stickers tab"
+sleep 3
+"$ADB" exec-out screencap -p > "$SHOTS/51-sticker-picker.png"
+"$ADB" shell uiautomator dump /sdcard/us.xml >/dev/null 2>&1
+"$ADB" pull /sdcard/us.xml /tmp/us.xml >/dev/null 2>&1
+# The sticker tiles are pictures with no text, so the first one is found by its
+# own size: every tile is fifty-four density-independent pixels square.
+TILE=$(python3 - <<'PYSTICK'
+import re
+x = open('/tmp/us.xml', encoding='utf-8').read()
+best = None
+for m in re.finditer(r'<node[^>]*>', x):
+    n = m.group(0)
+    b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n)
+    if not b:
+        continue
+    x1, y1, x2, y2 = map(int, b.groups())
+    w, h = x2 - x1, y2 - y1
+    if 120 <= w <= 175 and 120 <= h <= 175:
+        if best is None or (y1, x1) < best[0]:
+            best = ((y1, x1), (x1 + x2) // 2, (y1 + y2) // 2)
+if best:
+    print(best[1], best[2])
+PYSTICK
+)
+echo "first sticker tile at $TILE"
+if [ -n "$TILE" ]; then "$ADB" shell input tap $TILE; fi
+sleep 3
+"$ADB" exec-out screencap -p > "$SHOTS/52-sticker-picked.png"
+"$ADB" shell input keyevent 4
+sleep 3
+"$ADB" exec-out screencap -p > "$SHOTS/53-sticker-placed.png"
+tap_edit && echo "tapped the page under the sticker" || echo "no page found"
+sleep 3
+"$ADB" exec-out screencap -p > "$SHOTS/54-capsule.png"
+"$ADB" shell uiautomator dump /sdcard/uc.xml >/dev/null 2>&1
+"$ADB" pull /sdcard/uc.xml /tmp/uc.xml >/dev/null 2>&1
+echo "== after selecting the sticker the screen says:"
+grep -o 'text="[^"]*"' /tmp/uc.xml 2>/dev/null | grep -v 'text=""' | head -22
 
 # Everything the device can tell us about what is on screen.
 "$ADB" shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && "$ADB" pull /sdcard/ui.xml "$SHOTS/ui.xml" >/dev/null 2>&1
