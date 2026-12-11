@@ -68,6 +68,17 @@ tap_text() {
 }
 # "تخطي" is on the left in Arabic and "Skip" on the right in English, so the
 # label itself is tapped rather than a guessed corner.
+# The guide's own pages, before it is dismissed: page one and the companions page.
+sleep 2
+"$ADB" exec-out screencap -p > "$SHOTS/30-tour-1.png"
+tap_text 'التالي|Next' || echo "no next button"
+sleep 3
+"$ADB" exec-out screencap -p > "$SHOTS/31-tour-2.png"
+echo "== tour page two says:"
+"$ADB" shell uiautomator dump /sdcard/u2.xml >/dev/null 2>&1
+"$ADB" pull /sdcard/u2.xml /tmp/u2.xml >/dev/null 2>&1
+grep -o 'text="[^"]*"' /tmp/u2.xml 2>/dev/null | grep -v 'text=""' | head -8
+
 # The tour may still be fading in when the first dump is taken, so keep asking.
 for attempt in 1 2 3 4; do
   if tap_text 'تخطي|Skip'; then echo "tapped skip on attempt $attempt"; sleep 4; break; fi
