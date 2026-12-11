@@ -26,6 +26,16 @@ class CountsTest {
     }
 
     @Test
+    fun `the word after today's notes follows the same rule`() {
+        assertEquals("نوتة النهاردة", Counts.notesToday(0))
+        assertEquals("نوتة النهاردة", Counts.notesToday(1))
+        assertEquals("نوتتين النهاردة", Counts.notesToday(2))
+        assertEquals("نوتات النهاردة", Counts.notesToday(3))
+        assertEquals("نوتات النهاردة", Counts.notesToday(10))
+        assertEquals("نوتة النهاردة", Counts.notesToday(11))
+    }
+
+    @Test
     fun `numbers are written in arabic digits`() {
         assertEquals("0", Digits.of(0, com.example.ui.AppLanguage.ARABIC).let { it })
         assertEquals("\u0660", Digits.ar(0))

@@ -16,7 +16,7 @@ enum class Reward(
     val hours: Long = 0L
 ) {
     LINE_STYLE("line_style", "شكل سطر جديد", "A new line style"),
-    HOUSE_NIGHT("house_night", "بيت الحكم بالليل", "The house at night"),
+    HOUSE_NIGHT("house_night", "بيت الحكمة بالليل", "The house at night"),
     STICKER_PACK("sticker_pack", "باك ستيكرز زيادة", "An extra sticker pack"),
     EXTRA_PAPER("extra_paper", "ورق زيادة", "An extra paper"),
     AD_FREE("ad_free", "من غير إعلانات", "No ads", hours = 24L),

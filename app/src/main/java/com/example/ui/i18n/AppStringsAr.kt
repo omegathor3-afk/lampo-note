@@ -743,7 +743,7 @@ object AppStringsAr : AppStringsDefinition {
     override fun toastNoteSecured() = "تم تأمين الملاحظة في الخزنة الخاصة"
 
     override fun wisdomTodayLine() = "حكمة النهاردة"
-    override fun wisdomHouseLabel() = "بيت الحكم"
+    override fun wisdomHouseLabel() = "بيت الحكمة"
     override fun wisdomHouseSubtitle() = "السطور اللي شوفتها في آخر ٣٠ يوم."
     override fun wisdomHouseEmpty() = "لسه مفيش سطور."
     override fun wisdomShareTitle() = "مشاركة السطر"

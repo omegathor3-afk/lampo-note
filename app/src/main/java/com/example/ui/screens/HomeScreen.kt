@@ -290,6 +290,11 @@ fun HomeScreen(
         notes.map { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(it.createdAt)) }.toSet()
     }
     val wroteToday = todayKey in daysWritten
+    // How many notes were written today, for the third card. It is a count, not
+    // a yes/no, so all three cards on the home read the same way.
+    val notesToday = remember(notes, todayKey) {
+        notes.count { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(it.createdAt)) == todayKey }
+    }
     // A streak still counts while today is open, so a day that has not been
     // written yet does not read as a broken one until it is over.
     val streakDays = remember(daysWritten, todayKey) {
@@ -683,6 +688,7 @@ fun HomeScreen(
                     wroteToday = wroteToday,
                     streakDays = streakDays,
                     notesCount = notes.size,
+                    notesToday = notesToday,
                     handTypedNotes = handTypedNotes,
                     rewardCounts = rewardCounts,
                     onStartWriting = { showWritingTypeSelector = true },

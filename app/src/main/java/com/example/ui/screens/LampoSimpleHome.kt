@@ -96,8 +96,7 @@ import kotlin.random.Random
  * than in the seven-file string table because they are this screen's own copy.
  */
 private data class HomeCopy(
-    val writtenToday: String,
-    val notYetToday: String,
+    val todayLabel: (Int) -> String,
     val caption: String,
     /** The word after the note count, in the form that count takes. */
     val notesLabel: (Int) -> String,
@@ -107,27 +106,26 @@ private data class HomeCopy(
 
 private fun homeCopy(lang: AppLanguage): HomeCopy = when (lang) {
     AppLanguage.ARABIC -> HomeCopy(
-        writtenToday = "كتبت النهاردة",
-        notYetToday = "لسه مكتوبش",
+        todayLabel = { Counts.notesToday(it) },
         caption = "صفحة واحدة في اليوم",
         notesLabel = { Counts.notes(it) },
         streakLabel = { Counts.streakDays(it) }
     )
-    AppLanguage.JAPANESE -> HomeCopy("今日は書いた", "今日はまだ", "1日1ページ", { "ノート" }, { "$it 日" })
+    AppLanguage.JAPANESE -> HomeCopy({ "今日のノート" }, "1日1ページ", { "ノート" }, { "$it 日" })
     AppLanguage.GERMAN -> HomeCopy(
-        "Heute geschrieben", "Heute noch nicht", "Eine Seite am Tag",
+        { "Heute" }, "Eine Seite am Tag",
         { if (it == 1) "Notiz" else "Notizen" }, { if (it == 1) "Tag" else "Tage" }
     )
     AppLanguage.SPANISH -> HomeCopy(
-        "Escrito hoy", "Aún no hoy", "Una página al día",
+        { "hoy" }, "Una página al día",
         { if (it == 1) "nota" else "notas" }, { if (it == 1) "día" else "días" }
     )
     AppLanguage.FRENCH -> HomeCopy(
-        "Écrit aujourd'hui", "Pas encore", "Une page par jour",
+        { "aujourd'hui" }, "Une page par jour",
         { if (it == 1) "note" else "notes" }, { if (it == 1) "jour" else "jours" }
     )
     else -> HomeCopy(
-        "Written today", "Not yet today", "One page a day",
+        { "today" }, "One page a day",
         { if (it == 1) "note" else "notes" }, { if (it == 1) "day" else "days" }
     )
 }
@@ -149,6 +147,7 @@ fun LampoSimpleHome(
     wroteToday: Boolean,
     streakDays: Int,
     notesCount: Int,
+    notesToday: Int = 0,
     handTypedNotes: Int,
     rewardCounts: Rewards.Counts,
     onStartWriting: () -> Unit,
@@ -257,20 +256,20 @@ fun LampoSimpleHome(
                 // number nobody can see is worse than a number in the "wrong"
                 // script. The date line uses the same Latin digits.
                 HomeStat(
-                    value = Digits.of(streakDays, lang),
+                    value = if (streakDays == 0) "\u2014" else Digits.of(streakDays, lang),
                     label = C.streakLabel(streakDays),
                     tint = appTheme.accentColor,
                     modifier = Modifier.weight(1f)
                 )
                 HomeStat(
-                    value = Digits.of(notesCount, lang),
+                    value = if (notesCount == 0) "\u2014" else Digits.of(notesCount, lang),
                     label = C.notesLabel(notesCount),
                     tint = appTheme.textPrimaryColor,
                     modifier = Modifier.weight(1f)
                 )
                 HomeStat(
-                    value = if (wroteToday) "✓" else "—",
-                    label = if (wroteToday) C.writtenToday else C.notYetToday,
+                    value = if (notesToday == 0) "\u2014" else Digits.of(notesToday, lang),
+                    label = C.todayLabel(notesToday),
                     tint = if (wroteToday) appTheme.primaryColor else appTheme.textMutedColor,
                     modifier = Modifier.weight(1f)
                 )
