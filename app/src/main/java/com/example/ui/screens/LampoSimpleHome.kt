@@ -422,9 +422,10 @@ fun LampoSimpleHome(
                     if (target <= 0) {
                         if (arabicUi) "معاك" else "Joined"
                     } else {
-                        // Left-to-right, or an RTL line reorders "0 / 1" into
-                        // "1 / 0" and the counter lies about the progress.
-                        "\u200E${Digits.of(handTypedNotes, lang)} / ${Digits.of(target, lang)}"
+                        // A slash between two Arabic numbers reads either way
+                        // round depending on the bidi run, so the two numbers are
+                        // joined with a word: "٠ من ١" can only be read one way.
+                        "${Digits.of(handTypedNotes, lang)} من ${Digits.of(target, lang)}"
                     }
                 },
                 countingNote = if (arabicUi) {
