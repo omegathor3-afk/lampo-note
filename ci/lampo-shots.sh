@@ -99,6 +99,32 @@ for i in 0 1 2 3 4 5; do
   adb exec-out screencap -p > "$SHOTS/1$i-companion.png"
 done
 
+# ---- The reward rule, on the device -------------------------------------
+# A note typed by hand pays; a note that arrived in one paste does not. The
+# proof is the app's own ledger, read back out of its private storage on a
+# debug build: TypingStore writes the paid notes to shared_prefs/typing.xml.
+read_ledger() {
+  "$ADB" shell run-as "$PKG" cat /data/data/"$PKG"/shared_prefs/typing.xml 2>/dev/null \
+    | tr -d '\r' | tr '>' '\n' | grep -E 'paid_ids|paid_days|recent_paid' || echo "ledger: (no paid entries yet)"
+}
+
+echo "== ledger before any writing"
+read_ledger > "$SHOTS/ledger-0-before.txt"; cat "$SHOTS/ledger-0-before.txt"
+
+# A note typed by hand. Every insertion stays under twenty characters, because
+# one insertion of twenty or more is what the ledger calls a paste.
+tap_text 'ابدأ الكتابة|Start Writing' || echo "no start-writing button"
+sleep 4
+tap_text '^نوتة$|^Note$|نوتة جديدة|New note' || echo "no note type"
+sleep 5
+for chunk in "ana" " baktib" " el" " naharda"; do
+  "$ADB" shell input text "$chunk"; sleep 1
+done
+sleep 3
+"$ADB" exec-out screencap -p > "$SHOTS/20-typed-note.png"
+echo "== ledger after typing by hand"
+read_ledger > "$SHOTS/ledger-1-typed.txt"; cat "$SHOTS/ledger-1-typed.txt"
+
 # Everything the device can tell us about what is on screen.
 "$ADB" shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && "$ADB" pull /sdcard/ui.xml "$SHOTS/ui.xml" >/dev/null 2>&1
 "$ADB" logcat -d > "$SHOTS/logcat.txt" 2>/dev/null || true
