@@ -103,5 +103,15 @@ done
 "$ADB" shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && "$ADB" pull /sdcard/ui.xml "$SHOTS/ui.xml" >/dev/null 2>&1
 "$ADB" logcat -d > "$SHOTS/logcat.txt" 2>/dev/null || true
 cp /tmp/emulator.log "$SHOTS/emulator.log" 2>/dev/null || true
+
+# The release APK is built here and signed on the agent's own machine: the
+# keystore never goes into a public repository. Without it Gradle leaves the
+# APK unsigned, which is exactly what is wanted.
+echo "== building the release apk (unsigned)"
+./gradlew :app:assemblePlayRelease --no-daemon --max-workers=2 \
+  -Dorg.gradle.jvmargs="-Xmx3g" -Pandroid.enableR8.fullMode=false > /tmp/release.log 2>&1 \
+  || { echo "RELEASE BUILD FAILED"; tail -30 /tmp/release.log; }
+cp app/build/outputs/apk/play/release/*.apk "$SHOTS/" 2>/dev/null || echo "no release apk to copy"
+ls -l "$SHOTS"/*.apk 2>/dev/null || true
 ls -l "$SHOTS"
 for f in "$SHOTS"/*.png; do echo "$f $(stat -c%s "$f") bytes"; done
