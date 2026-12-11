@@ -368,12 +368,23 @@ fun LampoSimpleHome(
                 missionLabel = if (arabicUi) "اعمل إيه" else "To do",
                 missionText = shown.mission(arabicUi),
                 rewardLabel = if (arabicUi) "هتاخد إيه" else "You get",
-                rewardText = if (joined) {
-                    if (arabicUi) "بيفضل معاك" else "It stays with you"
-                } else if (arabicUi) {
-                    "${shown.ar} ييجي ويبقى معاك"
-                } else {
-                    "${shown.en} joins and stays"
+                // Why this one is here, and who is next: the two questions a
+                // row of faces raises and never answers on its own.
+                rewardText = run {
+                    val next = com.example.ui.components.companionNext(handTypedNotes)
+                    val after = when {
+                        next == null -> if (arabicUi) "كل الستة معاك" else "all six are home"
+                        arabicUi -> "بعده ${next.ar} عند ${Digits.of(next.unlockAt, lang)}"
+                        else -> "next ${next.en} at ${next.unlockAt}"
+                    }
+                    if (joined) {
+                        if (arabicUi) "معاك من ${Digits.of(shown.unlockAt, lang)} · $after"
+                        else "here since ${shown.unlockAt} · $after"
+                    } else if (arabicUi) {
+                        "${shown.ar} ييجي عند ${Digits.of(shown.unlockAt, lang)}"
+                    } else {
+                        "${shown.en} joins at ${shown.unlockAt}"
+                    }
                 },
                 progressText = if (joined) {
                     if (arabicUi) "معاك ✓" else "Joined ✓"
