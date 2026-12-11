@@ -425,7 +425,7 @@ fun LampoSimpleHome(
                     } else {
                         // Left-to-right, or an RTL line reorders "0 / 1" into
                         // "1 / 0" and the counter lies about the progress.
-                        "\u200E$handTypedNotes / $target"
+                        "\u200E${Digits.of(handTypedNotes, lang)} / ${Digits.of(target, lang)}"
                     }
                 },
                 statusColor = if (joined) appTheme.primaryColor else appTheme.textMutedColor,
