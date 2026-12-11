@@ -68,7 +68,12 @@ tap_text() {
 }
 # "تخطي" is on the left in Arabic and "Skip" on the right in English, so the
 # label itself is tapped rather than a guessed corner.
-tap_text 'تخطي|Skip' || echo "no skip button found"
+# The tour may still be fading in when the first dump is taken, so keep asking.
+for attempt in 1 2 3 4; do
+  if tap_text 'تخطي|Skip'; then echo "tapped skip on attempt $attempt"; sleep 4; break; fi
+  echo "skip not on screen yet (attempt $attempt)"
+  sleep 6
+done
 sleep 3
 "$ADB" exec-out screencap -p > "$SHOTS/01-home.png"
 
