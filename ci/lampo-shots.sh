@@ -42,6 +42,15 @@ APK=$(ls app/build/outputs/apk/debug/*.apk 2>/dev/null | head -1)
 echo "installing $APK"
 "$ADB" install -r -d "$APK" || exit 1
 
+# The owner is Arabic. Put the device itself in ar-EG so the app opens in the
+# language it was written for, then grant the notification permission so no
+# dialog sits over the home screen.
+"$ADB" root >/dev/null 2>&1 || true
+sleep 3
+"$ADB" shell "setprop persist.sys.locale ar-EG"
+"$ADB" shell "setprop ctl.restart zygote"
+sleep 25
+"$ADB" wait-for-device
 "$ADB" shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
 "$ADB" shell pm grant "$PKG" android.permission.READ_EXTERNAL_STORAGE || true
 "$ADB" shell am start -n "$ACT"
