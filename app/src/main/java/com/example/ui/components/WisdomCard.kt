@@ -31,6 +31,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -84,7 +85,7 @@ fun WisdomCard(
                     Modifier
                         .background(appTheme.cardColor.copy(alpha = 0.55f), RoundedCornerShape(16.dp))
                         .border(1.dp, appTheme.cardBorderColor.copy(alpha = 0.7f), RoundedCornerShape(16.dp))
-                        .padding(horizontal = 14.dp, vertical = 12.dp)
+                        .padding(horizontal = 14.dp, vertical = 10.dp)
                 } else {
                     Modifier
                         .background(appTheme.cardColor.copy(alpha = 0.92f), RoundedCornerShape(18.dp))
