@@ -18,7 +18,7 @@ SDKM=$ANDROID_HOME/cmdline-tools/latest/bin
 yes | $SDKM/sdkmanager --licenses >/dev/null 2>&1
 timeout 900 $SDKM/sdkmanager "emulator" "platform-tools" "system-images;android-34;google_apis;x86_64" 2>&1 | tail -2
 echo no | $SDKM/avdmanager create avd -n t -k "system-images;android-34;google_apis;x86_64" -d pixel_6 --force
-nohup $ANDROID_HOME/emulator/emulator -avd t -no-window -no-audio -gpu swiftshader_indirect -no-snapshot -no-boot-anim -memory 4096 -cores 4 > $OUT/emu.log 2>&1 &
+nohup $ANDROID_HOME/emulator/emulator -avd t -no-window -no-audio -gpu swiftshader_indirect -no-snapshot -no-boot-anim -memory 6144 -cores 6 > $OUT/emu.log 2>&1 &
 ADB=$ANDROID_HOME/platform-tools/adb
 timeout 180 $ADB wait-for-device
 for i in $(seq 1 90); do [ "$($ADB shell getprop sys.boot_completed | tr -d '\r')" = "1" ] && break; sleep 4; done
@@ -115,7 +115,7 @@ $ADB install -r $APK
 echo "INSTALL exit=$?"
 $ADB shell dumpsys package $PKG | grep -i -E 'versionCode|versionName' | head -3
 $ADB shell pm revoke $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
-launch(){ $ADB shell am force-stop $PKG >/dev/null 2>&1; sleep 2; $ADB shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n $ACT >/dev/null 2>&1; sleep 18; }
+launch(){ $ADB shell am force-stop $PKG >/dev/null 2>&1; sleep 2; $ADB shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n $ACT >/dev/null 2>&1; sleep 45; }
 
 # A dump that carries only the system ANR dialog says nothing about the app. These
 # two helpers make that visible in the log instead of letting an empty tree read as
@@ -179,6 +179,16 @@ PY
 }
 
 launch
+# A cold launch on swiftshader can take 40s+ and the first dump then shows only the system ANR
+# dialog. Wait and re-dump before treating that as a hung app: the two runs on 2026-12-11 both
+# reported HOME-IDS 0 on the first dump and never recovered because nothing retried.
+for i in 1 2 3; do
+  dump "ui01-home$i"
+  appIds
+  if treeUsable; then break; fi
+  echo "RETRY launch still has no app ids (try $i); waiting 20s" >> $OUT/proof.log
+  sleep 20
+done
 dump ui01-home; shot 01-home
 # 1. The onboarding card goes first. The earlier run left it open, so every later
 # tap landed on the guide instead of on the app.
