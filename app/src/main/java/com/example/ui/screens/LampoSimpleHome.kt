@@ -108,7 +108,7 @@ private data class HomeCopy(
 private fun homeCopy(lang: AppLanguage): HomeCopy = when (lang) {
     AppLanguage.ARABIC -> HomeCopy(
         writtenToday = "كتبت النهاردة",
-        notYetToday = "لسه مكتبتش",
+        notYetToday = "لسه مكتوبش",
         caption = "صفحة واحدة في اليوم",
         notesLabel = { Counts.notes(it) },
         streakLabel = { Counts.streakDays(it) }
@@ -173,7 +173,7 @@ fun LampoSimpleHome(
     val hour = remember { java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY) }
     val greeting = if (hour in 5..16) S.homeGreetingMorning() else S.homeGreetingEvening()
     val today = remember(lang) {
-        val locale = Locale.forLanguageTag(if (lang == AppLanguage.ARABIC) "ar-EG-u-nu-latn" else lang.code)
+        val locale = Locale.forLanguageTag(if (lang == AppLanguage.ARABIC) "ar-EG" else lang.code)
         SimpleDateFormat("EEEE d MMMM", locale).format(Date())
     }
 
@@ -257,13 +257,13 @@ fun LampoSimpleHome(
                 // number nobody can see is worse than a number in the "wrong"
                 // script. The date line uses the same Latin digits.
                 HomeStat(
-                    value = streakDays.toString(),
+                    value = Digits.of(streakDays, lang),
                     label = C.streakLabel(streakDays),
                     tint = appTheme.accentColor,
                     modifier = Modifier.weight(1f)
                 )
                 HomeStat(
-                    value = notesCount.toString(),
+                    value = Digits.of(notesCount, lang),
                     label = C.notesLabel(notesCount),
                     tint = appTheme.textPrimaryColor,
                     modifier = Modifier.weight(1f)
@@ -397,14 +397,14 @@ fun LampoSimpleHome(
                 rewardText = run {
                     val after = when {
                         next == null -> if (arabicUi) "كل الستة معاك" else "all six are home"
-                        arabicUi -> "بعده ${next.ar} عند ${next.unlockAt}"
+                        arabicUi -> "بعده ${next.ar} عند ${Digits.of(next.unlockAt, lang)}"
                         else -> "next ${next.en} at ${next.unlockAt}"
                     }
                     if (joined) {
                         // A companion with no threshold is not "here since 0",
                         // it was there before the first note.
                         val since = when {
-                            shown.unlockAt > 0 -> "معاك من ${shown.unlockAt}"
+                            shown.unlockAt > 0 -> "معاك من ${Digits.of(shown.unlockAt, lang)}"
                             else -> if (arabicUi) "معاك من الأول" else "here from the start"
                         }
                         "$since · $after"

@@ -134,6 +134,7 @@ import com.example.data.repository.NoteRepository
 import com.example.security.SecurityManager
 import com.example.ui.AppLanguage
 import com.example.ui.AppStrings
+import com.example.ui.i18n.Digits
 import com.example.ui.LocalAppLanguage
 import com.example.ui.LocaleManager
 import com.example.ui.strings
@@ -381,7 +382,7 @@ fun HomeScreen(
                 )
                 val activeList = lists.firstOrNull { it.id == selectedListId }
                 val listLabel = if (activeList == null) {
-                    "${AppStrings.allNotes(currentLang)} (${notes.size})"
+                    "${AppStrings.allNotes(currentLang)} (${Digits.of(notes.size, currentLang)})"
                 } else {
                     ListIconHelper.getLocalizedListName(activeList.name, currentLang)
                 }
@@ -519,7 +520,7 @@ fun HomeScreen(
                                 // Everything the reduced home no longer shows is
                                 // reached from here, in the order a writer needs it.
                                 ChromeAction(
-                                    label = "${AppStrings.notesTab(currentLang)} (${notes.size})",
+                                    label = "${AppStrings.notesTab(currentLang)} (${Digits.of(notes.size, currentLang)})",
                                     icon = Icons.AutoMirrored.Filled.MenuBook,
                                     testTag = "btn_more_notes",
                                     onClick = { homeMode = 1; showMoreSheet = false }
@@ -593,7 +594,7 @@ fun HomeScreen(
                             listsTitle = AppStrings.notesTab(currentLang),
                             tagsTitle = AppStrings.allTags(currentLang),
                             sortTitle = "",
-                            allLabel = "${AppStrings.allNotes(currentLang)} (${notes.size})",
+                            allLabel = "${AppStrings.allNotes(currentLang)} (${Digits.of(notes.size, currentLang)})",
                             allTagsLabel = AppStrings.allTags(currentLang),
                             addListLabel = AppStrings.newList(currentLang),
                             manageFoldersLabel = AppStrings.foldersLabel(currentLang),
@@ -1475,7 +1476,7 @@ fun HomeScreen(
                             overflow = TextOverflow.Ellipsis
                         )
                         Text(
-                            text = AppStrings.themeVibesList(count = "${AppTheme.values().size}"),
+                            text = AppStrings.themeVibesList(count = Digits.of(AppTheme.values().size, currentLang)),
                             color = appTheme.textMutedColor,
                             fontSize = 11.sp
                         )
@@ -1506,7 +1507,7 @@ fun HomeScreen(
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = AppStrings.vibesCount(count = "${AppTheme.values().size}"),
+                                text = AppStrings.vibesCount(count = Digits.of(AppTheme.values().size, currentLang)),
                                 color = if (selectedTab == 0) appTheme.textPrimaryColor else appTheme.textMutedColor,
                                 fontSize = 13.sp,
                                 fontWeight = if (selectedTab == 0) FontWeight.Bold else FontWeight.Normal,

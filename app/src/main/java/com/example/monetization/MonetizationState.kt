@@ -64,27 +64,25 @@ data class MonetizationState(
         get() = isAiAccessActive && remainingAiRequestsToday > 0
 
     /**
-     * Human-readable formatted time string (e.g. "23h 45m" or "45m").
-     */
-    /**
-     * The time left, in digits the whole app agrees on.
+     * The time left, in the digits the app writes its numbers in.
      *
      * The default locale here is Arabic, and formatting with it printed the
-     * number as ٢٣h ٥٩m: Arabic digits with Latin letters. The digits are Latin
-     * everywhere in this app by the owner's instruction, and Arabic reads the
+     * number as ٢٣h ٥٩m: Arabic digits with Latin letters. Arabic reads the
      * units as words.
      */
     fun formatRemainingTime(millis: Long, arabic: Boolean = false): String {
-        if (millis <= 0) return if (arabic) "0 دقيقة" else "0m"
         val hours = TimeUnit.MILLISECONDS.toHours(millis)
         val minutes = TimeUnit.MILLISECONDS.toMinutes(millis) % 60
         if (arabic) {
+            val h = com.example.ui.i18n.Digits.ar(hours.toInt())
+            val m = com.example.ui.i18n.Digits.ar(minutes.toInt())
             return when {
-                hours > 0 && minutes > 0 -> "$hours ساعة $minutes دقيقة"
-                hours > 0 -> "$hours ساعة"
-                else -> "$minutes دقيقة"
+                hours > 0 && minutes > 0 -> "$h ساعة $m دقيقة"
+                hours > 0 -> "$h ساعة"
+                else -> "$m دقيقة"
             }
         }
+        if (millis <= 0) return "0m"
         return when {
             hours > 0 -> String.format(Locale.US, "%dh %02dm", hours, minutes)
             else -> String.format(Locale.US, "%dm", minutes)
