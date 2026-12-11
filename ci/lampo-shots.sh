@@ -288,10 +288,19 @@ for i in 1 2 3; do
 done
 echo "== the banner before the ad:"
 grep -o 'text="إعلان[^"]*"' /tmp/um.xml 2>/dev/null | head -3
+"$ADB" exec-out screencap -p > "$SHOTS/69-home-before-ad.png"
 tap_until 'content-desc="More"' || echo "no more button"
 sleep 4
 "$ADB" exec-out screencap -p > "$SHOTS/70-more-sheet.png"
-tap_until 'لامبو بريميوم|Premium' || echo "no premium entry in the more sheet"
+# The sheet is longer than the screen and the premium entry sits below the fold.
+PREMIUM=0
+for i in 1 2 3 4; do
+  if tap_text 'لامبو بريميوم|Premium'; then echo "premium entry tapped on scroll $i"; PREMIUM=1; break; fi
+  echo "premium entry not on screen yet (scroll $i)"
+  "$ADB" shell input swipe 540 1900 540 1000 400
+  sleep 3
+done
+[ "$PREMIUM" = 1 ] || echo "no premium entry in the more sheet"
 sleep 4
 "$ADB" exec-out screencap -p > "$SHOTS/71-ads-hub.png"
 "$ADB" shell uiautomator dump /sdcard/uhub.xml >/dev/null 2>&1
