@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
-# On this branch the emulator job is used for the Lampo Note device proof.
-# ci/ENABLE_RELEASE_PROOF switches it to the published-APK proof.
+# On this branch the emulator job is used for Lampo Note work.
+# ci/ENABLE_FOSS_BUILD builds the no-ads release APK and uploads it.
+# ci/ENABLE_RELEASE_PROOF installs the published APK and photographs it.
 # The song tour itself lives in the original script, kept out of this branch.
+if [ -f ci/ENABLE_FOSS_BUILD ]; then
+  exec bash ci/build-foss.sh
+fi
 if [ -f ci/ENABLE_RELEASE_PROOF ]; then
   exec bash ci/release-proof.sh
 fi
