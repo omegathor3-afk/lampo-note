@@ -384,7 +384,12 @@ fun ReaderScreen(
                                 LocalLayoutDirection provides (if (isTitleArabic) LayoutDirection.Rtl else LayoutDirection.Ltr)
                             ) {
                                 Text(
-                                    text = if (note.title.isBlank()) "Untitled Book Page" else note.title,
+                                    text = if (note.title.isBlank()) LocalAppLanguage.current.strings().untitledBookNote()
+                                        else com.example.data.model.localizedNoteTitle(
+                                            note.title,
+                                            com.example.data.model.WritingType.fromId(note.writingType),
+                                            LocalAppLanguage.current
+                                        ),
                                     color = pageTheme.titleColor,
                                     fontSize = (pageAppearance.fontSizeSp + 6).sp,
                                     fontWeight = FontWeight.Bold,

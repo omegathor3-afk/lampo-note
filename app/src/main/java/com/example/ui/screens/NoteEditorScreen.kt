@@ -153,6 +153,7 @@ import com.example.data.model.BookChapter
 import com.example.data.model.NoteEntity
 import com.example.data.model.WritingMetadata
 import com.example.data.model.WritingType
+import com.example.data.model.localizedNoteTitle
 import com.example.data.model.WritingTypeGuides
 import com.example.data.repository.NoteRepository
 import com.example.security.SecurityManager
@@ -323,7 +324,14 @@ fun NoteEditorScreen(
             if (existing != null) {
                 noteCreatedAt = existing.createdAt
                 if (noteTitle.isEmpty()) {
-                    noteTitle = existing.title
+                    // A note that was never named keeps an auto title such as
+                    // "Untitled Story" from before the app was Arabic. Show the
+                    // Arabic one, the same way the home list already does.
+                    noteTitle = localizedNoteTitle(
+                        existing.title,
+                        com.example.data.model.WritingType.fromId(existing.writingType),
+                        currentLang
+                    )
                 }
                 if (noteContent.isEmpty()) {
                     noteContent = existing.content
