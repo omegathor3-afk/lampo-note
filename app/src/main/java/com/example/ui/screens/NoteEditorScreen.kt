@@ -1598,7 +1598,10 @@ fun NoteEditorScreen(
                                         .fillMaxWidth()
                                         .heightIn(min = if (keyboardUp) 110.dp else 360.dp)
                                 ) {
-                                    if (contentTextFieldValue.text.isEmpty()) {
+                                    // The page's hint is for a page with nothing on it.
+                                    // A sticker is content too: with one placed, asking
+                                    // the writer to start writing is simply wrong.
+                                    if (contentTextFieldValue.text.isEmpty() && stickers.isEmpty()) {
                                         Text(
                                             text = when (writingType) {
                                                 // A chapter note asks for chapter one. A plain
