@@ -221,7 +221,7 @@ fun LampoSimpleHome(
                 .padding(horizontal = 22.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(10.dp))
 
             // Where the reader is: the day, then the greeting, and the way out
             // to everything else kept quiet at the edge of the row.
@@ -246,7 +246,7 @@ fun LampoSimpleHome(
                 }
             }
 
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(12.dp))
 
             // What the app already knows, in the open: a home screen that shows
             // nothing about the writer's own work reads as an empty shell.
@@ -278,7 +278,7 @@ fun LampoSimpleHome(
                 )
             }
 
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(10.dp))
 
             // Whatever just opened is said on the screen the writer lands on.
             // It draws nothing at all when there is nothing new.
@@ -302,7 +302,7 @@ fun LampoSimpleHome(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(232.dp),
+                    .height(210.dp),
                 contentAlignment = Alignment.Center
             ) {
                 // A pool of light under the character so it stands on the page
@@ -381,9 +381,9 @@ fun LampoSimpleHome(
                     selected = shown,
                     arabic = arabicUi,
                     onSelect = { chosen = it },
-                    modifier = Modifier.padding(top = 8.dp)
+                    modifier = Modifier.padding(top = 6.dp)
                 )
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(8.dp))
             }
 
             // The companion's own mission: what it does for the writer, what
