@@ -43,7 +43,7 @@ enum class Companion(
         MascotKind.CRAB, "قبضة", "Grip",
         "بيمسّك عليك لما اليوم يزنق",
         "Holds on for you when the day gets tight",
-        "٣ نوتات بإيدك",
+        "3 نوتات بإيدك",
         "3 notes, typed by hand",
         3
     ),
@@ -51,7 +51,7 @@ enum class Companion(
         MascotKind.OCTOPUS, "حكيم", "Wise",
         "بيقرا اللي كتبته ويسألك سؤال",
         "Reads what you wrote and asks you a question",
-        "٥ نوتات بإيدك",
+        "5 نوتات بإيدك",
         "5 notes, typed by hand",
         5
     ),
@@ -59,7 +59,7 @@ enum class Companion(
         MascotKind.MOON, "سهران", "Night owl",
         "بيسهر معاك لو كتبت بعد نص الليل",
         "Stays up with you when you write late",
-        "٧ نوتات بإيدك",
+        "7 نوتات بإيدك",
         "7 notes, typed by hand",
         7
     ),
@@ -67,7 +67,7 @@ enum class Companion(
         MascotKind.MOON_CALM, "سكون", "Stillness",
         "بيسكت معاك من غير ما يستعجلك",
         "Sits quiet with you and never hurries you",
-        "١٠ نوتات بإيدك",
+        "10 نوتات بإيدك",
         "10 notes, typed by hand",
         10
     );
