@@ -18,6 +18,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -215,6 +217,7 @@ fun LampoSimpleHome(
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 22.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -292,10 +295,14 @@ fun LampoSimpleHome(
             // The character and its butterfly are one group, centred in the
             // space the page has left, so the air above and below it is the
             // same and the eye lands on the pair, not on a hole.
+            // The character keeps its size no matter how much text the page
+            // carries: the box used to take whatever height was left over, so
+            // every line added below it shrank the companion. The page scrolls
+            // instead, and the companion stays the size it was drawn.
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .weight(1f),
+                    .height(232.dp),
                 contentAlignment = Alignment.Center
             ) {
                 // A pool of light under the character so it stands on the page
