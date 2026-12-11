@@ -375,19 +375,19 @@ fun LampoSimpleHome(
                 rewardText = run {
                     val after = when {
                         next == null -> if (arabicUi) "كل الستة معاك" else "all six are home"
-                        arabicUi -> "بعده ${next.ar} عند ${Digits.of(next.unlockAt, lang)}"
+                        arabicUi -> "بعده ${next.ar} عند ${next.unlockAt}"
                         else -> "next ${next.en} at ${next.unlockAt}"
                     }
                     if (joined) {
                         // A companion with no threshold is not "here since 0",
                         // it was there before the first note.
                         val since = when {
-                            shown.unlockAt > 0 -> if (arabicUi) "معاك من ${Digits.of(shown.unlockAt, lang)}" else "here since ${shown.unlockAt}"
+                            shown.unlockAt > 0 -> "معاك من ${shown.unlockAt}"
                             else -> if (arabicUi) "معاك من الأول" else "here from the start"
                         }
                         "$since · $after"
                     } else if (arabicUi) {
-                        "${shown.ar} ييجي عند ${Digits.of(shown.unlockAt, lang)}"
+                        "${shown.ar} ييجي عند ${shown.unlockAt}"
                     } else {
                         "${shown.en} joins at ${shown.unlockAt}"
                     }
