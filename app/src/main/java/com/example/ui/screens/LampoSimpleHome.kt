@@ -80,6 +80,7 @@ import com.example.ui.components.RewardHost
 import com.example.ui.components.WisdomCard
 import com.example.ui.components.companionCurrent
 import com.example.ui.components.companionProgress
+import com.example.ui.i18n.Counts
 import com.example.ui.i18n.Digits
 import com.example.ui.strings
 import com.example.ui.theme.LocalAppTheme
@@ -95,19 +96,40 @@ import kotlin.random.Random
  * than in the seven-file string table because they are this screen's own copy.
  */
 private data class HomeCopy(
-    val notesLabel: String,
     val writtenToday: String,
     val notYetToday: String,
-    val caption: String
+    val caption: String,
+    /** The word after the note count, in the form that count takes. */
+    val notesLabel: (Int) -> String,
+    /** The word after the streak count, in the form that count takes. */
+    val streakLabel: (Int) -> String
 )
 
 private fun homeCopy(lang: AppLanguage): HomeCopy = when (lang) {
-    AppLanguage.ARABIC -> HomeCopy("نوتة", "كتبت النهاردة", "لسه مكتبتش", "صفحة واحدة في اليوم")
-    AppLanguage.JAPANESE -> HomeCopy("ノート", "今日は書いた", "今日はまだ", "1日1ページ")
-    AppLanguage.GERMAN -> HomeCopy("Notizen", "Heute geschrieben", "Heute noch nicht", "Eine Seite am Tag")
-    AppLanguage.SPANISH -> HomeCopy("notas", "Escrito hoy", "Aún no hoy", "Una página al día")
-    AppLanguage.FRENCH -> HomeCopy("notes", "Écrit aujourd'hui", "Pas encore", "Une page par jour")
-    else -> HomeCopy("notes", "Written today", "Not yet today", "One page a day")
+    AppLanguage.ARABIC -> HomeCopy(
+        writtenToday = "كتبت النهاردة",
+        notYetToday = "لسه مكتبتش",
+        caption = "صفحة واحدة في اليوم",
+        notesLabel = { Counts.notes(it) },
+        streakLabel = { Counts.streakDays(it) }
+    )
+    AppLanguage.JAPANESE -> HomeCopy("今日は書いた", "今日はまだ", "1日1ページ", { "ノート" }, { "$it 日" })
+    AppLanguage.GERMAN -> HomeCopy(
+        "Heute geschrieben", "Heute noch nicht", "Eine Seite am Tag",
+        { if (it == 1) "Notiz" else "Notizen" }, { if (it == 1) "Tag" else "Tage" }
+    )
+    AppLanguage.SPANISH -> HomeCopy(
+        "Escrito hoy", "Aún no hoy", "Una página al día",
+        { if (it == 1) "nota" else "notas" }, { if (it == 1) "día" else "días" }
+    )
+    AppLanguage.FRENCH -> HomeCopy(
+        "Écrit aujourd'hui", "Pas encore", "Une page par jour",
+        { if (it == 1) "note" else "notes" }, { if (it == 1) "jour" else "jours" }
+    )
+    else -> HomeCopy(
+        "Written today", "Not yet today", "One page a day",
+        { if (it == 1) "note" else "notes" }, { if (it == 1) "day" else "days" }
+    )
 }
 
 /**
@@ -236,13 +258,13 @@ fun LampoSimpleHome(
                 // script. The date line uses the same Latin digits.
                 HomeStat(
                     value = streakDays.toString(),
-                    label = S.pulseStreak(),
+                    label = C.streakLabel(streakDays),
                     tint = appTheme.accentColor,
                     modifier = Modifier.weight(1f)
                 )
                 HomeStat(
                     value = notesCount.toString(),
-                    label = C.notesLabel,
+                    label = C.notesLabel(notesCount),
                     tint = appTheme.textPrimaryColor,
                     modifier = Modifier.weight(1f)
                 )
