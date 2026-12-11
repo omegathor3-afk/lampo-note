@@ -204,16 +204,19 @@ ids=sorted({i for i in re.findall(r'resource-id="([^"]+)"',s) if i and 'android:
 print('HOME-IDS', len(ids), ids[:30])
 PY
 
-# 3. The app's only notification path is playback: channel lampo_music_channel, id 2001,
-# posted while isPlaying is true. There is no daily-reminder feature in the source, so
-# playback is what is proven here.
-tapId ambient_music_compact; sleep 3; dump ui02-bar; shot 03-bar
-tapId btn_toggle_play_ambient; sleep 12; dump ui03-playing; shot 04-playing
-echo "PLAY-PAUSE-BUTTON-IN-DUMP $(grep -c 'btn_toggle_pause_ambient' /tmp/ui.xml 2>/dev/null)"
+# 3. The daily-reminder toggle, tapped by its resource-id: the same control a person
+# taps in the app, not a test hook. This run proves whether enabling the reminder posts
+# a notification. The source read earlier says the app's only notification is the
+# playback one (channel lampo_music_channel, id 2001, posted while isPlaying), so a zero
+# here is a real answer about the reminder, not a harness failure.
+dump ui02-rem0; shot 03-before-reminder
+tapId btn_enable_reminder; sleep 8
+dump ui02-rem1; shot 03-after-reminder
+if hasId btn_enable_reminder; then echo "REMINDER-TOGGLE still-present"; else echo "REMINDER-TOGGLE gone-after-tap"; fi
+echo "REMINDER-TEXT $(grep -o 'text="[^"]*"' /tmp/ui.xml | sed 's/text="//;s/"$//' | grep -v '^$' | head -8 | tr '\n' '|')"
 $ADB shell dumpsys notification --noredact > $OUT/notifications.txt 2>&1
-# Count only real notification records for this package. Matching the package name anywhere
-# in the dump counted system records and zen-mode config lines as hits.
 echo "NOTIF-RECORDS $(grep -c "NotificationRecord(.*pkg=$PKG" $OUT/notifications.txt)"
+echo "CHANNEL-LINES $(grep -c 'lampo_music_channel' $OUT/notifications.txt)"
 grep -n "NotificationRecord(.*pkg=$PKG" $OUT/notifications.txt | head -3
 echo "--- the record's own text ---"
 python3 - "$OUT/notifications.txt" "$PKG" <<'PY'
@@ -225,8 +228,8 @@ print('records',len(idx))
 for i in idx[:2]:
     blk=lines[i:i+120]
     for l in blk:
-        if re.search(r'android\.(title|text)=|channel=|id=2001',l):
-            print(l.strip()[:200])
+        if re.search(r'android\.(title|text)=|channel=|id=2001|postTime|when=',l):
+            print(l.strip()[:220])
 PY
 $ADB shell cmd statusbar expand-notifications >/dev/null 2>&1; sleep 5
 shot 05-shade; dump ui04-shade
