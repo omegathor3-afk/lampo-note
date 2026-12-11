@@ -57,7 +57,18 @@ sleep 25
 sleep 12
 # The first-run tour covers the middle of the page. Skip it, or every shot is
 # the tour instead of the home.
-"$ADB" shell input tap $(( W * 83 / 100 )) $(( H * 35 / 100 ))
+tap_text() {
+  "$ADB" shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1
+  "$ADB" pull /sdcard/u.xml /tmp/u.xml >/dev/null 2>&1
+  local b
+  b=$(grep -o 'text="[^"]*"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' /tmp/u.xml 2>/dev/null | grep -E "$1" | head -1 | sed 's/.*bounds="\[\([0-9]*\),\([0-9]*\)\]\[\([0-9]*\),\([0-9]*\)\]".*/\1 \2 \3 \4/')
+  [ -z "$b" ] && return 1
+  set -- $b
+  "$ADB" shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 ))
+}
+# "تخطي" is on the left in Arabic and "Skip" on the right in English, so the
+# label itself is tapped rather than a guessed corner.
+tap_text 'تخطي|Skip' || echo "no skip button found"
 sleep 3
 "$ADB" exec-out screencap -p > "$SHOTS/01-home.png"
 
