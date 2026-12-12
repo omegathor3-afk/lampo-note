@@ -113,3 +113,4 @@ echo "== downloaded file on the device cache:"
 echo "== logcat:"
 "$ADB" logcat -d | grep -iE "AppUpdate|PackageInstaller|install" | tail -30 || true
 echo "== result installed=$installed"
+[ "$installed" = "1" ] || { echo "UPDATE DID NOT INSTALL"; exit 1; }
