@@ -111,8 +111,11 @@ echo "== what the app logged, whole buffer, filtered:"
 tap_switch() {
   "$ADB" shell uiautomator dump /sdcard/sw.xml >/dev/null 2>&1
   "$ADB" pull /sdcard/sw.xml /tmp/sw.xml >/dev/null 2>&1
+  echo "-- switch candidates on this screen:"
+  grep -o 'checkable="true"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' /tmp/sw.xml | head -3
   local b
-  b=$(grep -o 'class="android.widget.Switch"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' /tmp/sw.xml | head -1 | sed 's/.*bounds="\[\([0-9]*\),\([0-9]*\)\]\[\([0-9]*\),\([0-9]*\)\]".*/\1 \2 \3 \4/')
+  b=$(grep -o 'checkable="true"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' /tmp/sw.xml | head -1 | sed 's/.*bounds="\[\([0-9]*\),\([0-9]*\)\]\[\([0-9]*\),\([0-9]*\)\]".*/\1 \2 \3 \4/')
+  [ -z "$b" ] && b=$(grep -o 'switch_widget[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' /tmp/sw.xml | head -1 | sed 's/.*bounds="\[\([0-9]*\),\([0-9]*\)\]\[\([0-9]*\),\([0-9]*\)\]".*/\1 \2 \3 \4/')
   [ -z "$b" ] && return 1
   set -- $b
   "$ADB" shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 ))
