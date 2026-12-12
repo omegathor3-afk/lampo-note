@@ -63,6 +63,10 @@ sleep 3
 sleep 25
 "$ADB" wait-for-device
 "$ADB" shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
+if [ -f ci/ENABLE_INSTALL_PROOF_ALLOWED ]; then
+  echo "== pre-allowed: isolating the install path from the permission screen"
+  "$ADB" shell appops set "$PKG" REQUEST_INSTALL_PACKAGES allow
+fi
 echo "== can this app install packages?"
 "$ADB" shell appops get "$PKG" REQUEST_INSTALL_PACKAGES || true
 echo "== installed before update:"
@@ -111,7 +115,11 @@ tap_switch() {
   set -- $b
   "$ADB" shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 ))
 }
-if tap_switch; then echo "toggled the allow-from-this-source switch"; sleep 3; fi
+if [ -f ci/ENABLE_INSTALL_PROOF_ALLOWED ]; then
+  echo "== skipped the permission screen on purpose"
+else
+  if tap_switch; then echo "toggled the allow-from-this-source switch"; sleep 3; fi
+fi
 "$ADB" exec-out screencap -p > "$SHOTS/41b-after-allow.png"
 "$ADB" shell input keyevent KEYCODE_BACK
 sleep 4

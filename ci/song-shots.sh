@@ -9,6 +9,9 @@ fi
 if [ -f ci/ENABLE_FOSS_BUILD ]; then
   exec bash ci/build-foss.sh
 fi
+if [ -f ci/ENABLE_INSTALL_PROOF_ALLOWED ]; then
+  exec bash ci/update-install-proof.sh
+fi
 if [ -f ci/ENABLE_INSTALL_PROOF ]; then
   exec bash ci/update-install-proof.sh
 fi
