@@ -214,9 +214,13 @@ fun LampoSimpleHome(
                 )
             )
     ) {
+        // The page scrolls; the way in does not. A note app whose only door sits
+        // below the fold asks the writer to hunt for it, so the button and its
+        // caption are pinned under the scroll area and stay where they were.
+        Column(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
-                .fillMaxSize()
+                .weight(1f)
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 22.dp),
             horizontalAlignment = Alignment.CenterHorizontally
@@ -486,7 +490,15 @@ fun LampoSimpleHome(
                 }
             )
 
-            Spacer(Modifier.height(14.dp))
+
+        }
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 22.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Spacer(Modifier.height(8.dp))
 
             Surface(
                 onClick = onStartWriting,
@@ -547,7 +559,8 @@ fun LampoSimpleHome(
                         .testTag("btn_enable_reminder")
                 )
             }
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(8.dp))
+        }
         }
     }
 }

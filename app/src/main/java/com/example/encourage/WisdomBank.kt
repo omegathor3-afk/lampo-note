@@ -140,7 +140,7 @@ object WisdomBank {
         WisdomLine("الجملة التي تخجل منها غالبًا هي الجملة الصحيحة.", "The sentence you are embarrassed by is usually the honest one."),
         WisdomLine("الورق لا يتعب من شكواك.", "Paper does not get tired of your complaining."),
         WisdomLine("كل مرة تعود إلى الدفتر بعد غياب هي عودة، لا بداية من الصفر.", "Every return to the notebook after a gap is a return, not a start from zero."),
-        WisdomLine("اكتب قبل ما تفكر لو ممكن تكتب.", "Write before you decide whether you can."),
+        WisdomLine("اكتب قبل أن تفكر إن كان ممكنًا أن تكتب.", "Write before you decide whether you can."),
         WisdomLine("لا يلزم أن تفهم ما تكتبه وأنت تكتبه.", "You do not have to understand it while you write it."),
         WisdomLine("الصفحة التي لا تعجبك تُحسب أيضًا، لا تحذفها.", "A page you do not like still counts. Do not delete it."),
         WisdomLine("إن أنهيت سطرًا واحدًا، فاليوم ليس يومًا ضائعًا.", "One line is enough to keep the day from being lost."),
@@ -206,12 +206,12 @@ object WisdomBank {
         WisdomLine("الجملة القصيرة بتوصل أسرع من الطويلة.", "A short sentence lands faster than a long one."),
         WisdomLine("لا تحاول أن تكتب مثل غيرك، فلن تعرف.", "Do not try to write like someone else. You will not manage it, and it is not the job."),
         WisdomLine("اكتب الشيء الذي تفعله كل يوم، ستجد فيه حكاية.", "Write the thing you do every day. There is a story in it."),
-        WisdomLine("سيب الفكرة تبرد شوية قبل ما تحكم عليها.", "Let the idea cool before you judge it."),
+        WisdomLine("اترك الفكرة تبرد قليلًا قبل أن تحكم عليها.", "Let the idea cool before you judge it."),
         WisdomLine("إن نسيت أن تكتب يومًا، فاليوم يوم جديد.", "If you missed a day, today is a new day."),
         WisdomLine("الشيء الصغير هو الذي فيه التفاصيل، وهو الذي يبقى.", "The small thing is the one with details in it, and the one that stays."),
         WisdomLine("لا تحتاج أن تكون في حالة مزاجية معينة، تحتاج أن تبدأ.", "You do not need a particular mood. You need to begin."),
         WisdomLine("ما تكتبه في الدفتر أصدق مما تقوله.", "What goes in the notebook is more honest than what you say out loud."),
-        WisdomLine("خلي الكتابة عادة قبل ما تخليها مشروع.", "Make writing a habit before you make it a project."),
+        WisdomLine("اجعل الكتابة عادة قبل أن تجعلها مشروعًا.", "Make writing a habit before you make it a project."),
         WisdomLine("الصفحة التي تخاف أن تبدأها هي التي فيها العمل.", "The page you are afraid to start is the one with the work in it."),
         WisdomLine("اكتب وانت ماشي، وانت في المواصلات، وانت مستني.", "Write while walking, on the bus, while you wait."),
         WisdomLine("إن لم تجد وقتًا، فخذ دقيقتين من وقت شيء آخر.", "If there is no time, take two minutes from something else."),
@@ -362,8 +362,8 @@ private val openersV0: List<WisdomWord> = listOf(
         WisdomWord("سطر واحد:", "One line:"),
         WisdomWord("من غير ضغط:", "No pressure:"),
         WisdomWord("بينك وبين الدفتر:", "Just between you and the page:"),
-        WisdomWord("وقت ما تكون جاهز:", "Whenever you are ready:"),
-        WisdomWord("قبل ما تقفل الدفتر:", "Before you close the notebook:"),
+        WisdomWord("حين تكون جاهزًا:", "Whenever you are ready:"),
+        WisdomWord("قبل أن تغلق الدفتر:", "Before you close the notebook:"),
         WisdomWord("شيء صغير:", "Something small:"),
         WisdomWord("إن لم تعرف كيف تبدأ:", "If you cannot start:")
     )
@@ -400,7 +400,7 @@ private val framesV0: List<WisdomFrame> = listOf(
             "Everything you wrote {0} is still here, and it counts.",
             listOf(listOf(
                 w("اليوم", "today"), w("أمس", "yesterday"), w("الأسبوع ده", "this week"),
-                w("الشهر ده", "this month"), w("السنة دي", "this year"), w("من أول ما بدأت", "since you began")
+                w("الشهر ده", "this month"), w("السنة دي", "this year"), w("منذ أن بدأت", "since you began")
             ))
         ),
         WisdomFrame(
@@ -412,7 +412,7 @@ private val framesV0: List<WisdomFrame> = listOf(
             ))
         ),
         WisdomFrame(
-            "اكتب {0} وسيبها شوية، وارجع {1}.",
+            "اكتب {0} واتركه قليلًا، ثم عد {1}.",
             "Write {0} and leave it a while. Come back {1}.",
             listOf(
                 listOf(
@@ -421,7 +421,7 @@ private val framesV0: List<WisdomFrame> = listOf(
                 ),
                 listOf(
                     w("بعد ساعة", "in an hour"), w("بعد يوم", "a day later"), w("غدًا", "tomorrow"),
-                    w("بعد ما ترتاح", "after a rest"), w("وقت ما تحب", "whenever you like")
+                    w("بعد أن ترتاح", "after a rest"), w("حين تشاء", "whenever you like")
                 )
             )
         ),
@@ -445,8 +445,8 @@ private val framesV0: List<WisdomFrame> = listOf(
             "The best time to write is {0}, not {1}.",
             listOf(
                 listOf(
-                    w("الآن", "now"), w("بعد شوية صغيرة", "in a little while"),
-                    w("أول ما تفتكر", "the moment you remember"), w("قبل ما تنام", "before you sleep"),
+                    w("الآن", "now"), w("بعد قليل", "in a little while"),
+                    w("حين تتذكر", "the moment you remember"), w("قبل أن تنام", "before you sleep"),
                     w("أول الصبح", "first thing in the morning")
                 ),
                 listOf(
@@ -684,7 +684,7 @@ private val framesV0: List<WisdomFrame> = listOf(
         WisdomLine("اكتب شيئًا لن تُريه لنا.", "Write something you will not show us."),
         WisdomLine("اكتب شيئًا إن قرأه أحد فسيفهمك خطأً.", "Write something that would make someone misread you."),
         WisdomLine("هذه الصفحة لا تحتاج عنوانًا.", "This page needs no title."),
-        WisdomLine("لو حطيت عنوان، حطّه بعدين.", "If you put a title, put it later."),
+        WisdomLine("إن وضعت عنوانًا، فضعه لاحقًا.", "If you put a title, put it later."),
         WisdomLine("اكتب في المنتصف، البداية ليست شرطًا.", "Write in the middle. The beginning is not required."),
         WisdomLine("ابدأ من الشيء الذي له أسبوع في ذهنك.", "Start with the thing that has been in your head for a week."),
         WisdomLine("اكتب الشيء الذي لا تعرف كيف تسميه.", "Write the thing you cannot name."),
@@ -759,7 +759,7 @@ private val framesV0: List<WisdomFrame> = listOf(
         WisdomLine("الهاتف ينقطع والإحساس الذي بعده، اكتبه.", "The phone dies and the feeling after. Write it."),
         WisdomLine("شيء في البيت مكسور منذ شهور ولم يصلحه أحد. اكتبه.", "Something in the flat has been broken for months and nobody fixed it. Write it."),
         WisdomLine("اكتب الجملة التي تقولها وأنت تواسي أحدًا، وأنت نفسك تتمنى أن تسمعها.", "Write the sentence you use to comfort someone, the one you wish you heard."),
-        WisdomLine("الشمس لما تدخل من الشباك على الأرض، اكتب الساعة كام.", "When the sun comes in through the window onto the floor, write the hour."),
+        WisdomLine("الشمس حين تدخل من النافذة على الأرض، اكتب الساعة كم.", "When the sun comes in through the window onto the floor, write the hour."),
         WisdomLine("شخص ترك مكانه وما زلت تتذكره، والمكان لا يتذكره.", "Someone left their place and you still remember them, and the place does not."),
         WisdomLine("الملابس التي تحبها تظهر عليها الأيام، وهذا ليس عيبًا.", "The clothes you love show the years on them, and that is not a flaw."),
         WisdomLine("اكتب ما كنت تتمنى أن تفعله اليوم ولم يحدث.", "Write what you wanted to do today that did not happen."),
@@ -884,7 +884,7 @@ private val framesV0: List<WisdomFrame> = listOf(
         WisdomLine("كلام بتحضّره في دماغك للمقابلة.", "Words you rehearse for the interview."),
         WisdomLine("شخص نسيك وسط الزحام وأنت واقف.", "Someone forgot you in the crowd while you were standing there."),
         WisdomLine("الشتاء الذي يجعل الناس يقتربون من بعضهم.", "Winter that makes people move closer together."),
-        WisdomLine("غلط عملته وعرفته بعدين.", "A mistake you made and only learned about later."),
+        WisdomLine("خطأ فعلته وعرفته لاحقًا.", "A mistake you made and only learned about later."),
         WisdomLine("شخص يسألك نصيحة ولا يأخذ بها.", "Someone asks your advice and does not take it."),
         WisdomLine("الساعة التي تنظر فيها إلى الهاتف بلا سبب.", "The hour you check your phone for no reason."),
         WisdomLine("الكرسي في المستشفى الذي تجلس عليه ساعات.", "The hospital chair you sit in for hours."),
@@ -953,7 +953,7 @@ private val framesV0: List<WisdomFrame> = listOf(
         WisdomLine("العمل الذي تفعله ولا يراه أحد غيرك.", "The work only you can see."),
         WisdomLine("حد بيسألك \"لسه فاكر؟\" وانت فاكر أكتر منه.", "Someone asks if you still remember, and you remember more than they do."),
         WisdomLine("الكلام الذي تقوله وأنت تشكر أحدًا.", "The words you use when you thank someone."),
-        WisdomLine("بعد ما الكل يمشي، بتفضل قاعد.", "After everyone leaves, you stay sitting."),
+        WisdomLine("بعد أن يمضي الجميع، تبقى جالسًا.", "After everyone leaves, you stay sitting."),
         WisdomLine("شخص يترك الباب مفتوحًا خلفك.", "Someone leaves the door open behind you."),
         WisdomLine("الشيء الذي تفعله حين تشعر أنك تأخرت.", "The thing you do when you feel you are late."),
     )
