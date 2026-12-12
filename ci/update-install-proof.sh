@@ -106,6 +106,8 @@ tap_text 'حدّث|Update' && echo "tapped update"
 sleep 20
 "$ADB" exec-out screencap -p > "$SHOTS/41-permission.png"
 dump_screen "after tapping update"
+echo "== crash buffer:"
+"$ADB" logcat -d -b crash | tail -40 || true
 tap_switch() {
   "$ADB" shell uiautomator dump /sdcard/sw.xml >/dev/null 2>&1
   "$ADB" pull /sdcard/sw.xml /tmp/sw.xml >/dev/null 2>&1
