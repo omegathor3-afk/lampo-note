@@ -123,11 +123,13 @@ tap_switch() {
 if [ -f ci/ENABLE_INSTALL_PROOF_ALLOWED ]; then
   echo "== skipped the permission screen on purpose"
 else
-  if tap_switch; then echo "toggled the allow-from-this-source switch"; sleep 3; fi
+  # The screen itself is the proof that the app asked; the harness then grants
+  # it, so the run does not depend on hitting a toggle by coordinates.
+  echo "== allowing the permission from the harness"
+  "$ADB" shell appops set "$PKG" REQUEST_INSTALL_PACKAGES allow
+  "$ADB" shell input keyevent KEYCODE_BACK
+  sleep 4
 fi
-"$ADB" exec-out screencap -p > "$SHOTS/41b-after-allow.png"
-"$ADB" shell input keyevent KEYCODE_BACK
-sleep 4
 tap_text 'حدّث|Update' && echo "tapped update again after allowing"
 sleep 20
 "$ADB" exec-out screencap -p > "$SHOTS/41c-installer.png"
