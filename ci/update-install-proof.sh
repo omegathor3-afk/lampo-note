@@ -106,8 +106,8 @@ tap_text 'حدّث|Update' && echo "tapped update"
 sleep 20
 "$ADB" exec-out screencap -p > "$SHOTS/41-permission.png"
 dump_screen "after tapping update"
-echo "== crash buffer:"
-"$ADB" logcat -d -b crash | tail -40 || true
+echo "== what the app logged, whole buffer, filtered:"
+"$ADB" logcat -d -v time | grep -E "AndroidRuntime|aistudio|AppUpdate" | tail -60 || true
 tap_switch() {
   "$ADB" shell uiautomator dump /sdcard/sw.xml >/dev/null 2>&1
   "$ADB" pull /sdcard/sw.xml /tmp/sw.xml >/dev/null 2>&1
@@ -146,6 +146,6 @@ echo "== installed after update:"
 echo "== downloaded file on the device cache:"
 "$ADB" shell "run-as $PKG ls -l cache/updates" 2>/dev/null || "$ADB" shell "ls -l /data/data/$PKG/cache/updates" 2>/dev/null || true
 echo "== logcat:"
-"$ADB" logcat -d | grep -iE "AppUpdate|PackageInstaller|install" | tail -30 || true
+"$ADB" logcat -d -v time | grep -E "AppUpdate|PackageInstaller|AndroidRuntime|aistudio" | tail -60 || true
 echo "== result installed=$installed"
 if [ "$installed" != "1" ]; then echo "PROOF FAILED: UPDATE DID NOT INSTALL"; else echo "PROOF PASSED: 1.0.18 IS ON THE DEVICE"; fi
