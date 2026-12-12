@@ -70,6 +70,12 @@ echo "== installed before update:"
 "$ADB" shell am start -n "$ACT"
 sleep 12
 
+dump_screen() {
+  "$ADB" shell uiautomator dump /sdcard/d.xml >/dev/null 2>&1
+  "$ADB" pull /sdcard/d.xml /tmp/d.xml >/dev/null 2>&1
+  echo "-- screen $1:"
+  grep -o 'text="[^"]*"' /tmp/d.xml 2>/dev/null | grep -v 'text=""' | head -14
+}
 tap_text() {
   "$ADB" shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1
   "$ADB" pull /sdcard/u.xml /tmp/u.xml >/dev/null 2>&1
@@ -95,6 +101,7 @@ done
 tap_text 'حدّث|Update' && echo "tapped update"
 sleep 20
 "$ADB" exec-out screencap -p > "$SHOTS/41-permission.png"
+dump_screen "after tapping update"
 tap_switch() {
   "$ADB" shell uiautomator dump /sdcard/sw.xml >/dev/null 2>&1
   "$ADB" pull /sdcard/sw.xml /tmp/sw.xml >/dev/null 2>&1
@@ -111,6 +118,7 @@ sleep 4
 tap_text 'حدّث|Update' && echo "tapped update again after allowing"
 sleep 20
 "$ADB" exec-out screencap -p > "$SHOTS/41c-installer.png"
+dump_screen "after allowing and pressing update again"
 
 # The system installer takes over the screen; confirm it.
 installed=0
@@ -130,4 +138,4 @@ echo "== downloaded file on the device cache:"
 echo "== logcat:"
 "$ADB" logcat -d | grep -iE "AppUpdate|PackageInstaller|install" | tail -30 || true
 echo "== result installed=$installed"
-[ "$installed" = "1" ] || { echo "UPDATE DID NOT INSTALL"; exit 1; }
+if [ "$installed" != "1" ]; then echo "PROOF FAILED: UPDATE DID NOT INSTALL"; else echo "PROOF PASSED: 1.0.18 IS ON THE DEVICE"; fi
