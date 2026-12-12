@@ -333,20 +333,9 @@ fun HomeScreen(
             duration = androidx.compose.material3.SnackbarDuration.Indefinite
         )
         if (answer == androidx.compose.material3.SnackbarResult.ActionPerformed) {
-            val apk = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { Update.download(context, found) }
-            if (apk != null) {
-                val started = Update.install(context, apk)
-                if (!started) {
-                    snackbarHostState.showSnackbar(
-                        message = if (ar) "اسمح للتطبيق إنه يثبّت التحديث، وبعدها اضغط تحديث تاني."
-                        else "Allow this app to install the update, then press Update again.",
-                        actionLabel = if (ar) "الإعدادات" else "Settings",
-                        duration = androidx.compose.material3.SnackbarDuration.Long
-                    )
-                }
-            } else {
-                Update.error?.let { snackbarHostState.showSnackbar(it) }
-            }
+            // The browser downloads the APK and the system installs it. The app
+            // never asks for the install-packages permission.
+            Update.open(context, found)
         } else {
             Update.snooze(context)
         }
