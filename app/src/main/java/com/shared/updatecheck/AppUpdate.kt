@@ -126,7 +126,13 @@ object AppUpdate {
     val out = File(dir, "$fileName-${info.versionCode}.apk")
     return try {
       out.writeBytes(get(info.url, 60000))
-      if (info.sha256.isNotBlank() && !sha256(out).equals(info.sha256, ignoreCase = true)) {
+      // A published build with no hash gives nothing to verify against, and an
+      // APK that cannot be verified is never handed to the installer.
+      if (info.sha256.isBlank()) {
+        out.delete()
+        error = "النسخة المنشورة مفيهاش بصمة للتحقق، فمش هثبّتها."
+        null
+      } else if (!sha256(out).equals(info.sha256, ignoreCase = true)) {
         out.delete()
         error = "الملف الذي نزل لا يطابق النسخة المنشورة، لذلك لن أثبّته."
         null
