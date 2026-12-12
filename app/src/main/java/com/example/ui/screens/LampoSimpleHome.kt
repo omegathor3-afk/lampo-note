@@ -250,32 +250,58 @@ fun LampoSimpleHome(
 
             // What the app already knows, in the open: a home screen that shows
             // nothing about the writer's own work reads as an empty shell.
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                // Latin digits everywhere on this page. The Arabic zero ٠ is a
-                // single dot: in a large card it reads as an empty box, and a
-                // number nobody can see is worse than a number in the "wrong"
-                // script. The date line uses the same Latin digits.
-                HomeStat(
-                    value = if (streakDays == 0) "\u2014" else Digits.of(streakDays, lang),
-                    label = C.streakLabel(streakDays),
-                    tint = appTheme.textPrimaryColor,
-                    modifier = Modifier.weight(1f)
-                )
-                HomeStat(
-                    value = if (notesCount == 0) "\u2014" else Digits.of(notesCount, lang),
-                    label = C.notesLabel(notesCount),
-                    tint = appTheme.textPrimaryColor,
-                    modifier = Modifier.weight(1f)
-                )
-                HomeStat(
-                    value = if (notesToday == 0) "\u2014" else Digits.of(notesToday, lang),
-                    label = C.todayLabel(notesToday),
-                    tint = appTheme.textPrimaryColor,
-                    modifier = Modifier.weight(1f)
-                )
+            // Three cards that all say nothing is three ways of saying one
+            // thing, and they cost the screen a fifth of its height. While the
+            // writer has no notes at all they collapse into one quiet line;
+            // the moment any number exists they come back exactly as they were.
+            val nothingYet = streakDays == 0 && notesCount == 0 && notesToday == 0
+            if (nothingYet) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(40.dp)
+                        .background(appTheme.cardColor.copy(alpha = 0.55f), RoundedCornerShape(12.dp))
+                        .border(1.dp, appTheme.cardBorderColor.copy(alpha = 0.7f), RoundedCornerShape(12.dp))
+                        .padding(horizontal = 14.dp)
+                        .testTag("row_stats_empty"),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = if (arabicUi) "لسه مفيش نوتة — أول نوتة بتبدأ العدّاد"
+                        else "No note yet — the first one starts the count",
+                        style = androidx.compose.material3.MaterialTheme.typography.labelSmall,
+                        color = appTheme.textMutedColor,
+                        maxLines = 1
+                    )
+                }
+            } else {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    // Latin digits everywhere on this page. The Arabic zero ٠ is a
+                    // single dot: in a large card it reads as an empty box, and a
+                    // number nobody can see is worse than a number in the "wrong"
+                    // script. The date line uses the same Latin digits.
+                    HomeStat(
+                        value = if (streakDays == 0) "\u2014" else Digits.of(streakDays, lang),
+                        label = C.streakLabel(streakDays),
+                        tint = appTheme.textPrimaryColor,
+                        modifier = Modifier.weight(1f)
+                    )
+                    HomeStat(
+                        value = if (notesCount == 0) "\u2014" else Digits.of(notesCount, lang),
+                        label = C.notesLabel(notesCount),
+                        tint = appTheme.textPrimaryColor,
+                        modifier = Modifier.weight(1f)
+                    )
+                    HomeStat(
+                        value = if (notesToday == 0) "\u2014" else Digits.of(notesToday, lang),
+                        label = C.todayLabel(notesToday),
+                        tint = appTheme.textPrimaryColor,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
             }
 
             Spacer(Modifier.height(10.dp))
@@ -302,7 +328,7 @@ fun LampoSimpleHome(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(210.dp),
+                    .height(200.dp),
                 contentAlignment = Alignment.Center
             ) {
                 // A pool of light under the character so it stands on the page
@@ -547,7 +573,7 @@ private fun MissionCard(
             .fillMaxWidth()
             .background(appTheme.cardColor, RoundedCornerShape(18.dp))
             .border(1.dp, appTheme.cardBorderColor, RoundedCornerShape(18.dp))
-            .padding(horizontal = 16.dp, vertical = 11.dp)
+            .padding(horizontal = 16.dp, vertical = 8.dp)
             .testTag("card_mission")
     ) {
         Row(
@@ -572,13 +598,13 @@ private fun MissionCard(
                 color = if (statusColor == Color.Unspecified) appTheme.accentColor else statusColor
             )
         }
-        Spacer(Modifier.height(7.dp))
+        Spacer(Modifier.height(6.dp))
         MissionLine(label = roleLabel, value = roleText)
-        Spacer(Modifier.height(4.dp))
+        Spacer(Modifier.height(2.dp))
         MissionLine(label = missionLabel, value = missionText)
-        Spacer(Modifier.height(4.dp))
+        Spacer(Modifier.height(2.dp))
         MissionLine(label = rewardLabel, value = rewardText)
-        Spacer(Modifier.height(7.dp))
+        Spacer(Modifier.height(6.dp))
         // Thick enough to read as a progress track, not as a divider line.
         Box(
             modifier = Modifier
