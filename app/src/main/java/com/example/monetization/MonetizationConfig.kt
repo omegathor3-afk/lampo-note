@@ -18,11 +18,13 @@ object MonetizationConfig {
     const val BANNER_AD_UNIT_ID: String = AdMobConstants.BANNER_AD_UNIT_ID
     const val REWARDED_AD_UNIT_ID: String = AdMobConstants.REWARDED_AD_UNIT_ID
 
+    // The unit actually requested: the production one in a release build, a
+    // sample unit in debug, so no test request ever reaches the real account.
     val bannerAdUnitId: String
-        get() = BANNER_AD_UNIT_ID
+        get() = AdMobConstants.bannerUnitId
 
     val rewardedAdUnitId: String
-        get() = REWARDED_AD_UNIT_ID
+        get() = AdMobConstants.rewardedUnitId
 
     // In-App Purchase Product Details (Google Play Billing SKU)
     const val SKU_PERMANENT_REMOVE_ADS = "remove_ads_permanently"
