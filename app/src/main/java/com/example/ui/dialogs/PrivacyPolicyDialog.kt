@@ -1,6 +1,7 @@
 package com.example.ui.dialogs
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,12 +18,22 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ui.AppLanguage
 import com.example.ui.AppStrings
 import com.example.ui.LocalAppLanguage
 import com.example.ui.theme.LocalAppTheme
+
+/**
+ * Where the same policy lives outside the app. Stores ask for a public address,
+ * and a link that opens the real page is what turns this dialog from a promise
+ * into something a reviewer can check.
+ */
+private const val PRIVACY_POLICY_URL =
+    "https://omegalampo.itch.io/lampo-note/devlog/1853817/-privacy-policy-lampo-note"
 
 @Composable
 fun PrivacyPolicyDialog(
@@ -83,6 +94,22 @@ fun PrivacyPolicyDialog(
                     text = AppStrings.privacyLastUpdated(lang),
                     fontSize = 11.sp,
                     color = appTheme.textMutedColor
+                )
+                Spacer(modifier = Modifier.height(10.dp))
+                val uriHandler = LocalUriHandler.current
+                Text(
+                    text = if (lang == com.example.ui.AppLanguage.ARABIC) {
+                        "اقرأ السياسة الكاملة على الويب"
+                    } else {
+                        "Read the full policy on the web"
+                    },
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = appTheme.primaryColor,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { runCatching { uriHandler.openUri(PRIVACY_POLICY_URL) } }
+                        .testTag("link_privacy_policy")
                 )
             }
         },
