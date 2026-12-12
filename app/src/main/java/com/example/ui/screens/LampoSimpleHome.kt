@@ -459,10 +459,15 @@ fun LampoSimpleHome(
                     val target = if (joined) next?.unlockAt ?: 0 else shown.unlockAt
                     if (target <= 0) {
                         if (arabicUi) "معك" else "Joined"
+                    } else if (handTypedNotes <= 0) {
+                        // A lone Arabic-Indic zero at label size reads as a bullet
+                        // dot, not a number: at the start the count is said in
+                        // words instead, and numbers appear once there is one.
+                        if (arabicUi) "لم تبدأ بعد" else "not started"
                     } else {
                         // A slash between two Arabic numbers reads either way
                         // round depending on the bidi run, so the two numbers are
-                        // joined with a word: "٠ من ١" can only be read one way.
+                        // joined with a word: "١ من ٣" can only be read one way.
                         "${Digits.of(handTypedNotes, lang)} من ${Digits.of(target, lang)}"
                     }
                 },
@@ -610,7 +615,7 @@ private fun MissionCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(6.dp)
-                .background(appTheme.cardBorderColor.copy(alpha = 0.30f), RoundedCornerShape(3.dp))
+                .background(appTheme.textPrimaryColor.copy(alpha = 0.16f), RoundedCornerShape(3.dp))
         ) {
             Box(
                 modifier = Modifier
@@ -632,21 +637,24 @@ private fun MissionCard(
 @Composable
 private fun MissionLine(label: String, value: String) {
     val appTheme = LocalAppTheme.current
-    Row(
+    // The label sits on its own line above its value. Side by side, three labels
+    // in a row read as words inside one long sentence, and the value they name
+    // is lost. Stacked, each label is a column heading and the value under it is
+    // read as that heading's answer, however long the value wraps.
+    Column(
         modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
+        horizontalAlignment = Alignment.Start
     ) {
         Text(
             text = label,
             style = androidx.compose.material3.MaterialTheme.typography.labelSmall,
             color = appTheme.textMutedColor
         )
-        Spacer(Modifier.width(8.dp))
+        Spacer(Modifier.height(1.dp))
         Text(
             text = value,
             style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
-            color = appTheme.textPrimaryColor,
-            maxLines = 2
+            color = appTheme.textPrimaryColor
         )
     }
 }

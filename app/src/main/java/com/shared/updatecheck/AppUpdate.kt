@@ -128,7 +128,7 @@ object AppUpdate {
       out.writeBytes(get(info.url, 60000))
       if (info.sha256.isNotBlank() && !sha256(out).equals(info.sha256, ignoreCase = true)) {
         out.delete()
-        error = "الملف اللي نزل مش مطابق للنسخة المنشورة، فمش هنسطّبه."
+        error = "الملف الذي نزل لا يطابق النسخة المنشورة، لذلك لن أثبّته."
         null
       } else {
         error = null

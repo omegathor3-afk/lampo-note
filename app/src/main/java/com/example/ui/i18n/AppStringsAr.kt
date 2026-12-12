@@ -742,7 +742,7 @@ object AppStringsAr : AppStringsDefinition {
     override fun toastMarkdownCopied() = "تم نسخ Markdown إلى الحافظة"
     override fun toastNoteSecured() = "تم تأمين الملاحظة في الخزنة الخاصة"
 
-    override fun wisdomTodayLine() = "سطر النهاردة"
+    override fun wisdomTodayLine() = "سطر اليوم"
     override fun wisdomHouseLabel() = "بيت الحكمة"
     override fun wisdomHouseSubtitle() = "السطور التي شاهدتها في آخر ٣٠ يومًا."
     override fun wisdomHouseEmpty() = "لا توجد سطور بعد."
