@@ -149,13 +149,50 @@ object AppUpdate {
   }
 
   /** Hands the verified file to the system installer as an update of this package. */
-  fun install(ctx: Context, apk: File, authority: String) {
+  /** True when the system will let this app hand an APK to its own installer. */
+  fun canInstall(ctx: Context): Boolean =
+    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+      ctx.packageManager.canRequestPackageInstalls()
+    } else {
+      true
+    }
+
+  /** The one screen where the person allows installs from this app. */
+  fun openInstallPermission(ctx: Context) {
+    val i = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+      Intent(
+        android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+        Uri.parse("package:" + ctx.packageName)
+      )
+    } else {
+      Intent(android.provider.Settings.ACTION_SECURITY_SETTINGS)
+    }
+    i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    try {
+      ctx.startActivity(i)
+    } catch (e: Throwable) {
+      Log.i(TAG, "no install permission screen: " + e.message)
+    }
+  }
+
+  /**
+   * Hands the verified file to the system installer. Returns false, after
+   * opening the permission screen, when the person has not allowed this app to
+   * install packages yet: firing the intent there shows nothing at all.
+   */
+  fun install(ctx: Context, apk: File, authority: String): Boolean {
+    if (!canInstall(ctx)) {
+      openInstallPermission(ctx)
+      error = "اسمح للتطبيق إنه يثبّت التحديث، وبعدها اضغط تحديث تاني."
+      return false
+    }
     val uri: Uri = FileProvider.getUriForFile(ctx, authority, apk)
     val i = Intent(Intent.ACTION_VIEW).apply {
       setDataAndType(uri, "application/vnd.android.package-archive")
       addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
     }
     ctx.startActivity(i)
+    return true
   }
 
   private const val KEY_SNOOZE = "upd_snooze"

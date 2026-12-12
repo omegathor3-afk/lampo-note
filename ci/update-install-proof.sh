@@ -62,8 +62,9 @@ sleep 3
 "$ADB" shell "setprop ctl.restart zygote"
 sleep 25
 "$ADB" wait-for-device
-"$ADB" shell appops set "$PKG" REQUEST_INSTALL_PACKAGES allow || true
 "$ADB" shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
+echo "== can this app install packages?"
+"$ADB" shell appops get "$PKG" REQUEST_INSTALL_PACKAGES || true
 echo "== installed before update:"
 "$ADB" shell dumpsys package "$PKG" | grep -E "versionCode|versionName" | head -3
 "$ADB" shell am start -n "$ACT"
@@ -93,7 +94,23 @@ done
 "$ADB" exec-out screencap -p > "$SHOTS/40-bar.png"
 tap_text 'حدّث|Update' && echo "tapped update"
 sleep 20
-"$ADB" exec-out screencap -p > "$SHOTS/41-after-tap.png"
+"$ADB" exec-out screencap -p > "$SHOTS/41-permission.png"
+tap_switch() {
+  "$ADB" shell uiautomator dump /sdcard/sw.xml >/dev/null 2>&1
+  "$ADB" pull /sdcard/sw.xml /tmp/sw.xml >/dev/null 2>&1
+  local b
+  b=$(grep -o 'class="android.widget.Switch"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' /tmp/sw.xml | head -1 | sed 's/.*bounds="\[\([0-9]*\),\([0-9]*\)\]\[\([0-9]*\),\([0-9]*\)\]".*/\1 \2 \3 \4/')
+  [ -z "$b" ] && return 1
+  set -- $b
+  "$ADB" shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 ))
+}
+if tap_switch; then echo "toggled the allow-from-this-source switch"; sleep 3; fi
+"$ADB" exec-out screencap -p > "$SHOTS/41b-after-allow.png"
+"$ADB" shell input keyevent KEYCODE_BACK
+sleep 4
+tap_text 'حدّث|Update' && echo "tapped update again after allowing"
+sleep 20
+"$ADB" exec-out screencap -p > "$SHOTS/41c-installer.png"
 
 # The system installer takes over the screen; confirm it.
 installed=0
