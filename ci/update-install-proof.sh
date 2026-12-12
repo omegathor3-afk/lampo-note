@@ -53,7 +53,7 @@ ACT=$PKG/com.example.MainActivity
 # Start from the published, release-signed 1.0.16, so the update the app
 # installs carries the same key. A debug build could never install over it.
 "$ADB" uninstall "$PKG" >/dev/null 2>&1 || true
-curl -sSL -o /tmp/old.apk https://github.com/omegathor3-afk/lampo-note/releases/download/v1.0.16-2026-12-12/lampo-note-release.apk
+curl -sSL -o /tmp/old.apk https://github.com/omegathor3-afk/lampo-note/releases/download/v1.0.18-2026-12-12/lampo-note-release.apk
 ls -l /tmp/old.apk
 "$ADB" install -r /tmp/old.apk || exit 1
 "$ADB" root >/dev/null 2>&1 || true
@@ -137,7 +137,7 @@ for i in $(seq 1 20); do
   if tap_text 'فتح|Open|تم|Done'; then echo "installer finished on attempt $i"; sleep 4; fi
   v=$( "$ADB" shell dumpsys package "$PKG" | grep -m1 versionName | tr -d '\r')
   echo "attempt $i: $v"
-  case "$v" in *1.0.17*) installed=1; break;; esac
+  case "$v" in *1.0.19*) installed=1; break;; esac
   sleep 6
 done
 "$ADB" exec-out screencap -p > "$SHOTS/42-after-install.png"
@@ -148,4 +148,4 @@ echo "== downloaded file on the device cache:"
 echo "== logcat:"
 "$ADB" logcat -d -v time | grep -E "AppUpdate|PackageInstaller|AndroidRuntime|aistudio" | tail -60 || true
 echo "== result installed=$installed"
-if [ "$installed" != "1" ]; then echo "PROOF FAILED: UPDATE DID NOT INSTALL"; else echo "PROOF PASSED: 1.0.18 IS ON THE DEVICE"; fi
+if [ "$installed" != "1" ]; then echo "PROOF FAILED: UPDATE DID NOT INSTALL"; else echo "PROOF PASSED: 1.0.19 IS ON THE DEVICE"; fi
