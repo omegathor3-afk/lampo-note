@@ -9,6 +9,9 @@ fi
 if [ -f ci/ENABLE_FOSS_BUILD ]; then
   exec bash ci/build-foss.sh
 fi
+if [ -f ci/ENABLE_UPDATE_PROOF ]; then
+  exec bash ci/update-bar-proof.sh
+fi
 if [ -f ci/ENABLE_RELEASE_PROOF ]; then
   exec bash ci/release-proof.sh
 fi
