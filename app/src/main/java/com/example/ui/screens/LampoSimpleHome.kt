@@ -439,11 +439,12 @@ fun LampoSimpleHome(
                     if (joined) {
                         when {
                             next == null -> if (arabicUi) "الستة كلهم معك" else "all six are home"
-                            arabicUi && shown.unlockAt <= 0 ->
-                                "معك من أول ما فتحت التطبيق، وتحصل على ${next!!.ar} عند $nextAt"
-                            arabicUi ->
-                                "معك من ${Digits.of(shown.unlockAt, lang)} ملاحظات، وتحصل على ${next!!.ar} عند $nextAt"
-                            else -> "here, and ${next!!.en} at $nextAt"
+                            // The label above this line is "what you get", so the
+                            // line says the reward and nothing else: how the
+                            // companion arrived is already told by the card's
+                            // progress and by the row of faces above it.
+                            arabicUi -> "${next!!.ar} عند $nextAt"
+                            else -> "${next!!.en} at $nextAt"
                         }
                     } else if (arabicUi) {
                         "${shown.ar} يأتي عند $nextAt"
@@ -605,11 +606,11 @@ private fun MissionCard(
         }
         Spacer(Modifier.height(6.dp))
         MissionLine(label = roleLabel, value = roleText)
-        Spacer(Modifier.height(2.dp))
+        Spacer(Modifier.height(3.dp))
         MissionLine(label = missionLabel, value = missionText)
-        Spacer(Modifier.height(2.dp))
+        Spacer(Modifier.height(3.dp))
         MissionLine(label = rewardLabel, value = rewardText)
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(7.dp))
         // Thick enough to read as a progress track, not as a divider line.
         Box(
             modifier = Modifier
@@ -637,24 +638,33 @@ private fun MissionCard(
 @Composable
 private fun MissionLine(label: String, value: String) {
     val appTheme = LocalAppTheme.current
-    // The label sits on its own line above its value. Side by side, three labels
-    // in a row read as words inside one long sentence, and the value they name
-    // is lost. Stacked, each label is a column heading and the value under it is
-    // read as that heading's answer, however long the value wraps.
-    Column(
+    // A bullet, then the label with a colon, then the value on the same line.
+    // Written as one sentence the three labels read as words inside the text and
+    // the value they name is lost; stacked, the card grew tall enough to push the
+    // write button off the first screen. The bullet keeps the label visibly
+    // separate while the line stays one line high, and the value wraps in its own
+    // column so a long answer never moves the label.
+    Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalAlignment = Alignment.Start
+        verticalAlignment = Alignment.Top
     ) {
         Text(
-            text = label,
+            text = "•",
+            style = androidx.compose.material3.MaterialTheme.typography.labelSmall,
+            color = appTheme.accentColor
+        )
+        Spacer(Modifier.width(5.dp))
+        Text(
+            text = "$label:",
             style = androidx.compose.material3.MaterialTheme.typography.labelSmall,
             color = appTheme.textMutedColor
         )
-        Spacer(Modifier.height(1.dp))
+        Spacer(Modifier.width(6.dp))
         Text(
             text = value,
             style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
-            color = appTheme.textPrimaryColor
+            color = appTheme.textPrimaryColor,
+            modifier = Modifier.weight(1f)
         )
     }
 }
