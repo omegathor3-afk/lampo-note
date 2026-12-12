@@ -63,6 +63,17 @@ sleep 3
 sleep 25
 "$ADB" wait-for-device
 "$ADB" shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
+# The installer dialog's title also contains "تحديث", so only a real button counts.
+tap_button() {
+  "$ADB" shell uiautomator dump /sdcard/b.xml >/dev/null 2>&1
+  "$ADB" pull /sdcard/b.xml /tmp/b.xml >/dev/null 2>&1
+  local b
+  b=$(grep -o '<node[^>]*class="android.widget.Button"[^>]*>' /tmp/b.xml | grep -E "$1" | head -1 | sed -n 's/.*bounds="\[\([0-9]*\),\([0-9]*\)\]\[\([0-9]*\),\([0-9]*\)\]".*/\1 \2 \3 \4/p')
+  [ -z "$b" ] && return 1
+  set -- $b
+  "$ADB" shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 ))
+}
+
 if [ -f ci/ENABLE_INSTALL_PROOF_ALLOWED ]; then
   echo "== pre-allowed: isolating the install path from the permission screen"
   "$ADB" shell appops set "$PKG" REQUEST_INSTALL_PACKAGES allow
@@ -138,7 +149,7 @@ dump_screen "after allowing and pressing update again"
 # The system installer takes over the screen; confirm it.
 installed=0
 for i in $(seq 1 20); do
-  if tap_text 'تثبيت|Install|تحديث'; then echo "tapped install on attempt $i"; sleep 6; fi
+  if tap_button 'تحديث|تثبيت|Update|Install'; then echo "tapped the install button on attempt $i"; sleep 8; fi
   if tap_text 'فتح|Open|تم|Done'; then echo "installer finished on attempt $i"; sleep 4; fi
   v=$( "$ADB" shell dumpsys package "$PKG" | grep -m1 versionName | tr -d '\r')
   echo "attempt $i: $v"
