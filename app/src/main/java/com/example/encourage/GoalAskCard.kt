@@ -47,14 +47,14 @@ fun GoalAskCard(
         horizontalAlignment = Alignment.Start
     ) {
         Text(
-            text = if (arabic) "نبدأ بهدف صغير؟" else "Start with a small goal?",
+            text = if (arabic) "هل نبدأ بهدف صغير؟" else "Start with a small goal?",
             color = theme.textPrimaryColor,
             fontSize = 15.sp,
             fontWeight = FontWeight.Bold
         )
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            text = if (arabic) "كلمة في اليوم. تقدر تزوّده بعدين."
+            text = if (arabic) "كلمة في اليوم. يمكنك زيادته لاحقًا."
             else "Words a day. You can raise it later.",
             color = theme.textMutedColor,
             fontSize = 12.sp
@@ -91,14 +91,14 @@ fun GoalAskCard(
         }
         Spacer(modifier = Modifier.height(10.dp))
         Text(
-            text = if (arabic) "لو مش عارف، ٣٠٠ كويسة." else "Not sure? 300 is a good start.",
+            text = if (arabic) "إن لم تكن متأكدًا، فـ٣٠٠ جيدة." else "Not sure? 300 is a good start.",
             color = theme.textMutedColor,
             fontSize = 11.sp,
             textAlign = TextAlign.Start
         )
         Spacer(modifier = Modifier.height(6.dp))
         Text(
-            text = if (arabic) "سيبها بعدين" else "Later",
+            text = if (arabic) "اتركها لاحقًا" else "Later",
             color = theme.primaryColor,
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold,

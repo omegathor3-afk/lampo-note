@@ -36,7 +36,7 @@ object CommunityText {
     fun subtitle(lang: AppLanguage) = pick(
         lang,
         "Stories and poems other writers shared from their notebook",
-        "قصص وشعر شاركها ناس كتبوها من دفاترهم",
+        "قصص وشعر شاركها أناس كتبوها في دفاترهم",
         "ほかの書き手がノートから共有した物語と詩",
         "Geschichten und Gedichte, die andere aus ihrem Notizbuch geteilt haben",
         "Historias y poemas que otros compartieron desde su cuaderno",
@@ -44,7 +44,7 @@ object CommunityText {
     )
 
     fun searchPlaceholder(lang: AppLanguage) = pick(
-        lang, "Search posts", "دوّر في المنشورات", "投稿を検索", "Beiträge suchen", "Buscar publicaciones", "Rechercher"
+        lang, "Search posts", "ابحث في المنشورات", "投稿を検索", "Beiträge suchen", "Buscar publicaciones", "Rechercher"
     )
 
     fun allKinds(lang: AppLanguage) = pick(
@@ -74,7 +74,7 @@ object CommunityText {
     fun emptyTitle(lang: AppLanguage) = pick(
         lang,
         "No posts here yet",
-        "مفيش منشورات هنا لسه",
+        "لا توجد منشورات هنا بعد",
         "まだ投稿はありません",
         "Noch keine Beiträge",
         "Todavía no hay publicaciones",
@@ -84,7 +84,7 @@ object CommunityText {
     fun emptyHint(lang: AppLanguage) = pick(
         lang,
         "Write something in your notebook, then share it here from the note menu.",
-        "اكتب حاجة في دفترك، وبعدين شاركها من قائمة الملاحظة.",
+        "اكتب شيئًا في دفترك، ثم شاركه من قائمة الملاحظة.",
         "ノートに何か書いて、ノートのメニューから共有してください。",
         "Schreib etwas in dein Notizbuch und teile es über das Notizmenü.",
         "Escribe algo en tu cuaderno y compártelo desde el menú de la nota.",
@@ -92,17 +92,17 @@ object CommunityText {
     )
 
     fun retry(lang: AppLanguage) = pick(
-        lang, "Try again", "جرّب تاني", "再試行", "Erneut versuchen", "Reintentar", "Réessayer"
+        lang, "Try again", "حاول مرة أخرى", "再試行", "Erneut versuchen", "Reintentar", "Réessayer"
     )
 
     fun loading(lang: AppLanguage) = pick(
-        lang, "Loading…", "بيحمّل…", "読み込み中…", "Wird geladen…", "Cargando…", "Chargement…"
+        lang, "Loading…", "جارٍ التحميل…", "読み込み中…", "Wird geladen…", "Cargando…", "Chargement…"
     )
 
     fun offline(lang: AppLanguage) = pick(
         lang,
         "The community needs a connection. Your notebook still works offline.",
-        "المجتمع محتاج إنترنت. دفترك شغال عادي من غير نت.",
+        "المجتمع يحتاج إلى الإنترنت. دفترك يعمل عاديًا بدون اتصال.",
         "コミュニティには接続が必要です。ノートはオフラインでも使えます。",
         "Die Community braucht eine Verbindung. Dein Notizbuch funktioniert offline weiter.",
         "La comunidad necesita conexión. Tu cuaderno sigue funcionando sin conexión.",
@@ -116,7 +116,7 @@ object CommunityText {
     fun shareHint(lang: AppLanguage) = pick(
         lang,
         "Everyone using Lampo Note will see this post.",
-        "كل اللي بيستخدمو لامبو نوت هيشوفوا المنشور ده.",
+        "كل من يستخدم لامبو نوت سيرى هذا المنشور.",
         "Lampo Note を使っている人全員に表示されます。",
         "Alle, die Lampo Note nutzen, sehen diesen Beitrag.",
         "Todos los que usan Lampo Note verán esta publicación.",
@@ -144,15 +144,15 @@ object CommunityText {
     )
 
     fun publishing(lang: AppLanguage) = pick(
-        lang, "Publishing…", "بينشر…", "公開中…", "Wird veröffentlicht…", "Publicando…", "Publication…"
+        lang, "Publishing…", "جارٍ النشر…", "公開中…", "Wird veröffentlicht…", "Publicando…", "Publication…"
     )
 
     fun published(lang: AppLanguage) = pick(
-        lang, "Published to the community", "اتنشر في المجتمع", "コミュニティに公開しました", "In der Community veröffentlicht", "Publicado en la comunidad", "Publié dans la communauté"
+        lang, "Published to the community", "نُشر في المجتمع", "コミュニティに公開しました", "In der Community veröffentlicht", "Publicado en la comunidad", "Publié dans la communauté"
     )
 
     fun publishFailed(lang: AppLanguage) = pick(
-        lang, "Could not publish. Check the connection and try again.", "مقدرتش أنشر. اتأكد من النت وجرّب تاني.", "公開できませんでした。接続を確認してください。", "Veröffentlichen fehlgeschlagen. Verbindung prüfen.", "No se pudo publicar. Revisa la conexión.", "Publication impossible. Vérifiez la connexion."
+        lang, "Could not publish. Check the connection and try again.", "مقدرتش أنشر. اتأكد من النت وحاول مرة أخرى.", "公開できませんでした。接続を確認してください。", "Veröffentlichen fehlgeschlagen. Verbindung prüfen.", "No se pudo publicar. Revisa la conexión.", "Publication impossible. Vérifiez la connexion."
     )
 
     fun like(lang: AppLanguage) = pick(
@@ -160,7 +160,7 @@ object CommunityText {
     )
 
     fun dislike(lang: AppLanguage) = pick(
-        lang, "Dislike", "مش عاجبني", "よくない", "Gefällt nicht", "No me gusta", "Je n'aime pas"
+        lang, "Dislike", "لا يعجبني", "よくない", "Gefällt nicht", "No me gusta", "Je n'aime pas"
     )
 
     fun comment(lang: AppLanguage) = pick(
@@ -172,7 +172,7 @@ object CommunityText {
     )
 
     fun noComments(lang: AppLanguage) = pick(
-        lang, "No comments yet", "مفيش تعليقات لسه", "コメントはまだありません", "Noch keine Kommentare", "Sin comentarios todavía", "Aucun commentaire"
+        lang, "No comments yet", "لا توجد تعليقات بعد", "コメントはまだありません", "Noch keine Kommentare", "Sin comentarios todavía", "Aucun commentaire"
     )
 
     fun commentPlaceholder(lang: AppLanguage) = pick(
@@ -180,11 +180,11 @@ object CommunityText {
     )
 
     fun send(lang: AppLanguage) = pick(
-        lang, "Send", "ابعت", "送信", "Senden", "Enviar", "Envoyer"
+        lang, "Send", "أرسل", "送信", "Senden", "Enviar", "Envoyer"
     )
 
     fun commentFailed(lang: AppLanguage) = pick(
-        lang, "Comment did not send. Try again.", "التعليق مبعتش. جرّب تاني.", "コメントを送信できませんでした。", "Kommentar nicht gesendet.", "El comentario no se envió.", "Le commentaire n'a pas été envoyé."
+        lang, "Comment did not send. Try again.", "التعليق مبعتش. حاول مرة أخرى.", "コメントを送信できませんでした。", "Kommentar nicht gesendet.", "El comentario no se envió.", "Le commentaire n'a pas été envoyé."
     )
 
     fun report(lang: AppLanguage) = pick(
@@ -198,7 +198,7 @@ object CommunityText {
     fun reportHint(lang: AppLanguage) = pick(
         lang,
         "The owner reviews every report. Three reports hide a post until then.",
-        "صاحب التطبيق بيراجع كل بلاغ. تلات بلاغات تخفي المنشور لحد ما يراجعه.",
+        "صاحب التطبيق يراجع كل بلاغ. ثلاثة بلاغات تخفي المنشور حتى يراجعه.",
         "運営がすべての通報を確認します。3件で非表示になります。",
         "Der Betreiber prüft jede Meldung. Drei Meldungen blenden den Beitrag aus.",
         "El dueño revisa cada reporte. Tres reportes ocultan la publicación.",
@@ -214,15 +214,15 @@ object CommunityText {
     )
 
     fun reportOther(lang: AppLanguage) = pick(
-        lang, "Something else", "حاجة تانية", "その他", "Etwas anderes", "Otra cosa", "Autre chose"
+        lang, "Something else", "شيء آخر", "その他", "Etwas anderes", "Otra cosa", "Autre chose"
     )
 
     fun reportSent(lang: AppLanguage) = pick(
-        lang, "Report sent to the owner", "البلاغ وصل لصاحب التطبيق", "運営に通報しました", "Meldung gesendet", "Reporte enviado", "Signalement envoyé"
+        lang, "Report sent to the owner", "وصل البلاغ إلى صاحب التطبيق", "運営に通報しました", "Meldung gesendet", "Reporte enviado", "Signalement envoyé"
     )
 
     fun reportFailed(lang: AppLanguage) = pick(
-        lang, "Report did not send. Try again.", "البلاغ مبعتش. جرّب تاني.", "通報できませんでした。", "Meldung nicht gesendet.", "El reporte no se envió.", "Le signalement n'a pas été envoyé."
+        lang, "Report did not send. Try again.", "البلاغ مبعتش. حاول مرة أخرى.", "通報できませんでした。", "Meldung nicht gesendet.", "El reporte no se envió.", "Le signalement n'a pas été envoyé."
     )
 
     fun adminTitle(lang: AppLanguage) = pick(
@@ -232,7 +232,7 @@ object CommunityText {
     fun adminHint(lang: AppLanguage) = pick(
         lang,
         "Reports waiting for review, newest first.",
-        "البلاغات اللي مستنية مراجعة، الأحدث الأول.",
+        "البلاغات التي تنتظر المراجعة، الأحدث أولًا.",
         "確認待ちの通報（新しい順）。",
         "Meldungen zur Prüfung, neueste zuerst.",
         "Reportes pendientes, los más recientes primero.",
@@ -248,19 +248,19 @@ object CommunityText {
     )
 
     fun adminWrongKey(lang: AppLanguage) = pick(
-        lang, "That key is not accepted.", "المفتاح ده مش مقبول.", "このキーは使えません。", "Dieser Schlüssel wird nicht akzeptiert.", "Esa clave no se acepta.", "Cette clé n'est pas acceptée."
+        lang, "That key is not accepted.", "هذا المفتاح غير مقبول.", "このキーは使えません。", "Dieser Schlüssel wird nicht akzeptiert.", "Esa clave no se acepta.", "Cette clé n'est pas acceptée."
     )
 
     fun adminNoReports(lang: AppLanguage) = pick(
-        lang, "No open reports", "مفيش بلاغات مفتوحة", "未処理の通報はありません", "Keine offenen Meldungen", "Sin reportes abiertos", "Aucun signalement ouvert"
+        lang, "No open reports", "لا توجد بلاغات مفتوحة", "未処理の通報はありません", "Keine offenen Meldungen", "Sin reportes abiertos", "Aucun signalement ouvert"
     )
 
     fun adminHide(lang: AppLanguage) = pick(
-        lang, "Remove post", "شيل المنشور", "投稿を削除", "Beitrag entfernen", "Quitar publicación", "Retirer la publication"
+        lang, "Remove post", "احذف المنشور", "投稿を削除", "Beitrag entfernen", "Quitar publicación", "Retirer la publication"
     )
 
     fun adminKeep(lang: AppLanguage) = pick(
-        lang, "Keep post", "سيب المنشور", "投稿を残す", "Beitrag behalten", "Mantener publicación", "Garder la publication"
+        lang, "Keep post", "اترك المنشور", "投稿を残す", "Beitrag behalten", "Mantener publicación", "Garder la publication"
     )
 
     fun reportsCount(lang: AppLanguage, count: Int) = pick(
@@ -282,6 +282,6 @@ object CommunityText {
     )
 
     fun sharedFromNote(lang: AppLanguage) = pick(
-        lang, "Shared from a Lampo notebook", "متشارك من دفتر لامبو", "Lampo ノートから共有", "Aus einem Lampo-Notizbuch geteilt", "Compartido desde un cuaderno Lampo", "Partagé depuis un carnet Lampo"
+        lang, "Shared from a Lampo notebook", "مُشارَك من دفتر لامبو", "Lampo ノートから共有", "Aus einem Lampo-Notizbuch geteilt", "Compartido desde un cuaderno Lampo", "Partagé depuis un carnet Lampo"
     )
 }

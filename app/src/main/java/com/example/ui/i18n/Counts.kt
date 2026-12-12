@@ -21,11 +21,11 @@ object Counts {
 
     /** The word under a count of notes written today. */
     fun notesToday(count: Int): String = when {
-        count == 0 -> "نوتة النهاردة"
-        count == 1 -> "نوتة النهاردة"
-        count == 2 -> "نوتتين النهاردة"
-        count in 3..10 -> "نوتات النهاردة"
-        else -> "نوتة النهاردة"
+        count == 0 -> "ملاحظة اليوم"
+        count == 1 -> "ملاحظة اليوم"
+        count == 2 -> "ملاحظتان اليوم"
+        count in 3..10 -> "ملاحظات اليوم"
+        else -> "ملاحظة اليوم"
     }
 
     /** The word under a count of days in a row. */

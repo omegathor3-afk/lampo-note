@@ -100,7 +100,7 @@ fun RewardHost(
                 Text(
                     text = if (reward.timed) {
                         if (arabic) {
-                            "فتحنا لك ${reward.arabic} مجاناً ٢٤ ساعة. باقي ${hoursText(adFreeLeft, aiLeft, reward, arabic)}."
+                            "فتحنا لك ${reward.arabic} مجانًا ٢٤ ساعة. المتبقي ${hoursText(adFreeLeft, aiLeft, reward, arabic)}."
                         } else {
                             "${reward.name(false)} is free for 24 hours. ${hoursText(adFreeLeft, aiLeft, reward, arabic)} left."
                         }
@@ -113,7 +113,7 @@ fun RewardHost(
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = if (arabic) "تمام" else "Got it",
+                    text = if (arabic) "حسنًا" else "Got it",
                     color = appTheme.textMutedColor,
                     fontSize = 12.sp,
                     modifier = Modifier.clickable { announced = null }
@@ -138,7 +138,7 @@ fun RewardHost(
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = if (arabic) "تمام" else "Got it",
+                    text = if (arabic) "حسنًا" else "Got it",
                     color = appTheme.textMutedColor,
                     fontSize = 12.sp,
                     modifier = Modifier.clickable {
@@ -181,7 +181,7 @@ fun RewardHost(
     }
 }
 
-/** "23h 05m" / "٢٣ ساعة و٥ دقايق" without inventing precision it does not have. */
+/** "23h 05m" / "٢٣ ساعة و٥ دقائق" without inventing precision it does not have. */
 private fun clock(millis: Long, arabic: Boolean): String {
     val minutes = millis / 60_000L
     val hours = minutes / 60L

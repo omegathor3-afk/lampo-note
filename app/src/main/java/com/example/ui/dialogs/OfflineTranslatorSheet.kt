@@ -478,7 +478,7 @@ fun OfflineTranslatorSheet(
             val quickPhrases = if (direction == OfflineTranslatorEngine.Direction.EN_TO_AR) {
                 listOf("Good morning", "Deep thoughts", "Quiet space", "Beautiful book", "Peace and serenity", "How are you", "Thank you very much")
             } else {
-                listOf("صباح الخير", "افكار عميقه", "سلام وسكينه", "كتاب جميل", "كيف حالك", "شكرا جزيلا", "كان يا ما كان")
+                listOf("صباح الخير", "أفكار عميقة", "سلام وسكينة", "كتاب جميل", "كيف حالك", "شكرا جزيلا", "كان يا ما كان")
             }
             LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 items(quickPhrases) { phrase ->

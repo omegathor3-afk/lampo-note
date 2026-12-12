@@ -17,9 +17,9 @@ enum class Reward(
 ) {
     LINE_STYLE("line_style", "شكل سطر جديد", "A new line style"),
     HOUSE_NIGHT("house_night", "بيت الحكمة بالليل", "The house at night"),
-    STICKER_PACK("sticker_pack", "باك ستيكرز زيادة", "An extra sticker pack"),
-    EXTRA_PAPER("extra_paper", "ورق زيادة", "An extra paper"),
-    AD_FREE("ad_free", "من غير إعلانات", "No ads", hours = 24L),
+    STICKER_PACK("sticker_pack", "حزمة ملصقات إضافية", "An extra sticker pack"),
+    EXTRA_PAPER("extra_paper", "أوراق إضافية", "An extra paper"),
+    AD_FREE("ad_free", "بدون إعلانات", "No ads", hours = 24L),
     AI("ai", "المساعد", "The writing assistant", hours = 24L);
 
     val timed: Boolean get() = hours > 0L
@@ -28,8 +28,8 @@ enum class Reward(
 
     /** The exact way back, named in the closing notice. Never a vague "later". */
     fun reopen(arabic: Boolean): String = when (this) {
-        AD_FREE -> if (arabic) "اتفرج على إعلان واحد" else "watch one rewarded ad"
-        AI -> if (arabic) "وصل لسبع أيام كتابة" else "reach seven days of writing"
+        AD_FREE -> if (arabic) "شاهد إعلانًا واحدًا" else "watch one rewarded ad"
+        AI -> if (arabic) "صل إلى سبعة أيام كتابة" else "reach seven days of writing"
         else -> ""
     }
 }
@@ -47,7 +47,7 @@ enum class Achievement(
 ) {
     FIRST_NOTE("first_note", "أول ملاحظة", "First note", Reward.LINE_STYLE, 1),
     FIVE_NOTES("five_notes", "خمس ملاحظات", "Five notes", Reward.EXTRA_PAPER, 5),
-    THIRTY_NOTES("thirty_notes", "تلاتين ملاحظة", "Thirty notes", Reward.AD_FREE, 30),
+    THIRTY_NOTES("thirty_notes", "ثلاثين ملاحظة", "Thirty notes", Reward.AD_FREE, 30),
     FIRST_STICKER("first_sticker", "أول ستيكر", "First sticker", Reward.STICKER_PACK, 1),
     FIRST_FOCUS("first_focus", "أول جلسة تركيز", "First focus session", Reward.HOUSE_NIGHT, 1),
     SEVEN_DAYS("seven_days", "سبع أيام كتابة", "Seven days of writing", Reward.AI, 7)

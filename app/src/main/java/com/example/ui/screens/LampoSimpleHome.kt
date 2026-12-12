@@ -267,7 +267,7 @@ fun LampoSimpleHome(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = if (arabicUi) "لسه مفيش نوتة — أول نوتة بتبدأ العدّاد"
+                        text = if (arabicUi) "لا توجد ملاحظة بعد — أول ملاحظة تبدأ العدّاد"
                         else "No note yet — the first one starts the count",
                         style = androidx.compose.material3.MaterialTheme.typography.labelSmall,
                         color = appTheme.textMutedColor,
@@ -421,9 +421,9 @@ fun LampoSimpleHome(
                 title = if (arabicUi) "مهمة ${shown.ar}" else "${shown.en}'s mission",
                 roleLabel = if (arabicUi) "الدور" else "Role",
                 roleText = shown.role(arabicUi),
-                missionLabel = if (arabicUi) "اعمل إيه" else "To do",
+                missionLabel = if (arabicUi) "ما تفعله" else "To do",
                 missionText = shown.mission(arabicUi),
-                rewardLabel = if (arabicUi) "هتاخد إيه" else "You get",
+                rewardLabel = if (arabicUi) "ما تحصل عليه" else "You get",
                 // Why this one is here, and who is next: the two questions a
                 // row of faces raises and never answers on its own.
                 rewardText = run {
@@ -433,20 +433,20 @@ fun LampoSimpleHome(
                     // the numbers only appear where they are part of a phrase.
                     val nextAt = when {
                         next == null -> null
-                        next.unlockAt <= 1 -> "أول نوتة"
-                        else -> "${Digits.of(next.unlockAt, lang)} نوتات"
+                        next.unlockAt <= 1 -> "أول ملاحظة"
+                        else -> "${Digits.of(next.unlockAt, lang)} ملاحظات"
                     }
                     if (joined) {
                         when {
-                            next == null -> if (arabicUi) "كل الستة معاك" else "all six are home"
+                            next == null -> if (arabicUi) "الستة كلهم معك" else "all six are home"
                             arabicUi && shown.unlockAt <= 0 ->
-                                "معاك من أول ما فتحت التطبيق، وتاخد ${next!!.ar} عند $nextAt"
+                                "معك من أول ما فتحت التطبيق، وتحصل على ${next!!.ar} عند $nextAt"
                             arabicUi ->
-                                "معاك من ${Digits.of(shown.unlockAt, lang)} نوتات، وتاخد ${next!!.ar} عند $nextAt"
+                                "معك من ${Digits.of(shown.unlockAt, lang)} ملاحظات، وتحصل على ${next!!.ar} عند $nextAt"
                             else -> "here, and ${next!!.en} at $nextAt"
                         }
                     } else if (arabicUi) {
-                        "${shown.ar} ييجي عند $nextAt"
+                        "${shown.ar} يأتي عند $nextAt"
                     } else {
                         "${shown.en} joins at $nextAt"
                     }
@@ -458,7 +458,7 @@ fun LampoSimpleHome(
                 progressText = run {
                     val target = if (joined) next?.unlockAt ?: 0 else shown.unlockAt
                     if (target <= 0) {
-                        if (arabicUi) "معاك" else "Joined"
+                        if (arabicUi) "معك" else "Joined"
                     } else {
                         // A slash between two Arabic numbers reads either way
                         // round depending on the bidi run, so the two numbers are
@@ -467,7 +467,7 @@ fun LampoSimpleHome(
                     }
                 },
                 countingNote = if (arabicUi) {
-                    "العدّاد بيحسب النوتات اللي كتبتها بإيدك بس"
+                    "العدّاد يحسب الملاحظات التي كتبتها بيدك فقط"
                 } else {
                     "The count is hand-typed notes only"
                 },
@@ -531,7 +531,7 @@ fun LampoSimpleHome(
             if (!reminderOn) {
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    text = if (lang == AppLanguage.ARABIC) "فعّل تذكير يومي" else "Turn on a daily reminder",
+                    text = if (lang == AppLanguage.ARABIC) "فعّل تذكيرًا يوميًا" else "Turn on a daily reminder",
                     style = androidx.compose.material3.MaterialTheme.typography.labelSmall,
                     color = appTheme.primaryColor.copy(alpha = 0.9f),
                     textAlign = TextAlign.Center,

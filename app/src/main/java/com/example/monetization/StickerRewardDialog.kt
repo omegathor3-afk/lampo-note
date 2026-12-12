@@ -20,7 +20,7 @@ fun StickerRewardDialog(onDismiss: () -> Unit, onEarned: () -> Unit) {
     LaunchedEffect(Unit) { MonetizationManager.loadRewardedAd() }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(if (ar) "افتح ملصقك واكمل الكتابة" else "Open your sticker and keep writing") },
+        title = { Text(if (ar) "افتح ملصقك وأكمل الكتابة" else "Open your sticker and keep writing") },
         text = { Column {
             Text(if (ar) "شاهد إعلانا واحدا لإضافة هذا الملصق." else "Watch one ad to add this sticker.")
             if (message != null || status == RewardedAdLoadStatus.FAILED) {
@@ -37,10 +37,10 @@ fun StickerRewardDialog(onDismiss: () -> Unit, onEarned: () -> Unit) {
             } else {
                 MonetizationManager.showRewardedAd(activity,
                     onRewardEarned = onEarned,
-                    onDismissedWithoutReward = { message = if (ar) "لم يكتمل الإعلان. حاول مرة أخرى أو اكمل الكتابة." else "The ad was not completed. Retry or keep writing." },
+                    onDismissedWithoutReward = { message = if (ar) "لم يكتمل الإعلان. حاول مرة أخرى أو أكمل الكتابة." else "The ad was not completed. Retry or keep writing." },
                     onAdFailedToShow = { message = if (ar) "الإعلان لم يحمل. حاول مرة أخرى." else "The ad did not load. Please retry." })
             }
         }) { Text(if (ar) "شاهد الإعلان / حاول مرة أخرى" else "Watch ad / Retry") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(if (ar) "اكمل الكتابة" else "Keep writing") } }
+        dismissButton = { TextButton(onClick = onDismiss) { Text(if (ar) "أكمل الكتابة" else "Keep writing") } }
     )
 }

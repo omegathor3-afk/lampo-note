@@ -25,49 +25,49 @@ enum class Companion(
 ) {
     MESSENGER(
         MascotKind.BOTTLE, "مراسل", "Messenger",
-        "شايل نوتتك وموصّلها لبكرة",
+        "يحمل ملاحظتك ويوصلها إلى الغد",
         "Carries your note through to tomorrow",
-        "أول نوتة تكتبها بإيدك",
+        "أول ملاحظة تكتبها بيدك",
         "Your first note, typed by hand",
         0
     ),
     SPARK(
         MascotKind.STAR, "لمعة", "Sparkle",
-        "بتلقط أحسن كلمة في السطر",
+        "تلتقط أفضل كلمة في السطر",
         "Picks the best word out of the line",
-        "نوتة كاملة بإيدك",
+        "ملاحظة كاملة بيدك",
         "One whole note, typed by hand",
         1
     ),
     GRIP(
         MascotKind.CRAB, "قبضة", "Grip",
-        "بيمسّك عليك لما اليوم يزنق",
+        "يمسك عليك حين يضيق اليوم",
         "Holds on for you when the day gets tight",
-        "3 نوتات بإيدك",
+        "٣ ملاحظات بيدك",
         "3 notes, typed by hand",
         3
     ),
     WISE(
         MascotKind.OCTOPUS, "حكيم", "Wise",
-        "بيقرا اللي كتبته ويسألك سؤال",
+        "يقرأ ما كتبته ويسألك سؤالًا",
         "Reads what you wrote and asks you a question",
-        "5 نوتات بإيدك",
+        "٥ ملاحظات بيدك",
         "5 notes, typed by hand",
         5
     ),
     NIGHT(
         MascotKind.MOON, "سهران", "Night owl",
-        "بيسهر معاك لو كتبت بعد نص الليل",
+        "يسهر معك إن كتبت بعد منتصف الليل",
         "Stays up with you when you write late",
-        "7 نوتات بإيدك",
+        "٧ ملاحظات بيدك",
         "7 notes, typed by hand",
         7
     ),
     STILL(
         MascotKind.MOON_CALM, "سكون", "Stillness",
-        "بيسكت معاك من غير ما يستعجلك",
+        "يسكت معك من غير أن يستعجلك",
         "Sits quiet with you and never hurries you",
-        "10 نوتات بإيدك",
+        "١٠ ملاحظات بيدك",
         "10 notes, typed by hand",
         10
     );

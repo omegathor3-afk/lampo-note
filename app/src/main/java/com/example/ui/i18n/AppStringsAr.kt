@@ -744,8 +744,8 @@ object AppStringsAr : AppStringsDefinition {
 
     override fun wisdomTodayLine() = "سطر النهاردة"
     override fun wisdomHouseLabel() = "بيت الحكمة"
-    override fun wisdomHouseSubtitle() = "السطور اللي شوفتها في آخر ٣٠ يوم."
-    override fun wisdomHouseEmpty() = "لسه مفيش سطور."
+    override fun wisdomHouseSubtitle() = "السطور التي شاهدتها في آخر ٣٠ يومًا."
+    override fun wisdomHouseEmpty() = "لا توجد سطور بعد."
     override fun wisdomShareTitle() = "مشاركة السطر"
     override fun homeGreetingMorning() = "صباح الخير"
     override fun homeGreetingEvening() = "مساء الخير"

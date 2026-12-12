@@ -316,7 +316,7 @@ fun HomeScreen(
         val found = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { Update.check(BuildConfig.VERSION_CODE) }.getOrNull() } ?: return@LaunchedEffect
         val ar = currentLang == AppLanguage.ARABIC
         val answer = snackbarHostState.showSnackbar(
-            message = if (ar) "فيه نسخة جديدة " + found.versionName else "A new version is here " + found.versionName,
+            message = if (ar) "توجد نسخة جديدة " + found.versionName else "A new version is here " + found.versionName,
             actionLabel = if (ar) "حدّث" else "Update",
             withDismissAction = true,
             duration = androidx.compose.material3.SnackbarDuration.Indefinite
@@ -2189,7 +2189,7 @@ fun HomeScreen(
                             )
                             Text(
                                 if (currentLang == AppLanguage.ARABIC)
-                                    "إشعار واحد في اليوم، في الساعة اللي تختارها"
+                                    "إشعار واحد في اليوم، في الساعة التي تختارها"
                                 else "One nudge a day, at the time you choose",
                                 color = appTheme.textMutedColor,
                                 fontSize = 11.sp
@@ -2262,7 +2262,7 @@ fun HomeScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                if (currentLang == AppLanguage.ARABIC) "جرّب الإشعار دلوقتي" else "Try the reminder now",
+                                if (currentLang == AppLanguage.ARABIC) "جرّب الإشعار الآن" else "Try the reminder now",
                                 color = appTheme.primaryColor,
                                 modifier = Modifier.weight(1f)
                             )
