@@ -186,13 +186,21 @@ object AppUpdate {
       error = "اسمح للتطبيق إنه يثبّت التحديث، وبعدها اضغط تحديث تاني."
       return false
     }
-    val uri: Uri = FileProvider.getUriForFile(ctx, authority, apk)
-    val i = Intent(Intent.ACTION_VIEW).apply {
-      setDataAndType(uri, "application/vnd.android.package-archive")
-      addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+    // Nothing in this path may take the app down: a person pressing "update"
+    // gets a message, not a closed app.
+    return try {
+      val uri: Uri = FileProvider.getUriForFile(ctx, authority, apk)
+      val i = Intent(Intent.ACTION_VIEW).apply {
+        setDataAndType(uri, "application/vnd.android.package-archive")
+        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+      }
+      ctx.startActivity(i)
+      true
+    } catch (e: Throwable) {
+      Log.e(TAG, "install failed: " + e, e)
+      error = "مقدرتش أفتح شاشة التثبيت. جرّب تاني."
+      false
     }
-    ctx.startActivity(i)
-    return true
   }
 
   private const val KEY_SNOOZE = "upd_snooze"
