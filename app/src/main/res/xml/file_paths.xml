@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The downloaded update APK lives in cache/updates; without this the
+         FileProvider refuses it and the install throws. -->
+    <cache-path name="updates" path="updates/" />
     <cache-path name="shared_images" path="shared/" />
     <cache-path name="shared_docs" path="exports/" />
     <external-files-path name="movies" path="Movies/" />
