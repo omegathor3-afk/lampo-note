@@ -48,6 +48,21 @@ echo "installing $APK"
 "$ADB" root >/dev/null 2>&1 || true
 sleep 3
 "$ADB" shell "setprop persist.sys.locale ar-EG"
+"$ADB" shell "setprop ctl.restart zygote"
+sleep 25
+"$ADB" wait-for-device
+"$ADB" shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
+"$ADB" shell pm grant "$PKG" android.permission.READ_EXTERNAL_STORAGE || true
+"$ADB" shell am start -n "$ACT"
+sleep 12
+echo "== what the feed serves to this runner:"
+curl -sSL https://github.com/omegathor3-afk/lampo-note/releases/download/latest-apk/version.json | head -c 300 || true
+echo
+echo "== installed versionCode:"
+"$ADB" shell dumpsys package com.aistudio.spaceocean.rvmpxq | grep -E "versionCode" | head -2
+sleep 3
+"$ADB" exec-out screencap -p > "$SHOTS/10-first-screen.png"
+
 tap_text() {
   "$ADB" shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1
   "$ADB" pull /sdcard/u.xml /tmp/u.xml >/dev/null 2>&1
@@ -57,22 +72,19 @@ tap_text() {
   set -- $b
   "$ADB" shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 ))
 }
-# The first-run tour sits over the home screen; skip it so the shot is the bar.
-sleep 2
-"$ADB" exec-out screencap -p > "$SHOTS/10-tour.png"
+# The first-run guide sits over the home screen; skip it so the shot is the bar.
 for attempt in 1 2 3 4; do
   if tap_text 'تخطي|Skip'; then echo "tapped skip on attempt $attempt"; sleep 4; break; fi
+  echo "skip not on screen yet (attempt $attempt)"
   sleep 6
 done
 "$ADB" exec-out screencap -p > "$SHOTS/11-home.png"
 
-# The update check runs once per app open, then the bar stays until dismissed.
-echo "== installed versionCode:"
-"$ADB" shell dumpsys package com.aistudio.spaceocean.rvmpxq | grep -E "versionCode|versionName" | head -4
+# The update check runs once per app open; the bar then stays until dismissed.
 for i in $(seq 1 12); do
   "$ADB" shell uiautomator dump /sdcard/ub.xml >/dev/null 2>&1
   "$ADB" pull /sdcard/ub.xml /tmp/ub.xml >/dev/null 2>&1
-  if grep -q 'توجد نسخة جديدة' /tmp/ub.xml 2>/dev/null; then
+  if grep -q 'نسخة جديدة' /tmp/ub.xml 2>/dev/null; then
     echo "== update bar found on attempt $i"
     grep -o 'text="[^"]*"' /tmp/ub.xml | grep -v 'text=""' | head -12
     break
@@ -82,6 +94,7 @@ for i in $(seq 1 12); do
 done
 sleep 1
 "$ADB" exec-out screencap -p > "$SHOTS/20-update-bar.png"
+echo "== app still in front:"
+"$ADB" shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" | head -3
 echo "== logcat update lines:"
 "$ADB" logcat -d -s AppUpdate:* | tail -20 || true
-"$ADB" shell dumpsys package com.aistudio.spaceocean.rvmpxq | grep -E "versionCode" | head -2
