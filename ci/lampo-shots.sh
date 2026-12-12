@@ -441,6 +441,40 @@ sleep 3
 echo "== after selecting the sticker the screen says:"
 grep -o 'text="[^"]*"' /tmp/uc.xml 2>/dev/null | grep -v 'text=""' | head -22
 
+# ---- Persistence: the note has to survive the app being closed ------------
+# A note app that loses a note is worse than an ugly one, so this is the check
+# that matters most: write, kill the process, reopen, and look at what is left.
+echo "== persistence: close the app and reopen it"
+for i in 1 2 3 4 5; do "$ADB" shell input keyevent 4; sleep 1; done
+"$ADB" shell am force-stop "$PKG"
+sleep 4
+"$ADB" shell am start -n "$ACT"
+sleep 16
+"$ADB" exec-out screencap -p > "$SHOTS/90-after-restart.png"
+"$ADB" shell uiautomator dump /sdcard/ur2.xml >/dev/null 2>&1
+"$ADB" pull /sdcard/ur2.xml /tmp/ur2.xml >/dev/null 2>&1
+echo "== after restart the screen says:"
+grep -o 'text="[^"]*"' /tmp/ur2.xml 2>/dev/null | grep -v 'text=""' | head -24
+echo "== the typed note is still on the screen:"
+grep -c 'ana baktib' /tmp/ur2.xml 2>/dev/null || echo "0"
+echo "== ledger after restart"
+read_ledger > "$SHOTS/ledger-5-after-restart.txt"; cat "$SHOTS/ledger-5-after-restart.txt"
+echo "== reminder settings on the device"
+"$ADB" shell run-as "$PKG" cat /data/data/"$PKG"/shared_prefs/writing_companion.xml 2>/dev/null | tr -d '\r' | head -12
+echo "== alarms the app has set"
+"$ADB" shell dumpsys alarm 2>/dev/null | grep -i "$PKG" | head -6 || echo "no alarm entry"
+
+# ---- The reminder itself, fired now and photographed ----------------------
+echo "== firing the reminder broadcast and opening the shade"
+"$ADB" shell am broadcast -n "$PKG/com.example.reminder.ReminderReceiver" --ez reminder_is_test true 2>&1 | tail -2
+sleep 5
+"$ADB" shell cmd statusbar expand-notifications 2>/dev/null || true
+sleep 5
+"$ADB" exec-out screencap -p > "$SHOTS/91-reminder-shade.png"
+"$ADB" shell dumpsys notification --noredact 2>/dev/null | grep -i -A6 "daily_reminder" | head -16 || echo "no reminder notification"
+"$ADB" shell cmd statusbar collapse 2>/dev/null || true
+sleep 2
+
 # Everything the device can tell us about what is on screen.
 "$ADB" shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && "$ADB" pull /sdcard/ui.xml "$SHOTS/ui.xml" >/dev/null 2>&1
 "$ADB" logcat -d > "$SHOTS/logcat.txt" 2>/dev/null || true
