@@ -310,8 +310,19 @@ fun HomeScreen(
     }
 
     val snackbarHostState = remember { androidx.compose.material3.SnackbarHostState() }
+    // Coming back from the permission screen counts as a fresh look, so a person
+    // who allowed installs can press update again without restarting the app.
+    var updateTick by remember { mutableIntStateOf(0) }
+    val lifecycleOwner = androidx.compose.ui.platform.LocalLifecycleOwner.current
+    androidx.compose.runtime.DisposableEffect(lifecycleOwner) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) updateTick++
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
     // One quiet update check per app open, once the app is usable. Any failure says nothing at all.
-    LaunchedEffect(Unit) {
+    LaunchedEffect(updateTick) {
         if (Update.snoozed(context)) return@LaunchedEffect
         val found = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { Update.check(BuildConfig.VERSION_CODE) }.getOrNull() } ?: return@LaunchedEffect
         val ar = currentLang == AppLanguage.ARABIC
@@ -323,7 +334,19 @@ fun HomeScreen(
         )
         if (answer == androidx.compose.material3.SnackbarResult.ActionPerformed) {
             val apk = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { Update.download(context, found) }
-            if (apk != null) Update.install(context, apk)
+            if (apk != null) {
+                val started = Update.install(context, apk)
+                if (!started) {
+                    snackbarHostState.showSnackbar(
+                        message = if (ar) "اسمح للتطبيق إنه يثبّت التحديث، وبعدها اضغط تحديث تاني."
+                        else "Allow this app to install the update, then press Update again.",
+                        actionLabel = if (ar) "الإعدادات" else "Settings",
+                        duration = androidx.compose.material3.SnackbarDuration.Long
+                    )
+                }
+            } else {
+                Update.error?.let { snackbarHostState.showSnackbar(it) }
+            }
         } else {
             Update.snooze(context)
         }
