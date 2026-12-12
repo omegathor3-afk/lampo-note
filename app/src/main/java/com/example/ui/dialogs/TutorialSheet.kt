@@ -88,132 +88,96 @@ private fun tutorialStrings(lang: AppLanguage): TutorialStrings = when (lang) {
         skip = "تخطي",
         next = "التالي",
         back = "رجوع",
-        done = "ابدأ",
+        done = "اكتب أول ملاحظة",
         titles = listOf(
             "أهلًا بك في لامبو نوت",
             "الشخصيات الستة",
             "اكتب ملاحظاتك",
-            "أدوات الكاتب",
-            "الموسيقى والتركيز",
-            "كل شيء بين يديك"
         ),
         bodies = listOf(
             "دفترك الخاص بأسلوب عربي أصيل: ملاحظات، ملصقات، ثيمات ورقية، وفيديوهات قصصية من كلماتك.",
             "تكتب ملاحظة كل يوم بيدك، وكل شخصية تأتي عندما تصل إلى عدد ملاحظات مكتوبة بيدك: مراسل معك من أول ما تفتح، لمعة عند ١، قبضة ٣، حكيم ٥، سهران ٧، سكون ١٠. اضغط على أي واحدة لتعرف دورها ومتى تفتح، والتي بعدها.",
             "اضغط زر الإضافة لبدء ملاحظة جديدة. تُحفظ تلقائيًا أثناء الكتابة، ويمكنك إضافة وسوم وملصقات واختيار ثيم ورقي لكل صفحة.",
-            "من داخل الملاحظة افتح أدوات الكاتب: حوّل كلماتك إلى فيديو قصصي بأنماط الكاتبة والتمرير السينمائي والتوهج الكوني، وجرّب رفيق الكتابة الذي يقترح أفكارًا من كلماتك أنت.",
-            "شغّل موسيقى هادئة من شريط التشغيل، واستخدم مؤقت بومودورو لتنظيم جلسات الكتابة والراحة.",
-            "غيّر اللغة والثيمات من زر الإعدادات بالأعلى، ويمكنك إعادة فتح هذا الشرح في أي وقت من زر علامة الاستفهام بجواره."
         )
     )
     AppLanguage.JAPANESE -> TutorialStrings(
         skip = "スキップ",
         next = "次へ",
         back = "戻る",
-        done = "はじめる",
+        done = "最初のノートを書く",
         titles = listOf(
             "Lampo Note へようこそ",
             "6人のなかま",
             "ノートを書く",
-            "ライターツール",
-            "音楽と集中",
-            "すべて手の中に"
         ),
         bodies = listOf(
             "あなたのノートアプリ: ノート、ステッカー、紙のテーマ、そして言葉から作るストーリー動画。",
             "手で書いたノートの数だけ、なかまが増えます。メッセンジャーは初日から、きらめき1、グリップ3、賢者5、夜ふかし7、静けさ10。タップすると役割と、いつ仲間になったか、次が分かります。",
             "追加ボタンで新しいノートを始めましょう。書いている間に自動保存され、タグやステッカーを付けたり、ページごとに紙のテーマを選べます。",
-            "ノートの中からライターツールを開くと、言葉をストーリー動画に変えたり、あなたの言葉からアイデアを提案するコンパニオンを試せます。",
-            "再生バーから静かな音楽を流し、ポモドーロタイマーで執筆と休憩のリズムを作れます。",
-            "言語やテーマは上の設定ボタンから。設定の隣の「?」ボタンでいつでもこの説明を開き直せます。"
         )
     )
     AppLanguage.GERMAN -> TutorialStrings(
         skip = "Überspringen",
         next = "Weiter",
         back = "Zurück",
-        done = "Los geht's",
+        done = "Erste Notiz schreiben",
         titles = listOf(
             "Willkommen bei Lampo Note",
             "Die sechs Gefährten",
             "Notizen schreiben",
-            "Schreibwerkzeuge",
-            "Musik und Fokus",
-            "Alles griffbereit"
         ),
         bodies = listOf(
             "Dein Notizbuch: Notizen, Sticker, Papierthemen und Story-Videos aus deinen Worten.",
             "Du schreibst mit der Hand, und mit jeder erreichten Zahl handgetippter Notizen kommt ein Gefährte: Bote ab Tag eins, Funkeln bei 1, Griff bei 3, Weiser bei 5, Nachteule bei 7, Stille bei 10. Tippe einen an, um Rolle, Zeitpunkt und das Nächste zu sehen.",
             "Tippe auf die Plus-Taste für eine neue Notiz. Sie speichert automatisch, und du kannst Tags und Sticker hinzufügen und pro Seite ein Papierthema wählen.",
-            "Öffne in der Notiz die Schreibwerkzeuge: Verwandle deine Worte in ein Story-Video und probiere den Schreibbegleiter, der Ideen aus deinen eigenen Worten vorschlägt.",
-            "Spiele ruhige Musik über die Abspielleiste und nutze den Pomodoro-Timer für Schreib- und Pausenphasen.",
-            "Sprache und Themen änderst du über die Einstellungen oben; über die Fragezeichen-Taste daneben öffnest du diese Einführung jederzeit neu."
         )
     )
     AppLanguage.SPANISH -> TutorialStrings(
         skip = "Saltar",
         next = "Siguiente",
         back = "Atrás",
-        done = "Empezar",
+        done = "Escribe tu primera nota",
         titles = listOf(
             "Bienvenido a Lampo Note",
             "Los seis compañeros",
             "Escribe tus notas",
-            "Herramientas de escritura",
-            "Música y concentración",
-            "Todo a tu alcance"
         ),
         bodies = listOf(
             "Tu cuaderno personal: notas, stickers, temas de papel y videos de historias a partir de tus palabras.",
             "Escribes a mano, y con cada número de notas escritas a mano llega un compañero: Mensajero desde el primer día, Chispa a las 1, Agarre a las 3, Sabio a las 5, Nocturno a las 7, Quietud a las 10. Toca cualquiera para ver su papel, cuándo se abrió y qué viene después.",
             "Pulsa el botón de añadir para crear una nota. Se guarda automáticamente mientras escribes; añade etiquetas y stickers y elige un tema de papel por página.",
-            "Abre las herramientas de escritura dentro de la nota: convierte tus palabras en un video de historia y prueba el compañero que propone ideas a partir de tu propio texto.",
-            "Reproduce música tranquila desde la barra de reproducción y usa el temporizador Pomodoro para tus sesiones de escritura y descanso.",
-            "Cambia el idioma y los temas desde el botón de ajustes; con el botón de ayuda junto a él puedes reabrir esta guía cuando quieras."
         )
     )
     AppLanguage.FRENCH -> TutorialStrings(
         skip = "Passer",
         next = "Suivant",
         back = "Retour",
-        done = "Commencer",
+        done = "Écris ta première note",
         titles = listOf(
             "Bienvenue dans Lampo Note",
             "Les six compagnons",
             "Écris tes notes",
-            "Outils d'écriture",
-            "Musique et concentration",
-            "Tout à portée de main"
         ),
         bodies = listOf(
             "Ton carnet personnel : notes, autocollants, thèmes papier et vidéos d'histoire créées à partir de tes mots.",
             "Tu écris à la main, et un compagnon arrive à chaque palier de notes tapées à la main : Messager dès le premier jour, Étincelle à 1, Prise à 3, Sage à 5, Noctambule à 7, Silence à 10. Touche-en un pour voir son rôle, son ouverture et la suite.",
             "Touche le bouton d'ajout pour créer une note. Elle s'enregistre automatiquement pendant que tu écris ; ajoute des étiquettes et des autocollants et choisis un thème papier par page.",
-            "Ouvre les outils d'écriture dans la note : transforme tes mots en vidéo d'histoire et essaie le compagnon qui propose des idées à partir de ton propre texte.",
-            "Lance une musique calme depuis la barre de lecture et utilise le minuteur Pomodoro pour rythmer écriture et pauses.",
-            "Change la langue et les thèmes depuis le bouton des réglages ; le bouton d'aide à côté permet de rouvrir ce guide à tout moment."
         )
     )
     else -> TutorialStrings(
         skip = "Skip",
         next = "Next",
         back = "Back",
-        done = "Start",
+        done = "Write your first note",
         titles = listOf(
             "Welcome to Lampo Note",
             "The six companions",
             "Write your notes",
-            "Writer tools",
-            "Music and focus",
-            "Everything within reach"
         ),
         bodies = listOf(
             "Your personal notebook: notes, stickers, paper themes, and story videos made from your words.",
             "You write a note by hand, and a companion arrives each time you reach a number of hand-typed notes: Messenger is with you from the first time you open the app, Sparkle at 1, Grip at 3, Wise at 5, Night owl at 7, Stillness at 10. Tap any of them to learn its role, when it opens, and what comes next.",
             "Tap the add button to start a new note. It saves automatically as you write; add tags and stickers and pick a paper theme for each page.",
-            "Open the writer tools inside a note: turn your words into a story video with the Typewriter, Cinematic Scroll and Cosmic Glow styles, and try the writing companion that suggests ideas from your own words.",
-            "Play calm music from the player bar and use the Pomodoro timer to pace your writing and breaks.",
-            "Change the language and themes from the settings button above, and reopen this guide any time with the help button next to it."
         )
     )
 }
@@ -245,7 +209,7 @@ fun tutorialGuideDesc(lang: AppLanguage): String = when (lang) {
 @Composable
 fun TutorialSheet(
     onFinished: () -> Unit,
-    onDismiss: () -> Unit
+    onSkip: () -> Unit
 ) {
     Dialog(
         // Rotation tears down the dialog window and fires a dismiss that is not
@@ -259,7 +223,7 @@ fun TutorialSheet(
             dismissOnClickOutside = false
         )
     ) {
-        TutorialCard(onFinished = onFinished)
+        TutorialCard(onFinished = onFinished, onSkip = onSkip)
     }
 }
 
@@ -271,6 +235,7 @@ fun TutorialSheet(
 @Composable
 fun TutorialCard(
     onFinished: () -> Unit,
+    onSkip: () -> Unit = onFinished,
     modifier: Modifier = Modifier
 ) {
     val lang = LocalAppLanguage.current
@@ -312,7 +277,7 @@ fun TutorialCard(
                 horizontalArrangement = Arrangement.End
             ) {
                 TextButton(
-                    onClick = onFinished,
+                    onClick = onSkip,
                     modifier = Modifier.testTag("btn_tutorial_skip")
                 ) {
                     Text(
@@ -355,8 +320,8 @@ fun TutorialCard(
             )
             Spacer(modifier = Modifier.height(22.dp))
 
-            // Five pages read as a length, so the length is shown: one bar that
-            // fills from the edge the reader starts at, not five dots that blink.
+            // Three pages read as a length, so the length is shown: one bar that
+            // fills from the edge the reader starts at, not dots that blink.
             Box(
                 modifier = Modifier
                     .fillMaxWidth()

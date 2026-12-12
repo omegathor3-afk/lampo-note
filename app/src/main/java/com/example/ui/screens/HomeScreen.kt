@@ -1958,13 +1958,18 @@ fun HomeScreen(
     // First-launch / reopenable app guide
     if (showTutorial) {
         TutorialSheet(
+            // The last page's button is the first action a new person takes, so
+            // it opens the writing-type sheet on a ready page instead of closing
+            // the guide onto an empty home.
             onFinished = {
                 TutorialState.markSeen(context)
                 showTutorial = false
+                showWritingTypeSelector = true
             },
-            // A rotation destroys the dialog window and fires dismiss; that is
-            // not the user skipping, so the guide reappears on the next launch.
-            onDismiss = { showTutorial = false }
+            onSkip = {
+                TutorialState.markSeen(context)
+                showTutorial = false
+            }
         )
     }
 
