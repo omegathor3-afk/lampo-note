@@ -492,6 +492,20 @@ fun LampoSimpleHome(
 
 
         }
+        // The page is cut where the pinned button begins. A short fade of the
+        // page's own background makes that edge read as "there is more below"
+        // instead of a card sliced in half.
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(18.dp)
+                .background(
+                    Brush.verticalGradient(
+                        0f to appTheme.backgroundColor.copy(alpha = 0f),
+                        1f to appTheme.backgroundColor
+                    )
+                )
+        )
         Column(
             modifier = Modifier
                 .fillMaxWidth()
