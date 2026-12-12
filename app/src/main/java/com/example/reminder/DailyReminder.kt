@@ -159,10 +159,10 @@ object DailyReminder {
 
     fun title(context: Context, forChannelName: Boolean = false): String =
         when (language(context)) {
-            AppLanguage.ARABIC -> if (forChannelName) "تذكير يومي" else "الفراشة تنتظرك"
+            AppLanguage.ARABIC -> if (forChannelName) "تذكير يومي" else "دفترك ينتظرك"
             // Every other language falls back to English rather than a
             // translation nobody has read.
-            else -> if (forChannelName) "Daily reminder" else "The butterfly is waiting"
+            else -> if (forChannelName) "Daily reminder" else "Your notebook is waiting"
         }
 
     fun body(context: Context): String =

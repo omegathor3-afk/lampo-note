@@ -179,6 +179,26 @@ for w in ana baktib el naharda; do
 done
 sleep 3
 "$ADB" exec-out screencap -p > "$SHOTS/20-typed-note.png"
+sleep 5
+"$ADB" shell uiautomator dump /sdcard/uw1.xml >/dev/null 2>&1
+"$ADB" pull /sdcard/uw1.xml /tmp/uw1.xml >/dev/null 2>&1
+echo "== word counter with four words typed by hand:"
+grep -o 'text="[^"]*كلمة[^"]*"' /tmp/uw1.xml 2>/dev/null | head -3
+echo "== the note text now:"
+grep -o 'text="[^"]*ana[^"]*"' /tmp/uw1.xml 2>/dev/null | head -2
+for w in wahda etneen talata; do
+  "$ADB" shell input text "$w"; sleep 1
+  "$ADB" shell input keyevent 62; sleep 1
+done
+sleep 5
+"$ADB" shell uiautomator dump /sdcard/uw2.xml >/dev/null 2>&1
+"$ADB" pull /sdcard/uw2.xml /tmp/uw2.xml >/dev/null 2>&1
+echo "== word counter with seven words typed by hand:"
+grep -o 'text="[^"]*كلمة[^"]*"' /tmp/uw2.xml 2>/dev/null | head -3
+echo "== the note text now:"
+grep -o 'text="[^"]*ana[^"]*"' /tmp/uw2.xml 2>/dev/null | head -2
+"$ADB" exec-out screencap -p > "$SHOTS/22-seven-words.png"
+
 echo "== ledger after typing by hand"
 read_ledger > "$SHOTS/ledger-1-typed.txt"; cat "$SHOTS/ledger-1-typed.txt"
 "$ADB" shell uiautomator dump /sdcard/u5.xml >/dev/null 2>&1
