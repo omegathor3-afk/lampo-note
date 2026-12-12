@@ -148,6 +148,22 @@ object AppUpdate {
     }
   }
 
+  /**
+   * Opens the published APK in the browser. The app itself never installs
+   * anything: that needs REQUEST_INSTALL_PACKAGES, which the stores refuse, so
+   * the download and the install both belong to the browser and the system.
+   */
+  fun openUpdate(ctx: Context, url: String) {
+    try {
+      val i = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+      i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+      ctx.startActivity(i)
+    } catch (e: Throwable) {
+      Log.i(TAG, "no browser for the update link: " + e.message)
+      error = "مفيش متصفح يفتح لينك التحديث."
+    }
+  }
+
   /** Hands the verified file to the system installer as an update of this package. */
   /** True when the system will let this app hand an APK to its own installer. */
   fun canInstall(ctx: Context): Boolean =

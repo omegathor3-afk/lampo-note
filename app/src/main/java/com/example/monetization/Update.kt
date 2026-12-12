@@ -17,7 +17,7 @@ object Update {
   private const val PREFS = "lampo_update"
 
   fun check(currentCode: Int): AppUpdate.Info? = AppUpdate.find(OWNER, REPO, TAG, currentCode)
-  fun download(ctx: Context, info: AppUpdate.Info): File? = AppUpdate.download(ctx, info, "lampo-note")
+  fun open(ctx: Context, info: AppUpdate.Info) = AppUpdate.openUpdate(ctx, info.url)
   fun install(ctx: Context, apk: File) = AppUpdate.install(ctx, apk, AUTHORITY)
   fun snoozed(ctx: Context): Boolean = AppUpdate.snoozed(ctx, PREFS)
   fun snooze(ctx: Context) = AppUpdate.snooze(ctx, PREFS)

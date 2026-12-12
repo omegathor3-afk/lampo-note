@@ -18,8 +18,8 @@ android {
     applicationId = "com.aistudio.spaceocean.rvmpxq"
     minSdk = 24
     targetSdk = 36
-    versionCode = 21
-    versionName = "1.0.19"
+    versionCode = 22
+    versionName = "1.0.20"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
