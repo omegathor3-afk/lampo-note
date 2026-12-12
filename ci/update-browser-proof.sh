@@ -101,8 +101,17 @@ echo "-- url bar:"
 grep -o 'text="[^"]*github[^"]*"' /tmp/w.xml 2>/dev/null | head -3
 sleep 6
 "$ADB" exec-out screencap -p > "$SHOTS/52-browser.png"
+# Chrome's first-run welcome sits over the page; get past it so the shot shows the link.
+tap_text 'الاستخدام بدون حساب|Use without an account|لا شكرًا|No thanks' && echo "dismissed chrome first run"
+sleep 6
+"$ADB" exec-out screencap -p > "$SHOTS/53-chrome-page.png"
+"$ADB" shell uiautomator dump /sdcard/c.xml >/dev/null 2>&1
+"$ADB" pull /sdcard/c.xml /tmp/c.xml >/dev/null 2>&1
+echo "-- address bar text:"
+grep -o 'text="[^"]*github[^"]*"' /tmp/c.xml 2>/dev/null | head -3
+grep -o 'text="[^"]*lampo[^"]*"' /tmp/c.xml 2>/dev/null | head -3
 echo "== result:"
-if "$ADB" shell dumpsys activity activities | grep -E "mResumedActivity" | grep -qiE "chrome|browser|webview"; then
+if "$ADB" shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" | grep -qiE "chrome|browser|webview"; then
   echo "PROOF PASSED: THE BROWSER OPENED"
 else
   echo "PROOF FAILED: NO BROWSER IN FRONT"
