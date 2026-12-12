@@ -52,7 +52,7 @@ PKG=com.aistudio.spaceocean.rvmpxq
 ACT=$PKG/com.example.MainActivity
 # Base: the published 1.0.19, whose update bar still downloads in-app.
 "$ADB" uninstall "$PKG" >/dev/null 2>&1 || true
-curl -sSL -o /tmp/old.apk https://github.com/omegathor3-afk/lampo-note/releases/download/v1.0.19-2026-12-12/lampo-note-release.apk
+curl -sSL -o /tmp/old.apk https://github.com/omegathor3-afk/lampo-note/releases/download/v1.0.20-2026-12-12/lampo-note-release.apk
 ls -l /tmp/old.apk
 "$ADB" install -r /tmp/old.apk || exit 1
 "$ADB" root >/dev/null 2>&1 || true
