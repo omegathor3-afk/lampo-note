@@ -221,7 +221,7 @@ fun LampoSimpleHome(
                 .padding(horizontal = 22.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(6.dp))
 
             // Where the reader is: the day, then the greeting, and the way out
             // to everything else kept quiet at the edge of the row.
@@ -246,7 +246,7 @@ fun LampoSimpleHome(
                 }
             }
 
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(10.dp))
 
             // What the app already knows, in the open: a home screen that shows
             // nothing about the writer's own work reads as an empty shell.
@@ -328,7 +328,7 @@ fun LampoSimpleHome(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(200.dp),
+                    .height(185.dp),
                 contentAlignment = Alignment.Center
             ) {
                 // A pool of light under the character so it stands on the page
@@ -407,9 +407,9 @@ fun LampoSimpleHome(
                     selected = shown,
                     arabic = arabicUi,
                     onSelect = { chosen = it },
-                    modifier = Modifier.padding(top = 6.dp)
+                    modifier = Modifier.padding(top = 4.dp)
                 )
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(4.dp))
             }
 
             // The companion's own mission: what it does for the writer, what
@@ -573,7 +573,7 @@ private fun MissionCard(
             .fillMaxWidth()
             .background(appTheme.cardColor, RoundedCornerShape(18.dp))
             .border(1.dp, appTheme.cardBorderColor, RoundedCornerShape(18.dp))
-            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .padding(horizontal = 16.dp, vertical = 6.dp)
             .testTag("card_mission")
     ) {
         Row(
@@ -679,7 +679,7 @@ private fun CompanionRow(
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .height(46.dp)
+                    .height(40.dp)
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null
