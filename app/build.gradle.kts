@@ -18,8 +18,11 @@ android {
     applicationId = "com.aistudio.spaceocean.rvmpxq"
     minSdk = 24
     targetSdk = 36
-    versionCode = 23
-    versionName = "1.0.21"
+    // The device proof needs a build that looks older than the published release so the
+    // update prompt actually appears; -PversionCodeOverride=23 does that without touching
+    // the number that ships.
+    versionCode = (project.findProperty("versionCodeOverride") as String?)?.toIntOrNull() ?: 24
+    versionName = "1.0.22"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }

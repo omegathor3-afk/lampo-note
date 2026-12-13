@@ -23,6 +23,15 @@ object Digits {
 
     fun of(value: Int, language: AppLanguage): String = of(value.toString(), language)
 
+    /**
+     * A version number in the digits its language reads: "1.0.21" becomes "١٫٠٫٢١" in Arabic,
+     * with the Arabic decimal separator, and stays as it is in every other language.
+     */
+    fun version(value: String, language: AppLanguage): String {
+        if (language != AppLanguage.ARABIC) return value
+        return of(value, language).replace('.', '\u066B')
+    }
+
     /** The same text with any Latin digits written in Arabic. */
     fun arText(value: String): String = of(value, AppLanguage.ARABIC)
 
