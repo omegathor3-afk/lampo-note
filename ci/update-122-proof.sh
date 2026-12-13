@@ -74,12 +74,16 @@ tap_text() {
 "$ADB" shell logcat -c || true
 "$ADB" shell am start -n "$ACT"
 
-echo "== looking for the new-version bar every 2 seconds from the start"
+# The first run after a fresh install opens the welcome tour over the home screen, and it
+# swallows taps, so the tour goes first: every pass taps its own skip or next button by its
+# own bounds, then looks for the bar.
+echo "== clearing the welcome tour, then watching for the new-version bar"
 FOUND=0
-for i in $(seq 1 45); do
+for i in $(seq 1 40); do
   dump
-  if grep -q 'نسخة جديدة' /tmp/u.xml 2>/dev/null; then FOUND=1; echo "== bar on screen after ${i} x 2s"; break; fi
-  if grep -q 'تخطي' /tmp/u.xml 2>/dev/null; then "$ADB" shell input tap 540 1900; fi
+  if grep -q 'نسخة جديدة' /tmp/u.xml 2>/dev/null; then FOUND=1; echo "== bar on screen after ${i} passes"; break; fi
+  if tap_text 'تخطي|Skip'; then echo "tapped skip"; sleep 2; continue; fi
+  if tap_text 'التالي|Next'; then echo "tapped next"; sleep 2; continue; fi
   sleep 2
 done
 "$ADB" exec-out screencap -p > "$SHOTS/60-bar-visible.png"
