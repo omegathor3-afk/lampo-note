@@ -21,8 +21,10 @@ export ANDROID_AVD_HOME="$HOME/.android/avd"
 mkdir -p "$ANDROID_AVD_HOME"
 echo no | "$SDKM/avdmanager" create avd -n lampo -k "system-images;android-34;google_apis;x86_64" -d pixel_6 --force || echo "AVD CREATE FAILED"
 
+# -dns-server: this image has been booting without working name resolution, which is enough to
+# make the app's own update check fail silently. The address is public and belongs to Google DNS.
 "$ANDROID_HOME/emulator/emulator" -avd lampo -no-window -no-audio -no-boot-anim \
-  -gpu swiftshader_indirect -no-snapshot -no-metrics >/tmp/emulator.log 2>&1 &
+  -gpu swiftshader_indirect -no-snapshot -no-metrics -dns-server 8.8.8.8 >/tmp/emulator.log 2>&1 &
 
 echo "== waiting for a device (bounded)"
 timeout 600 "$ADB" wait-for-device || { echo "NO DEVICE AFTER 600s"; "$ADB" devices; tail -40 /tmp/emulator.log; exit 1; }
