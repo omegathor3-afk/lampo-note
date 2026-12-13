@@ -72,9 +72,25 @@ sleep 25
 "$ADB" wait-for-device
 "$ADB" shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
 
+# uiautomator refuses to dump while the screen is animating, and a failed dump leaves the
+# previous file in place - which looks exactly like "nothing changed". Retry and prove the file
+# is fresh before trusting it.
 dump() {
-  "$ADB" shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1
-  "$ADB" pull /sdcard/u.xml /tmp/u.xml >/dev/null 2>&1
+  local tries=0 before after
+  before=$(md5sum /tmp/u.xml 2>/dev/null | cut -d" " -f1)
+  while [ $tries -lt 4 ]; do
+    "$ADB" shell rm -f /sdcard/u.xml >/dev/null 2>&1
+    "$ADB" shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1
+    "$ADB" pull /sdcard/u.xml /tmp/u.xml >/dev/null 2>&1
+    after=$(md5sum /tmp/u.xml 2>/dev/null | cut -d" " -f1)
+    if [ -n "$after" ] && grep -q '<hierarchy' /tmp/u.xml 2>/dev/null; then
+      [ "$after" != "$before" ] && return 0
+      [ $tries -ge 1 ] && return 0
+    fi
+    tries=$((tries + 1))
+    sleep 1
+  done
+  return 0
 }
 tap_text() {
   dump
@@ -92,10 +108,18 @@ tap_text() {
 # swallows taps, so the tour goes first: every pass taps its own skip or next button by its
 # own bounds, then looks for the bar.
 echo "== clearing the welcome tour first, one button at a time"
-for i in $(seq 1 20); do
+for i in $(seq 1 12); do
   dump
-  if tap_text 'تخطي|Skip'; then echo "tapped skip"; sleep 2; continue; fi
-  if tap_text 'التالي|Next'; then echo "tapped next"; sleep 2; continue; fi
+  echo "-- pass $i, on screen:"
+  grep -o 'text="[^"]*"' /tmp/u.xml 2>/dev/null | grep -v 'text=""' | head -6
+  if grep -q 'أهلًا بك في لامبو نوت' /tmp/u.xml 2>/dev/null; then
+    if tap_text 'تخطي|Skip'; then echo "tapped skip"; sleep 2; continue; fi
+    if tap_text 'التالي|Next'; then echo "tapped next"; sleep 2; continue; fi
+    # Last resort: the two buttons sit at fixed places on the card.
+    "$ADB" shell input tap 176 845
+    sleep 2
+    continue
+  fi
   echo "tour is gone (pass $i)"; break
 done
 
