@@ -214,7 +214,7 @@ object AppStringsDe : AppStringsDefinition {
     override fun privacyAdMobSection() = "Werbung: Wir nutzen Google AdMob für Banner und Belohnungsvideos. AdMob verarbeitet Gerätekennungen gemäß Ihren Datenschutzeinstellungen."
     override fun privacyBillingSection() = "In-App-Käufe: Zahlungen werden sicher über Google Play abgewickelt. Wir erhalten Bestätigungstoken zur dauerhaften Werbeentfernung."
     override fun privacyGeminiAiSection() = "KI-Assistent: Bei Nutzung des Schreibassistenten werden Textausschnitte ausschließlich zur Vorschlagsgenerierung an die Google Gemini API übertragen. Keine Modellschulung."
-    override fun privacyLocalStorageSection() = "Lokale Speicherung: Notizen, Kapitel, Audioeinstellungen und PINs werden sicher in einer lokalen SQLite-Datenbank (Room) auf Ihrem Gerät gespeichert."
+    override fun privacyLocalStorageSection() = "Lokale Speicherung: Notizen, Kapitel, Audioeinstellungen und PINs werden sicher lokal auf Ihrem Gerät gespeichert."
     override fun privacyRetentionSection() = "Datenspeicherung: Lokale Daten bleiben erhalten, bis Sie sie löschen oder die App deinstallieren. Ein Export ist jederzeit möglich."
     override fun privacyRightsSection() = "Ihre Rechte: Gemäß DSGVO haben Sie das Recht auf Auskunft, Berichtigung, Löschung und Widerruf Ihrer Einwilligung."
     override fun privacyChildrenSection() = "Schutz von Minderjährigen: LAMPO Note richtet sich nicht an Kinder unter 13 Jahren und sammelt wissentlich keine Daten von Kindern."
@@ -274,7 +274,7 @@ object AppStringsDe : AppStringsDefinition {
     override fun policySectionAdMob() = "2. Google AdMob Werbung"
     override fun policySectionBilling() = "3. Google Play Abrechnung"
     override fun policySectionGeminiAi() = "4. Google Gemini KI Co-Autor"
-    override fun policySectionLocalStorage() = "5. Lokale Speicherung (Room DB)"
+    override fun policySectionLocalStorage() = "5. Lokale Speicherung"
     override fun policySectionDataRetention() = "6. Datenspeicherung und -aufbewahrung"
     override fun policySectionYourRights() = "7. Ihre Rechte (DSGVO / CCPA)"
     override fun policySectionChildren() = "8. Schutz der Privatsphäre von Kindern"
@@ -348,7 +348,7 @@ object AppStringsDe : AppStringsDefinition {
     override fun translatorRowDesc() = "Englisch <-> Arabisch 100% offline"
     override fun wordSuggestionsRow() = "Wortvorschläge beim Schreiben"
     override fun wordSuggestionsRowDesc() = "Unbegrenzte automatische Vorschläge beim Tippen"
-    override fun localStorageRow() = "Lokaler persistenter Speicher (Room-Datenbank)"
+    override fun localStorageRow() = "Lokaler Speicher"
     override fun localStorageStats(notes: Int, lists: Int, tags: Int, sessions: Int) = "$notes Notizen • $lists Ordner • $tags Tags • $sessions Fokus-Sitzungen auf dem Gerät"
 
     // Voice Reader Studio

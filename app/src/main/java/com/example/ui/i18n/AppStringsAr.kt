@@ -219,7 +219,7 @@ object AppStringsAr : AppStringsDefinition {
     override fun privacyAdMobSection() = "الإعلانات: نستخدم شبكة Google AdMob لعرض الإعلانات ومكافآت الفيديو. قد تجمع AdMob معرفات الأجهزة وفقاً لإعدادات الموافقة الخاصة بك."
     override fun privacyBillingSection() = "المشتريات داخل التطبيق: تتم جميع المعاملات المالية بأمان تام عبر Google Play. نتلقى فقط رمز تأكيد الشراء لإلغاء الإعلانات بشكل دائم."
     override fun privacyGeminiAiSection() = "المساعد الذكي: عند استخدام الذكاء الاصطناعي، يتم إرسال أجزاء النص المحددة إلى Google Gemini API حصرياً لتوليد الاقتراح. لا يُستخدم نصك لتدريب النماذج."
-    override fun privacyLocalStorageSection() = "التخزين المحلي: تُحفظ الملاحظات والقوائم والإعدادات ورمز الحماية في قاعدة بيانات SQLite (Room) المحلية على جهازك."
+    override fun privacyLocalStorageSection() = "التخزين المحلي: تُحفظ الملاحظات والقوائم والإعدادات ورمز الحماية في تخزين محلي آمن على جهازك، ولا تُرسل لأي مكان."
     override fun privacyRetentionSection() = "الاحتفاظ بالبيانات: تبقى بياناتك المحلية حتى تقوم بحذفها أو إلغاء تثبيت التطبيق. يمكنك تصدير أو مسح بياناتك في أي وقت."
     override fun privacyRightsSection() = "حقوقك: بموجب اللائحة العامة لحماية البيانات (GDPR)، يحق لك الوصول إلى بياناتك أو طلب مسحها أو سحب الموافقة في أي وقت."
     override fun privacyChildrenSection() = "خصوصية الأطفال: تطبيق LAMPO Note غير موجه للأطفال دون سن ١٣ عاماً، ولا نجمع عمداً أي بيانات من الأطفال."
@@ -279,7 +279,7 @@ object AppStringsAr : AppStringsDefinition {
     override fun policySectionAdMob() = "٢. إعلانات Google AdMob"
     override fun policySectionBilling() = "٣. الفوترة عبر Google Play"
     override fun policySectionGeminiAi() = "٤. مساعد الكتابة الذكي Google Gemini"
-    override fun policySectionLocalStorage() = "٥. التخزين المحلي (قاعدة بيانات Room)"
+    override fun policySectionLocalStorage() = "٥. التخزين المحلي"
     override fun policySectionDataRetention() = "٦. الاحتفاظ بالبيانات"
     override fun policySectionYourRights() = "٧. حقوقك (GDPR / CCPA)"
     override fun policySectionChildren() = "٨. خصوصية الأطفال"
@@ -353,7 +353,7 @@ object AppStringsAr : AppStringsDefinition {
     override fun translatorRowDesc() = "ترجمة إنجليزية - عربية بدون إنترنت"
     override fun wordSuggestionsRow() = "اقتراحات الكلمات أثناء الكتابة"
     override fun wordSuggestionsRowDesc() = "اقتراحات كلمات غير محدودة تلقائياً أثناء الكتابة"
-    override fun localStorageRow() = "التخزين المحلي الدائم (Room SQLite DB)"
+    override fun localStorageRow() = "تخزين محلي دائم"
     override fun localStorageStats(notes: Int, lists: Int, tags: Int, sessions: Int) =
         "${Digits.ar(notes)} ملاحظة • ${Digits.ar(lists)} مجلد • ${Digits.ar(tags)} وسم • ${Digits.ar(sessions)} جلسة تركيز محفوظة على الجهاز"
 

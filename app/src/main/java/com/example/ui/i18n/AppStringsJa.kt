@@ -214,7 +214,7 @@ object AppStringsJa : AppStringsDefinition {
     override fun privacyAdMobSection() = "広告配信: Google AdMob を利用してバナー広告およびリワード広告を配信しています。お客様の同意設定に基づき端末IDが利用される場合があります。"
     override fun privacyBillingSection() = "アプリ内課金: お支払いは Google Play により安全に処理されます。当アプリは広告非表示の確認トークンのみを受信します。"
     override fun privacyGeminiAiSection() = "AI アシスタント: AI機能を利用する際、続きを生成する目的でのみ抜粋テキストが Google Gemini API へ安全に送信されます。モデルの学習には使用されません。"
-    override fun privacyLocalStorageSection() = "ローカル保存: ノート、章、設定、暗証番号はお使いの端末の SQLite（Room）データベースに安全に保存されます。"
+    override fun privacyLocalStorageSection() = "ローカル保存: ノート、章、設定、暗証番号は端末内に安全に保存されます。"
     override fun privacyRetentionSection() = "データ保持: ノートを削除するかアプリをアンインストールするまで端末内に保持されます。いつでもバックアップや削除が可能です。"
     override fun privacyRightsSection() = "お客様の権利: GDPR等の法規制に基づき、データの開示、訂正、削除、および同意の撤回をいつでも求める権利があります。"
     override fun privacyChildrenSection() = "児童のプライバシー: 当アプリは13歳未満の児童を対象としておらず、児童の個人情報を故意に収集することはありません。"
@@ -274,7 +274,7 @@ object AppStringsJa : AppStringsDefinition {
     override fun policySectionAdMob() = "2. Google AdMob 広告配信"
     override fun policySectionBilling() = "3. Google Play 課金システム"
     override fun policySectionGeminiAi() = "4. Google Gemini AI 共同執筆"
-    override fun policySectionLocalStorage() = "5. ローカルストレージ (Room DB)"
+    override fun policySectionLocalStorage() = "5. ローカルストレージ"
     override fun policySectionDataRetention() = "6. データの保管と保持"
     override fun policySectionYourRights() = "7. お客様の権利 (GDPR / CCPA)"
     override fun policySectionChildren() = "8. お子様のプライバシー"
@@ -348,7 +348,7 @@ object AppStringsJa : AppStringsDefinition {
     override fun translatorRowDesc() = "英語 <-> アラビア語 100%オフライン"
     override fun wordSuggestionsRow() = "入力中の単語候補"
     override fun wordSuggestionsRowDesc() = "入力中に無制限の予測候補を表示"
-    override fun localStorageRow() = "ローカル永続ストレージ（Roomデータベース）"
+    override fun localStorageRow() = "ローカル保存"
     override fun localStorageStats(notes: Int, lists: Int, tags: Int, sessions: Int) = "ノート${notes}件 • フォルダ${lists}件 • タグ${tags}件 • 集中セッション${sessions}件がこのデバイスに保存されています"
 
     // Voice Reader Studio
