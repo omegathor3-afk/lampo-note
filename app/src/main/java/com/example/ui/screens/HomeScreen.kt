@@ -40,6 +40,7 @@ import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.AllInclusive
 import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.GraphicEq
@@ -321,24 +322,23 @@ fun HomeScreen(
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
+    // The new-version prompt is drawn in the layout (see the bottomBar below), not as a snackbar.
+    // A snackbar floats over whatever sits at the bottom of the screen, and the simple home puts
+    // a tappable "turn on a daily reminder" link there; the prompt stayed until it was dismissed,
+    // so it covered that link for as long as the app was open.
+    var pendingUpdate by remember { mutableStateOf<com.shared.updatecheck.AppUpdate.Info?>(null) }
+    var updateBarVisible by remember { mutableStateOf(false) }
     // One quiet update check per app open, once the app is usable. Any failure says nothing at all.
     LaunchedEffect(updateTick) {
         if (Update.snoozed(context)) return@LaunchedEffect
         val found = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { Update.check(BuildConfig.VERSION_CODE) }.getOrNull() } ?: return@LaunchedEffect
-        val ar = currentLang == AppLanguage.ARABIC
-        val answer = snackbarHostState.showSnackbar(
-            message = if (ar) "توجد نسخة جديدة " + found.versionName else "A new version is here " + found.versionName,
-            actionLabel = if (ar) "حدّث" else "Update",
-            withDismissAction = true,
-            duration = androidx.compose.material3.SnackbarDuration.Indefinite
-        )
-        if (answer == androidx.compose.material3.SnackbarResult.ActionPerformed) {
-            // The browser downloads the APK and the system installs it. The app
-            // never asks for the install-packages permission.
-            Update.open(context, found)
-        } else {
-            Update.snooze(context)
-        }
+        pendingUpdate = found
+        updateBarVisible = true
+        // It steps aside on its own after a short look. This is not a snooze: a prompt nobody
+        // dismissed comes back the next time the app opens, and only the close button keeps it
+        // quiet for a day.
+        kotlinx.coroutines.delay(15_000L)
+        updateBarVisible = false
     }
     val filteredNotes = notes.filter { note ->
         val matchesList = if (selectedListId == -1L) true else note.listId == selectedListId
@@ -642,6 +642,23 @@ fun HomeScreen(
                         .padding(horizontal = 16.dp, vertical = 4.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
+                    val offeredUpdate = pendingUpdate
+                    if (updateBarVisible && offeredUpdate != null) {
+                        UpdateBar(
+                            versionName = offeredUpdate.versionName,
+                            language = currentLang,
+                            onUpdate = {
+                                updateBarVisible = false
+                                // The browser downloads the APK and the system installs it. The app
+                                // never asks for the install-packages permission.
+                                Update.open(context, offeredUpdate)
+                            },
+                            onDismiss = {
+                                updateBarVisible = false
+                                Update.snooze(context)
+                            }
+                        )
+                    }
                     if (readerSpeaker != null) {
                         VoiceReaderMiniPlayer(
                             readerSpeaker = readerSpeaker,
@@ -2948,6 +2965,65 @@ fun MusicCategoryCard(
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+
+/**
+ * The new-version bar.
+ *
+ * It sits in the layout, above the music bar, instead of floating over the screen: a bar drawn on
+ * top of the content covered the simple home's "turn on a daily reminder" link, which is the only
+ * way in to the daily reminder from that screen. Because it is part of the layout it cannot cover
+ * anything, and because it hides itself after a few seconds it does not sit there forever either.
+ */
+@Composable
+private fun UpdateBar(
+    versionName: String,
+    language: AppLanguage,
+    onUpdate: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    val ar = language == AppLanguage.ARABIC
+    val version = Digits.version(versionName, language)
+    Surface(
+        color = androidx.compose.material3.MaterialTheme.colorScheme.inverseSurface,
+        contentColor = androidx.compose.material3.MaterialTheme.colorScheme.inverseOnSurface,
+        shape = RoundedCornerShape(14.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("bar_update_available")
+    ) {
+        Row(
+            modifier = Modifier.padding(start = 16.dp, end = 4.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = if (ar) "توجد نسخة جديدة $version" else "A new version is here $versionName",
+                style = androidx.compose.material3.MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.weight(1f)
+            )
+            TextButton(
+                onClick = onUpdate,
+                modifier = Modifier.testTag("btn_update_now")
+            ) {
+                Text(
+                    text = if (ar) "حدّث" else "Update",
+                    color = androidx.compose.material3.MaterialTheme.colorScheme.inversePrimary,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+            IconButton(
+                onClick = onDismiss,
+                modifier = Modifier.testTag("btn_update_dismiss")
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Close,
+                    contentDescription = if (ar) "إغلاق" else "Close",
+                    modifier = Modifier.size(18.dp)
+                )
             }
         }
     }
