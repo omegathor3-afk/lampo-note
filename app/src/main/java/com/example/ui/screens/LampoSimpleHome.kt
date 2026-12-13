@@ -16,6 +16,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.rememberScrollState
@@ -38,6 +39,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
@@ -561,17 +563,33 @@ fun LampoSimpleHome(
             // tomorrow: gone the moment it is switched on.
             val reminderOn by com.example.reminder.DailyReminder.enabled.collectAsState()
             if (!reminderOn) {
-                Spacer(Modifier.height(6.dp))
-                Text(
-                    text = if (lang == AppLanguage.ARABIC) "فعّل تذكيرًا يوميًا" else "Turn on a daily reminder",
-                    style = androidx.compose.material3.MaterialTheme.typography.labelSmall,
-                    color = appTheme.primaryColor.copy(alpha = 0.9f),
-                    textAlign = TextAlign.Center,
+                Spacer(Modifier.height(8.dp))
+                // The way back in for anyone who wants to write tomorrow. It used to be a small
+                // coloured line of text, easy to read as a caption and miss as a button; it is a
+                // quiet pill now: still understated next to "Start writing", clearly a control.
+                Row(
                     modifier = Modifier
-                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(50))
+                        .border(1.dp, appTheme.primaryColor.copy(alpha = 0.55f), RoundedCornerShape(50))
                         .clickable(onClick = onEnableReminder)
-                        .testTag("btn_enable_reminder")
-                )
+                        .padding(horizontal = 16.dp, vertical = 9.dp)
+                        .testTag("btn_enable_reminder"),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Notifications,
+                        contentDescription = null,
+                        tint = appTheme.primaryColor,
+                        modifier = Modifier.size(15.dp)
+                    )
+                    Spacer(Modifier.width(7.dp))
+                    Text(
+                        text = if (lang == AppLanguage.ARABIC) "فعّل تذكيرًا يوميًا" else "Turn on a daily reminder",
+                        style = androidx.compose.material3.MaterialTheme.typography.labelMedium,
+                        color = appTheme.primaryColor
+                    )
+                }
             }
             Spacer(Modifier.height(8.dp))
         }
