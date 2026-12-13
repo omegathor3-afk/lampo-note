@@ -40,6 +40,15 @@ chmod +x ./gradlew
 APK=$(ls app/build/outputs/apk/foss/debug/*.apk 2>/dev/null | head -1)
 echo "installing $APK"
 "$ADB" install -r -d "$APK" || exit 1
+echo "== the APK that went on the device:"
+"$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging "$APK" 2>/dev/null | head -1 || echo "no aapt2"
+echo "== the feed the app will read:"
+curl -sL "https://github.com/omegathor3-afk/lampo-note/releases/download/latest-apk/version.json" || echo "feed fetch failed"
+echo
+echo "== one line, installed vs feed:"
+INST=$(/usr/local/lib/android/sdk/platform-tools/adb shell dumpsys package "$PKG" 2>/dev/null | grep -m1 versionCode | tr -d '\r' | sed 's/^ *//')
+FEED=$(curl -sL "https://github.com/omegathor3-afk/lampo-note/releases/download/latest-apk/version.json" | tr -d '\n')
+echo "installed: $INST | feed: $FEED"
 
 "$ADB" root >/dev/null 2>&1 || true
 sleep 3
@@ -62,21 +71,20 @@ tap_text() {
   "$ADB" shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 ))
 }
 
+"$ADB" shell logcat -c || true
 "$ADB" shell am start -n "$ACT"
-sleep 8
-for attempt in 1 2 3 4; do
-  if tap_text 'تخطي|Skip'; then echo "tapped skip on attempt $attempt"; sleep 4; break; fi
-  sleep 6
-done
 
-echo "== waiting for the new-version bar"
+echo "== looking for the new-version bar every 2 seconds from the start"
 FOUND=0
-for i in $(seq 1 12); do
+for i in $(seq 1 45); do
   dump
-  if grep -q 'نسخة جديدة' /tmp/u.xml 2>/dev/null; then FOUND=1; echo "== bar on screen (attempt $i)"; break; fi
-  echo "bar not on screen yet (attempt $i)"; sleep 5
+  if grep -q 'نسخة جديدة' /tmp/u.xml 2>/dev/null; then FOUND=1; echo "== bar on screen after ${i} x 2s"; break; fi
+  if grep -q 'تخطي' /tmp/u.xml 2>/dev/null; then "$ADB" shell input tap 540 1900; fi
+  sleep 2
 done
 "$ADB" exec-out screencap -p > "$SHOTS/60-bar-visible.png"
+echo "== what the app said about the update check:"
+"$ADB" shell logcat -d | grep -iE 'update check|AppUpdate' | tail -10 || echo "no update-check lines in logcat"
 echo "-- bar text:"
 grep -o 'text="[^"]*نسخة جديدة[^"]*"' /tmp/u.xml 2>/dev/null | head -2
 echo "-- reminder link on screen at the same time:"
