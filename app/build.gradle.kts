@@ -21,8 +21,8 @@ android {
     // The device proof needs a build that looks older than the published release so the
     // update prompt actually appears; -PversionCodeOverride=23 does that without touching
     // the number that ships.
-    versionCode = (project.findProperty("versionCodeOverride") as String?)?.toIntOrNull() ?: 24
-    versionName = "1.0.22"
+    versionCode = (project.findProperty("versionCodeOverride") as String?)?.toIntOrNull() ?: 25
+    versionName = "1.0.23"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
