@@ -52,6 +52,13 @@ android {
     }
   }
 
+  defaultConfig {
+    // A device proof needs the update prompt on a screen where the app cannot reach the network.
+    // -PforceUpdatePrompt=true builds a copy whose check returns a fixed newer version instead of
+    // asking GitHub, so the bar itself can be photographed. It is false in every shipped build.
+    buildConfigField("boolean", "FORCE_UPDATE_PROMPT", ((project.findProperty("forceUpdatePrompt") as String?) ?: "false"))
+  }
+
   buildTypes {
     release {
       isCrunchPngs = false

@@ -331,7 +331,19 @@ fun HomeScreen(
     // One quiet update check per app open, once the app is usable. Any failure says nothing at all.
     LaunchedEffect(updateTick) {
         if (Update.snoozed(context)) return@LaunchedEffect
-        val found = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { Update.check(BuildConfig.VERSION_CODE) }.getOrNull() } ?: return@LaunchedEffect
+        val found = if (BuildConfig.FORCE_UPDATE_PROMPT) {
+            // Proof builds only (see build.gradle.kts): the prompt has to appear even where the
+            // device cannot reach GitHub, so the bar's place on the screen can be photographed.
+            com.shared.updatecheck.AppUpdate.Info(
+                BuildConfig.VERSION_CODE + 2,
+                "9.9.9",
+                "https://github.com/omegathor3-afk/lampo-note/releases/download/latest-apk/lampo-note.apk",
+                "",
+                ""
+            )
+        } else {
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { Update.check(BuildConfig.VERSION_CODE) }.getOrNull() } ?: return@LaunchedEffect
+        }
         pendingUpdate = found
         updateBarVisible = true
         // It steps aside on its own after a short look. This is not a snooze: a prompt nobody

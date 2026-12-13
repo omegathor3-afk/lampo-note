@@ -36,13 +36,18 @@ sleep 12
 
 # The code under test, built one version number behind the feed so the prompt has to appear.
 chmod +x ./gradlew
-./gradlew assembleFossDebug -PversionCodeOverride=23 --stacktrace || exit 1
+# -PforceUpdatePrompt=true: the prompt must appear even if this emulator cannot reach GitHub.
+# Only the source of the version number differs; the bar, its tap and its timer are the shipping code.
+./gradlew assembleFossDebug -PversionCodeOverride=23 -PforceUpdatePrompt=true --stacktrace || exit 1
 APK=$(ls app/build/outputs/apk/foss/debug/*.apk 2>/dev/null | head -1)
 echo "installing $APK"
 "$ADB" install -r -d "$APK" || exit 1
 echo "== the APK that went on the device:"
 "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging "$APK" 2>/dev/null | head -1 || echo "no aapt2"
-echo "== the feed the app will read:"
+echo "== can this emulator reach the internet at all:"
+"$ADB" shell ping -c 2 -W 2 8.8.8.8 2>&1 | tail -2 || echo "ping 8.8.8.8 failed"
+"$ADB" shell ping -c 2 -W 2 api.github.com 2>&1 | tail -2 || echo "ping api.github.com failed"
+echo "== the feed the app would read:"
 curl -sL "https://github.com/omegathor3-afk/lampo-note/releases/download/latest-apk/version.json" || echo "feed fetch failed"
 echo
 echo "== one line, installed vs feed:"
