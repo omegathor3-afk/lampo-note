@@ -36,9 +36,18 @@ sleep 12
 
 # The code under test, built one version number behind the feed so the prompt has to appear.
 chmod +x ./gradlew
-# -PforceUpdatePrompt=true: the prompt must appear even if this emulator cannot reach GitHub.
-# Only the source of the version number differs; the bar, its tap and its timer are the shipping code.
-./gradlew assembleFossDebug -PversionCodeOverride=23 -PforceUpdatePrompt=true --stacktrace || exit 1
+# Two modes, and the log says which one ran:
+#   ci/ENABLE_FORCE_PROMPT present -> the prompt is forced, so the bar can be photographed even
+#     where the emulator cannot reach GitHub. This proves the bar, its tap and its timer, NOT the
+#     network path to GitHub.
+#   no such file -> the real check runs and its result must show up in logcat.
+if [ -f ci/ENABLE_FORCE_PROMPT ]; then
+  echo "== MODE: forced prompt (proves the bar, not the GitHub path)"
+  ./gradlew assembleFossDebug -PversionCodeOverride=23 -PforceUpdatePrompt=true --stacktrace || exit 1
+else
+  echo "== MODE: real check against GitHub (proves the network path too)"
+  ./gradlew assembleFossDebug -PversionCodeOverride=23 --stacktrace || exit 1
+fi
 APK=$(ls app/build/outputs/apk/foss/debug/*.apk 2>/dev/null | head -1)
 echo "installing $APK"
 "$ADB" install -r -d "$APK" || exit 1
