@@ -2331,13 +2331,12 @@ fun HomeScreen(
                             )
                         }
                         Spacer(modifier = Modifier.width(12.dp))
+                        // Same look as every other switch in this dialog: the custom colours
+                        // left the track dark while the thumb turned teal, so an "on" switch
+                        // read like a half-drawn one next to the switches around it.
                         Switch(
                             checked = wordSuggestionsEnabled,
                             onCheckedChange = { WordSuggestionEngine.setSuggestionsEnabled(it) },
-                            colors = SwitchDefaults.colors(
-                                checkedThumbColor = appTheme.primaryColor,
-                                checkedTrackColor = appTheme.cardColor
-                            ),
                             modifier = Modifier.testTag("switch_word_suggestions")
                         )
                     }
