@@ -77,15 +77,31 @@ tap_text() {
 # The first run after a fresh install opens the welcome tour over the home screen, and it
 # swallows taps, so the tour goes first: every pass taps its own skip or next button by its
 # own bounds, then looks for the bar.
-echo "== clearing the welcome tour, then watching for the new-version bar"
+echo "== clearing the welcome tour first, one button at a time"
+for i in $(seq 1 20); do
+  dump
+  if tap_text 'تخطي|Skip'; then echo "tapped skip"; sleep 2; continue; fi
+  if tap_text 'التالي|Next'; then echo "tapped next"; sleep 2; continue; fi
+  echo "tour is gone (pass $i)"; break
+done
+
+# The update check runs once when the app opens. If the tour ate that first window the bar is
+# already gone, so leave the app and come back: ON_RESUME re-runs the check and the bar returns.
+echo "== re-opening the app so the check runs with nothing over the screen"
+"$ADB" shell input keyevent KEYCODE_HOME
+sleep 2
+"$ADB" shell am start -n "$ACT"
 FOUND=0
 for i in $(seq 1 40); do
   dump
   if grep -q 'نسخة جديدة' /tmp/u.xml 2>/dev/null; then FOUND=1; echo "== bar on screen after ${i} passes"; break; fi
-  if tap_text 'تخطي|Skip'; then echo "tapped skip"; sleep 2; continue; fi
-  if tap_text 'التالي|Next'; then echo "tapped next"; sleep 2; continue; fi
-  sleep 2
+  sleep 1
 done
+if [ "$FOUND" = "0" ]; then
+  echo "== the bar never appeared; what is on the screen instead:"
+  grep -o 'text="[^"]*"' /tmp/u.xml 2>/dev/null | grep -v 'text=""' | head -25
+  "$ADB" exec-out screencap -p > "$SHOTS/63-no-bar-diagnosis.png"
+fi
 "$ADB" exec-out screencap -p > "$SHOTS/60-bar-visible.png"
 echo "== what the app said about the update check:"
 "$ADB" shell logcat -d | grep -iE 'update check|AppUpdate' | tail -10 || echo "no update-check lines in logcat"
