@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2026 OMEGA Song (أوميجا سونج). All rights reserved.
+ * This file is part of Lampo Note (لامبو نوت), proprietary software.
+ * Copying, modification or distribution without written permission is prohibited.
+ * See the LICENSE file in the repository root. Contact: omegasong9@gmail.com
+ */
+
 package com.example.ui.dialogs
 
 import androidx.compose.foundation.background
@@ -130,6 +137,13 @@ fun TermsDialog(
                 PolicySection(title = "4. Refund Policy", body = AppStrings.termsRefunds(lang))
                 PolicySection(title = "5. Limitation of Liability", body = AppStrings.termsLiability(lang))
                 PolicySection(title = "6. Contact", body = AppStrings.termsContact(lang))
+                PolicySection(
+                    title = "7. Copyright and Ownership",
+                    body = if (lang == com.example.ui.AppLanguage.ARABIC)
+                        "© ٢٠٢٦ أوميجا سونج. كل الحقوق محفوظة. التطبيق وكوده وتصميمه ونصوصه واسمه ملك أوميجا سونج. ممنوع نسخ التطبيق أو تعديله أو إعادة نشره أو استخدامه جوه تطبيق تاني بدون إذن كتابي. تفاصيل الحقوق في ملف LICENSE في مستودع المشروع."
+                    else
+                        "© 2026 OMEGA Song. All rights reserved. The app, its code, its design, its written content and its name belong to OMEGA Song. Copying, modifying, redistributing or using it inside another app without written permission is prohibited. Full terms: the LICENSE file in the project repository."
+                )
             }
         },
         shape = RoundedCornerShape(16.dp),

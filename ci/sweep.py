@@ -1,3 +1,8 @@
+# Copyright (c) 2026 OMEGA Song (أوميجا سونج). All rights reserved.
+# This file is part of Lampo Note (لامبو نوت), proprietary software.
+# Copying, modification or distribution without written permission is prohibited.
+# See the LICENSE file in the repository root. Contact: omegasong9@gmail.com
+
 import subprocess, re, time, json, os, random, hashlib, sys, signal
 import xml.etree.ElementTree as ET
 ADB = os.environ['ANDROID_HOME'] + '/platform-tools/adb'
