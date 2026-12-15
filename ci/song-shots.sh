@@ -1,9 +1,10 @@
+#!/bin/bash
+
 # Copyright (c) 2026 OMEGA Song (أوميجا سونج). All rights reserved.
 # This file is part of Lampo Note (لامبو نوت), proprietary software.
 # Copying, modification or distribution without written permission is prohibited.
 # See the LICENSE file in the repository root. Contact: omegasong9@gmail.com
 
-#!/bin/bash
 # Entry point the Song Screen Shots workflow runs. The tour itself lives in
 # ci/shots.sh, which boots the emulator, installs the play debug APK and writes
 # /tmp/shots/tour.log (including the ICON-PROOF lines).

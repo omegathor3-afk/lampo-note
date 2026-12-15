@@ -1,9 +1,10 @@
+#!/bin/bash
+
 # Copyright (c) 2026 OMEGA Song (أوميجا سونج). All rights reserved.
 # This file is part of Lampo Note (لامبو نوت), proprietary software.
 # Copying, modification or distribution without written permission is prohibited.
 # See the LICENSE file in the repository root. Contact: omegasong9@gmail.com
 
-#!/bin/bash
 # Video-style proof tour: the three writing-based styles are present in both
 # languages and the removed Scene Animation style is gone.
 # Runs on the emulator from the shots workflow; all evidence lands in /tmp/shots

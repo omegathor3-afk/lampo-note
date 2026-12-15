@@ -1,9 +1,10 @@
+#!/bin/bash
+
 # Copyright (c) 2026 OMEGA Song (أوميجا سونج). All rights reserved.
 # This file is part of Lampo Note (لامبو نوت), proprietary software.
 # Copying, modification or distribution without written permission is prohibited.
 # See the LICENSE file in the repository root. Contact: omegasong9@gmail.com
 
-#!/bin/bash
 set +e
 PKG=com.aistudio.spaceocean.rvmpxq
 OUT=/tmp/shots; mkdir -p $OUT

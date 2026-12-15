@@ -1,9 +1,10 @@
+#!/bin/bash
+
 # Copyright (c) 2026 OMEGA Song (أوميجا سونج). All rights reserved.
 # This file is part of Lampo Note (لامبو نوت), proprietary software.
 # Copying, modification or distribution without written permission is prohibited.
 # See the LICENSE file in the repository root. Contact: omegasong9@gmail.com
 
-#!/bin/bash
 # Home-screen evidence shots: the reorganized home at normal text size and at
 # font scale 2.0, plus the two sheets that now hold the filters and the tools.
 # Everything lands in /tmp/shots and is uploaded as a run artifact.
