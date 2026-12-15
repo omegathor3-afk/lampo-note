@@ -30,4 +30,7 @@ fi
 if [ -f ci/ENABLE_HOME_SHOTS ]; then
   exec bash "$(dirname "$0")/home-shots.sh"
 fi
+if [ -f ci/ENABLE_FIRSTRUN_SHOTS ]; then
+  exec bash "$(dirname "$0")/firstrun-shots.sh"
+fi
 exec bash "$(dirname "$0")/shots.sh"
