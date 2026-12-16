@@ -136,8 +136,9 @@ pickPlainStructure "No Chapters"
 dump; shot "en-06-editor"
 absent "Music Playlists" "en new note opened, home left behind"
 absent "What do you want to write?" "en writing flow closed into the note"
-$ADB shell input keyevent 4; sleep 3
+tapText "Save and go back" 4
 dump; shot "en-07-home-after-note"
+check "Achievements" "en back on home after saving the note"
 tapText "Achievements" 4
 dump; shot "en-08-cabinet-one"
 check "1 of 10" "en cabinet counts the new note"
@@ -166,8 +167,9 @@ pickPlainStructure "بدون فصول"
 dump; shot "ar-06-editor"
 absent "قوائم الموسيقى" "ar new note opened, home left behind"
 absent "ماذا تريد أن تكتب؟" "ar writing flow closed into the note"
-$ADB shell input keyevent 4; sleep 3
+tapText "حفظ ورجوع" 4
 dump; shot "ar-07-home-after-note"
+check "خزانة الإنجازات" "ar back on home after saving the note"
 tapText "خزانة الإنجازات" 4
 dump; shot "ar-08-cabinet-one"
 check "1 من 10" "ar cabinet counts the new note"
