@@ -48,6 +48,7 @@ import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Lock
@@ -251,6 +252,7 @@ fun HomeScreen(
     var showManageFoldersDialog by remember { mutableStateOf(false) }
     var editingFolder by remember { mutableStateOf<NoteListEntity?>(null) }
     var showBackupDialog by remember { mutableStateOf(false) }
+    var showAchievements by remember { mutableStateOf(false) }
     var showSettingsDialog by remember { mutableStateOf(false) }
     var showAppIconDialog by remember { mutableStateOf(false) }
     // The guide opens on a launch that has not seen it yet. It is held in
@@ -466,6 +468,12 @@ fun HomeScreen(
                                     icon = Icons.Default.GTranslate,
                                     testTag = "btn_offline_translator",
                                     onClick = { showTranslatorSheet = true }
+                                ),
+                                ChromeAction(
+                                    label = if (currentLang.code == "ar") "خزانة الإنجازات" else "Achievements",
+                                    icon = Icons.Default.EmojiEvents,
+                                    testTag = "btn_achievements",
+                                    onClick = { showAchievements = true }
                                 ),
                                 ChromeAction(
                                     label = AppStrings.backupTitle(currentLang),
@@ -1535,6 +1543,13 @@ fun HomeScreen(
     }
 
     // Sync & Backup Dialog
+    if (showAchievements) {
+        com.example.ui.dialogs.AchievementCabinet(
+            notes = notes,
+            onDismiss = { showAchievements = false }
+        )
+    }
+
     if (showBackupDialog) {
         BackupExportDialog(
             repository = repository,

@@ -11,6 +11,10 @@ on:
         description: Release tag to publish the APKs to
         required: true
         default: latest-apk
+      publish:
+        description: Publish to the release tag (false builds and uploads the artifact only)
+        required: true
+        default: 'true'
 
 permissions:
   contents: write
@@ -104,6 +108,7 @@ jobs:
           fi
 
       - name: Publish to the release tag
+        if: ${{ inputs.publish != 'false' }}
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.tag }}

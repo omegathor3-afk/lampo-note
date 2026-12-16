@@ -4,9 +4,15 @@ name: Emulator first-run shots
 
 on:
   workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Build run id to take the signed APK from (empty = the published release)
+        required: false
+        default: ''
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   shots:
@@ -24,9 +30,17 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Fetch the published ads APK
+      - name: Fetch the ads APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.source_run_id }}
         run: |
-          curl -sSL -o app.apk https://github.com/omegathor3-afk/lampo-note/releases/download/latest-apk/lampo-note-1.0.24-ads.apk
+          if [ -n "$RUN_ID" ]; then
+            gh run download "$RUN_ID" -n signed-release-apks -D dl
+            cp dl/*ads.apk app.apk
+          else
+            curl -sSL -o app.apk https://github.com/omegathor3-afk/lampo-note/releases/download/latest-apk/lampo-note-1.0.24-ads.apk
+          fi
           ls -l app.apk
           sha256sum app.apk
 
