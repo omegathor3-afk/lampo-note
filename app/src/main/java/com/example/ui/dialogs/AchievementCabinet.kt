@@ -222,7 +222,7 @@ fun AchievementCabinet(notes: List<NoteEntity>, onDismiss: () -> Unit) {
                 }
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
-                    text = if (ar) "$earned من ${list.size} إنجاز" else "$earned of ${list.size} unlocked",
+                    text = if (ar) "\u200E$earned من ${list.size} إنجاز" else "$earned of ${list.size} unlocked",
                     color = theme.textMutedColor,
                     fontSize = 13.sp
                 )
@@ -300,7 +300,7 @@ fun AchievementStrip(notes: List<NoteEntity>, onClick: () -> Unit) {
                 )
             }
             Text(
-                text = "$earned/${list.size}",
+                text = "\u200E$earned/${list.size}",
                 color = theme.primaryColor,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold
@@ -366,7 +366,7 @@ private fun BadgeCard(
                 text = if (done) {
                     if (ar) "خلصت" else "Unlocked"
                 } else {
-                    "$shown / ${b.target}"
+                    "\u200E$shown / ${b.target}"
                 },
                 color = if (done) theme.primaryColor else theme.textMutedColor,
                 fontSize = 10.sp,
