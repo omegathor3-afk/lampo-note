@@ -430,6 +430,14 @@ fun HomeScreen(
                         com.example.ui.components.OceanDepthCard()
                     }
 
+                    if (selectedTab == 0 && searchQuery.isBlank()) {
+                        Spacer(modifier = Modifier.height(6.dp))
+                        com.example.ui.dialogs.AchievementStrip(
+                            notes = notes,
+                            onClick = { showAchievements = true }
+                        )
+                    }
+
                     FocusRibbonBar(
                         audioEngine = audioEngine,
                         onExpandFocusSheet = { showPomodoroSheet = true }

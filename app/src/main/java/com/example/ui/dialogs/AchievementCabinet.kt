@@ -257,6 +257,59 @@ fun AchievementCabinet(notes: List<NoteEntity>, onDismiss: () -> Unit) {
 }
 
 @Composable
+fun AchievementStrip(notes: List<NoteEntity>, onClick: () -> Unit) {
+    val theme = LocalAppTheme.current
+    val ar = LocalAppLanguage.current.code == "ar"
+    val stats = remember(notes) { cabinetStats(notes) }
+    val list = remember { badges() }
+    val earned = list.count { it.value(stats) >= it.target }
+    val next = list.firstOrNull { it.value(stats) < it.target }
+
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = theme.cardColor,
+        border = BorderStroke(1.dp, theme.cardBorderColor),
+        onClick = onClick,
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("strip_achievements")
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(text = "🏅", fontSize = 20.sp)
+            Spacer(modifier = Modifier.width(10.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = if (ar) "خزانة الإنجازات" else "Achievements",
+                    color = theme.textPrimaryColor,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    text = if (next == null) {
+                        if (ar) "كل الأوسمة مفتوحة" else "Every badge unlocked"
+                    } else {
+                        val left = next.target - next.value(stats)
+                        if (ar) "$earned مفتوح · فاضل $left على «${next.title(true)}»"
+                        else "$earned unlocked · $left to go for ${next.title(false)}"
+                    },
+                    color = theme.textMutedColor,
+                    fontSize = 11.sp
+                )
+            }
+            Text(
+                text = "$earned/${list.size}",
+                color = theme.primaryColor,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+    }
+}
+
+@Composable
 private fun BadgeCard(
     b: Badge,
     stats: CabinetStats,
