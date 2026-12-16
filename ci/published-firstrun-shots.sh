@@ -96,7 +96,9 @@ $ADB shell input swipe 160 520 160 140 300; sleep 1
 $ADB shell input swipe 160 520 160 140 300; sleep 2
 dump; shot "en-05-cabinet-bottom"
 check "Night writer" "en cabinet scrolls to the last badges"
+check "Close" "en close button still on screen after scrolling"
 tapText "Close" 3
+dump; absent "Night writer" "en close button leaves the cabinet"
 run_case "العربية" "أهلاً بك في Lampo Note" "ar"
 tapText "تخطي" 4
 dump; shot "ar-03-home"
@@ -108,5 +110,7 @@ $ADB shell input swipe 160 520 160 140 300; sleep 1
 $ADB shell input swipe 160 520 160 140 300; sleep 2
 dump; shot "ar-05-cabinet-bottom"
 check "كاتب الليل" "ar cabinet scrolls to the last badges"
+check "إغلاق" "ar close button still on screen after scrolling"
 tapText "إغلاق" 3
+dump; absent "كاتب الليل" "ar close button leaves the cabinet"
 echo "STEP done" >> $OUT/tour.log

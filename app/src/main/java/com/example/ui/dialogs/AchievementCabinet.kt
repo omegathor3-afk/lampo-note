@@ -9,6 +9,7 @@ package com.example.ui.dialogs
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -191,14 +192,11 @@ fun AchievementCabinet(notes: List<NoteEntity>, onDismiss: () -> Unit) {
                 .fillMaxSize()
                 .testTag("achievement_cabinet")
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 18.dp, vertical = 22.dp)
-            ) {
+            Column(modifier = Modifier.fillMaxSize()) {
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 18.dp, end = 18.dp, top = 22.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
@@ -218,6 +216,7 @@ fun AchievementCabinet(notes: List<NoteEntity>, onDismiss: () -> Unit) {
                             .padding(6.dp)
                             .clip(RoundedCornerShape(8.dp))
                             .background(theme.cardColor)
+                            .clickable { onDismiss() }
                             .padding(horizontal = 12.dp, vertical = 6.dp)
                     )
                 }
@@ -225,9 +224,15 @@ fun AchievementCabinet(notes: List<NoteEntity>, onDismiss: () -> Unit) {
                 Text(
                     text = if (ar) "\u200E$earned من ${list.size} إنجاز" else "$earned of ${list.size} unlocked",
                     color = theme.textMutedColor,
-                    fontSize = 13.sp
+                    fontSize = 13.sp,
+                    modifier = Modifier.padding(horizontal = 18.dp)
                 )
-                Spacer(modifier = Modifier.height(16.dp))
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .verticalScroll(rememberScrollState())
+                        .padding(start = 18.dp, end = 18.dp, top = 16.dp, bottom = 22.dp)
+                ) {
 
                 val rows = list.chunked(2)
                 for (pair in rows) {
@@ -252,6 +257,7 @@ fun AchievementCabinet(notes: List<NoteEntity>, onDismiss: () -> Unit) {
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth()
                 )
+                }
             }
         }
     }
