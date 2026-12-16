@@ -66,6 +66,31 @@ PY
   sleep ${2:-3}
 }
 
+tapFirstCard() {
+  dump
+  local coords
+  coords=$(python3 - <<'PY'
+import re, xml.etree.ElementTree as ET
+try:
+    root = ET.parse('/tmp/ui.xml').getroot()
+except Exception:
+    print(''); raise SystemExit
+cands = []
+for n in root.iter('node'):
+    b = [int(x) for x in re.findall(r'\d+', n.get('bounds', '[0,0][0,0]'))]
+    w = b[2] - b[0]; h = b[3] - b[1]
+    if n.get('clickable') == 'true' and w > 200 and 40 < h < 170 and b[1] > 140:
+        cands.append((b[1], (b[0] + b[2]) // 2, (b[1] + b[3]) // 2))
+cands.sort()
+print(('%d %d' % (cands[0][1], cands[0][2])) if cands else '')
+PY
+)
+  if [ -z "$coords" ]; then echo "MISS first card" >> $OUT/tour.log; return 1; fi
+  echo "TAP first card -> $coords" >> $OUT/tour.log
+  $ADB shell input tap $coords
+  sleep ${1:-4}
+}
+
 run_case() {
   local row="$1" title="$2" tag="$3"
   echo "CASE $tag" >> $OUT/tour.log
@@ -92,9 +117,24 @@ tapText "Achievements" 4
 dump; shot "en-04-cabinet"
 check "Achievements" "en cabinet opens from the home strip"
 check "unlocked" "en cabinet shows the unlocked count"
+check "One note away from your first badge" "en empty cabinet shows the first-note line"
+check "Write your first note" "en empty cabinet shows the new note button"
+tapText "Write your first note" 4
+dump; shot "en-05-type-sheet"
+check "What do you want to write?" "en new note button opens the writing flow"
+tapFirstCard 4
+dump; shot "en-06-editor"
+absent "Music Playlists" "en new note opened, home left behind"
+absent "What do you want to write?" "en writing flow closed into the note"
+$ADB shell input keyevent 4; sleep 3
+dump; shot "en-07-home-after-note"
+tapText "Achievements" 4
+dump; shot "en-08-cabinet-one"
+check "1 of 10" "en cabinet counts the new note"
+absent "One note away from your first badge" "en hint disappears after the first badge"
 $ADB shell input swipe 160 520 160 140 300; sleep 1
 $ADB shell input swipe 160 520 160 140 300; sleep 2
-dump; shot "en-05-cabinet-bottom"
+dump; shot "en-09-cabinet-bottom"
 check "Night writer" "en cabinet scrolls to the last badges"
 check "Close" "en close button still on screen after scrolling"
 tapText "Close" 3
@@ -106,9 +146,24 @@ absent "first_run_language" "ar home reached after the guide"
 tapText "خزانة الإنجازات" 4
 dump; shot "ar-04-cabinet"
 check "خزانة الإنجازات" "ar cabinet opens from the home strip"
+check "أول شارة على بعد ملاحظة واحدة" "ar empty cabinet shows the first-note line"
+check "اكتب أول ملاحظة" "ar empty cabinet shows the new note button"
+tapText "اكتب أول ملاحظة" 4
+dump; shot "ar-05-type-sheet"
+check "ماذا تريد أن تكتب؟" "ar new note button opens the writing flow"
+tapFirstCard 4
+dump; shot "ar-06-editor"
+absent "قوائم الموسيقى" "ar new note opened, home left behind"
+absent "ماذا تريد أن تكتب؟" "ar writing flow closed into the note"
+$ADB shell input keyevent 4; sleep 3
+dump; shot "ar-07-home-after-note"
+tapText "خزانة الإنجازات" 4
+dump; shot "ar-08-cabinet-one"
+check "1 من 10" "ar cabinet counts the new note"
+absent "أول شارة على بعد ملاحظة واحدة" "ar hint disappears after the first badge"
 $ADB shell input swipe 160 520 160 140 300; sleep 1
 $ADB shell input swipe 160 520 160 140 300; sleep 2
-dump; shot "ar-05-cabinet-bottom"
+dump; shot "ar-09-cabinet-bottom"
 check "كاتب الليل" "ar cabinet scrolls to the last badges"
 check "إغلاق" "ar close button still on screen after scrolling"
 tapText "إغلاق" 3

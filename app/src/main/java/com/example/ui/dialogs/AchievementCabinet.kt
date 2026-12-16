@@ -31,6 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -174,7 +175,11 @@ private fun badges(): List<Badge> = listOf(
 )
 
 @Composable
-fun AchievementCabinet(notes: List<NoteEntity>, onDismiss: () -> Unit) {
+fun AchievementCabinet(
+    notes: List<NoteEntity>,
+    onDismiss: () -> Unit,
+    onNewNote: () -> Unit
+) {
     val theme = LocalAppTheme.current
     val lang = LocalAppLanguage.current
     val ar = lang.code == "ar"
@@ -227,6 +232,40 @@ fun AchievementCabinet(notes: List<NoteEntity>, onDismiss: () -> Unit) {
                     fontSize = 13.sp,
                     modifier = Modifier.padding(horizontal = 18.dp)
                 )
+                if (earned == 0) {
+                    Surface(
+                        shape = RoundedCornerShape(14.dp),
+                        color = theme.cardColor,
+                        border = BorderStroke(1.dp, theme.primaryColor.copy(alpha = 0.5f)),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 18.dp, end = 18.dp, top = 12.dp)
+                            .testTag("empty_achievements_hint")
+                    ) {
+                        Column(modifier = Modifier.padding(14.dp)) {
+                            Text(
+                                text = if (ar) "أول شارة على بعد ملاحظة واحدة"
+                                else "One note away from your first badge",
+                                color = theme.textPrimaryColor,
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            Spacer(modifier = Modifier.height(10.dp))
+                            Text(
+                                text = if (ar) "اكتب أول ملاحظة" else "Write your first note",
+                                color = Color.White,
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier
+                                    .testTag("btn_achievements_new_note")
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(theme.primaryColor)
+                                    .clickable { onNewNote() }
+                                    .padding(horizontal = 14.dp, vertical = 8.dp)
+                            )
+                        }
+                    }
+                }
                 Column(
                     modifier = Modifier
                         .weight(1f)

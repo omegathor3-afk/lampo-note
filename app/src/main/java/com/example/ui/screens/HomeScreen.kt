@@ -1554,7 +1554,11 @@ fun HomeScreen(
     if (showAchievements) {
         com.example.ui.dialogs.AchievementCabinet(
             notes = notes,
-            onDismiss = { showAchievements = false }
+            onDismiss = { showAchievements = false },
+            onNewNote = {
+                showAchievements = false
+                showWritingTypeSelector = true
+            }
         )
     }
 
