@@ -56,24 +56,6 @@ jobs:
           chmod +x ./gradlew
           ./gradlew assembleFossRelease assemblePlayRelease --stacktrace
 
-      - name: Check signer, version and hashes
-        run: |
-          set -e
-          EXPECTED="A7:59:5C:69:66:B1:C7:D7:34:CD:5B:7F:9E:5E:9F:10:E2:13:D8:56:9C:C0:AD:88:EF:F8:9F:E8:7D:E2:EA:97"
-          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          for f in app/build/outputs/apk/foss/release/*.apk app/build/outputs/apk/play/release/*.apk; do
-            echo "== $f"
-            CERTS=$("$BT/apksigner" verify --print-certs "$f")
-            echo "$CERTS" | grep -E 'Signer #1 certificate (DN|SHA-256)'
-            GOT=$(echo "$CERTS" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p' | tr -d ' ' | tr 'a-f' 'A-F')
-            if [ "$GOT" != "$EXPECTED" ]; then
-              echo "Signer certificate is $GOT, expected $EXPECTED. Nothing is published."
-              exit 1
-            fi
-            "$BT/aapt2" dump badging "$f" | grep -E "^package:" | head -1
-            sha256sum "$f"
-          done
-
       - name: Collect the APKs
         run: |
           set -e
@@ -89,6 +71,35 @@ jobs:
           name: signed-release-apks
           path: out/*
           if-no-files-found: error
+
+      - name: Check signer, version and hashes
+        run: |
+          EXPECTED="A7:59:5C:69:66:B1:C7:D7:34:CD:5B:7F:9E:5E:9F:10:E2:13:D8:56:9C:C0:AD:88:EF:F8:9F:E8:7D:E2:EA:97"
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          echo "build-tools: $BT"
+          ls -l "$BT" | grep -E 'apksigner|aapt2' || echo "no apksigner/aapt2 in $BT"
+          fail=0
+          for f in out/*.apk; do
+            echo "== $f"
+            echo "-- jarsigner-ish: keytool -printcert"
+            keytool -printcert -jarfile "$f" 2>&1 | head -8 || true
+            echo "-- apksigner"
+            CERTS=$("$BT/apksigner" verify --print-certs "$f" 2>&1); rc=$?
+            echo "$CERTS"
+            echo "apksigner exit: $rc"
+            GOT=$(echo "$CERTS" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p' | tr -d ' ' | tr 'a-f' 'A-F')
+            if [ "$GOT" != "$EXPECTED" ]; then
+              echo "SIGNER MISMATCH: got '$GOT', expected '$EXPECTED'"
+              fail=1
+            fi
+            echo "-- badging"
+            "$BT/aapt2" dump badging "$f" 2>&1 | grep -E "^package:" | head -1 || true
+            sha256sum "$f"
+          done
+          if [ "$fail" != "0" ]; then
+            echo "Nothing is published: the signer certificate is not the expected one."
+            exit 1
+          fi
 
       - name: Publish to the release tag
         uses: softprops/action-gh-release@v2
