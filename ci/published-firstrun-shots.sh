@@ -91,6 +91,15 @@ PY
   sleep ${1:-4}
 }
 
+pickPlainStructure() {
+  dump
+  if grep -q -F "$1" /tmp/ui.xml 2>/dev/null; then
+    tapText "$1" 4
+  else
+    echo "NOTE no structure step for $1" >> $OUT/tour.log
+  fi
+}
+
 run_case() {
   local row="$1" title="$2" tag="$3"
   echo "CASE $tag" >> $OUT/tour.log
@@ -123,6 +132,7 @@ tapText "Write your first note" 4
 dump; shot "en-05-type-sheet"
 check "What do you want to write?" "en new note button opens the writing flow"
 tapFirstCard 4
+pickPlainStructure "No Chapters"
 dump; shot "en-06-editor"
 absent "Music Playlists" "en new note opened, home left behind"
 absent "What do you want to write?" "en writing flow closed into the note"
@@ -152,6 +162,7 @@ tapText "اكتب أول ملاحظة" 4
 dump; shot "ar-05-type-sheet"
 check "ماذا تريد أن تكتب؟" "ar new note button opens the writing flow"
 tapFirstCard 4
+pickPlainStructure "بدون فصول"
 dump; shot "ar-06-editor"
 absent "قوائم الموسيقى" "ar new note opened, home left behind"
 absent "ماذا تريد أن تكتب؟" "ar writing flow closed into the note"
