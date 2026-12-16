@@ -88,8 +88,17 @@ run_case "English" "Welcome to Lampo Note" "en"
 tapText "Skip" 4
 dump; shot "en-03-home"
 absent "first_run_language" "en home reached after the guide"
+tapText "Achievements" 4
+dump; shot "en-04-cabinet"
+check "Achievements" "en cabinet opens from the home strip"
+check "unlocked" "en cabinet shows the unlocked count"
+tapText "Close" 3
 run_case "العربية" "أهلاً بك في Lampo Note" "ar"
 tapText "تخطي" 4
 dump; shot "ar-03-home"
 absent "first_run_language" "ar home reached after the guide"
+tapText "خزانة الإنجازات" 4
+dump; shot "ar-04-cabinet"
+check "خزانة الإنجازات" "ar cabinet opens from the home strip"
+tapText "إغلاق" 3
 echo "STEP done" >> $OUT/tour.log
