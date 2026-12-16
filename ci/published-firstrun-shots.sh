@@ -92,6 +92,10 @@ tapText "Achievements" 4
 dump; shot "en-04-cabinet"
 check "Achievements" "en cabinet opens from the home strip"
 check "unlocked" "en cabinet shows the unlocked count"
+$ADB shell input swipe 160 520 160 140 300; sleep 1
+$ADB shell input swipe 160 520 160 140 300; sleep 2
+dump; shot "en-05-cabinet-bottom"
+check "Night writer" "en cabinet scrolls to the last badges"
 tapText "Close" 3
 run_case "العربية" "أهلاً بك في Lampo Note" "ar"
 tapText "تخطي" 4
@@ -100,5 +104,9 @@ absent "first_run_language" "ar home reached after the guide"
 tapText "خزانة الإنجازات" 4
 dump; shot "ar-04-cabinet"
 check "خزانة الإنجازات" "ar cabinet opens from the home strip"
+$ADB shell input swipe 160 520 160 140 300; sleep 1
+$ADB shell input swipe 160 520 160 140 300; sleep 2
+dump; shot "ar-05-cabinet-bottom"
+check "كاتب الليل" "ar cabinet scrolls to the last badges"
 tapText "إغلاق" 3
 echo "STEP done" >> $OUT/tour.log
