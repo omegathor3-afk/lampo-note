@@ -60,6 +60,11 @@ object ListIconHelper {
     fun getLocalizedListName(name: String, lang: AppLanguage): String {
         if (lang != AppLanguage.ARABIC) return name
         val trimmed = name.trim()
+        // اسم القائمة الافتراضي هو نفسه اسم الأيقونة ("Stories", "Work"...) — لازم يتعرب برضه،
+        // وإلا المحرر العربي بيوري كلمة إنجليزي جنب أدوات عربية.
+        availableIcons.find { it.label.equals(trimmed, ignoreCase = true) }?.let {
+            return getLocalizedIconLabel(it.key, lang)
+        }
         return when {
             trimmed.equals("Stories List", ignoreCase = true) -> "قائمة القصص"
             trimmed.equals("Work List", ignoreCase = true) -> "قائمة العمل"
