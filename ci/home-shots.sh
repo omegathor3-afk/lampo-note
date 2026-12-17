@@ -9,7 +9,7 @@
 # font scale 2.0, plus the two sheets that now hold the filters and the tools.
 # Everything lands in /tmp/shots and is uploaded as a run artifact.
 set +e
-PKG=com.aistudio.spaceocean.rvmpxq
+PKG=com.lampo.note
 OUT=/tmp/shots; mkdir -p $OUT
 exec > $OUT/script.log 2>&1
 

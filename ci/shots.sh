@@ -10,7 +10,7 @@
 # Runs on the emulator from the shots workflow; all evidence lands in /tmp/shots
 # (uploaded as a run artifact) and /tmp/shots/tour.log.
 set +e
-PKG=com.aistudio.spaceocean.rvmpxq
+PKG=com.lampo.note
 OUT=/tmp/shots; mkdir -p $OUT
 exec > $OUT/script.log 2>&1
 publish() {

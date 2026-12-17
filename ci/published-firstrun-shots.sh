@@ -10,7 +10,7 @@
 # run back to back (English, then Arabic) from a cleared data directory, and the
 # uiautomator dumps plus screenshots land in /tmp/shots (uploaded as an artifact).
 set +e
-PKG=com.aistudio.spaceocean.rvmpxq
+PKG=com.lampo.note
 OUT=$GITHUB_WORKSPACE/shots; mkdir -p $OUT
 exec > $OUT/script.log 2>&1
 echo "STEP start" > $OUT/tour.log

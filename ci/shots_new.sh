@@ -6,7 +6,7 @@
 # See the LICENSE file in the repository root. Contact: omegasong9@gmail.com
 
 set +e
-PKG=com.aistudio.spaceocean.rvmpxq
+PKG=com.lampo.note
 OUT=/tmp/shots; mkdir -p $OUT
 exec > $OUT/script.log 2>&1
 sudo apt-get install -y libpulse0 libnss3 libxkbfile1 libgl1 >/dev/null 2>&1
