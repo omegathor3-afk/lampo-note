@@ -227,7 +227,7 @@ fun AchievementCabinet(
                 }
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
-                    text = if (ar) "\u200E$earned من ${list.size} إنجاز" else "$earned of ${list.size} unlocked",
+                    text = if (ar) "\u200E$earned من ${list.size} إنجازات" else "$earned of ${list.size} unlocked",
                     color = theme.textMutedColor,
                     fontSize = 13.sp,
                     modifier = Modifier.padding(horizontal = 18.dp)
