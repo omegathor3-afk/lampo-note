@@ -77,16 +77,20 @@ print('SEEDED',len(rows))
 PY
 say "SEED $(python3 -c "import sqlite3;print(sqlite3.connect('/tmp/seed.db').execute('select count(*) from notes').fetchone()[0])")"
 tadb shell "run-as $PKG sh -c 'rm -f databases/space_ocean_notes.db-wal databases/space_ocean_notes.db-shm'" >/dev/null 2>&1
-python3 -c "
+SEEDN=$(python3 -c "
 import sqlite3
-print('VERIFY-ON-HOST', sqlite3.connect('/tmp/seed.db').execute('select count(*) from notes').fetchone()[0])
-"
+print(sqlite3.connect('/tmp/seed.db').execute('select count(*) from notes').fetchone()[0])
+" 2>/dev/null)
+say "VERIFY-ON-HOST $SEEDN"
+# صفر ملاحظة = فشل، مش لقطة
+[ "$SEEDN" = "7" ] || { say "FAIL seed=$SEEDN — مش هصوّر قائمة فاضية"; exit 1; }
 tadb shell "run-as $PKG sh -c 'cat > $DB'" < /tmp/seed.db
 say "PUSHED db"
 
 tadb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 sleep 14
 shot real-01-notes-list
+if dump; then grep -q 'الكل (0)' /tmp/ui.xml && { say "FAIL list shows 0 notes"; exit 1; }; fi
 say "TEXTS1 $(dump; tr '<' '\n' < /tmp/ui.xml | grep -o 'text="[^"]\+"' | head -12 | tr '\n' '|')"
 tapText "قائمة مشتريات" 6
 shot real-02-editor
