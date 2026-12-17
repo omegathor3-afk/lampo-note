@@ -30,14 +30,14 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Fetch the ads APK
+      - name: Fetch the foss APK
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ inputs.source_run_id }}
         run: |
           if [ -n "$RUN_ID" ]; then
             gh run download "$RUN_ID" -n signed-release-apks -D dl
-            cp dl/*ads.apk app.apk
+            cp dl/*foss.apk app.apk
           else
             curl -sSL -o app.apk https://github.com/omegathor3-afk/lampo-note/releases/download/latest-apk/lampo-note-1.0.24-ads.apk
           fi
@@ -59,7 +59,7 @@ jobs:
           arch: x86_64
           disable-animations: true
           emulator-boot-timeout: 1500
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -skin 1080x1920
           script: bash ci/published-firstrun-shots.sh
 
       - name: Upload the screenshots
