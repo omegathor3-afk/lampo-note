@@ -43,8 +43,18 @@ tadb shell am force-stop $PKG; sleep 3
 
 # الملاحظات بتتحقن في قاعدة البيانات مباشرة: لوحة المفاتيح في adb مش بتبعت عربي
 DB=databases/space_ocean_notes.db
-tadb exec-out run-as $PKG cat $DB > /tmp/seed.db 2>/dev/null
-say "DB bytes=$(stat -c%s /tmp/seed.db 2>/dev/null || echo 0)"
+# لازم نسحب كمان ملف الـWAL، وإلا الداتا الحقيقية تفضل على الجهاز والملف يبان فاضي
+for f in "$DB" "$DB-wal" "$DB-shm"; do
+  tadb exec-out run-as $PKG cat "$f" > "/tmp/$(basename $f)" 2>/dev/null
+done
+cp "/tmp/space_ocean_notes.db" /tmp/seed.db 2>/dev/null
+cp "/tmp/space_ocean_notes.db-wal" /tmp/seed.db-wal 2>/dev/null
+say "DB bytes=$(stat -c%s /tmp/seed.db 2>/dev/null || echo 0) WAL=$(stat -c%s /tmp/seed.db-wal 2>/dev/null || echo 0)"
+python3 -c "
+import sqlite3
+c=sqlite3.connect('/tmp/seed.db')
+print('TABLES',[r[0] for r in c.execute(\"select name from sqlite_master where type='table'\")])
+"
 python3 - <<'PY'
 import sqlite3,time
 con=sqlite3.connect('/tmp/seed.db'); cur=con.cursor()
@@ -67,6 +77,10 @@ print('SEEDED',len(rows))
 PY
 say "SEED $(python3 -c "import sqlite3;print(sqlite3.connect('/tmp/seed.db').execute('select count(*) from notes').fetchone()[0])")"
 tadb shell "run-as $PKG sh -c 'rm -f databases/space_ocean_notes.db-wal databases/space_ocean_notes.db-shm'" >/dev/null 2>&1
+python3 -c "
+import sqlite3
+print('VERIFY-ON-HOST', sqlite3.connect('/tmp/seed.db').execute('select count(*) from notes').fetchone()[0])
+"
 tadb shell "run-as $PKG sh -c 'cat > $DB'" < /tmp/seed.db
 say "PUSHED db"
 
