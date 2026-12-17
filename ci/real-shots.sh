@@ -92,11 +92,13 @@ sleep 14
 shot real-01-notes-list
 if dump; then grep -q 'الكل (0)' /tmp/ui.xml && { say "FAIL list shows 0 notes"; exit 1; }; fi
 say "TEXTS1 $(dump; tr '<' '\n' < /tmp/ui.xml | grep -o 'text="[^"]\+"' | head -12 | tr '\n' '|')"
-tapText "قائمة مشتريات" 6
+# أول كارت ملاحظة في القائمة (إحداثيات من لقطة حقيقية على 1080x2400)
+tadb shell input tap 540 1200 </dev/null; say "TAP first note card"; sleep 6
 shot real-02-editor
-tapText "رجوع" 3 >/dev/null 2>&1
-tadb shell input keyevent 4; sleep 3
-tapText "الإنجازات" 5 || tapText "القنديل" 5
+say "TEXTS2 $(dump; tr '<' '\n' < /tmp/ui.xml | grep -o 'text="[^"]\+' | head -8 | tr '\n' '|')"
+tadb shell input keyevent 4; sleep 4
+# كارت خزانة الإنجازات فوق القائمة
+tadb shell input tap 540 826 </dev/null; say "TAP cabinet card"; sleep 6
 shot real-03-cabinet
 say "TEXTS3 $(dump; tr '<' '\n' < /tmp/ui.xml | grep -o 'text="[^"]\+"' | head -12 | tr '\n' '|')"
 say "REAL DONE"
