@@ -137,6 +137,7 @@ import com.lampo.note.data.model.NoteEntity
 import com.lampo.note.data.model.NoteListEntity
 import com.lampo.note.data.repository.NoteRepository
 import com.lampo.note.security.SecurityManager
+import com.lampo.note.ui.i18n.digits
 import com.lampo.note.ui.AppLanguage
 import com.lampo.note.ui.AppStrings
 import com.lampo.note.ui.LocalAppLanguage
@@ -319,7 +320,7 @@ fun HomeScreen(
                 )
                 val activeList = lists.firstOrNull { it.id == selectedListId }
                 val listLabel = if (activeList == null) {
-                    "${AppStrings.allNotes(currentLang)} (${notes.size})"
+                    digits("${AppStrings.allNotes(currentLang)} (${notes.size})", currentLang == AppLanguage.ARABIC)
                 } else {
                     ListIconHelper.getLocalizedListName(activeList.name, currentLang)
                 }
@@ -493,7 +494,7 @@ fun HomeScreen(
                             listsTitle = AppStrings.notesTab(currentLang),
                             tagsTitle = AppStrings.allTags(currentLang),
                             sortTitle = "",
-                            allLabel = "${AppStrings.allNotes(currentLang)} (${notes.size})",
+                            allLabel = digits("${AppStrings.allNotes(currentLang)} (${notes.size})", currentLang == AppLanguage.ARABIC),
                             allTagsLabel = AppStrings.allTags(currentLang),
                             addListLabel = AppStrings.newList(currentLang),
                             manageFoldersLabel = AppStrings.foldersLabel(currentLang),

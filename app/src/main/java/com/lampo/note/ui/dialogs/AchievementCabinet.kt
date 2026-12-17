@@ -7,6 +7,7 @@
 
 package com.lampo.note.ui.dialogs
 
+import com.lampo.note.ui.i18n.digits
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -338,7 +339,7 @@ fun AchievementStrip(notes: List<NoteEntity>, onClick: () -> Unit) {
                         if (ar) "كل الأوسمة مفتوحة" else "Every badge unlocked"
                     } else {
                         val left = next.target - next.value(stats)
-                        if (ar) "$earned مفتوح · فاضل $left على «${next.title(true)}»"
+                        if (ar) digits("$earned مفتوح · فاضل $left على «${next.title(true)}»", true)
                         else "$earned unlocked · $left to go for ${next.title(false)}"
                     },
                     color = theme.textMutedColor,
@@ -346,7 +347,7 @@ fun AchievementStrip(notes: List<NoteEntity>, onClick: () -> Unit) {
                 )
             }
             Text(
-                text = "\u200E$earned/${list.size}",
+                text = digits("\u200E$earned/${list.size}", ar),
                 color = theme.primaryColor,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold

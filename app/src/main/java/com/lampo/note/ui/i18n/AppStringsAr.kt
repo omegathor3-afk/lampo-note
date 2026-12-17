@@ -356,7 +356,7 @@ object AppStringsAr : AppStringsDefinition {
     override fun wordSuggestionsRow() = "اقتراحات الكلمات أثناء الكتابة"
     override fun wordSuggestionsRowDesc() = "اقتراحات كلمات غير محدودة تلقائياً أثناء الكتابة"
     override fun localStorageRow() = "التخزين المحلي الدائم (Room SQLite DB)"
-    override fun localStorageStats(notes: Int, lists: Int, tags: Int, sessions: Int) = "$notes ملاحظة • $lists مجلد • $tags وسم • $sessions جلسة تركيز محفوظة على الجهاز"
+    override fun localStorageStats(notes: Int, lists: Int, tags: Int, sessions: Int) = arabicDigits("$notes ملاحظة • $lists مجلد • $tags وسم • $sessions جلسة تركيز محفوظة على الجهاز")
 
     // Voice Reader Studio
     override fun voiceReaderStudio() = "استوديو القارئ الصوتي"
