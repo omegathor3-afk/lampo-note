@@ -13,6 +13,8 @@ jobs:
           distribution: temurin
           java-version: '17'
       - run: chmod +x ./gradlew
+      - name: Numerals guard (no Latin digits in Arabic UI text)
+        run: python3 numerals-guard.py
       - name: Debug keystore
         run: |
           keytool -genkeypair -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000
