@@ -634,7 +634,7 @@ object AppStringsAr : AppStringsDefinition {
     override fun tracksCount(count: String) = "$count مسارات • سنثسايزر تأملي"
     override fun saveAndBack() = "حفظ ورجوع"
     override fun readerLabel() = "القراءة"
-    override fun wordCountSuffix(wordCount: String) = " • $wordCount كلمة"
+    override fun wordCountSuffix(wordCount: String) = arabicDigits(" • $wordCount كلمة")
     override fun listenLabel() = "استماع"
     override fun exitLabel() = "خروج"
     override fun savingLabel() = "جاري الحفظ..."

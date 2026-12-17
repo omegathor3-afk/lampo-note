@@ -96,9 +96,11 @@ say "TEXTS1 $(dump; tr '<' '\n' < /tmp/ui.xml | grep -o 'text="[^"]\+"' | head -
 tadb shell input tap 540 1200 </dev/null; say "TAP first note card"; sleep 6
 shot real-02-editor
 say "TEXTS2 $(dump; tr '<' '\n' < /tmp/ui.xml | grep -o 'text="[^"]\+' | head -8 | tr '\n' '|')"
+tadb shell input keyevent 4; sleep 3
 tadb shell input keyevent 4; sleep 4
 # كارت خزانة الإنجازات فوق القائمة
-tadb shell input tap 540 826 </dev/null; say "TAP cabinet card"; sleep 6
+tadb shell input tap 540 826 </dev/null; say "TAP cabinet card"; sleep 7
+say "TEXTS3 $(dump; tr '<' '\n' < /tmp/ui.xml | grep -o 'text="[^"]\+' | head -8 | tr '\n' '|')"
 shot real-03-cabinet
 say "TEXTS3 $(dump; tr '<' '\n' < /tmp/ui.xml | grep -o 'text="[^"]\+"' | head -12 | tr '\n' '|')"
 say "REAL DONE"
