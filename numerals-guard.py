@@ -17,6 +17,7 @@ def scan_strings_file(p):
     text = p.read_text(encoding='utf-8', errors='ignore')
     for m in re.finditer(r'=\s*"((?:[^"\\]|\\.)*)"', text):
         s = m.group(1)
+        s = re.sub(r'\\u[0-9A-Fa-f]{4}', '', s)   # \u200E ونحوه مش أرقام
         # استثناءات مقصودة: إيميلات/روابط، وحدات تقنية بتتكتب لاتيني زي 2D و dB
         if any(k in s for k in ('@', 'http', '2D', 'dB')):
             continue
