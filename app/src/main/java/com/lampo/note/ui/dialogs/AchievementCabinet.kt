@@ -228,7 +228,7 @@ fun AchievementCabinet(
                 }
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
-                    text = if (ar) "\u200E$earned من ${list.size} إنجازات" else "$earned of ${list.size} unlocked",
+                    text = if (ar) digits("\u200E$earned من ${list.size} إنجازات", true) else "$earned of ${list.size} unlocked",
                     color = theme.textMutedColor,
                     fontSize = 13.sp,
                     modifier = Modifier.padding(horizontal = 18.dp)
@@ -418,7 +418,7 @@ private fun BadgeCard(
                 text = if (done) {
                     if (ar) "خلصت" else "Unlocked"
                 } else {
-                    "\u200E$shown / ${b.target}"
+                    digits("\u200E$shown / ${b.target}", ar)
                 },
                 color = if (done) theme.primaryColor else theme.textMutedColor,
                 fontSize = 10.sp,
