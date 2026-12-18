@@ -123,49 +123,49 @@ private fun badges(): List<Badge> = listOf(
         id = "notes_10", mark = "📒", target = 10,
         value = { it.notes },
         title = { ar -> if (ar) "عشرة دفاتر" else "Ten notebooks" },
-        line = { ar -> if (ar) "10 ملاحظات" else "10 notes" }
+        line = { ar -> if (ar) "١٠ ملاحظات" else "10 notes" }
     ),
     Badge(
         id = "notes_50", mark = "📚", target = 50,
         value = { it.notes },
         title = { ar -> if (ar) "خمسين" else "Fifty" },
-        line = { ar -> if (ar) "50 ملاحظة" else "50 notes" }
+        line = { ar -> if (ar) "٥٠ ملاحظة" else "50 notes" }
     ),
     Badge(
         id = "words_1000", mark = "🪶", target = 1000,
         value = { it.words },
         title = { ar -> if (ar) "ألف كلمة" else "A thousand words" },
-        line = { ar -> if (ar) "1000 كلمة مكتوبة" else "1000 words written" }
+        line = { ar -> if (ar) "١٠٠٠ كلمة مكتوبة" else "1000 words written" }
     ),
     Badge(
         id = "words_10000", mark = "🌊", target = 10000,
         value = { it.words },
         title = { ar -> if (ar) "عشرة آلاف" else "Ten thousand" },
-        line = { ar -> if (ar) "10000 كلمة مكتوبة" else "10000 words written" }
+        line = { ar -> if (ar) "١٠٠٠٠ كلمة مكتوبة" else "10000 words written" }
     ),
     Badge(
         id = "streak_3", mark = "🔥", target = 3,
         value = { it.streakDays },
         title = { ar -> if (ar) "ثلاثة أيام" else "Three days" },
-        line = { ar -> if (ar) "3 أيام متتالية" else "3 days in a row" }
+        line = { ar -> if (ar) "٣ أيام متتالية" else "3 days in a row" }
     ),
     Badge(
         id = "streak_7", mark = "🐋", target = 7,
         value = { it.streakDays },
         title = { ar -> if (ar) "أسبوع كامل" else "A full week" },
-        line = { ar -> if (ar) "7 أيام متتالية" else "7 days in a row" }
+        line = { ar -> if (ar) "٧ أيام متتالية" else "7 days in a row" }
     ),
     Badge(
         id = "days_30", mark = "⭐", target = 30,
         value = { it.activeDays },
         title = { ar -> if (ar) "ثلاثين يوم" else "Thirty days" },
-        line = { ar -> if (ar) "30 يوم كتابة" else "30 days of writing" }
+        line = { ar -> if (ar) "٣٠ يوم كتابة" else "30 days of writing" }
     ),
     Badge(
         id = "long_note", mark = "📜", target = 500,
         value = { it.longestNoteWords },
         title = { ar -> if (ar) "ملاحظة طويلة" else "A long note" },
-        line = { ar -> if (ar) "ملاحظة من 500 كلمة" else "One note of 500 words" }
+        line = { ar -> if (ar) "ملاحظة من ٥٠٠ كلمة" else "One note of 500 words" }
     ),
     Badge(
         id = "night", mark = "🌙", target = 1,
@@ -347,7 +347,7 @@ fun AchievementStrip(notes: List<NoteEntity>, onClick: () -> Unit) {
                 )
             }
             Text(
-                text = digits("\u200E$earned/${list.size}", ar),
+                text = digits("$earned من ${list.size}", ar),
                 color = theme.primaryColor,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold
@@ -418,7 +418,7 @@ private fun BadgeCard(
                 text = if (done) {
                     if (ar) "خلصت" else "Unlocked"
                 } else {
-                    digits("\u200E$shown / ${b.target}", ar)
+                    digits("$shown من ${b.target}", ar)
                 },
                 color = if (done) theme.primaryColor else theme.textMutedColor,
                 fontSize = 10.sp,
