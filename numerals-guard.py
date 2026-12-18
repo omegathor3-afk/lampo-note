@@ -21,9 +21,16 @@ def scan_strings_file(p):
         # استثناءات مقصودة: إيميلات/روابط، وحدات تقنية بتتكتب لاتيني زي 2D و dB
         if any(k in s for k in ('@', 'http', '2D', 'dB')):
             continue
-        if ARABIC.search(s) and DIGIT.search(s):
-            line = text[:m.start()].count('\n') + 1
-            hits.append((str(p), line, s.strip()[:80]))
+        if not (ARABIC.search(s) and (DIGIT.search(s) or '$' in s)):
+            continue
+        # متلفّة أصلاً؟ digits(...) أو ".arabicDigits()" بعد النص
+        line_start = text.rfind('\n', 0, m.start()) + 1
+        before = text[line_start:m.start()]
+        after = text[m.end():m.end() + 80]
+        if re.search(r'(digits|arabicDigits)\(\s*$', before) or '.arabicDigits()' in after:
+            continue
+        line = text[:m.start()].count('\n') + 1
+        hits.append((str(p), line, s.strip()[:80]))
 
 def scan_web(p):
     text = p.read_text(encoding='utf-8', errors='ignore')

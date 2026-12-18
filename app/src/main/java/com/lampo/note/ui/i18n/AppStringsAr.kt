@@ -46,7 +46,7 @@ object AppStringsAr : AppStringsDefinition {
     // Editor
     override fun titlePlaceholder() = "عنوان الملاحظة الفضائية..."
     override fun contentPlaceholder() = "اكتب أفكارك بحرية في هذا المحيط الهادئ. قصص، تأملات، أفكار..."
-    override fun words(count: Int) = "$count كلمة"
+    override fun words(count: Int) = "$count كلمة".arabicDigits()
     override fun inspireButton() = "إلهام الأفكار والكلمات"
     override fun readerMode() = "وضع القراءة"
     override fun moodLabel() = "الحالة الشعورية:"
@@ -91,13 +91,13 @@ object AppStringsAr : AppStringsDefinition {
     override fun languagePickerDesc() = "اختر لغتك المفضلة من القائمة، وسيتغير التطبيق فوراً"
     override fun emptyTitle() = "محيط هادئ من السكينة"
     override fun emptySubtitle() = "لا توجد مذكرات في هذه القائمة. اضغط على '+' للبدء بالكتابة مع الموسيقى الهادئة."
-    override fun volumePercent(pct: Int) = "مستوى الصوت: $pct%"
+    override fun volumePercent(pct: Int) = "مستوى الصوت: $pct%".arabicDigits()
     override fun spaceMusicCategory() = "موسيقى الفضاء والكون"
-    override fun trackCount(count: Int) = "$count مقطوعات"
+    override fun trackCount(count: Int) = "$count مقطوعات".arabicDigits()
     override fun notesTab() = "الملاحظات والقوائم"
     override fun musicPlaylistsTab() = "قوائم الموسيقى"
     override fun playListTitle() = "تشغيل القائمة كاملة"
-    override fun tracksInList(count: Int) = "$count مقطوعة موسيقية جاهزة"
+    override fun tracksInList(count: Int) = "$count مقطوعة موسيقية جاهزة".arabicDigits()
     override fun quickPlay() = "تشغيل سريع"
     override fun playlistsTitle() = "قوائم التشغيل"
     override fun allTracks() = "كل المقطوعات"
@@ -108,7 +108,7 @@ object AppStringsAr : AppStringsDefinition {
     override fun shufflePlay() = "عشوائي"
     override fun sleepTimer() = "مؤقت النوم"
     override fun sleepTimerOff() = "إيقاف"
-    override fun sleepTimerMinutes(minutes: Int) = "$minutes دقيقة"
+    override fun sleepTimerMinutes(minutes: Int) = "$minutes دقيقة".arabicDigits()
     override fun addToPlaylist() = "إضافة إلى قائمة"
     override fun removeFromPlaylist() = "إزالة"
     override fun deletePlaylist() = "حذف القائمة"
@@ -125,10 +125,10 @@ object AppStringsAr : AppStringsDefinition {
     override fun monetizationSubtitle() = "تطبيق LAMPO مجاني بالكامل للكتابة. شاهد إعلانات اختيارية للحصول على مزايا مؤقتة أو الترقية الدائمة."
     override fun adFreeStatus() = "حالة الإعلانات"
     override fun permanentAdFreeActive() = "مفعل بدون إعلانات نهائياً ✓"
-    override fun adFreeActiveUntil(time: String) = "بدون إعلانات (متبقي $time)"
+    override fun adFreeActiveUntil(time: String) = "بدون إعلانات (متبقي $time)".arabicDigits()
     override fun standardFreeMode() = "الوضع المجاني القياسي (إعلان في الرئيسية)"
     override fun aiAccessStatus() = "حالة المساعد الذكي"
-    override fun aiAccessActiveUntil(time: String, remaining: Int, limit: Int) = "الذكاء الاصطناعي مفعل ($time) • $remaining من $limit استخدامات متبقية اليوم"
+    override fun aiAccessActiveUntil(time: String, remaining: Int, limit: Int) = "الذكاء الاصطناعي مفعل ($time) • $remaining من $limit استخدامات متبقية اليوم".arabicDigits()
     override fun aiAccessInactive() = "المساعد الذكي مقفل (شاهد إعلانين لفتحه ٢٤ ساعة)"
     override fun removeAdsHeader() = "إزالة الإعلانات"
     override fun watchOneAd24h() = "شاهد إعلاناً واحداً ← إزالة الإعلانات لمدة ٢٤ ساعة"
@@ -136,11 +136,11 @@ object AppStringsAr : AppStringsDefinition {
     override fun watchAdBtn() = "مشاهدة إعلان المكافأة"
     override fun buyPermanentHeader() = "إزالة الإعلانات بشكل دائم"
     override fun buyPermanentDesc() = "ادعم تطوير LAMPO بطلب الشراء الدائم لمرة واحدة عبر Google Play. يلغي الإعلانات العادية للأبد."
-    override fun buyPermanentBtn(price: String) = "شراء النسخة الدائمة ($price)"
+    override fun buyPermanentBtn(price: String) = "شراء النسخة الدائمة ($price)".arabicDigits()
     override fun aiAccessHeader() = "الوصول للمساعد الذكي (٢٤ ساعة)"
-    override fun aiAccessExplanation(limit: Int) = "افتح توليد النصوص والقصص والشعر لمدة ٢٤ ساعة بحصة يومية سخية قدرها $limit طلباً لحماية السيرفر."
-    override fun aiAdProgress(completed: Int, required: Int) = "تم إكمال $completed من $required إعلانات"
-    override fun watchAiAdBtn(step: Int, total: Int) = "مشاهدة الإعلان ($step من $total)"
+    override fun aiAccessExplanation(limit: Int) = "افتح توليد النصوص والقصص والشعر لمدة ٢٤ ساعة بحصة يومية سخية قدرها $limit طلباً لحماية السيرفر.".arabicDigits()
+    override fun aiAdProgress(completed: Int, required: Int) = "تم إكمال $completed من $required إعلانات".arabicDigits()
+    override fun watchAiAdBtn(step: Int, total: Int) = "مشاهدة الإعلان ($step من $total)".arabicDigits()
     override fun aiUnlockedToast() = "تم تفعيل المساعد الذكي لمدة ٢٤ ساعة!"
     override fun adsDisabledToast() = "تمت إزالة الإعلانات لمدة ٢٤ ساعة!"
     override fun adUnavailableToast() = "الإعلان غير متاح الآن. يرجى المحاولة لاحقاً."
@@ -177,7 +177,7 @@ object AppStringsAr : AppStringsDefinition {
     override fun backupRestoreSuccess() = "تمت استعادة البيانات بنجاح"
 
     // Writer Tools
-    override fun fontSizeLabel(sp: Int) = "حجم الخط: $sp نقطة"
+    override fun fontSizeLabel(sp: Int) = "حجم الخط: $sp نقطة".arabicDigits()
     override fun lineSpacingLabel() = "تباعد الأسطر"
     override fun writerToolsTitle() = "مظهر وتنسيق صفحة الكتابة"
     override fun paperTextureLabel() = "ملمس الورق ولون الصفحة"
@@ -210,7 +210,7 @@ object AppStringsAr : AppStringsDefinition {
     override fun billingPurchasePending() = "عملية الشراء قيد المعالجة من قبل Google Play."
     override fun billingRestoreSuccess() = "تمت استعادة المشتريات بنجاح. وضع إزالة الإعلانات الدائم مفعل."
     override fun billingRestoreNoneFound() = "لم يتم العثور على مشتريات سابقة لهذا الحساب."
-    override fun billingError(error: String) = "خطأ في الدفع: $error"
+    override fun billingError(error: String) = "خطأ في الدفع: $error".arabicDigits()
     override fun billingNotAvailable() = "خدمة Google Play Billing غير متوفرة حالياً."
 
     // Privacy Policy & Terms
@@ -369,13 +369,13 @@ object AppStringsAr : AppStringsDefinition {
     override fun multiSpeakerPitch() = "نبرة حوار المتحدثين المتعددين"
     override fun multiSpeakerPitchDesc() = "تعديل صوتي خفيف لحوارات الشخصيات"
     override fun aiCloudVoices() = "أصوات سحابية عالية الجودة بالذكاء الاصطناعي"
-    override fun audioCacheLabel(size: String) = "ذاكرة الصوت المؤقتة: ${size}"
+    override fun audioCacheLabel(size: String) = "ذاكرة الصوت المؤقتة: ${size}".arabicDigits()
     override fun clearCache() = "مسح الذاكرة المؤقتة"
     override fun customPronRules() = "قواعد النطق المخصصة"
     override fun customPronRulesDesc() = "صحّح الأسماء والمصطلحات العربية والكلمات الخيالية"
     override fun addRule() = "إضافة قاعدة"
     override fun noRulesYet() = "لا توجد قواعد نطق مخصصة بعد.\nاضغط على «إضافة قاعدة» لتحديد كيفية نطق كلمات معينة."
-    override fun noVoiceInstalled(lang: String) = "لا يوجد صوت مخصص مثبّت للغة ${lang}"
+    override fun noVoiceInstalled(lang: String) = "لا يوجد صوت مخصص مثبّت للغة ${lang}".arabicDigits()
     override fun defaultEngineNote() = "سيستخدم النظام محرك تحويل النص إلى كلام الافتراضي"
 
     // Writer tools & reader (batch 3)
@@ -385,7 +385,7 @@ object AppStringsAr : AppStringsDefinition {
     override fun wtPageAppearanceDesc() = "اضبط الهوامش والخطوط وارتفاع السطر والخطوط الإرشادية"
     override fun wtFontFamily() = "نوع الخط"
     override fun wtStickersLibrary() = "مكتبة ملصقات الكتاب"
-    override fun wtStickersHint(n: String) = "اضغط لوضع ملصق على صفحتك (${n} نشط)"
+    override fun wtStickersHint(n: String) = "اضغط لوضع ملصق على صفحتك (${n} نشط)".arabicDigits()
     override fun wtClearAll() = "مسح الكل"
     override fun wtAssistantStats() = "مساعد الكتابة والإحصائيات"
     override fun wtAssistantStatsDesc() = "اختصارات التنسيق وعدّ الكلمات"
@@ -401,9 +401,9 @@ object AppStringsAr : AppStringsDefinition {
     override fun wtDocProps() = "خصائص المستند والحماية"
     override fun wtDocPropsDesc() = "عيّن الدفاتر والوسوم والأقفال الخاصة"
     override fun rdReadFromHere() = "القراءة بصوت عالٍ من هذه الفقرة"
-    override fun rdSavedAnnotations(n: String) = "التعليقات والإشارات المرجعية المحفوظة (${n})"
+    override fun rdSavedAnnotations(n: String) = "التعليقات والإشارات المرجعية المحفوظة (${n})".arabicDigits()
     override fun rdNoAnnotations() = "لا توجد تعليقات بعد. اضغط على أي مقطع أثناء القراءة لتمييزه أو إضافة ملاحظات."
-    override fun rdNotePrefix(n: String) = "ملاحظة: ${n}"
+    override fun rdNotePrefix(n: String) = "ملاحظة: ${n}".arabicDigits()
 
     // Writing pulse card
     override fun pulseTitle() = "نبض كتابتك"
@@ -423,16 +423,16 @@ object AppStringsAr : AppStringsDefinition {
     override fun cdLocked() = "مدخل مقفل"
     override fun cdOptions() = "خيارات"
 
-    override fun pulseGoalLabel(n: Int, g: Int) = "اليوم: \u200E${n} / ${g}\u200E كلمة"
+    override fun pulseGoalLabel(n: Int, g: Int) = "اليوم: \u200E${n} / ${g}\u200E كلمة".arabicDigits()
 
-    override fun readMinutes(m: Int) = "${m} د قراءة"
+    override fun readMinutes(m: Int) = "${m} د قراءة".arabicDigits()
 
     override fun sortNewest() = "الأحدث"
     override fun sortOldest() = "الأقدم"
     override fun sortAz() = "أ-ي"
     override fun sortLongest() = "الأطول"
 
-    override fun revisitTitle(d: Int) = "عُد إلى ملاحظة من ${d} يومًا مضت"
+    override fun revisitTitle(d: Int) = "عُد إلى ملاحظة من ${d} يومًا مضت".arabicDigits()
 
     override fun menuShare() = "مشاركة"
     override fun menuDuplicate() = "تكرار"
@@ -461,17 +461,17 @@ object AppStringsAr : AppStringsDefinition {
     override fun hubTitle() = "لامبو • تجربة كتابة هادئة"
     override fun activePassesHeader() = "التصاريح والوصول النشطة"
     override fun standardFree() = "مجاني عادي"
-    override fun timeLeft(time: String) = "متبقي $time"
+    override fun timeLeft(time: String) = "متبقي $time".arabicDigits()
     override fun aiCoWriter() = "الرفيق الكاتب"
     override fun inactive() = "غير مفعل"
-    override fun aiLeftToday(remaining: Int, limit: Int) = "متبقي اليوم $remaining من $limit"
+    override fun aiLeftToday(remaining: Int, limit: Int) = "متبقي اليوم $remaining من $limit".arabicDigits()
     override fun adNoContext() = "لا يمكن عرض الإعلان في السياق الحالي."
     override fun adDismissedEarly() = "أُغلق الإعلان مبكرًا. شاهد حتى النهاية لتحصل على ٢٤ ساعة بلا إعلانات."
     override fun rewardedFailed() = "فشل تحميل الإعلان المكافئ."
     override fun playVersionOnly() = "متاح في نسخة Google Play"
     override fun bannersDisabledForever() = "كل إعلانات البانر معطلة نهائيًا على هذا الجهاز."
-    override fun adStep(index: Int, done: Boolean) = "إعلان $index ${if (done) "✓" else ""}"
-    override fun aiDailyLimitInfo(limit: Int) = "الحد اليومي: $limit طلبًا (لحماية تكاليف الخادم)"
+    override fun adStep(index: Int, done: Boolean) = "إعلان $index ${if (done) "✓" else ""}".arabicDigits()
+    override fun aiDailyLimitInfo(limit: Int) = "الحد اليومي: $limit طلبًا (لحماية تكاليف الخادم)".arabicDigits()
     override fun loadingRewarded() = "جاري تحميل إعلان الفيديو المكافئ..."
     override fun adNotFinished() = "لم يكتمل الفيديو. شاهد الإعلان كاملًا لتحصل على خطوة الفتح هذه."
     override fun ruledLines() = "أسطر دفتر مسطرة"
@@ -484,7 +484,7 @@ object AppStringsAr : AppStringsDefinition {
     override fun offlineTranslatorTitle() = "المترجم الفوري (بدون إنترنت)"
     override fun offlineTranslatorSubtitle() = "ترجمة إنجليزية - عربية بدون استهلاك بيانات"
     override fun restorePurchases() = "استعادة المشتريات"
-    override fun allPlaylists(count: String) = "جميع القوائم ($count)"
+    override fun allPlaylists(count: String) = "جميع القوائم ($count)".arabicDigits()
     override fun writingIdeas() = "أفكار كتابة"
     override fun writingIdeasFromApp() = "أفكار كتابة من التطبيق"
     override fun untitledNote() = "ملاحظة بدون عنوان"
@@ -522,19 +522,19 @@ object AppStringsAr : AppStringsDefinition {
     override fun listNameRequired() = "يرجى إدخال اسم للقائمة"
     override fun manageFoldersTitle() = "إدارة المجلدات والتصنيفات"
     override fun manageFoldersSubtitle() = "نظّم كتاباتك وقصصك في مجلدات مخصصة مع أيقونات وألوان فريدة"
-    override fun notesCountLabel(noteCount: String) = "$noteCount ملاحظات"
+    override fun notesCountLabel(noteCount: String) = "$noteCount ملاحظات".arabicDigits()
     override fun createNewFolder() = "إضافة مجلد جديد"
     override fun deleteFolder() = "حذف المجلد"
-    override fun deleteFolderConfirm(name: String) = "هل أنت متأكد من حذف مجلد '$name'؟ سيتم نقل جميع الملاحظات الموجودة بداخله إلى المجلد الافتراضي دون فقدان أي بيانات."
+    override fun deleteFolderConfirm(name: String) = "هل أنت متأكد من حذف مجلد '$name'؟ سيتم نقل جميع الملاحظات الموجودة بداخله إلى المجلد الافتراضي دون فقدان أي بيانات.".arabicDigits()
     override fun offlineFullBadge() = "بدون إنترنت ١٠٠%"
     override fun fullLexiconTitle() = "قاموس اللغات الكامل (عربي ⇄ إنجليزي)"
     override fun lexiconDownloadDesc() = "حمّل بالإنترنت لتتمكن من الترجمة أوفلاين للأبد"
     override fun downloadingDictionary() = "جاري تنزيل القاموس الكامل..."
-    override fun lexiconInstalled(size: String) = "القاموس الكامل محمّل ومتاح بدون نت ($size)"
+    override fun lexiconInstalled(size: String) = "القاموس الكامل محمّل ومتاح بدون نت ($size)".arabicDigits()
     override fun packUpdated() = "تم تحديث القاموس بنجاح"
     override fun updatePack() = "تحديث الحزمة"
     override fun packInstalled() = "تم تثبيت القاموس بنجاح"
-    override fun downloadFullPack(sizeMb: String) = "تحميل حزمة اللغات بدون نت ($sizeMb)"
+    override fun downloadFullPack(sizeMb: String) = "تحميل حزمة اللغات بدون نت ($sizeMb)".arabicDigits()
     override fun englishLabel() = "الإنجليزية (EN)"
     override fun arabicLabel() = "العربية (AR)"
     override fun quickPhrases() = "عبارات سريعة:"
@@ -545,12 +545,12 @@ object AppStringsAr : AppStringsDefinition {
     override fun pomodoroTitle() = "جلسات التركيز بومودورو"
     override fun pomodoroSubtitle() = "اكتب بتركيز مع الأجواء الصوتية الهادئة"
     override fun focusingOn() = "الملاحظة:"
-    override fun sprintOf(cycle: String) = "الدورة: $cycle من ٤ قبل الاستراحة الطويلة"
+    override fun sprintOf(cycle: String) = "الدورة: $cycle من ٤ قبل الاستراحة الطويلة".arabicDigits()
     override fun readyToStart() = "جاهز للبدء"
     override fun flowActive() = "جلسة نشطة..."
     override fun pausedLabel() = "متوقف مؤقتاً"
     override fun sessionCompleted() = "اكتملت الجلسة! 🎉"
-    override fun wordsWritten(wordsAdded: String) = "+$wordsAdded كلمة"
+    override fun wordsWritten(wordsAdded: String) = "+$wordsAdded كلمة".arabicDigits()
     override fun pauseFlow() = "إيقاف مؤقت"
     override fun resumeLabel() = "استئناف"
     override fun startFocus() = "بدء الجلسة"
@@ -570,7 +570,7 @@ object AppStringsAr : AppStringsDefinition {
     override fun tagAccentColor() = "لون الوسم الجديد:"
     override fun saveApplyTags() = "حفظ وتطبيق الوسوم"
     override fun storyChaptersTitle() = "فصول القصة"
-    override fun chaptersInManuscript(count: String) = "$count فصول في هذه المخطوطة"
+    override fun chaptersInManuscript(count: String) = "$count فصول في هذه المخطوطة".arabicDigits()
     override fun newChapterAdded() = "تمت إضافة فصل جديد"
     override fun addChapter() = "إضافة فصل"
     override fun chapterPrefix() = "فصل"
@@ -629,9 +629,9 @@ object AppStringsAr : AppStringsDefinition {
     override fun moveToListAction() = "نقل إلى قائمة"
     override fun cartoonThemesTitle() = "الأجواء والثيمات الكرتونية 2D"
     override fun themeVibesList(count: String) = "DarkWood • Fighting • Cinematic • Girl • 2D Cartoon ($count ثيم)"
-    override fun vibesCount(count: String) = "الأجواء ($count)"
+    override fun vibesCount(count: String) = "الأجواء ($count)".arabicDigits()
     override fun translatedNote() = "ملاحظة مترجمة"
-    override fun tracksCount(count: String) = "$count مسارات • سنثسايزر تأملي"
+    override fun tracksCount(count: String) = "$count مسارات • سنثسايزر تأملي".arabicDigits()
     override fun saveAndBack() = "حفظ ورجوع"
     override fun readerLabel() = "القراءة"
     override fun wordCountSuffix(wordCount: String) = " • $wordCount كلمة".arabicDigits()
@@ -666,19 +666,19 @@ object AppStringsAr : AppStringsDefinition {
     override fun planPlaceholder() = "حدد الأهداف والمهام الرئيسية والخطوات..."
     override fun ideaPlaceholder() = "سجل الخواطر والإلهامات والأفكار..."
     override fun journalPlaceholder() = "اكتب مشاعرك وأفكار وذكريات اليوم..."
-    override fun finishChapterNext(number: String) = "إنهاء الفصل $number والبدء بالتالي"
+    override fun finishChapterNext(number: String) = "إنهاء الفصل $number والبدء بالتالي".arabicDigits()
     override fun translationInserted() = "تم إدراج الترجمة في الملاحظة"
     override fun untitledCosmicNote() = "ملاحظة بدون عنوان"
     override fun quietThoughtDefault() = "البداية في فضاء الأفكار الهادئة."
     override fun calmPageStoryDesc() = "صفحة هادئة تروي أفكاراً عميقة وتأملات خيالية في أعماق الفضاء والمحيط."
     override fun premiumFreeInAdBuild() = "هذه الميزة متاحة مجانًا في النسخة المدعومة بالإعلانات. نسخة الداعمين بدون إعلانات قادمة لاحقًا."
-    override fun unlockTitle(title: String) = "افتح: $title"
-    override fun watchAdToUnlock(hours: String) = "شاهد إعلانًا قصيرًا لفتح هذه الميزة مجانًا لمدة $hours ساعة. الإعلان اختياري، ولن يتأثر شيء من كتابتك."
+    override fun unlockTitle(title: String) = "افتح: $title".arabicDigits()
+    override fun watchAdToUnlock(hours: String) = "شاهد إعلانًا قصيرًا لفتح هذه الميزة مجانًا لمدة $hours ساعة. الإعلان اختياري، ولن يتأثر شيء من كتابتك.".arabicDigits()
     override fun loadingAd() = "جارٍ تحميل الإعلان..."
     override fun adLoadFailed() = "تعذّر تحميل الإعلان الآن. جرّب مرة أخرى."
     override fun adShowFailed() = "تعذّر عرض الإعلان."
     override fun adNotReady() = "الإعلان غير جاهز بعد. جرّب بعد لحظات."
-    override fun unlockedForHours(hours: String) = "تم الفتح لمدة $hours ساعة"
+    override fun unlockedForHours(hours: String) = "تم الفتح لمدة $hours ساعة".arabicDigits()
     override fun adNotFinishedNothing() = "لم يكتمل الإعلان، لذلك لم يُفتح شيء."
     override fun watchAnAd() = "شاهد إعلانًا"
     override fun noThanks() = "لا شكرًا"
@@ -711,10 +711,10 @@ object AppStringsAr : AppStringsDefinition {
     override fun ambientMusicIncluded() = "موسيقى هادئة مع الفيديو"
     override fun noMusic() = "بدون موسيقى"
     override fun renderingVideo() = "جاري تصدير الفيديو وبناء المشاهد..."
-    override fun videoSavedAt(path: String) = "تم حفظ الفيديو: $path"
+    override fun videoSavedAt(path: String) = "تم حفظ الفيديو: $path".arabicDigits()
     override fun shareStoryVideo() = "مشاركة فيديو القصة"
     override fun videoSavedToMovies() = "تم إنشاء الفيديو وحفظه في مجلد الأفلام"
     override fun videoExportFailedPrefix() = "تعذّر تصدير الفيديو: "
     override fun exportShareStoryVideo() = "تصدير ومشاركة فيديو القصة"
-    override fun untitledFor(name: String) = "$name بدون عنوان"
+    override fun untitledFor(name: String) = "$name بدون عنوان".arabicDigits()
 }
