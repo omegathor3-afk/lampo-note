@@ -1243,10 +1243,25 @@ fun NoteEditorScreen(
                                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
                                     listOf("INT.", "EXT.", "CHARACTER", "ACTION", "TRANSITION").forEach { tag ->
+                                        // أزرار السيناريو بالعربي لما التطبيق عربي — مش إنجليزي جنب عربي
+                                        val isArTags = currentLang == AppLanguage.ARABIC
+                                        val tagLabel = if (isArTags) when (tag) {
+                                            "INT." -> "داخلي"
+                                            "EXT." -> "خارجي"
+                                            "CHARACTER" -> "شخصية"
+                                            "ACTION" -> "توجيه"
+                                            else -> "انتقال"
+                                        } else tag
                                         item {
                                             Surface(
                                                 onClick = {
-                                                    val addition = when (tag) {
+                                                    val addition = if (isArTags) when (tag) {
+                                                        "INT." -> "\nداخلي - مشهد - نهار\n"
+                                                        "EXT." -> "\nخارجي - موقع - ليل\n"
+                                                        "CHARACTER" -> "\n\n        اسم الشخصية\n"
+                                                        "ACTION" -> "\nسطر وصف للأجواء.\n"
+                                                        else -> "\n\nقطع إلى:\n"
+                                                    } else when (tag) {
                                                         "INT." -> "\nINT. SCENE - DAY\n"
                                                         "EXT." -> "\nEXT. LOCATION - NIGHT\n"
                                                         "CHARACTER" -> "\n\n        CHARACTER NAME\n"
@@ -1277,7 +1292,7 @@ fun NoteEditorScreen(
                                                 border = BorderStroke(1.dp, currentBookTheme.accentColor.copy(alpha = 0.3f))
                                             ) {
                                                 Text(
-                                                    text = tag,
+                                                    text = tagLabel,
                                                     color = currentBookTheme.accentColor,
                                                     fontSize = 10.sp,
                                                     fontWeight = FontWeight.Bold,
