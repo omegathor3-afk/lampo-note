@@ -270,7 +270,12 @@ fun NoteEditorScreen(
     var bodyFocusRequested by remember { mutableStateOf(false) }
     // الصفحة لازم تبدأ من أولها: العنوان فوق، مش آخر القالب.
     val pageScroll = rememberScrollState()
-    LaunchedEffect(noteId) { runCatching { pageScroll.scrollTo(0) } }
+    LaunchedEffect(noteId) {
+        runCatching { pageScroll.scrollTo(0) }
+        // عدّاد الكلمات المكتوبة بالإيد بيتفتح مع الملاحظة
+        com.lampo.note.encourage.PasteGuard.init(context)
+        com.lampo.note.encourage.PasteGuard.openNote(noteId)
+    }
 
     // Tools Bottom Sheet & Dialog States
     var showToolsSheet by remember { mutableStateOf(false) }

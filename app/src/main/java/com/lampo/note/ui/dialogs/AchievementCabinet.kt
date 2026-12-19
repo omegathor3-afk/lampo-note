@@ -72,14 +72,18 @@ private fun hourOf(millis: Long): Int {
     return c.get(Calendar.HOUR_OF_DAY)
 }
 
-fun cabinetStats(notes: List<NoteEntity>): CabinetStats {
+fun cabinetStats(
+    notes: List<NoteEntity>,
+    typedWordsOf: (Long) -> Int = { 0 }
+): CabinetStats {
     var words = 0
     var longest = 0
     var night = 0
     val days = HashSet<Long>()
     for (n in notes) {
-        val text = n.content.trim()
-        val wc = if (text.isEmpty()) 0 else text.split(Regex("\\s+")).size
+        // الكلمات من العدّاد اللي بيتغذى من الكتابة بالإيد بس — مش من محتوى النص،
+        // عشان اللصق مايفتحش إنجازات.
+        val wc = typedWordsOf(n.id)
         words += wc
         if (wc > longest) longest = wc
         val h = hourOf(n.createdAt)
@@ -179,12 +183,13 @@ private fun badges(): List<Badge> = listOf(
 fun AchievementCabinet(
     notes: List<NoteEntity>,
     onDismiss: () -> Unit,
-    onNewNote: () -> Unit
+    onNewNote: () -> Unit,
+    typedWordsOf: (Long) -> Int = { com.lampo.note.encourage.PasteGuard.wordsForNote(it) }
 ) {
     val theme = LocalAppTheme.current
     val lang = LocalAppLanguage.current
     val ar = lang.code == "ar"
-    val stats = remember(notes) { cabinetStats(notes) }
+    val stats = remember(notes) { cabinetStats(notes, typedWordsOf) }
     val list = remember { badges() }
     val earned = list.count { it.value(stats) >= it.target }
 
@@ -304,10 +309,14 @@ fun AchievementCabinet(
 }
 
 @Composable
-fun AchievementStrip(notes: List<NoteEntity>, onClick: () -> Unit) {
+fun AchievementStrip(
+    notes: List<NoteEntity>,
+    onClick: () -> Unit,
+    typedWordsOf: (Long) -> Int = { com.lampo.note.encourage.PasteGuard.wordsForNote(it) }
+) {
     val theme = LocalAppTheme.current
     val ar = LocalAppLanguage.current.code == "ar"
-    val stats = remember(notes) { cabinetStats(notes) }
+    val stats = remember(notes) { cabinetStats(notes, typedWordsOf) }
     val list = remember { badges() }
     val earned = list.count { it.value(stats) >= it.target }
     val next = list.firstOrNull { it.value(stats) < it.target }

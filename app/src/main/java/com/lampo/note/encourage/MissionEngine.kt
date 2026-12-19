@@ -27,7 +27,7 @@ object MissionEngine {
             .getString(KEY_DONE_DATE, "") == today()
 
     fun state(ctx: Context): MissionState {
-        val words = PasteGuard.typedWords()
+        val words = PasteGuard.typedWordsToday()
         val done = doneToday(ctx)
         return MissionState(
             words = words,
@@ -41,10 +41,10 @@ object MissionEngine {
     /** true أول مرة بس في اليوم لما المهمة تخلص — ساعتها تظهر الشخصية وتتصرف المكافأة. */
     fun check(ctx: Context): Boolean {
         if (doneToday(ctx)) return false
-        if (PasteGuard.typedWords() < TARGET_WORDS) return false
+        if (PasteGuard.typedWordsToday() < TARGET_WORDS) return false
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .edit().putString(KEY_DONE_DATE, today()).apply()
-        Log.i(TAG, "MISSION done typedWords=${PasteGuard.typedWords()} reward=1 character=$CHARACTER")
+        Log.i(TAG, "MISSION done typedWords=${PasteGuard.typedWordsToday()} reward=1 character=$CHARACTER")
         return true
     }
 }
