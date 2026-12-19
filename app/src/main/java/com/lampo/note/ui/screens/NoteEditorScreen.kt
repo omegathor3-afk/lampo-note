@@ -1564,7 +1564,7 @@ fun NoteEditorScreen(
                             onValueChange = { newTfv ->
                                 // كشف اللصق: الزيادة الكبيرة في نص واحد = لصق، ومش بتتحسب كتابة
                                 com.lampo.note.encourage.PasteGuard.onTextChanged(
-                                    contentTextFieldValue.text.length, newTfv.text.length
+                                    contentTextFieldValue.text, newTfv.text
                                 )
                                 contentTextFieldValue = newTfv
                                 val newContent = newTfv.text
