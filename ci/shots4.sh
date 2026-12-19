@@ -18,7 +18,7 @@ tapText(){
 $ADB logcat -c 2>/dev/null || true
 APK=$(ls app/build/outputs/apk/foss/debug/*.apk 2>/dev/null | head -1)
 $ADB install -r -g "$APK" 2>&1 | tail -1 | tee -a "$OUT/shots4.log"
-printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n    <boolean name="first_run_language_chosen" value="true" />\n</map>\n' > "$OUT/locale.xml"
+printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n    <boolean name="first_run_language_chosen" value="true" />\n    <string name="preferred_language">ar</string>\n</map>\n' > "$OUT/locale.xml"
 printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n    <boolean name="seen" value="true" />\n</map>\n' > "$OUT/tut.xml"
 $ADB push "$OUT/locale.xml" /data/local/tmp/locale.xml >/dev/null 2>&1
 $ADB push "$OUT/tut.xml" /data/local/tmp/tut.xml >/dev/null 2>&1
@@ -31,7 +31,8 @@ sleep 12
 shot shot-1-home.png
 
 # 2. محرر بنص
-$ADB shell input tap 348 210 >/dev/null 2>&1; sleep 6
+tapText "ابدأ الكتابة" || tapText "Start Writing" || $ADB shell input tap 348 210 >/dev/null 2>&1
+sleep 6
 $ADB shell input tap 540 900 >/dev/null 2>&1; sleep 2
 dump ed.xml
 say "EDIT_NODES $(grep -c 'EditText' "$OUT/ed.xml")"
@@ -39,6 +40,9 @@ $ADB shell input text "Lampo%sNote%stest%sline" >/dev/null 2>&1; sleep 2
 $ADB shell input keyevent 66 >/dev/null 2>&1; sleep 1
 $ADB shell input text "second%sline%shere" >/dev/null 2>&1; sleep 3
 shot shot-2-editor.png
+$ADB logcat -d 2>/dev/null | grep -E "LBCON (PASTE|TYPED)" > "$OUT/paste-lines.txt"
+say "LBCON_LINES $(wc -l < "$OUT/paste-lines.txt")"
+cat "$OUT/paste-lines.txt" | tee -a "$OUT/shots4.log"
 
 # 3. شاشة القنديل/الفراشة (أيقونة الفانوس تحت يمين)
 $ADB shell input keyevent 4 >/dev/null 2>&1; sleep 3
@@ -52,4 +56,5 @@ shot shot-4-menu.png
 tapText "الإعدادات" || true
 sleep 4
 shot shot-4-settings.png
+$ADB logcat -d > "$OUT/full.log" 2>/dev/null
 say "DONE"
