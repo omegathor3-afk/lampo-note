@@ -1501,7 +1501,9 @@ fun NoteEditorScreen(
                         Spacer(modifier = Modifier.height(18.dp))
 
                         // 3.6 Format toolkit: helpers that belong to this writing type
-                        run {
+                        // للسيناريو صف أزراره الخاص فوق — الصف التاني بيكرّر نفس الأسماء
+                        // («شخصية» و«توجيه» و«انتقال») فبيتلغبط المستخدم. صف واحد بس.
+                        if (writingType != WritingType.SCRIPT) run {
                             val guide = WritingTypeGuides.of(writingType)
                             val isAr = currentLang == AppLanguage.ARABIC
                             val commitContent: (String, Int) -> Unit = { newContent, cursor ->

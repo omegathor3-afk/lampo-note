@@ -45,7 +45,7 @@ shot shot-1-home.png
 # 2. محرر بنص عربي
 tapText "ابدأ الكتابة" || true
 sleep 4
-tapText "سيناريو" || true
+tapText "شعر" || true
 sleep 6
 tapText "بدون فصول" || true
 sleep 7
