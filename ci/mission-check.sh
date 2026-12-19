@@ -32,7 +32,12 @@ tapText "العربية" || true
 sleep 6
 shot mission-01-onboarded.png
 say "FOCUS $($ADB shell dumpsys window 2>/dev/null | grep mCurrentFocus | head -1 | tr -d '\r')"
-$ADB shell input tap 540 1200 >/dev/null 2>&1; sleep 4
+# اقفل كارت الترحيب (زر «التالي») وبعدها اعمل ملاحظة جديدة بـ«+»
+for i in 1 2 3 4 5 6; do tapText "التالي" || break; sleep 2; done
+sleep 2
+$ADB shell input tap 348 210 >/dev/null 2>&1   # زر +
+sleep 6
+shot open-editor.png
 shot mission-02-editor.png
 for i in $(seq 1 26); do $ADB shell input text "ab%scd%s" >/dev/null 2>&1; sleep 0.6; done
 sleep 3
