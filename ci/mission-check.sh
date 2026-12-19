@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -uo pipefail
-OUT="${OUT:-/tmp/mission}"; mkdir -p "$OUT"
+OUT="${OUT:-/tmp/shots}"; mkdir -p "$OUT"
 PKG=com.lampo.note
 ADB="${ADB:-adb}"
 say(){ echo "$*" | tee -a "$OUT/mission.log"; }
@@ -8,9 +8,13 @@ shot(){ $ADB exec-out screencap -p > "$OUT/$1"; say "SHOT $1 $(stat -c%s "$OUT/$
 
 $ADB logcat -c 2>/dev/null || true
 $ADB shell am force-stop $PKG; sleep 2
-ACT=$($ADB shell cmd package resolve-activity --brief $PKG 2>/dev/null | tail -1 | tr -d '\r')
+ACT="$PKG/com.lampo.note.MainActivity"
 say "ACT $ACT"
-$ADB shell am start -n "$ACT" >/dev/null 2>&1
+$ADB shell am start -W -n "$ACT" 2>&1 | tr -d '\r' | grep -E "Status|Error|Activity" | tee -a "$OUT/launch.txt"
+sleep 3
+FOCUS=$($ADB shell dumpsys window 2>/dev/null | grep mCurrentFocus | head -1 | tr -d '\r')
+say "FOCUS $FOCUS"
+case "$FOCUS" in *"$PKG"*) say "LAUNCHED yes";; *) say "LAUNCHED no";; esac
 for i in $(seq 1 25); do
   $ADB shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1
   $ADB shell cat /sdcard/u.xml 2>/dev/null | grep -q "الكل" && break

@@ -2,7 +2,7 @@ name: Mission check
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   shots:
     runs-on: ubuntu-latest
