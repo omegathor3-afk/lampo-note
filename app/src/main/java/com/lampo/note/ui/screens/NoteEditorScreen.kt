@@ -1562,6 +1562,10 @@ fun NoteEditorScreen(
                         BasicTextField(
                             value = contentTextFieldValue,
                             onValueChange = { newTfv ->
+                                // كشف اللصق: الزيادة الكبيرة في نص واحد = لصق، ومش بتتحسب كتابة
+                                com.lampo.note.encourage.PasteGuard.onTextChanged(
+                                    contentTextFieldValue.text.length, newTfv.text.length
+                                )
                                 contentTextFieldValue = newTfv
                                 val newContent = newTfv.text
                                 if (hasChapters && activeChapter != null) {
