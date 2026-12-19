@@ -7,6 +7,11 @@ say(){ echo "$*" | tee -a "$OUT/paste.log"; }
 shot(){ $ADB exec-out screencap -p > "$OUT/$1"; say "SHOT $1 $(stat -c%s "$OUT/$1")"; }
 
 $ADB logcat -c 2>/dev/null || true
+# التطبيق لازم يتركّب الأول — الـworkflow بيبني الـAPK ومش بيركّبه
+APK=$(ls app/build/outputs/apk/foss/debug/*.apk 2>/dev/null | head -1)
+say "APK $APK"
+$ADB install -r "$APK" 2>&1 | tail -2 | tee -a "$OUT/launch.txt"
+$ADB shell pm list packages | grep -q "$PKG" && say "INSTALLED yes" || say "INSTALLED no"
 $ADB shell am force-stop $PKG; sleep 2
 ACT="$PKG/com.lampo.note.MainActivity"
 say "ACT $ACT"
