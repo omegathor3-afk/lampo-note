@@ -53,7 +53,10 @@ shot shot-2a-editor-open.png
 tapText "قالب" || true
 sleep 2
 tapText "قالب" || true
-sleep 3
+sleep 2
+$ADB shell input keyevent 111 >/dev/null 2>&1; sleep 2
+say "IME_SHOWN $($ADB shell dumpsys input_method 2>/dev/null | grep -c 'mInputShown=true')"
+sleep 1
 shot shot-2-editor.png
 dump ed2.xml
 say "AR_NODES $(grep -c 'الفصل' "$OUT/ed2.xml")"
