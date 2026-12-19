@@ -59,13 +59,17 @@ $ADB logcat -d 2>/dev/null | grep -aE "LBCON (TYPEDWORDS|PASTE)" | tail -4 | tee
 shot typed-03-after-paste.png
 
 # إدخال برمجي: زر «قالب» — المفروض مفيش TYPEDWORDS جديد
-$ADB shell logcat -c
+# بنسيف اللوج قبل أي مسح — آخر مرة مسحت الدليل بنفسي
+$ADB logcat -d 2>/dev/null | grep -a "LBCON" > "$OUT/lines-before-template.txt"
+say "BEFORE_TEMPLATE $(grep -c '' "$OUT/lines-before-template.txt")"
+$ADB logcat -c
 tapText "قالب" || true
 sleep 3
 say "AFTER_TEMPLATE $( $ADB logcat -d 2>/dev/null | grep -acE 'LBCON TYPEDWORDS' )"
 $ADB logcat -d 2>/dev/null | grep -a "LBCON" | tail -3 | tee -a "$OUT/typed.log"
 
-$ADB logcat -d 2>/dev/null | grep -a "LBCON" > "$OUT/typed-lines.txt"
+$ADB logcat -d 2>/dev/null | grep -a "LBCON" > "$OUT/lines-after-template.txt"
+cat "$OUT/lines-before-template.txt" "$OUT/lines-after-template.txt" > "$OUT/typed-lines.txt"
 say "LINES $(grep -c '' "$OUT/typed-lines.txt")"
 cat "$OUT/typed-lines.txt" | tee -a "$OUT/typed.log"
 say "DONE"
