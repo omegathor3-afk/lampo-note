@@ -87,8 +87,9 @@ $ADB shell input tap 966 2047 >/dev/null 2>&1; sleep 5
 shot shot-3-lantern.png
 $ADB logcat -d > "$OUT/full.log" 2>/dev/null
 # 6. ملاحظة سيناريو فيها مشهد حقيقي بالأزرار الخمسة
-$ADB shell input keyevent 4 >/dev/null 2>&1; sleep 2
-$ADB shell am start -n "$PKG/com.lampo.note.MainActivity" >/dev/null 2>&1; sleep 5
+$ADB shell am force-stop "$PKG"; sleep 2
+$ADB shell am start -n "$PKG/com.lampo.note.MainActivity" >/dev/null 2>&1; sleep 9
+say "FOCUS_SCRIPT $($ADB shell dumpsys window 2>/dev/null | grep mCurrentFocus | head -1 | tr -d '\r')"
 tapText "ابدأ الكتابة" || true
 sleep 4
 tapText "سيناريو" || true
