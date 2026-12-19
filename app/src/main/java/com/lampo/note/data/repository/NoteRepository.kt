@@ -148,7 +148,7 @@ class NoteRepository(private val noteDao: NoteDao) {
             title.isNotBlank() -> title
             type == com.lampo.note.data.model.WritingType.STORY && hasChapters -> "Untitled Book"
             else -> com.lampo.note.ui.AppStrings.untitledFor(
-                type.getLocalizedDisplayName(com.lampo.note.ui.LocaleManager.currentLanguage.value)
+                name = type.getLocalizedDisplayName(com.lampo.note.ui.LocaleManager.currentLanguage.value)
             )
         }
 
