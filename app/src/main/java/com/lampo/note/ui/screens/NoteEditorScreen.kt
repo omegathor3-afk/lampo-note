@@ -206,6 +206,8 @@ fun NoteEditorScreen(
     onBack: () -> Unit
 ) {
     val context = LocalContext.current
+    // مهمة اليوم: شخصية واحدة تظهر لما ٥٠ كلمة تتكتب بالإيد
+    var missionJustDone by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val currentLang = LocalAppLanguage.current
     val appTheme = LocalAppTheme.current
@@ -1558,6 +1560,35 @@ fun NoteEditorScreen(
 
                         Spacer(modifier = Modifier.height(18.dp))
 
+                        // 3.5 شخصية المهمة — تظهر مرة واحدة لما الـ٥٠ كلمة تخلص
+                        if (missionJustDone) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(bottom = 14.dp)
+                                    .clip(RoundedCornerShape(18.dp))
+                                    .background(currentBookTheme.accentColor.copy(alpha = 0.12f))
+                                    .clickable { missionJustDone = false }
+                                    .padding(horizontal = 16.dp, vertical = 14.dp)
+                            ) {
+                                Column {
+                                    Text(
+                                        text = "سكون",
+                                        color = currentBookTheme.textColor,
+                                        fontSize = 17.sp,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    Text(
+                                        text = if (isAr) "٥٠ كلمة بإيدك. مكافأتك النهاردة خلصت — بكرة في مهمة جديدة."
+                                               else "50 words by hand. Today's reward is done — a new mission tomorrow.",
+                                        color = currentBookTheme.textColor.copy(alpha = 0.85f),
+                                        fontSize = 12.5.sp
+                                    )
+                                }
+                            }
+                        }
+
                         // 4. Book content directly underneath
                         BasicTextField(
                             value = contentTextFieldValue,
@@ -1566,6 +1597,9 @@ fun NoteEditorScreen(
                                 com.lampo.note.encourage.PasteGuard.onTextChanged(
                                     contentTextFieldValue.text, newTfv.text
                                 )
+                                if (com.lampo.note.encourage.MissionEngine.check(context)) {
+                                    missionJustDone = true
+                                }
                                 contentTextFieldValue = newTfv
                                 val newContent = newTfv.text
                                 if (hasChapters && activeChapter != null) {
