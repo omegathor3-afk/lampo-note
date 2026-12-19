@@ -48,9 +48,16 @@ sleep 6
 $ADB shell input tap 540 900 >/dev/null 2>&1; sleep 2
 dump ed.xml
 say "EDIT_NODES $(grep -c 'EditText' "$OUT/ed.xml")"
-$ADB shell input text "Lampo%sNote%stest%sline" >/dev/null 2>&1; sleep 2
-$ADB shell input keyevent 66 >/dev/null 2>&1; sleep 1
-$ADB shell input text "second%sline%shere" >/dev/null 2>&1; sleep 3
+# نص عربي حقيقي من قالب التطبيق نفسه (adb مابيكتبش عربي)
+tapText "قالب" || true
+sleep 2
+tapText "قالب" || true
+sleep 2
+if [ "$(grep -c 'قالب' "$OUT/ed.xml")" = "0" ]; then
+  $ADB shell input text "Lampo%sNote" >/dev/null 2>&1; sleep 2
+fi
+dump ed2.xml
+say "AR_NODES $(grep -c 'الفصل' "$OUT/ed2.xml")"
 shot shot-2-editor.png
 $ADB logcat -d 2>/dev/null | grep -E "LBCON (PASTE|TYPED)" > "$OUT/paste-lines.txt"
 say "LBCON_LINES $(wc -l < "$OUT/paste-lines.txt")"
