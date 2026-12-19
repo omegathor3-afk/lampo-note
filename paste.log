@@ -1,0 +1,9 @@
+APK app/build/outputs/apk/foss/debug/app-foss-debug.apk
+INSTALLED yes
+ACT com.lampo.note/com.lampo.note.MainActivity
+FOCUS   mCurrentFocus=Window{492dc7 u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity}
+LAUNCHED no
+SHOT paste-01-home.png 119085
+SHOT paste-02-editor.png 119127
+SHOT paste-03-after.png 118743
+LINES 0
