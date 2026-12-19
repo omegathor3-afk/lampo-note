@@ -52,6 +52,8 @@ sleep 7
 shot shot-2a-editor-open.png
 tapText "قالب" || true
 sleep 2
+# اسحب لتحت جوه الورقة عشان عنوان الصفحة يبان كامل (كان مقطوع)
+$ADB shell input swipe 540 700 540 1000 300 >/dev/null 2>&1; sleep 2
 $ADB shell input keyevent 111 >/dev/null 2>&1; sleep 2
 say "IME_SHOWN $($ADB shell dumpsys input_method 2>/dev/null | grep -c 'mInputShown=true')"
 sleep 1
