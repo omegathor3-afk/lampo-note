@@ -47,6 +47,8 @@ tapText "ابدأ الكتابة" || true
 sleep 4
 tapText "قصة" || true
 sleep 6
+tapText "بدون فصول" || true
+sleep 7
 shot shot-2a-editor-open.png
 tapText "قالب" || true
 sleep 2
@@ -67,9 +69,9 @@ dump menu.xml
 say "MENU_LABELS $(grep -o 'text="[^"]*"' "$OUT/menu.xml" | tr '\n' ' ' | cut -c1-400)"
 shot shot-4-menu.png
 
-# 4. الإعدادات
-tapText "الإعدادات" || tapText "الاعدادات" || true
-sleep 4
+# 4. خزانة الإنجازات (بديل شاشة الإعدادات — مفيش بند اسمه «الإعدادات» في القائمة)
+tapText "خزانة الإنجازات" || true
+sleep 5
 shot shot-4-settings.png
 dump set.xml
 say "SET_LABELS $(grep -o 'text="[^"]*"' "$OUT/set.xml" | tr '\n' ' ' | cut -c1-400)"
