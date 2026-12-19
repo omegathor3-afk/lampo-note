@@ -36,9 +36,17 @@ say "FOCUS $($ADB shell dumpsys window 2>/dev/null | grep mCurrentFocus | head -
 # اقفل كارت الترحيب (زر «التالي») وبعدها اعمل ملاحظة جديدة بـ«+»
 for i in 1 2 3 4 5 6; do tapText "التالي" || break; sleep 2; done
 sleep 2
+tapText "ابدأ" || true
+sleep 3
 $ADB shell input tap 348 210 >/dev/null 2>&1   # زر +
 sleep 6
+$ADB shell input tap 540 900 >/dev/null 2>&1   # ركّز على مساحة الكتابة
+sleep 2
 shot open-editor.png
+say "EDITOR_FOCUS $($ADB shell dumpsys window 2>/dev/null | grep mCurrentFocus | head -1 | tr -d '\r')"
+$ADB shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1
+$ADB shell cat /sdcard/u.xml 2>/dev/null | tr '<' '\n' > "$OUT/u2.xml"
+say "EDIT_NODES $(grep -c 'EditText' "$OUT/u2.xml")"
 shot paste-02-editor.png
 for w in abc def ghi; do $ADB shell input text "$w" >/dev/null 2>&1; sleep 1; done
 sleep 1
