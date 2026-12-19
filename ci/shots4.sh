@@ -86,4 +86,24 @@ $ADB shell input keyevent 4 >/dev/null 2>&1; sleep 2
 $ADB shell input tap 966 2047 >/dev/null 2>&1; sleep 5
 shot shot-3-lantern.png
 $ADB logcat -d > "$OUT/full.log" 2>/dev/null
+# 6. ملاحظة سيناريو فيها مشهد حقيقي بالأزرار الخمسة
+$ADB shell input keyevent 4 >/dev/null 2>&1; sleep 2
+$ADB shell am start -n "$PKG/com.lampo.note.MainActivity" >/dev/null 2>&1; sleep 5
+tapText "ابدأ الكتابة" || true
+sleep 4
+tapText "سيناريو" || true
+sleep 7
+tapText "داخلي" || true
+sleep 2
+tapText "توجيه" || true
+sleep 2
+tapText "شخصية" || true
+sleep 2
+$ADB shell input keyevent 111 >/dev/null 2>&1; sleep 2
+$ADB shell input swipe 540 600 540 1800 400 >/dev/null 2>&1; sleep 2
+$ADB shell input swipe 540 600 540 1800 400 >/dev/null 2>&1; sleep 2
+shot shot-5-script.png
+dump script.xml
+say "SCRIPT_TEXT $(grep -o 'text="[^"]*"' "$OUT/script.xml" | tr '\n' ' ' | cut -c1-500)"
+$ADB logcat -d > "$OUT/full.log" 2>/dev/null
 say "DONE"
