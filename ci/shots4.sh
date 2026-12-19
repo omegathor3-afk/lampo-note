@@ -45,13 +45,11 @@ shot shot-1-home.png
 # 2. محرر بنص عربي
 tapText "ابدأ الكتابة" || true
 sleep 4
-tapText "قصة" || true
+tapText "سيناريو" || true
 sleep 6
 tapText "بدون فصول" || true
 sleep 7
 shot shot-2a-editor-open.png
-tapText "قالب" || true
-sleep 2
 tapText "قالب" || true
 sleep 2
 $ADB shell input keyevent 111 >/dev/null 2>&1; sleep 2
