@@ -268,6 +268,9 @@ fun NoteEditorScreen(
     // he does is write, and the caret marker belongs where the typing happens.
     val bodyFocusRequester = remember { FocusRequester() }
     var bodyFocusRequested by remember { mutableStateOf(false) }
+    // الصفحة لازم تبدأ من أولها: العنوان فوق، مش آخر القالب.
+    val pageScroll = rememberScrollState()
+    LaunchedEffect(noteId) { runCatching { pageScroll.scrollTo(0) } }
 
     // Tools Bottom Sheet & Dialog States
     var showToolsSheet by remember { mutableStateOf(false) }
@@ -282,6 +285,9 @@ fun NoteEditorScreen(
             // One short beat so the page is laid out before the caret lands in it.
             kotlinx.coroutines.delay(180)
             runCatching { bodyFocusRequester.requestFocus() }
+            // الفوكس بيسحب الصفحة لآخر النص، فبنرجّعها لأولها عشان العنوان يبان
+            kotlinx.coroutines.delay(120)
+            runCatching { pageScroll.scrollTo(0) }
             bodyFocusRequested = true
         }
     }
@@ -979,7 +985,7 @@ fun NoteEditorScreen(
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
-                            .verticalScroll(rememberScrollState())
+                            .verticalScroll(pageScroll)
                     ) {
                         Spacer(modifier = Modifier.height(14.dp))
 
