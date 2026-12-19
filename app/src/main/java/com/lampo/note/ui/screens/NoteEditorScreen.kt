@@ -1580,7 +1580,7 @@ fun NoteEditorScreen(
                                     )
                                     Spacer(modifier = Modifier.height(4.dp))
                                     Text(
-                                        text = if (isAr) "٥٠ كلمة بإيدك. مكافأتك النهاردة خلصت — بكرة في مهمة جديدة."
+                                        text = if (java.util.Locale.getDefault().language == "ar") "٥٠ كلمة بإيدك. مكافأتك النهاردة خلصت — بكرة في مهمة جديدة."
                                                else "50 words by hand. Today's reward is done — a new mission tomorrow.",
                                         color = currentBookTheme.textColor.copy(alpha = 0.85f),
                                         fontSize = 12.5.sp
