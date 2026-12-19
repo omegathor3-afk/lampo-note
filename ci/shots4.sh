@@ -28,6 +28,18 @@ $ADB shell run-as $PKG cp /data/local/tmp/tut.xml shared_prefs/lampo_tutorial_pr
 $ADB shell am force-stop $PKG; sleep 2
 $ADB shell am start -W -n "$PKG/com.lampo.note.MainActivity" 2>&1 | tr -d '\r' | grep -E "Status|Error" | tee -a "$OUT/shots4.log"
 sleep 12
+# دايالوج ANR بتاع الـlauncher بيسرق الفوكس — اقفله ورجّع التطبيق للمقدمة
+for i in 1 2 3 4; do
+  F=$($ADB shell dumpsys window 2>/dev/null | grep mCurrentFocus | head -1 | tr -d '\r')
+  say "FOCUS_TRY$i $F"
+  case "$F" in *"$PKG"*) say "FRONT yes"; break;; esac
+  tapText "Wait" || true
+  sleep 2
+  $ADB shell am start -n "$PKG/com.lampo.note.MainActivity" >/dev/null 2>&1
+  sleep 4
+done
+$ADB logcat -d 2>/dev/null | grep -iE "FATAL EXCEPTION|AndroidRuntime: " | head -20 > "$OUT/crash.txt"
+say "CRASH_LINES $(grep -c '' "$OUT/crash.txt")"
 shot shot-1-home.png
 
 # 2. محرر بنص
