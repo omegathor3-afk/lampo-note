@@ -2,6 +2,7 @@
 set -uo pipefail
 OUT="${OUT:-/tmp/paste}"; mkdir -p "$OUT"
 PKG=com.lampo.note
+ADB="${ADB:-adb}"
 say(){ echo "$*" | tee -a "$OUT/paste.log"; }
 shot(){ $ADB exec-out screencap -p > "$OUT/$1"; say "SHOT $1 $(stat -c%s "$OUT/$1")"; }
 
