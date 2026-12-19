@@ -99,6 +99,8 @@ tapText "توجيه" || true
 sleep 2
 tapText "شخصية" || true
 sleep 2
+tapText "حوار" || true
+sleep 2
 $ADB shell input keyevent 111 >/dev/null 2>&1; sleep 2
 $ADB shell input swipe 540 600 540 1800 400 >/dev/null 2>&1; sleep 2
 $ADB shell input swipe 540 600 540 1800 400 >/dev/null 2>&1; sleep 2

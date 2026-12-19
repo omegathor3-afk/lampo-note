@@ -1248,13 +1248,14 @@ fun NoteEditorScreen(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
-                                    listOf("INT.", "EXT.", "CHARACTER", "ACTION", "TRANSITION").forEach { tag ->
+                                    listOf("INT.", "EXT.", "CHARACTER", "DIALOGUE", "ACTION", "TRANSITION").forEach { tag ->
                                         // أزرار السيناريو بالعربي لما التطبيق عربي — مش إنجليزي جنب عربي
                                         val isArTags = currentLang == AppLanguage.ARABIC
                                         val tagLabel = if (isArTags) when (tag) {
                                             "INT." -> "داخلي"
                                             "EXT." -> "خارجي"
                                             "CHARACTER" -> "شخصية"
+                                            "DIALOGUE" -> "حوار"
                                             "ACTION" -> "توجيه"
                                             else -> "انتقال"
                                         } else tag
@@ -1265,12 +1266,14 @@ fun NoteEditorScreen(
                                                         "INT." -> "\nداخلي - مشهد - نهار\n"
                                                         "EXT." -> "\nخارجي - موقع - ليل\n"
                                                         "CHARACTER" -> "\n\n        اسم الشخصية\n"
+                                                        "DIALOGUE" -> "\n\n        اسم الشخصية\n        الكلام هنا\n"
                                                         "ACTION" -> "\nسطر وصف للأجواء.\n"
                                                         else -> "\n\nقطع إلى:\n"
                                                     } else when (tag) {
                                                         "INT." -> "\nINT. SCENE - DAY\n"
                                                         "EXT." -> "\nEXT. LOCATION - NIGHT\n"
                                                         "CHARACTER" -> "\n\n        CHARACTER NAME\n"
+                                                        "DIALOGUE" -> "\n\n        CHARACTER NAME\n        Dialogue goes here\n"
                                                         "ACTION" -> "\nAction line describes the atmosphere.\n"
                                                         "TRANSITION" -> "\n\nCUT TO:\n"
                                                         else -> ""
