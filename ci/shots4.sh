@@ -6,6 +6,18 @@ ADB="${ADB:-adb}"
 say(){ echo "$*" | tee -a "$OUT/shots4.log"; }
 shot(){ $ADB exec-out screencap -p > "$OUT/$1"; say "SHOT $1 $(stat -c%s "$OUT/$1")"; }
 dump(){ $ADB shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; $ADB shell cat /sdcard/u.xml 2>/dev/null | tr '<' '\n' > "$OUT/$1"; }
+ensureFront(){
+  for i in 1 2 3 4 5; do
+    F=$($ADB shell dumpsys window 2>/dev/null | grep mCurrentFocus | head -1 | tr -d '\r')
+    case "$F" in *"$PKG"*) say "FRONT yes"; return 0;; esac
+    say "FRONT retry$i $F"
+    tapText "Wait" || true
+    sleep 2
+    $ADB shell am start -n "$PKG/com.lampo.note.MainActivity" >/dev/null 2>&1
+    sleep 5
+  done
+  say "FRONT no"; return 1
+}
 tapText(){
   t="$1"; dump u.xml
   b=$(grep -F "$t" "$OUT/u.xml" | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1)
@@ -89,7 +101,7 @@ $ADB logcat -d > "$OUT/full.log" 2>/dev/null
 # 6. ملاحظة سيناريو فيها مشهد حقيقي بالأزرار الخمسة
 $ADB shell am force-stop "$PKG"; sleep 2
 $ADB shell am start -n "$PKG/com.lampo.note.MainActivity" >/dev/null 2>&1; sleep 9
-say "FOCUS_SCRIPT $($ADB shell dumpsys window 2>/dev/null | grep mCurrentFocus | head -1 | tr -d '\r')"
+ensureFront
 tapText "ابدأ الكتابة" || true
 sleep 4
 tapText "سيناريو" || true
