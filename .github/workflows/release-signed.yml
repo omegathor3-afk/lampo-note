@@ -49,6 +49,18 @@ jobs:
             -storepass:env STORE_PASSWORD 2>/dev/null | tail -2 || true
         # STORE_PASSWORD is only read for the listing above; the build step repeats it.
 
+      - name: Refuse to build the wrong package
+        run: |
+          set -e
+          PKG=$(sed -n 's/.*applicationId *= *"\([^"]*\)".*/\1/p' app/build.gradle.kts | head -1)
+          echo "applicationId=$PKG"
+          if [ "$PKG" != "com.lampo.note" ]; then
+            echo "Stopping: applicationId is '$PKG', but the store build must be com.lampo.note."
+            echo "com.aistudio.spaceocean.rvmpxq is frozen at 1.0.4 on the store and cannot be updated:"
+            echo "it is signed with 446337ed..., and the keystore in this repository's secrets signs a7595c69..."
+            exit 1
+          fi
+
       - name: Build the signed release APKs
         env:
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
