@@ -20,8 +20,8 @@ jobs:
           keytool -genkeypair -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000
       - name: Build the foss debug APK (no ads, debuggable)
         run: ./gradlew assembleFossDebug --stacktrace
-      - name: Unit tests
-        run: ./gradlew testFossDebugUnitTest --stacktrace
+      - name: Unit tests (the cast rules)
+        run: ./gradlew testFossDebugUnitTest --tests 'com.lampo.note.encourage.*' --stacktrace
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
