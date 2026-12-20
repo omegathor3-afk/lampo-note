@@ -5,9 +5,10 @@ set -uo pipefail
 OUT="${OUT:-/tmp/shots}"; mkdir -p "$OUT"
 PKG=com.lampo.note
 ADB="${ADB:-adb}"
+tadb(){ timeout 60 $ADB "$@"; }
 say(){ echo "$*" | tee -a "$OUT/ar2.log"; }
 shot(){ $ADB exec-out screencap -p > "$OUT/$1"; say "SHOT $1 $(stat -c%s "$OUT/$1")"; }
-dump(){ $ADB shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; $ADB shell cat /sdcard/u.xml 2>/dev/null | tr '<' '\n' > "$OUT/$1"; }
+dump(){ timeout 40 $ADB shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; $ADB shell cat /sdcard/u.xml 2>/dev/null | tr '<' '\n' > "$OUT/$1"; }
 tapText(){
   t="$1"; dump u.xml
   b=$(grep -F "$t" "$OUT/u.xml" | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1)
@@ -45,8 +46,8 @@ $ADB shell am force-stop $PKG; sleep 2
 # الملاحظة العربية جوه قاعدة التطبيق
 $ADB push ci/seed-note.sql /data/local/tmp/seed.sql >/dev/null 2>&1
 say "SQLITE $( $ADB shell which sqlite3 | tr -d '\r' )"
-$ADB shell run-as $PKG sh -c 'cat /data/local/tmp/seed.sql | sqlite3 databases/space_ocean_notes.db' 2>&1 | tail -2 | tee -a "$OUT/ar2.log"
-say "ROWS $( $ADB shell run-as $PKG sh -c 'sqlite3 databases/space_ocean_notes.db "select count(*) from notes;"' 2>/dev/null | tr -d '\r' )"
+timeout 40 $ADB shell "run-as $PKG sqlite3 databases/space_ocean_notes.db '.read /data/local/tmp/seed.sql'" 2>&1 | tail -2 | tee -a "$OUT/ar2.log"
+say "ROWS $( timeout 30 $ADB shell "run-as $PKG sqlite3 databases/space_ocean_notes.db 'select count(*) from notes;'" 2>/dev/null | tr -d '\r' )"
 
 $ADB shell am start -n "$PKG/com.lampo.note.MainActivity" >/dev/null 2>&1; sleep 10
 ensureFront
