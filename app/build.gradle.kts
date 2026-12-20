@@ -21,7 +21,7 @@ android {
   compileSdk { version = release(36) { minorApiLevel = 1 } }
 
   defaultConfig {
-    applicationId = "com.lampo.note"
+    applicationId = "com.aistudio.spaceocean.rvmpxq"
     minSdk = 24
     targetSdk = 36
     versionCode = 32
