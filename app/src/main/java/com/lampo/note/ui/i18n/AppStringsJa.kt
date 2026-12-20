@@ -717,4 +717,12 @@ object AppStringsJa : AppStringsDefinition {
     override fun videoExportFailedPrefix() = "動画のエクスポートに失敗しました: "
     override fun exportShareStoryVideo() = "ストーリー動画をエクスポートして共有"
     override fun untitledFor(name: String) = "無題の${name}"
+    override fun castLam3aName() = "ラムア"
+    override fun castLam3aMission(words: Int, target: Int) =
+        "今日は手書きで${num(words, false)}/$target 語"
+    override fun castLam3aDone() = "手書きで10語。今日のノートの最初の光です。スクーンと続けましょう。"
+    override fun castSukoonName() = "スクーン"
+    override fun castSukoonMission(words: Int, target: Int) =
+        "手書きで${num(words, false)}/$target 語書くと、今日のごほうびが完成します"
+    override fun castSukoonDone() = "手書きで50語。今日のごほうびは完成です。明日は新しいミッション。"
 }

@@ -87,6 +87,7 @@ import com.lampo.note.data.model.TagEntity
 import com.lampo.note.data.model.TagHelper
 import com.lampo.note.ui.components.ListIconHelper
 import com.lampo.note.ui.components.LampoRestingLamp
+import com.lampo.note.ui.components.CastMissionCard
 import com.lampo.note.ui.components.FocusRibbonBar
 import com.lampo.note.ui.dialogs.TagPickerDialog
 import com.lampo.note.ui.dialogs.PomodoroFocusSheet
@@ -208,6 +209,10 @@ fun NoteEditorScreen(
     val context = LocalContext.current
     // مهمة اليوم: شخصية واحدة تظهر لما ٥٠ كلمة تتكتب بالإيد
     var missionJustDone by remember { mutableStateOf(false) }
+    // طاقم لامبو: «لمعة» بتطلع أول ١٠ كلمات بإيد النهاردة، و«سكون» عند ٥٠
+    var sparkJustDone by remember { mutableStateOf(false) }
+    var sparkDoneToday by remember { mutableStateOf(com.lampo.note.encourage.SparkEngine.doneToday(context)) }
+    var castWords by remember { mutableStateOf(com.lampo.note.encourage.PasteGuard.typedWordsToday()) }
     val scope = rememberCoroutineScope()
     val currentLang = LocalAppLanguage.current
     val appTheme = LocalAppTheme.current
@@ -1591,33 +1596,29 @@ fun NoteEditorScreen(
 
                         Spacer(modifier = Modifier.height(18.dp))
 
-                        // 3.5 شخصية المهمة — تظهر مرة واحدة لما الـ٥٠ كلمة تخلص
+                        // 3.4 طاقم لامبو — لمعة (١٠ كلمات) وسكون (٥٠ كلمة)
+                        if (sparkJustDone || !sparkDoneToday) {
+                            CastMissionCard(
+                                artRes = com.lampo.note.R.drawable.ic_cast_lam3a,
+                                name = AppStrings.castLam3aName(),
+                                line = if (sparkJustDone) AppStrings.castLam3aDone()
+                                       else AppStrings.castLam3aMission(castWords, com.lampo.note.encourage.SparkRule.TARGET_WORDS),
+                                accent = currentBookTheme.accentColor,
+                                textColor = currentBookTheme.textColor,
+                                done = sparkJustDone,
+                                onClick = { sparkJustDone = false }
+                            )
+                        }
                         if (missionJustDone) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(bottom = 14.dp)
-                                    .clip(RoundedCornerShape(18.dp))
-                                    .background(currentBookTheme.accentColor.copy(alpha = 0.12f))
-                                    .clickable { missionJustDone = false }
-                                    .padding(horizontal = 16.dp, vertical = 14.dp)
-                            ) {
-                                Column {
-                                    Text(
-                                        text = "سكون",
-                                        color = currentBookTheme.textColor,
-                                        fontSize = 17.sp,
-                                        fontWeight = FontWeight.Bold
-                                    )
-                                    Spacer(modifier = Modifier.height(4.dp))
-                                    Text(
-                                        text = if (java.util.Locale.getDefault().language == "ar") "٥٠ كلمة بإيدك. مكافأتك النهاردة خلصت — بكرة في مهمة جديدة."
-                                               else "50 words by hand. Today's reward is done — a new mission tomorrow.",
-                                        color = currentBookTheme.textColor.copy(alpha = 0.85f),
-                                        fontSize = 12.5.sp
-                                    )
-                                }
-                            }
+                            CastMissionCard(
+                                artRes = com.lampo.note.R.drawable.ic_cast_sukoon,
+                                name = AppStrings.castSukoonName(),
+                                line = AppStrings.castSukoonDone(),
+                                accent = currentBookTheme.accentColor,
+                                textColor = currentBookTheme.textColor,
+                                done = true,
+                                onClick = { missionJustDone = false }
+                            )
                         }
 
                         // 4. Book content directly underneath
@@ -1628,6 +1629,12 @@ fun NoteEditorScreen(
                                 com.lampo.note.encourage.PasteGuard.onTextChanged(
                                     contentTextFieldValue.text, newTfv.text
                                 )
+                                castWords = com.lampo.note.encourage.PasteGuard.typedWordsToday()
+                                if (com.lampo.note.encourage.SparkEngine.check(context)) {
+                                    sparkJustDone = true
+                                    sparkDoneToday = true
+                                    android.util.Log.i("LBCON", "SPARK shown words=$castWords")
+                                }
                                 if (com.lampo.note.encourage.MissionEngine.check(context)) {
                                     missionJustDone = true
                                 }

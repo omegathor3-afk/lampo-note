@@ -728,4 +728,12 @@ interface AppStringsDefinition {
     fun videoExportFailedPrefix(): String
     fun exportShareStoryVideo(): String
     fun untitledFor(name: String): String
+
+    // طاقم لامبو — الشخصيات اللي بتظهر مع المهام
+    fun castLam3aName(): String
+    fun castLam3aMission(words: Int, target: Int): String
+    fun castLam3aDone(): String
+    fun castSukoonName(): String
+    fun castSukoonMission(words: Int, target: Int): String
+    fun castSukoonDone(): String
 }

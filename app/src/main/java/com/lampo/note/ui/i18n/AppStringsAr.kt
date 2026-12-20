@@ -717,4 +717,12 @@ object AppStringsAr : AppStringsDefinition {
     override fun videoExportFailedPrefix() = "تعذّر تصدير الفيديو: "
     override fun exportShareStoryVideo() = "تصدير ومشاركة فيديو القصة"
     override fun untitledFor(name: String) = "$name بدون عنوان".arabicDigits()
+    override fun castLam3aName() = "لمعة"
+    override fun castLam3aMission(words: Int, target: Int) =
+        "اكتب ${num(words, true)} من ${num(target, true)} كلمة بإيدك النهاردة"
+    override fun castLam3aDone() = "١٠ كلمات بإيدك — أول ضوء في نوتتك النهاردة. كمّل مع سكون."
+    override fun castSukoonName() = "سكون"
+    override fun castSukoonMission(words: Int, target: Int) =
+        "اكتب ${num(words, true)} من ${num(target, true)} كلمة بإيدك، ومكافأة النهاردة تخلص"
+    override fun castSukoonDone() = "٥٠ كلمة بإيدك. مكافأتك النهاردة خلصت — بكرة في مهمة جديدة."
 }

@@ -707,6 +707,12 @@ object AppStrings {
     fun add(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().add()
     fun saveList(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().saveList()
     fun untitledFor(lang: AppLanguage = LocaleManager.currentLanguage.value, name: String) = lang.strings().untitledFor(name)
+    fun castLam3aName(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().castLam3aName()
+    fun castLam3aMission(words: Int, target: Int, lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().castLam3aMission(words, target)
+    fun castLam3aDone(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().castLam3aDone()
+    fun castSukoonName(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().castSukoonName()
+    fun castSukoonMission(words: Int, target: Int, lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().castSukoonMission(words, target)
+    fun castSukoonDone(lang: AppLanguage = LocaleManager.currentLanguage.value) = lang.strings().castSukoonDone()
 }
 
 @Composable
